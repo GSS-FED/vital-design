@@ -16,7 +16,7 @@
     font-family: var(--font-sans);
     font-size: 12px;
     line-height: 20px;
-    font-weight: 400;
+    font-weight: 500;
     outline: 2px solid transparent;
     outline-offset: 2px;
     transition: outline-color 100ms;
@@ -27,7 +27,13 @@
 
     &[data-variant='tint'] {
       background-color: var(--grayscale-opacity-200);
-      color: var(--grayscale-opacity-700);
+      color: var(--grayscale-opacity-800);
+    }
+
+    /* Figma Size=M - 24px: 14/20/500; the extra 4px is vertical padding. */
+    &[data-size='md'] {
+      font-size: 14px;
+      line-height: 24px;
     }
 
     &[data-color='teal'] {
@@ -144,6 +150,11 @@
     &:not(:has([data-slot='tag-action'])) {
       gap: 4px;
       padding: 0 10px;
+
+      &:has([data-slot='tag-icon']) {
+        gap: 2px;
+        padding-left: 6px;
+      }
     }
 
     &:has([data-slot='tag-remove']) [data-slot='tag-action'] {
@@ -167,7 +178,8 @@
     font: inherit;
 
     &:has([data-slot='tag-icon']) {
-      padding-left: 8px;
+      gap: 2px;
+      padding-left: 6px;
     }
 
     &:is(button, a) {
@@ -183,7 +195,7 @@
       }
 
       &:hover::before {
-        background-color: color-mix(in srgb, var(--background) 20%, transparent);
+        background-color: color-mix(in srgb, currentColor 20%, transparent);
       }
     }
   }
@@ -203,7 +215,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0 8px 0 4px;
+    padding: 0 4px 0 0;
     border: 0;
     border-top-right-radius: var(--radius-full);
     border-bottom-right-radius: var(--radius-full);
@@ -222,14 +234,14 @@
     }
 
     &:hover::before {
-      background-color: color-mix(in srgb, var(--background) 20%, transparent);
+      background-color: color-mix(in srgb, currentColor 20%, transparent);
     }
 
     &:not(:has(svg))::after {
       content: '';
       display: block;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       background-color: currentColor;
       mask: var(--vd-icon-xmark) center / contain no-repeat;
     }

@@ -5,7 +5,7 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
     width: 100%;
     font-family: var(--font-sans);
   }
@@ -20,7 +20,8 @@
     height: 16px;
     padding: 0;
     border: 1px solid var(--grayscale-opacity-400);
-    border-radius: var(--radius-sm);
+    /* Figma authors a raw 2px radius; no radius token matches. */
+    border-radius: 2px;
     background-color: var(--background);
     cursor: pointer;
     outline: none;
@@ -42,10 +43,14 @@
       box-shadow: var(--shadow-focus-ring-primary);
     }
 
-    &:is([aria-invalid='true'], [data-invalid]),
-    &:is([aria-invalid='true'], [data-invalid]):hover {
+    /* Figma: error shows only the border; the ring appears on hover. */
+    &:is([aria-invalid='true'], [data-invalid]) {
       border-color: var(--destructive-500);
-      box-shadow: var(--shadow-focus-ring-destructive);
+      box-shadow: none;
+
+      &:is(:hover, :focus-visible):not(:disabled):not([data-disabled]) {
+        box-shadow: var(--shadow-focus-ring-destructive);
+      }
     }
 
     &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed']) {
@@ -57,7 +62,6 @@
       cursor: not-allowed;
       border-color: var(--grayscale-opacity-300);
       background-color: var(--grayscale-opacity-200);
-      opacity: 0.5;
       box-shadow: none;
 
       &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed']) {
@@ -89,6 +93,11 @@
     &[data-indeterminate]:not(:has(svg))::before {
       mask: var(--vd-icon-minus-solid) center / contain no-repeat;
     }
+  }
+
+  [data-slot='checkbox']:is(:disabled, [data-disabled])
+    [data-slot='checkbox-indicator'] {
+    opacity: 0.8;
   }
 
   [data-slot='checkbox']:is([data-indeterminate], [aria-checked='mixed'])

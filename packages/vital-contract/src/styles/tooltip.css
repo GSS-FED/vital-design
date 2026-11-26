@@ -34,27 +34,42 @@
     line-height: 16px;
   }
 
+  /* Figma: solid 12x6 triangle, tip radius 2, no stroke, same fill as the body,
+     inside the body's Depth3 shadow. Same construction as popover-arrow. */
   [data-slot='tooltip-arrow'] {
     pointer-events: none;
+    display: block;
     width: 12px;
     height: 6px;
-    background-color: var(--grayscale-700);
+    filter: drop-shadow(0 6px 10px rgba(35, 35, 50, 0.2));
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 6px;
+      background-color: var(--grayscale-700);
+      clip-path: path('M0 6 L4.5 1.2 Q6 -0.4 7.5 1.2 L12 6 Z');
+      transform: translate(-50%, -50%);
+    }
   }
 
   [data-slot='tooltip-content'][data-side='top'] [data-slot='tooltip-arrow'],
   [data-slot='tooltip-arrow'][data-side='top'] {
     bottom: -6px;
-    width: 12px;
-    height: 6px;
-    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    clip-path: inset(0 -24px -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(180deg);
+    }
   }
 
   [data-slot='tooltip-content'][data-side='bottom'] [data-slot='tooltip-arrow'],
   [data-slot='tooltip-arrow'][data-side='bottom'] {
     top: -6px;
-    width: 12px;
-    height: 6px;
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    clip-path: inset(-24px -24px 0 -24px);
   }
 
   [data-slot='tooltip-content'][data-side='left'] [data-slot='tooltip-arrow'],
@@ -62,7 +77,11 @@
     right: -6px;
     width: 6px;
     height: 12px;
-    clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+    clip-path: inset(-24px -24px -24px 0);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
   }
 
   [data-slot='tooltip-content'][data-side='right'] [data-slot='tooltip-arrow'],
@@ -70,6 +89,10 @@
     left: -6px;
     width: 6px;
     height: 12px;
-    clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+    clip-path: inset(-24px 0 -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
   }
 }
