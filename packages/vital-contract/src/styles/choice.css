@@ -1,0 +1,34 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* A checkbox or radio with its label after it. Figma: the 16px control sits
+     in a 20px line (2px above and below), 8px from a 14/20 label. Put choices
+     directly inside checkbox-group or radio-group, which space them 16px. */
+  [data-slot='choice'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: fit-content;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    cursor: pointer;
+
+    & > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='radio-group-item']) {
+      margin-block: 2px;
+    }
+
+    &:has(
+        > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='radio-group-item']):is(
+            :disabled,
+            [data-disabled]
+          )
+      ) {
+      color: var(--grayscale-opacity-500);
+      cursor: not-allowed;
+    }
+  }
+}

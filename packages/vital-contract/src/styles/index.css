@@ -7,6 +7,7 @@
 @import './field.css';
 @import './input.css';
 @import './textarea.css';
+@import './choice.css';
 @import './checkbox.css';
 @import './radio.css';
 @import './switch.css';

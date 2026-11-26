@@ -1,7 +1,7 @@
 @import './icons.css';
 
 @layer components {
-  [data-slot='dialog-backdrop'] {
+  :is([data-slot='dialog-backdrop'], [data-slot='alert-dialog-backdrop']) {
     position: fixed;
     inset: 0;
     z-index: 9998;
@@ -11,7 +11,11 @@
   }
 
   /* Centered dialog panel: supports both @ui-sdk (dialog-content) and Base UI (dialog-popup) */
-  :is([data-slot='dialog-content'], [data-slot='dialog-popup']) {
+  :is(
+      [data-slot='dialog-content'],
+      [data-slot='dialog-popup'],
+      [data-slot='alert-dialog-content']
+    ) {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -53,7 +57,7 @@
     color: var(--grayscale-opacity-800);
   }
 
-  [data-slot='dialog-title'] {
+  :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
     margin: 0;
     font-family: var(--font-sans);
     font-size: 16px;
@@ -62,7 +66,7 @@
     color: var(--grayscale-opacity-800);
   }
 
-  [data-slot='dialog-description'] {
+  :is([data-slot='dialog-description'], [data-slot='alert-dialog-description']) {
     margin: 0;
     font-family: var(--font-sans);
     font-size: 14px;
@@ -93,7 +97,7 @@
     background-color: var(--grayscale-opacity-100);
   }
 
-  [data-slot='dialog-close'] {
+  :is([data-slot='dialog-close'], [data-slot='alert-dialog-close']) {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;

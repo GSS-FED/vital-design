@@ -88,7 +88,9 @@
   [data-slot='select-content'] {
     box-sizing: border-box;
     width: var(--anchor-width);
-    min-width: var(--anchor-width);
+    /* Figma: dropdowns are 120-400px wide */
+    min-width: max(120px, var(--anchor-width));
+    max-width: 400px;
     max-height: min(300px, var(--available-height, 300px));
     margin: 0;
     padding: 8px 0;

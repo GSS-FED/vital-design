@@ -212,10 +212,15 @@
       opacity: 1;
     }
 
-    /* Outer pill clips box-shadow rings, so segments keep native focus outline */
+    /* The pill clips its segments, so the focus ring sits on the root (below)
+       and the focused segment is tinted like hover. */
     &:focus-visible {
-      outline: auto;
-      outline-offset: -2px;
+      outline: none;
+    }
+
+    &:focus-visible::before {
+      background-color: var(--grayscale-opacity-100);
+      opacity: 1;
     }
 
     &:is(:disabled, [data-disabled]) {
@@ -224,6 +229,17 @@
 
     &:disabled {
       pointer-events: none;
+    }
+  }
+
+  /* Same ring as Button's --shadow-focus-primary / --shadow-focus-destructive,
+     drawn as an outline so it isn't clipped and doesn't replace the elevation. */
+  [data-slot='split-button']:has(:focus-visible) {
+    outline: 2px solid var(--primary-200);
+    outline-offset: 0;
+
+    &:is([data-theme='alarm'], [data-theme='dangerous']) {
+      outline-color: var(--destructive-200);
     }
   }
 

@@ -1,5 +1,7 @@
 @layer ui-sdk, theme, base, components, utilities;
 
+@import './choice.css';
+
 @layer components {
   [data-slot='radio-group'] {
     box-sizing: border-box;
