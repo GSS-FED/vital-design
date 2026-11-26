@@ -11,7 +11,9 @@
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./src/styles/index.css",
     "./styles/*.css": "./src/styles/*.css",
-    "./primitives": "./src/primitives/index.ts"
+    "./primitives": "./src/primitives/index.ts",
+    "./support.json": "./support.json",
+    "./llms.txt": "./dist/llms.txt"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.17"
@@ -32,7 +34,9 @@
   },
   "scripts": {
     "build:tokens": "node --import tsx ./scripts/sync-tokens.ts",
+    "build:llms": "node --import tsx ./scripts/build-llms.ts",
+    "build": "pnpm run build:tokens && pnpm run build:llms",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm run build:tokens && vitest run"
+    "test": "pnpm run build && vitest run"
   }
 }

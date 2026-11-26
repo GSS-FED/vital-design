@@ -1,0 +1,581 @@
+{
+  "$comment": "Hand-written. The Vital Design contract: data-slot + data-* -> style. Components listed here must follow it; anything else may be generated freely but must be styled with Vital Design tokens. Keep in step with src/styles/*.css.",
+  "version": 1,
+  "uiSdk": "^0.1.0-beta.17",
+  "setup": {
+    "css": [
+      "@fed/vital-contract/tokens.css",
+      "@fed/vital-contract/styles.css"
+    ],
+    "perComponentCss": "@fed/vital-contract/styles/<component>.css",
+    "darkMode": "Add class=\"dark\" to an ancestor (usually <html>).",
+    "attributePlacement": "Put data-* attributes on the element that carries data-slot. @ui-sdk/web wraps native controls (<ui-button><button>), so put them on the inner element there."
+  },
+  "foundation": {
+    "$comment": "For anything not in components: use these tokens instead of literal values.",
+    "color": {
+      "text": [
+        "--grayscale-opacity-800",
+        "--grayscale-opacity-700",
+        "--grayscale-opacity-600",
+        "--grayscale-opacity-500"
+      ],
+      "border": [
+        "--grayscale-opacity-300",
+        "--grayscale-opacity-200",
+        "--border-overlap"
+      ],
+      "surface": [
+        "--background",
+        "--grayscale-opacity-100",
+        "--grayscale-opacity-200"
+      ],
+      "brand": [
+        "--primary-500",
+        "--primary-400",
+        "--primary-600",
+        "--primary-50",
+        "--primary-100"
+      ],
+      "status": [
+        "--success-500",
+        "--info-500",
+        "--warning-500",
+        "--destructive-500"
+      ]
+    },
+    "radius": [
+      "--radius-sm",
+      "--radius-md",
+      "--radius-lg",
+      "--radius-xl",
+      "--radius-full"
+    ],
+    "shadow": [
+      "--shadow-accent",
+      "--shadow-base",
+      "--shadow-emphasis",
+      "--shadow-top-level"
+    ],
+    "font": [
+      "--font-sans"
+    ],
+    "typography": {
+      "$comment": "Figma text styles (Noto Sans TC in Figma; use --font-sans). size/line-height, weight.",
+      "h1": "24px/32px, 700 — page title",
+      "h2": "20px/32px, 500 — section title",
+      "h3": "16px/24px, 500 (or 400) — card and dialog titles",
+      "body": "14px/20px, 400 (500 for emphasis)",
+      "caption1": "13px/20px, 400 or 500",
+      "caption2": "12px/16px, 400 or 500 — helper text, group titles"
+    },
+    "spacing": "Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.",
+    "icons": {
+      "$comment": "VD has no icon package in the contract yet. Draw icons as inline SVG.",
+      "color": "fill or stroke currentColor, so the parent's color token applies",
+      "size": "18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags",
+      "stroke": "1.3px for outline (Regular) icons",
+      "placement": "Inside Button, mark the icon data-icon=\"inline-start\" or \"inline-end\"; icon-only buttons need aria-label"
+    }
+  },
+  "components": {
+    "button": {
+      "uiSdk": "button",
+      "figma": "matched",
+      "slots": [
+        "button"
+      ],
+      "attributes": {
+        "data-variant": {
+          "on": "button",
+          "values": [
+            "ghost",
+            "text"
+          ],
+          "default": "solid"
+        },
+        "data-theme": {
+          "on": "button",
+          "values": [
+            "primary",
+            "default",
+            "success",
+            "info",
+            "warning",
+            "alarm",
+            "dangerous"
+          ],
+          "default": "primary, or default when data-variant=\"text\""
+        },
+        "data-size": {
+          "on": "button",
+          "values": [
+            "lg",
+            "icon-md",
+            "icon-lg"
+          ],
+          "default": "md"
+        }
+      },
+      "rules": [
+        "Do not combine data-variant=\"ghost\" or \"text\" with data-theme=\"dangerous\"; use \"alarm\".",
+        "At most one primary button per button group.",
+        "Mark icons with data-icon=\"inline-start\" or \"inline-end\" (see foundation.icons)."
+      ]
+    },
+    "split-button": {
+      "uiSdk": null,
+      "primitive": "@fed/vital-contract/primitives#splitButton",
+      "figma": "matched",
+      "slots": [
+        "split-button",
+        "split-button-action",
+        "split-button-separator",
+        "split-button-trigger"
+      ],
+      "attributes": {
+        "data-theme": {
+          "on": "split-button",
+          "values": [
+            "primary",
+            "default"
+          ],
+          "discouraged": [
+            "success",
+            "info",
+            "warning",
+            "alarm",
+            "dangerous"
+          ],
+          "default": "default",
+          "set": "theme option of the primitive"
+        },
+        "data-size": {
+          "on": "split-button",
+          "values": [
+            "lg"
+          ],
+          "default": "md",
+          "set": "size option of the primitive"
+        }
+      },
+      "rules": [
+        "The trigger segment opens a second-level menu of more actions: render SplitButtonTrigger as the trigger of a Menu."
+      ],
+      "binding": "import { splitButton } from '@fed/vital-contract/primitives';\nimport { createParts } from '@ui-sdk/svelte/primitive'; // or @ui-sdk/react/primitive\n\nconst parts = createParts(splitButton, {\n  root: 'div',\n  action: 'button',\n  separator: 'span',\n  trigger: 'button',\n});\n\nexport const SplitButton = parts.Root; // props: theme, size, disabled, onAction, onOpenChange\nexport const SplitButtonAction = parts.Action;\nexport const SplitButtonSeparator = parts.Separator;\nexport const SplitButtonTrigger = parts.Trigger; // give it an aria-label"
+    },
+    "field": {
+      "uiSdk": "field",
+      "figma": "matched",
+      "slots": [
+        "field-group",
+        "field",
+        "field-label",
+        "field-description",
+        "field-error"
+      ],
+      "attributes": {
+        "data-orientation": {
+          "on": "field",
+          "values": [
+            "horizontal"
+          ],
+          "default": "vertical"
+        }
+      },
+      "rules": [
+        "Stack the fields of a form in a field-group element (20px apart).",
+        "The required dot appears from data-required, which @ui-sdk sets from the control's required."
+      ]
+    },
+    "input": {
+      "uiSdk": "input",
+      "figma": "matched",
+      "slots": [
+        "input"
+      ],
+      "attributes": {
+        "data-appearance": {
+          "on": "input",
+          "values": [
+            "ghost"
+          ]
+        }
+      },
+      "rules": [
+        "Do not put important instructions only in the placeholder."
+      ]
+    },
+    "textarea": {
+      "uiSdk": "textarea",
+      "figma": "matched",
+      "slots": [
+        "textarea"
+      ],
+      "attributes": {},
+      "rules": []
+    },
+    "select": {
+      "uiSdk": "select",
+      "figma": "matched",
+      "slots": [
+        "select-trigger",
+        "select-value",
+        "select-content",
+        "select-item",
+        "select-item-text",
+        "select-item-indicator"
+      ],
+      "attributes": {},
+      "rules": [
+        "Open 8px from the trigger: sideOffset={8} on SelectContent."
+      ],
+      "styled": [
+        "panel width follows the trigger, kept between 120 and 400px",
+        "panel max height 300px"
+      ]
+    },
+    "checkbox": {
+      "uiSdk": "checkbox",
+      "figma": "matched",
+      "slots": [
+        "checkbox",
+        "checkbox-indicator",
+        "checkbox-group",
+        "choice"
+      ],
+      "attributes": {},
+      "rules": [
+        "Use for choosing several items.",
+        "Wrap each checkbox and its label in <label data-slot=\"choice\">, control first. Put the choices directly inside checkbox-group; don't add your own wrapper or spacing.",
+        "Use CheckboxGroup (data-slot=\"checkbox-group\") for a list; a single checkbox needs no group."
+      ],
+      "styled": [
+        "16px between choices in a group",
+        "the box lines up with the first line of its label"
+      ]
+    },
+    "radio": {
+      "uiSdk": "radio",
+      "figma": "matched",
+      "slots": [
+        "radio-group",
+        "radio",
+        "radio-indicator",
+        "choice"
+      ],
+      "attributes": {},
+      "rules": [
+        "Use for choosing one item; with more than 5 options, use Select.",
+        "Wrap each radio and its label in <label data-slot=\"choice\">, control first. Put the choices directly inside radio-group; don't add your own wrapper or spacing."
+      ],
+      "styled": [
+        "16px between choices in a group",
+        "the circle lines up with the first line of its label"
+      ]
+    },
+    "switch": {
+      "uiSdk": "switch",
+      "figma": "matched",
+      "slots": [
+        "switch",
+        "switch-thumb"
+      ],
+      "attributes": {},
+      "rules": [
+        "A switch's change applies at once; never make it wait for a Save button. Other fields on the same page may still have Save.",
+        "Its label does not change with the state."
+      ]
+    },
+    "tabs": {
+      "uiSdk": "tabs",
+      "figma": "matched",
+      "slots": [
+        "tabs",
+        "tabs-list",
+        "tabs-tab",
+        "tabs-panel",
+        "tabs-indicator"
+      ],
+      "attributes": {
+        "data-variant": {
+          "on": "tabs",
+          "values": [
+            "pill"
+          ],
+          "default": "underline",
+          "note": "pill = Figma secondary tabs"
+        },
+        "data-bordered": {
+          "on": "tabs-list",
+          "values": [
+            ""
+          ],
+          "note": "Figma Card style"
+        }
+      },
+      "rules": [
+        "Vertical tabs use Card style (data-bordered); Figma has no vertical Basic."
+      ]
+    },
+    "dialog": {
+      "uiSdk": "dialog",
+      "figma": "partial",
+      "slots": [
+        "dialog-backdrop",
+        "dialog-content",
+        "dialog-header",
+        "dialog-title",
+        "dialog-body",
+        "dialog-footer",
+        "dialog-close"
+      ],
+      "attributes": {
+        "data-size": {
+          "on": "dialog-content",
+          "values": [
+            "small",
+            "large"
+          ],
+          "default": "480px"
+        }
+      },
+      "rules": [
+        "dialog-header, dialog-body and dialog-footer are plain elements you add inside dialog-content.",
+        "An empty DialogClose draws the corner ✕ (put it in dialog-header with an aria-label). For Cancel/OK buttons in dialog-footer, render DialogClose as a Button.",
+        "For a confirmation that must be answered (delete, discard), use AlertDialog instead."
+      ]
+    },
+    "alert-dialog": {
+      "uiSdk": "alert-dialog",
+      "figma": "partial",
+      "slots": [
+        "alert-dialog-backdrop",
+        "alert-dialog-content",
+        "alert-dialog-title",
+        "alert-dialog-description",
+        "alert-dialog-close"
+      ],
+      "attributes": {
+        "data-size": {
+          "on": "alert-dialog-content",
+          "values": [
+            "small",
+            "large"
+          ],
+          "default": "480px"
+        }
+      },
+      "rules": [
+        "Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.",
+        "Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.",
+        "Render AlertDialogClose as a Button for Cancel and the confirming action; the confirming action of a destructive question uses data-theme=\"dangerous\"."
+      ]
+    },
+    "popover": {
+      "uiSdk": "popover",
+      "figma": "matched",
+      "slots": [
+        "popover-content",
+        "popover-arrow",
+        "popover-title",
+        "popover-description",
+        "popover-close"
+      ],
+      "attributes": {},
+      "rules": [
+        "Open 8px from the trigger: sideOffset={8}.",
+        "For longer or interactive content; use Tooltip for short text."
+      ],
+      "styled": [
+        "max width 400px",
+        "arrow shape and shadow"
+      ]
+    },
+    "tooltip": {
+      "uiSdk": "tooltip",
+      "figma": "matched",
+      "slots": [
+        "tooltip-content",
+        "tooltip-arrow"
+      ],
+      "attributes": {},
+      "rules": [
+        "Open 8px from the trigger: sideOffset={8}.",
+        "No interactive content."
+      ],
+      "styled": [
+        "max width 400px",
+        "arrow shape and shadow"
+      ]
+    },
+    "menu": {
+      "uiSdk": "menu",
+      "figma": "partial",
+      "slots": [
+        "menu-content",
+        "menu-item",
+        "menu-group-label",
+        "menu-separator",
+        "menu-shortcut",
+        "menu-sub-trigger"
+      ],
+      "attributes": {
+        "data-destructive": {
+          "on": "menu-item",
+          "values": [
+            ""
+          ],
+          "set": "destructive prop"
+        }
+      },
+      "rules": [
+        "Do not use menu checkbox or radio items; choosing data belongs to Select.",
+        "Open 8px from the trigger (sideOffset={8})."
+      ],
+      "styled": [
+        "panel width 120-400px",
+        "destructive items: red label, neutral icon"
+      ]
+    },
+    "separator": {
+      "uiSdk": "separator",
+      "figma": "none",
+      "slots": [
+        "separator"
+      ],
+      "attributes": {
+        "data-orientation": {
+          "on": "separator",
+          "values": [
+            "vertical"
+          ],
+          "default": "horizontal"
+        }
+      },
+      "rules": []
+    },
+    "badge": {
+      "uiSdk": null,
+      "figma": "matched",
+      "slots": [
+        "badge"
+      ],
+      "attributes": {
+        "data-variant": {
+          "on": "badge",
+          "values": [
+            "warning"
+          ],
+          "discouraged": [
+            "success",
+            "info",
+            "destructive"
+          ],
+          "default": "Figma Default, the primary blue",
+          "note": "warning is Figma Highlight"
+        },
+        "data-size": {
+          "on": "badge",
+          "values": [
+            "md",
+            "sm"
+          ],
+          "default": "lg",
+          "note": "sm is a 6px dot with no text"
+        },
+        "data-type": {
+          "on": "badge",
+          "values": [
+            "text"
+          ],
+          "default": "number"
+        }
+      },
+      "rules": []
+    },
+    "tag": {
+      "uiSdk": null,
+      "figma": "matched",
+      "slots": [
+        "tag",
+        "tag-action",
+        "tag-icon",
+        "tag-label",
+        "tag-remove"
+      ],
+      "attributes": {
+        "data-variant": {
+          "on": "tag",
+          "values": [
+            "tint"
+          ],
+          "default": "solid"
+        },
+        "data-color": {
+          "on": "tag",
+          "values": [
+            "teal",
+            "olive",
+            "brown",
+            "rose",
+            "indigo",
+            "blue",
+            "green",
+            "gold",
+            "red",
+            "purple",
+            "navy"
+          ],
+          "default": "neutral"
+        },
+        "data-size": {
+          "on": "tag",
+          "values": [
+            "md"
+          ],
+          "default": "sm"
+        },
+        "data-selected": {
+          "on": "tag",
+          "values": [
+            ""
+          ]
+        }
+      },
+      "rules": [
+        "Tags in one group use the same variant.",
+        "Tags used as filters have no remove button."
+      ]
+    },
+    "card": {
+      "uiSdk": null,
+      "figma": "none",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title",
+        "card-description",
+        "card-action",
+        "card-content",
+        "card-footer"
+      ],
+      "attributes": {},
+      "rules": []
+    },
+    "alert": {
+      "uiSdk": null,
+      "figma": "none",
+      "slots": [
+        "alert",
+        "alert-title",
+        "alert-description",
+        "alert-action"
+      ],
+      "attributes": {},
+      "rules": [
+        "Inline alert inside the page. For a modal confirmation, use AlertDialog."
+      ]
+    }
+  }
+}
