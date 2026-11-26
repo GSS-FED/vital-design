@@ -1,0 +1,55 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  [data-slot='alert'] {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+
+    &:has(> svg) {
+      grid-template-columns: auto 1fr;
+    }
+
+    & > svg {
+      grid-row: span 2;
+      width: 24px;
+      height: 24px;
+    }
+
+    &:has(> svg) [data-slot='alert-title'],
+    &:has(> svg) [data-slot='alert-description'] {
+      grid-column-start: 2;
+    }
+  }
+
+  [data-slot='alert-title'] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-800);
+  }
+
+  [data-slot='alert-description'] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-700);
+  }
+
+  [data-slot='alert-action'] {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+}

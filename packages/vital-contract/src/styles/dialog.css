@@ -1,0 +1,145 @@
+@import './icons.css';
+
+@layer components {
+  [data-slot='dialog-backdrop'] {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background-color: color-mix(
+      in srgb,
+      var(--grayscale-opacity-900) 40%,
+      transparent
+    );
+  }
+
+  /* Centered dialog panel: supports both @ui-sdk (dialog-content) and Base UI (dialog-popup) */
+  :is([data-slot='dialog-content'], [data-slot='dialog-popup']) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(calc(100vw - 32px), 480px);
+    max-height: calc(100dvh - 32px);
+    min-height: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+    box-shadow: var(--shadow-top-level);
+    outline: none;
+
+    &[data-size='small'] {
+      width: min(calc(100vw - 32px), 360px);
+    }
+
+    &[data-size='large'] {
+      width: min(calc(100vw - 32px), 640px);
+    }
+  }
+
+  [data-slot='dialog-header'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 14px 9px 16px;
+    background-image: var(--gradient-primary);
+    color: #ffffff;
+
+    & [data-slot='dialog-title'],
+    & [data-slot='dialog-description'],
+    & [data-slot='dialog-close'] {
+      color: #ffffff;
+    }
+  }
+
+  [data-slot='dialog-title'] {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-900);
+  }
+
+  [data-slot='dialog-description'] {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-600);
+  }
+
+  [data-slot='dialog-body'] {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 24px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--grayscale-opacity-700);
+  }
+
+  [data-slot='dialog-footer'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 8px 20px;
+    border-top: 1px solid var(--border);
+    background-color: var(--grayscale-opacity-100);
+  }
+
+  [data-slot='dialog-close'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--grayscale-opacity-700);
+    cursor: pointer;
+    outline: none;
+    transition:
+      color 200ms,
+      opacity 200ms;
+
+    &:hover:not(:disabled):not([data-disabled]) {
+      opacity: 0.55;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    /* Empty close button automatically renders Vital Design's xmark icon */
+    &:empty::after {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 22px;
+      background-color: currentColor;
+      mask: var(--vd-icon-xmark) center / contain no-repeat;
+    }
+  }
+}

@@ -1,0 +1,75 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  [data-slot='tooltip-content'] {
+    box-sizing: border-box;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 400px;
+    margin: 0;
+    padding: 6px 12px;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--grayscale-700);
+    color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    outline: none;
+
+    &[hidden]:not([hidden='until-found']) {
+      display: none;
+    }
+  }
+
+  [data-slot='tooltip-shortcut'] {
+    margin-left: 6px;
+    opacity: 0.75;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  [data-slot='tooltip-arrow'] {
+    pointer-events: none;
+    width: 12px;
+    height: 6px;
+    background-color: var(--grayscale-700);
+  }
+
+  [data-slot='tooltip-content'][data-side='top'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='top'] {
+    bottom: -6px;
+    width: 12px;
+    height: 6px;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  }
+
+  [data-slot='tooltip-content'][data-side='bottom'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='bottom'] {
+    top: -6px;
+    width: 12px;
+    height: 6px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+
+  [data-slot='tooltip-content'][data-side='left'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='left'] {
+    right: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+  }
+
+  [data-slot='tooltip-content'][data-side='right'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='right'] {
+    left: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+  }
+}

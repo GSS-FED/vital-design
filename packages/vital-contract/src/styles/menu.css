@@ -1,0 +1,170 @@
+@import './icons.css';
+
+@layer components {
+  :is(
+      [data-slot='menu-content'],
+      [data-slot='menu-sub-content'],
+      [data-slot='dropdown-menu-content'],
+      [data-slot='dropdown-menu-sub-content']
+    ) {
+    box-sizing: border-box;
+    z-index: 9999;
+    min-width: 128px;
+    margin: 0;
+    padding: 8px 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+    outline: none;
+
+    &[hidden]:not([hidden='until-found']) {
+      display: none;
+    }
+  }
+
+  :is(
+      [data-slot='menu-item'],
+      [data-slot='dropdown-menu-item'],
+      [data-slot='menu-checkbox-item'],
+      [data-slot='dropdown-menu-checkbox-item'],
+      [data-slot='menu-radio-item'],
+      [data-slot='dropdown-menu-radio-item'],
+      [data-slot='menu-sub-trigger'],
+      [data-slot='dropdown-menu-sub-trigger'],
+      :where([data-slot='menu-content']) [data-slot='menu-trigger']
+    ) {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: background-color 200ms;
+
+    &[data-highlighted] {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:is(:active, [data-active]) {
+      background-color: var(--grayscale-opacity-200);
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+      color: var(--grayscale-opacity-500);
+    }
+
+    &:is([data-destructive], [data-variant='destructive']) {
+      color: var(--destructive-500);
+    }
+  }
+
+  :is(
+      [data-slot='menu-checkbox-item'],
+      [data-slot='dropdown-menu-checkbox-item'],
+      [data-slot='menu-radio-item'],
+      [data-slot='dropdown-menu-radio-item']
+    ) {
+    padding-left: 32px;
+  }
+
+  :is(
+      [data-slot='menu-item-indicator'],
+      [data-slot='dropdown-menu-checkbox-item-indicator'],
+      [data-slot='dropdown-menu-radio-item-indicator']
+    ) {
+    position: absolute;
+    left: 12px;
+    display: grid;
+    place-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--primary-500);
+    pointer-events: none;
+
+    &[hidden]:not([hidden='until-found']) {
+      display: none;
+    }
+  }
+
+  :is([data-slot='menu-checkbox-item'], [data-slot='dropdown-menu-checkbox-item'])
+    :is([data-slot='menu-item-indicator'], [data-slot='dropdown-menu-checkbox-item-indicator']):not(
+      :has(svg)
+    )::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: var(--vd-icon-check) center / contain no-repeat;
+  }
+
+  :is([data-slot='menu-radio-item'], [data-slot='dropdown-menu-radio-item'])
+    :is([data-slot='menu-item-indicator'], [data-slot='dropdown-menu-radio-item-indicator']):empty::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary-500);
+  }
+
+  :is(
+      [data-slot='menu-sub-trigger'],
+      [data-slot='dropdown-menu-sub-trigger'],
+      :where([data-slot='menu-content']) [data-slot='menu-trigger']
+    ) {
+    padding-right: 8px;
+
+    &:is([data-open], [data-popup-open]) {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:not(:has(> svg))::after {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      margin-left: auto;
+      background-color: var(--grayscale-opacity-500);
+      mask: var(--vd-icon-angle-right) center / contain no-repeat;
+    }
+  }
+
+  :is([data-slot='menu-group-label'], [data-slot='dropdown-menu-label']) {
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-500);
+  }
+
+  :is([data-slot='menu-separator'], [data-slot='dropdown-menu-separator']) {
+    pointer-events: none;
+    height: 1px;
+    margin: 8px 12px;
+    background-color: var(--grayscale-opacity-300);
+  }
+
+  [data-slot='menu-shortcut'] {
+    margin-left: auto;
+    padding-left: 16px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--grayscale-opacity-500);
+  }
+}

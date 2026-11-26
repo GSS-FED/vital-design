@@ -55,6 +55,7 @@ export default defineConfig({
             ...configDefaults.exclude,
             // pages-preview.test.mjs uses node:test, not Vitest.
             '.gitlab/**',
+            'packages/**',
             'visual/**',
             '**/*.vrt.test.*',
           ],
