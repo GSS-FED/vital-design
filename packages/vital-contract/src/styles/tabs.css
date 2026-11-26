@@ -41,14 +41,14 @@
 
     &[data-bordered] {
       height: 47px;
-      padding: 16px 0 0 12px;
+      padding: 12px 0 0 12px;
       gap: 16px;
       border-bottom: 1px solid var(--grayscale-opacity-200);
 
       &[data-orientation='vertical'] {
         height: auto;
         padding: 12px 0 0;
-        gap: 0;
+        gap: 16px;
         border-bottom: 0;
         border-right: 1px solid var(--grayscale-opacity-200);
       }
@@ -129,7 +129,8 @@
       width: 100%;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 8px;
+      padding: 8px;
+      line-height: 24px;
       color: var(--grayscale-opacity-700);
       text-align: left;
 
@@ -162,6 +163,7 @@
   [data-slot='tabs-list'][data-bordered]
     :is([data-slot='tabs-tab'], [data-slot='tabs-trigger']) {
     font-weight: 400;
+    line-height: 24px;
     color: var(--grayscale-opacity-700);
 
     &:is([data-selected], [data-active], [aria-selected='true']) {

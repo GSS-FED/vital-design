@@ -244,7 +244,7 @@ describe('@fed/vital-contract/web live @ui-sdk/web integration', () => {
     expect(dialogEl.getBoundingClientRect().width).toBeCloseTo(360, 0);
     expect(
       getComputedStyle(screen.getByTestId('web-dialog-title').element()).color,
-    ).toBe('rgb(255, 255, 255)');
+    ).toBe(resolveColor('var(--grayscale-opacity-800)'));
     await userEvent.click(screen.getByTestId('web-dialog-close'));
     await expect
       .poll(() => dialogEl.hasAttribute('hidden'))

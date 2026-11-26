@@ -392,7 +392,7 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
           </TabsPanel>
         </Tabs>
 
-        {/* Dialog with gradient header + auto xmark close */}
+        {/* Dialog with white header + auto xmark close */}
         <Dialog>
           <DialogTrigger data-slot="button" data-testid="open-dialog">
             Open dialog
@@ -504,19 +504,22 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     );
     expect(indicatorWidth).toBeGreaterThan(20);
 
-    // Dialog opens centered with gradient header, white title & auto xmark close, Escape dismisses
+    // Dialog opens centered with white header (Figma Modal/Header), G/800 title & auto xmark close
     await userEvent.click(screen.getByTestId('open-dialog'));
     const dialogContent = screen.getByTestId('dialog-content').element();
     expect(dialogContent).toBeVisible();
     expect(getComputedStyle(dialogContent).position).toBe('fixed');
     expect(dialogContent.getBoundingClientRect().width).toBeCloseTo(360, 0);
-    expect(
-      getComputedStyle(screen.getByTestId('dialog-header').element())
-        .backgroundImage,
-    ).toContain('linear-gradient');
+    const dialogHeader = getComputedStyle(
+      screen.getByTestId('dialog-header').element(),
+    );
+    expect(dialogHeader.backgroundImage).toBe('none');
+    expect(dialogHeader.borderBottomColor).toBe(
+      resolveColor('var(--grayscale-opacity-200)'),
+    );
     expect(
       getComputedStyle(screen.getByTestId('dialog-title').element()).color,
-    ).toBe('rgb(255, 255, 255)');
+    ).toBe(resolveColor('var(--grayscale-opacity-800)'));
     expect(
       getComputedStyle(screen.getByTestId('dialog-close').element(), '::after')
         .maskImage,
@@ -662,6 +665,9 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     );
 
     // Popover opens, shows shadow + auto xmark close, and closes on close button click
+    // The pointer stays where the previous test left it; move it off the
+    // tooltip trigger so an open tooltip cannot cover the popover trigger.
+    await userEvent.hover(screen.getByTestId('react-alert'));
     await userEvent.click(screen.getByTestId('react-popover-trigger'));
     const popoverContent = screen.getByTestId('react-popover-content').element();
     expect(popoverContent).toBeVisible();
