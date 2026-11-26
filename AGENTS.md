@@ -24,8 +24,8 @@ pnpm run lint:design:audit # 對 blocks 跑 no-restyle，定期找跨 block 重�
 pnpm run format            # Prettier 格式化
 pnpm run storybook:build   # 把 v1 Storybook 打包成靜態網頁（不進 CI）
 pnpm run icons:build       # 從 src-v2/icons/_source/*.svg 重新產生 icon .tsx
-pnpm run tokens:build      # 重建所有 token 平台（generated.css + vital-theme-vars.ts）
-pnpm run tokens:build:css  # 僅重建 CSS tokens
+pnpm run tokens:build      # 重建所有 token 平台（generated.css + tokens.css + tokens.json + vital-theme-vars.ts）
+pnpm run tokens:build:css  # 僅重建 CSS tokens（generated.css + tokens.css）
 pnpm run registry:generate # 從 registry/*.ts 產生 registry.json
 pnpm run registry:build    # 產生 registry.json + 建置 public/r/
 pnpm run registry:validate # 驗證 registry 完整性與 npm 依賴宣告（CI 用）
@@ -99,7 +99,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
   - `tokens/semantic/` - intent-based（shadows, gradients, color aliases）
   - `tokens/component/` - component-specific（avatar, tag）
   - `tokens/dark/` - 既有色的暗色覆寫（primitive，以及已存在的 `background` / `card` / `popover`；沒有亮色對應的名稱不要加；Style Dictionary source 不含這個資料夾）
-  - 建置輸出：`src-v2/styles/tokens/generated.css`（CSS）、`registry/vital-theme-vars.ts`（TypeScript）
+  - 建置輸出：`src-v2/styles/tokens/generated.css`（Tailwind v4 CSS）、`src-v2/styles/tokens/tokens.css`（純 CSS `:root`/`.dark`，無 `@theme inline`）、`src-v2/styles/tokens/tokens.json`（JSON）、`registry/vital-theme-vars.ts`（TypeScript）
 
 ### 文件站（apps/docs/）
 
