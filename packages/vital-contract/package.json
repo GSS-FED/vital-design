@@ -10,8 +10,11 @@
     "./styles.css": "./src/styles/index.css",
     "./styles/*.css": "./src/styles/*.css",
     "./primitives": "./src/primitives/index.ts",
+    "./primitives/split-button": "./src/primitives/split-button.ts",
     "./react": "./src/react/index.ts",
-    "./web": "./src/web/index.ts"
+    "./react/split-button": "./src/react/split-button.ts",
+    "./web": "./src/web/index.ts",
+    "./web/split-button": "./src/web/split-button.ts"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.17"

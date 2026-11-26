@@ -311,3 +311,21 @@ export {
   type TooltipTriggerProps,
   type TooltipTriggerState,
 } from '@ui-sdk/react/tooltip';
+
+/* Vital Design custom components bound from @fed/vital-contract/primitives */
+export {
+  SplitButton,
+  SplitButtonAction,
+  SplitButtonSeparator,
+  SplitButtonTrigger,
+  createSplitButtonController,
+  type SplitButtonActionReason,
+  type SplitButtonApi,
+  type SplitButtonController,
+  type SplitButtonOpenChangeReason,
+  type SplitButtonOptions,
+  type SplitButtonPrimitive,
+  type SplitButtonSize,
+  type SplitButtonState,
+  type SplitButtonTheme,
+} from './split-button';

@@ -14,6 +14,14 @@ import '@ui-sdk/web/tabs';
 import '@ui-sdk/web/textarea';
 import '@ui-sdk/web/tooltip';
 
+/* Register Vital Design custom elements */
+export {
+  createSplitButtonController,
+  defineSplitButtonElements,
+  type SplitButtonApi,
+  type SplitButtonController,
+} from './split-button';
+
 /* Re-export controllers for imperative use */
 export {
   createCheckboxController,

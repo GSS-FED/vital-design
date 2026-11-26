@@ -238,3 +238,18 @@ export {
   type TooltipTriggerProps,
   type TooltipTriggerState,
 } from '@ui-sdk/core/tooltip';
+
+/* Vital Design custom primitives built on @ui-sdk/core */
+export {
+  createSplitButtonController,
+  splitButton,
+  type SplitButtonActionReason,
+  type SplitButtonApi,
+  type SplitButtonController,
+  type SplitButtonOpenChangeReason,
+  type SplitButtonOptions,
+  type SplitButtonPrimitive,
+  type SplitButtonSize,
+  type SplitButtonState,
+  type SplitButtonTheme,
+} from './split-button';

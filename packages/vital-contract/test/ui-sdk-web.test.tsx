@@ -1,5 +1,5 @@
 import '@fed/vital-contract/web';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page as screen, userEvent } from 'vitest/browser';
 import './tailwind-coexistence.css';
 
@@ -114,6 +114,58 @@ describe('@fed/vital-contract/web live @ui-sdk/web integration', () => {
     const btnEl = screen.getByTestId('web-button').element();
     expect(getComputedStyle(btnEl).height).toBe('40px');
     expect(getComputedStyle(btnEl).borderRadius).toBe('0px');
+  });
+
+  test('<vd-split-button> custom element shares the exact splitButton primitive & CSS', async () => {
+    await mountHtml(`
+      <div class="p-4">
+        <vd-split-button theme="primary" size="lg" data-testid="web-split-root">
+          <vd-split-button-action>
+            <button type="button" data-testid="web-split-action">Publish</button>
+          </vd-split-button-action>
+          <vd-split-button-separator></vd-split-button-separator>
+          <vd-split-button-trigger>
+            <button type="button" data-testid="web-split-trigger"></button>
+          </vd-split-button-trigger>
+        </vd-split-button>
+      </div>
+    `);
+
+    const rootEl = screen.getByTestId('web-split-root').element();
+    const actionLocator = screen.getByTestId('web-split-action');
+    const triggerLocator = screen.getByTestId('web-split-trigger');
+    const triggerEl = triggerLocator.element();
+
+    const onAction = vi.fn();
+    const onOpenChange = vi.fn();
+    rootEl.addEventListener('action', onAction);
+    rootEl.addEventListener('openchange', onOpenChange);
+
+    // Identical computed geometry & primary lg gradient/shadow as React version
+    const rootStyle = getComputedStyle(rootEl);
+    expect(rootEl).toHaveAttribute('data-slot', 'split-button');
+    expect(rootStyle.display).toBe('inline-flex');
+    expect(rootStyle.height).toBe('32px');
+    expect(rootStyle.borderRadius).toBe('16px');
+    expect(rootStyle.backgroundImage).toContain('linear-gradient');
+    expect(rootStyle.boxShadow).not.toBe('none');
+
+    // Action press fires custom element `action` event
+    await userEvent.click(actionLocator);
+    expect(onAction).toHaveBeenCalledTimes(1);
+
+    // Trigger press toggles open state & fires `openchange` event
+    await userEvent.click(triggerLocator);
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
+    expect(rootEl).toHaveAttribute('data-open');
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'true');
+    expect(triggerEl).toHaveAttribute('aria-label', 'Collapse options');
+    expect(getComputedStyle(triggerEl, '::after').width).toBe('20px');
+
+    // Escape closes
+    await userEvent.keyboard('{Escape}');
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'false');
+    expect(rootEl).not.toHaveAttribute('data-open');
   });
 
   test('<ui-checkbox>, <ui-radio-group>, <ui-tabs>, and <ui-dialog> work identically in Web Components', async () => {

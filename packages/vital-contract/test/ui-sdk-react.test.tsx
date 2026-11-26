@@ -44,6 +44,10 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  SplitButton,
+  SplitButtonAction,
+  SplitButtonSeparator,
+  SplitButtonTrigger,
   Switch,
   SwitchThumb,
   Tabs,
@@ -205,6 +209,98 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     expect(buttonStyle.height).toBe('40px');
     expect(buttonStyle.borderRadius).toBe('0px');
     expect(buttonStyle.backgroundImage).toContain('linear-gradient');
+  });
+
+  test('SplitButton custom primitive handles action, open/close, keyboard, disabled, and styles', async () => {
+    const onAction = vi.fn();
+    const onOpenChange = vi.fn();
+
+    await render(
+      <div className="flex items-center gap-4 p-4">
+        <SplitButton
+          theme="primary"
+          size="lg"
+          onAction={onAction}
+          onOpenChange={onOpenChange}
+          data-testid="split-root"
+        >
+          <SplitButtonAction data-testid="split-action">
+            Publish
+          </SplitButtonAction>
+          <SplitButtonSeparator data-testid="split-sep" />
+          <SplitButtonTrigger data-testid="split-trigger" />
+        </SplitButton>
+
+        <SplitButton
+          theme="dangerous"
+          disabled
+          onAction={onAction}
+          onOpenChange={onOpenChange}
+          data-testid="split-disabled"
+        >
+          <SplitButtonAction data-testid="split-disabled-action">
+            Delete
+          </SplitButtonAction>
+          <SplitButtonSeparator />
+          <SplitButtonTrigger data-testid="split-disabled-trigger" />
+        </SplitButton>
+      </div>,
+    );
+
+    const rootEl = screen.getByTestId('split-root').element();
+    const actionLocator = screen.getByTestId('split-action');
+    const triggerLocator = screen.getByTestId('split-trigger');
+    const triggerEl = triggerLocator.element();
+
+    // Geometry & primary lg styles
+    const rootStyle = getComputedStyle(rootEl);
+    expect(rootEl).toHaveAttribute('data-slot', 'split-button');
+    expect(rootEl).toHaveAttribute('role', 'group');
+    expect(rootStyle.height).toBe('32px');
+    expect(rootStyle.borderRadius).toBe('16px');
+    expect(rootStyle.backgroundImage).toContain('linear-gradient');
+    expect(rootStyle.boxShadow).not.toBe('none');
+
+    // Primary action press fires onAction without toggling open
+    await userEvent.click(actionLocator);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'false');
+    expect(triggerEl).toHaveAttribute('aria-label', 'Expand options');
+
+    // Trigger click toggles open state, updates aria-label, rotates chevron
+    await userEvent.click(triggerLocator);
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      true,
+      expect.objectContaining({ reason: 'trigger-press' }),
+    );
+    expect(rootEl).toHaveAttribute('data-open');
+    expect(triggerEl).toHaveAttribute('data-open');
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'true');
+    expect(triggerEl).toHaveAttribute('aria-label', 'Collapse options');
+    expect(getComputedStyle(triggerEl, '::after').width).toBe('20px');
+
+    // Escape closes when open
+    await userEvent.keyboard('{Escape}');
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: 'escape' }),
+    );
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'false');
+
+    // ArrowDown opens when closed
+    await userEvent.keyboard('{ArrowDown}');
+    expect(triggerEl).toHaveAttribute('aria-expanded', 'true');
+
+    // Disabled SplitButton disables both segments and applies opacity
+    const disabledRoot = screen.getByTestId('split-disabled').element();
+    expect(disabledRoot).toHaveAttribute('data-disabled');
+    expect(getComputedStyle(disabledRoot).opacity).toBe('0.6');
+    expect(
+      screen.getByTestId('split-disabled-action').element(),
+    ).toBeDisabled();
+    expect(
+      screen.getByTestId('split-disabled-trigger').element(),
+    ).toBeDisabled();
   });
 
   test('Badge, Tag, Textarea, Checkbox, Radio, Tabs, and Dialog integrate live states & styles', async () => {
