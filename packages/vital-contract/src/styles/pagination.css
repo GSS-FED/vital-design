@@ -1,0 +1,138 @@
+@import './icons.css';
+
+@layer components {
+  /* Figma Pagination: 30px round items, G/600; hover and active G/200;
+     current page G/600 with white text; focus 2px primary ring. First/Prev
+     and Next/Last sit 4px apart, 8px from the page numbers. */
+  [data-slot='pagination'] {
+    font-family: var(--font-sans);
+  }
+
+  [data-slot='pagination-list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot='pagination-item'] {
+    display: flex;
+
+    &:has(> [data-slot='pagination-previous']) {
+      margin-right: 4px;
+    }
+
+    &:has(> [data-slot='pagination-next']) {
+      margin-left: 4px;
+    }
+  }
+
+  :is(
+      [data-slot='pagination-link'],
+      [data-slot='pagination-first'],
+      [data-slot='pagination-previous'],
+      [data-slot='pagination-next'],
+      [data-slot='pagination-last'],
+      [data-slot='pagination-ellipsis'],
+      :where([data-slot='pagination-item']) > [data-slot='menu-trigger']
+    ) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    color: var(--grayscale-opacity-600);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    text-decoration: none;
+    outline: none;
+    transition: background-color 100ms ease-in;
+  }
+
+  :is(
+      [data-slot='pagination-link'],
+      [data-slot='pagination-first'],
+      [data-slot='pagination-previous'],
+      [data-slot='pagination-next'],
+      [data-slot='pagination-last'],
+      :where([data-slot='pagination-item']) > [data-slot='menu-trigger']
+    ) {
+    cursor: pointer;
+
+    &:is(:hover, :active, [data-popup-open], [data-open]):not(:disabled):not(
+        [data-disabled]
+      ):not([data-current]) {
+      background-color: var(--grayscale-opacity-200);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-300);
+    }
+  }
+
+  [data-slot='pagination-link']:is([data-current], [aria-current='page']) {
+    background-color: var(--grayscale-opacity-600);
+    color: #ffffff;
+  }
+
+  :is(
+      [data-slot='pagination-first'],
+      [data-slot='pagination-previous'],
+      [data-slot='pagination-next'],
+      [data-slot='pagination-last']
+    ):empty::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: var(--vd-icon-angle-left) center / contain no-repeat;
+  }
+
+  [data-slot='pagination-first']:empty::after {
+    mask-image: var(--vd-icon-angle-left-to-line);
+  }
+
+  [data-slot='pagination-next']:empty::after {
+    mask-image: var(--vd-icon-angle-right);
+  }
+
+  [data-slot='pagination-last']:empty::after {
+    mask-image: var(--vd-icon-angle-right-to-line);
+  }
+
+  /* The ellipsis draws VD's icon in place of the text "…". Figma opens a
+     menu of the hidden pages from it: put it inside a MenuTrigger. */
+  [data-slot='pagination-ellipsis']:not(:has(svg)) {
+    font-size: 0;
+
+    &::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background-color: currentColor;
+      mask: var(--vd-icon-ellipsis) center / contain no-repeat;
+    }
+  }
+
+  [data-slot='menu-trigger'] > [data-slot='pagination-ellipsis'] {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+  }
+}

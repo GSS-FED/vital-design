@@ -206,6 +206,27 @@
         "Do not put important instructions only in the placeholder."
       ]
     },
+    "number-input": {
+      "uiSdk": "number-input",
+      "figma": "matched",
+      "slots": [
+        "number-input",
+        "number-input-group",
+        "number-input-control",
+        "number-input-increment",
+        "number-input-decrement"
+      ],
+      "attributes": {},
+      "rules": [
+        "Put NumberInputIncrement then NumberInputDecrement after NumberInputControl inside NumberInputGroup; leave them empty to get VD's caret icons.",
+        "Numbers are right-aligned; never left-align them.",
+        "Don't add a character counter. Set the width to fit the value being read."
+      ],
+      "styled": [
+        "32px high, stepper column on the right, increase on top",
+        "hover, focus, error (aria-invalid on the control) and disabled borders"
+      ]
+    },
     "textarea": {
       "uiSdk": "textarea",
       "figma": "matched",
@@ -548,6 +569,33 @@
         "Tags used as filters have no remove button."
       ]
     },
+    "chips": {
+      "uiSdk": "toggle",
+      "figma": "matched",
+      "slots": [
+        "toggle-group",
+        "toggle",
+        "toggle-icon"
+      ],
+      "attributes": {
+        "data-variant": {
+          "on": "toggle-group",
+          "values": [
+            "chips"
+          ],
+          "note": "filter chips; use ToggleGroup with multiple"
+        }
+      },
+      "rules": [
+        "Use chips to filter by data attributes; selected chips combine as OR. Never show a single chip.",
+        "Each chip has a text label; an optional icon goes before it in ToggleIcon.",
+        "To mark an object's status or attribute, use Tag, not chips."
+      ],
+      "styled": [
+        "8px apart, the group wraps, a chip never wraps",
+        "selected = pressed"
+      ]
+    },
     "card": {
       "uiSdk": null,
       "figma": "none",
@@ -575,6 +623,98 @@
       "attributes": {},
       "rules": [
         "Inline alert inside the page. For a modal confirmation, use AlertDialog."
+      ]
+    },
+    "avatar": {
+      "uiSdk": "avatar",
+      "figma": "matched",
+      "slots": [
+        "avatar",
+        "avatar-image",
+        "avatar-fallback",
+        "avatar-group",
+        "avatar-group-count"
+      ],
+      "attributes": {
+        "data-size": {
+          "on": "avatar",
+          "values": [
+            "xl",
+            "lg",
+            "sm",
+            "xs",
+            "2xs",
+            "3xs"
+          ],
+          "default": "md (40px)",
+          "note": "60, 48, 32, 24, 20, 16px"
+        },
+        "data-color": {
+          "on": "avatar",
+          "values": [
+            "tiffany",
+            "green",
+            "orange",
+            "pink",
+            "blue",
+            "sky",
+            "purple",
+            "light-gold",
+            "salmon",
+            "ice",
+            "lavender"
+          ],
+          "default": "neutral"
+        },
+        "data-disabled": {
+          "on": "avatar",
+          "values": [
+            ""
+          ]
+        },
+        "data-variant": {
+          "on": "avatar-group",
+          "values": [
+            "overlapping"
+          ],
+          "default": "separate"
+        }
+      },
+      "rules": [
+        "An avatar shows a photo or text standing for a person or thing. Leave AvatarFallback empty to show the user icon when there is no text.",
+        "Avatar group is markup only (no @ui-sdk module): avatars then avatar-group-count, all 32px.",
+        "Fewer than 15 people: separate, show 3 then the count. 15 or more: overlapping, show 4 then the count.",
+        "Make the group a button when it opens the full list."
+      ],
+      "styled": [
+        "group avatars are sized to 32px",
+        "disabled draws the veil and ban icon"
+      ]
+    },
+    "pagination": {
+      "uiSdk": "pagination",
+      "figma": "matched",
+      "slots": [
+        "pagination",
+        "pagination-list",
+        "pagination-item",
+        "pagination-link",
+        "pagination-first",
+        "pagination-previous",
+        "pagination-next",
+        "pagination-last",
+        "pagination-ellipsis"
+      ],
+      "attributes": {},
+      "rules": [
+        "Leave PaginationFirst, Previous, Next and Last empty to get VD's icons.",
+        "Show page numbers in groups of 5.",
+        "The ellipsis opens a menu of the hidden pages: put PaginationEllipsis inside a MenuTrigger in the PaginationItem, and list the pages as MenuItems.",
+        "In a table footer, hide go-to-page and page size first when space runs out."
+      ],
+      "styled": [
+        "30px round items, current page filled",
+        "the ellipsis inside a MenuTrigger looks like a page item"
       ]
     }
   }

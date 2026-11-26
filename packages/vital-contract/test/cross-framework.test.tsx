@@ -4,10 +4,26 @@
  * screen rendered with @ui-sdk/react, @ui-sdk/web and @ui-sdk/svelte must
  * produce the same computed styles on every data-slot the contract styles.
  */
+import { Avatar, AvatarFallback } from '@ui-sdk/react/avatar';
 import { Button } from '@ui-sdk/react/button';
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from '@ui-sdk/react/number-input';
+import {
+  Pagination,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from '@ui-sdk/react/pagination';
 import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/react/radio';
 import {
   Select,
@@ -20,14 +36,19 @@ import {
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import { Tabs, TabsList, TabsTab } from '@ui-sdk/react/tabs';
 import { Textarea } from '@ui-sdk/react/textarea';
+import { Toggle, ToggleGroup } from '@ui-sdk/react/toggle';
+import '@ui-sdk/web/avatar';
 import '@ui-sdk/web/button';
 import '@ui-sdk/web/checkbox';
 import '@ui-sdk/web/field';
 import '@ui-sdk/web/input';
+import '@ui-sdk/web/number-input';
+import '@ui-sdk/web/pagination';
 import '@ui-sdk/web/radio';
 import '@ui-sdk/web/select';
 import '@ui-sdk/web/switch';
 import '@ui-sdk/web/tabs';
+import '@ui-sdk/web/toggle';
 import { describe, expect, test } from 'vitest';
 import { render as renderReact } from 'vitest-browser-react';
 import { render as renderSvelte } from 'vitest-browser-svelte';
@@ -129,6 +150,40 @@ function ReactSettingsScreen() {
           <SplitButtonTrigger />
         </SplitButton>
       </div>
+
+      <div data-case="number-input">
+        <NumberInput defaultValue={12}>
+          <NumberInputGroup>
+            <NumberInputControl aria-label="Quantity" />
+            <NumberInputIncrement aria-label="Increase" />
+            <NumberInputDecrement aria-label="Decrease" />
+          </NumberInputGroup>
+        </NumberInput>
+      </div>
+
+      <div data-case="chips">
+        <ToggleGroup multiple defaultValue={['a']} data-variant="chips">
+          <Toggle value="a">Urgent</Toggle>
+          <Toggle value="b">Mine</Toggle>
+        </ToggleGroup>
+      </div>
+
+      <div data-case="avatar">
+        <Avatar data-size="sm" data-color="blue">
+          <AvatarFallback>VD</AvatarFallback>
+        </Avatar>
+      </div>
+
+      <div data-case="pagination">
+        <Pagination pageCount={3} defaultPage={2}>
+          <PaginationList>
+            <PaginationItem><PaginationPrevious /></PaginationItem>
+            <PaginationItem><PaginationLink page={1} /></PaginationItem>
+            <PaginationItem><PaginationLink page={2} /></PaginationItem>
+            <PaginationItem><PaginationNext /></PaginationItem>
+          </PaginationList>
+        </Pagination>
+      </div>
     </div>
   );
 }
@@ -204,6 +259,38 @@ const WEB_SETTINGS_SCREEN = `
         <vd-split-button-trigger><button type="button"></button></vd-split-button-trigger>
       </vd-split-button>
     </div>
+
+    <div data-case="number-input">
+      <ui-number-input default-value="12">
+        <ui-number-input-group>
+          <ui-number-input-control><input aria-label="Quantity" /></ui-number-input-control>
+          <ui-number-input-increment><button type="button" aria-label="Increase"></button></ui-number-input-increment>
+          <ui-number-input-decrement><button type="button" aria-label="Decrease"></button></ui-number-input-decrement>
+        </ui-number-input-group>
+      </ui-number-input>
+    </div>
+
+    <div data-case="chips">
+      <ui-toggle-group multiple default-value="a" data-variant="chips">
+        <ui-toggle value="a"><button type="button">Urgent</button></ui-toggle>
+        <ui-toggle value="b"><button type="button">Mine</button></ui-toggle>
+      </ui-toggle-group>
+    </div>
+
+    <div data-case="avatar">
+      <ui-avatar data-size="sm" data-color="blue"><ui-avatar-fallback>VD</ui-avatar-fallback></ui-avatar>
+    </div>
+
+    <div data-case="pagination">
+      <ui-pagination page-count="3" default-page="2">
+        <ui-pagination-list>
+          <ui-pagination-item><ui-pagination-previous><button type="button"></button></ui-pagination-previous></ui-pagination-item>
+          <ui-pagination-item><ui-pagination-link page="1"><button type="button"></button></ui-pagination-link></ui-pagination-item>
+          <ui-pagination-item><ui-pagination-link page="2"><button type="button"></button></ui-pagination-link></ui-pagination-item>
+          <ui-pagination-item><ui-pagination-next><button type="button"></button></ui-pagination-next></ui-pagination-item>
+        </ui-pagination-list>
+      </ui-pagination>
+    </div>
   </div>
 `;
 
@@ -218,6 +305,15 @@ const CASES: Record<string, string[]> = {
   radio: ['radio-group', 'choice', 'radio', 'radio-indicator'],
   tabs: ['tabs-list', 'tabs-tab'],
   textarea: ['textarea'],
+  'number-input': [
+    'number-input-group',
+    'number-input-control',
+    'number-input-increment',
+    'number-input-decrement',
+  ],
+  chips: ['toggle-group', 'toggle'],
+  avatar: ['avatar', 'avatar-fallback'],
+  pagination: ['pagination-list', 'pagination-previous', 'pagination-link'],
   split: [
     'split-button',
     'split-button-action',
@@ -324,6 +420,10 @@ describe('@fed/vital-contract styles across @ui-sdk bindings', () => {
     // Choice rows: control centered on the first 20px line, 8px from the label.
     expect(react['checkbox › checkbox']).toMatchObject({ marginTop: '2px' });
     expect(react['radio › choice']).toMatchObject({ gap: '8px' });
+    expect(react['number-input › number-input-group']).toMatchObject({ height: '32px' });
+    expect(react['chips › toggle']).toMatchObject({ height: '30px' });
+    expect(react['avatar › avatar']).toMatchObject({ width: '32px' });
+    expect(react['pagination › pagination-link']).toMatchObject({ height: '30px' });
     expect(react['split › split-button']).toMatchObject({
       height: '32px',
       fontWeight: '500',

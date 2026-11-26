@@ -1,0 +1,129 @@
+@import './icons.css';
+
+@layer components {
+  /* Figma Number_input: 32 high, value right-aligned, 12px on the left and
+     12px before the stepper column; steppers are a 24px column split in two,
+     increase on top, with 1px G/300 dividers. */
+  [data-slot='number-input'] {
+    box-sizing: border-box;
+    width: 100%;
+    font-family: var(--font-sans);
+  }
+
+  [data-slot='number-input-group'] {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    border: 1px solid var(--grayscale-opacity-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    overflow: hidden;
+    transition: border-color 200ms;
+
+    &:hover:not(:focus-within):not(:has(:disabled, [data-disabled])) {
+      border-color: var(--grayscale-opacity-500);
+    }
+
+    &:focus-within {
+      border-color: var(--primary-500);
+    }
+
+    &:has(
+        [data-slot='number-input-control']:is([aria-invalid='true'], [data-invalid])
+      ) {
+      border-color: var(--destructive-500);
+    }
+
+    &:has([data-slot='number-input-control']:disabled) {
+      border-color: var(--grayscale-opacity-300);
+      background-color: var(--grayscale-opacity-200);
+    }
+  }
+
+  [data-slot='number-input-control'] {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 5px 37px 5px 11px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    text-align: right;
+    outline: none;
+
+    &::placeholder {
+      color: var(--grayscale-opacity-400);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-500);
+    }
+  }
+
+  :is([data-slot='number-input-increment'], [data-slot='number-input-decrement']) {
+    position: absolute;
+    right: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    width: 25px;
+    height: 50%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--grayscale-opacity-300);
+    background-color: transparent;
+    color: var(--grayscale-opacity-800);
+    cursor: pointer;
+    outline: none;
+    transition: background-color 100ms ease-in;
+
+    &:hover:not(:disabled):not([data-disabled]) {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:active:not(:disabled):not([data-disabled]) {
+      background-color: var(--grayscale-opacity-200);
+    }
+
+    &:focus-visible {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-300);
+    }
+
+    &:empty::after {
+      content: '';
+      display: block;
+      width: 15px;
+      height: 15px;
+      background-color: currentColor;
+      mask: var(--vd-icon-caret-up-solid) center / contain no-repeat;
+    }
+  }
+
+  [data-slot='number-input-increment'] {
+    top: 0;
+    border-bottom: 1px solid var(--grayscale-opacity-300);
+  }
+
+  [data-slot='number-input-decrement'] {
+    bottom: 0;
+
+    &:empty::after {
+      mask-image: var(--vd-icon-caret-down-solid);
+    }
+  }
+}

@@ -1,0 +1,196 @@
+@import './icons.css';
+
+@layer components {
+  /* Figma Avatar: 16-60px circles, 1px inside border. Text avatars use the
+     --avatar-<color>-* palette; without data-color the avatar is neutral (the
+     Img Not Found look). Text is 140% line height, 400. */
+  [data-slot='avatar'] {
+    --vd-avatar-size: 40px;
+    --vd-avatar-font: 20px;
+    --vd-avatar-icon: 24px;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--vd-avatar-size);
+    height: var(--vd-avatar-size);
+    overflow: hidden;
+    border: 1px solid var(--border-overlap);
+    border-radius: var(--radius-full);
+    background-color: var(--grayscale-opacity-100);
+    color: var(--grayscale-opacity-600);
+    font-family: var(--font-sans);
+    font-size: var(--vd-avatar-font);
+    line-height: 1.4;
+    font-weight: 400;
+    user-select: none;
+    vertical-align: middle;
+
+    &[data-size='xl'] {
+      --vd-avatar-size: 60px;
+      --vd-avatar-font: 32px;
+      --vd-avatar-icon: 38px;
+    }
+
+    &[data-size='lg'] {
+      --vd-avatar-size: 48px;
+      --vd-avatar-font: 24px;
+      --vd-avatar-icon: 28px;
+    }
+
+    &[data-size='sm'] {
+      --vd-avatar-size: 32px;
+      --vd-avatar-font: 16px;
+      --vd-avatar-icon: 20px;
+    }
+
+    &[data-size='xs'] {
+      --vd-avatar-size: 24px;
+      --vd-avatar-font: 12px;
+      --vd-avatar-icon: 16px;
+    }
+
+    &[data-size='2xs'] {
+      --vd-avatar-size: 20px;
+      --vd-avatar-font: 10px;
+      --vd-avatar-icon: 12px;
+    }
+
+    &[data-size='3xs'] {
+      --vd-avatar-size: 16px;
+      --vd-avatar-font: 8px;
+      --vd-avatar-icon: 12px;
+    }
+
+    /* Disabled: G/500 veil with a white ban icon at 70% of the size. */
+    &[data-disabled]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--grayscale-opacity-500);
+    }
+
+    &[data-disabled]::after {
+      content: '';
+      position: absolute;
+      inset: 15%;
+      z-index: 2;
+      background-color: #ffffff;
+      mask: var(--vd-icon-ban) center / contain no-repeat;
+    }
+  }
+
+  [data-slot='avatar'][data-color] {
+    border-color: var(--vd-avatar-border);
+    background-color: var(--vd-avatar-bg);
+    color: var(--vd-avatar-fg);
+  }
+
+  [data-slot='avatar'][data-color='tiffany'] { --vd-avatar-bg: var(--avatar-tiffany-bg); --vd-avatar-border: var(--avatar-tiffany-border); --vd-avatar-fg: var(--avatar-tiffany-fg); }
+  [data-slot='avatar'][data-color='green'] { --vd-avatar-bg: var(--avatar-green-bg); --vd-avatar-border: var(--avatar-green-border); --vd-avatar-fg: var(--avatar-green-fg); }
+  [data-slot='avatar'][data-color='orange'] { --vd-avatar-bg: var(--avatar-orange-bg); --vd-avatar-border: var(--avatar-orange-border); --vd-avatar-fg: var(--avatar-orange-fg); }
+  [data-slot='avatar'][data-color='pink'] { --vd-avatar-bg: var(--avatar-pink-bg); --vd-avatar-border: var(--avatar-pink-border); --vd-avatar-fg: var(--avatar-pink-fg); }
+  [data-slot='avatar'][data-color='blue'] { --vd-avatar-bg: var(--avatar-blue-bg); --vd-avatar-border: var(--avatar-blue-border); --vd-avatar-fg: var(--avatar-blue-fg); }
+  [data-slot='avatar'][data-color='sky'] { --vd-avatar-bg: var(--avatar-sky-bg); --vd-avatar-border: var(--avatar-sky-border); --vd-avatar-fg: var(--avatar-sky-fg); }
+  [data-slot='avatar'][data-color='purple'] { --vd-avatar-bg: var(--avatar-purple-bg); --vd-avatar-border: var(--avatar-purple-border); --vd-avatar-fg: var(--avatar-purple-fg); }
+  [data-slot='avatar'][data-color='light-gold'] { --vd-avatar-bg: var(--avatar-light-gold-bg); --vd-avatar-border: var(--avatar-light-gold-border); --vd-avatar-fg: var(--avatar-light-gold-fg); }
+  [data-slot='avatar'][data-color='salmon'] { --vd-avatar-bg: var(--avatar-salmon-bg); --vd-avatar-border: var(--avatar-salmon-border); --vd-avatar-fg: var(--avatar-salmon-fg); }
+  [data-slot='avatar'][data-color='ice'] { --vd-avatar-bg: var(--avatar-ice-bg); --vd-avatar-border: var(--avatar-ice-border); --vd-avatar-fg: var(--avatar-ice-fg); }
+  [data-slot='avatar'][data-color='lavender'] { --vd-avatar-bg: var(--avatar-lavender-bg); --vd-avatar-border: var(--avatar-lavender-border); --vd-avatar-fg: var(--avatar-lavender-fg); }
+
+  [data-slot='avatar-image'] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-slot='avatar-fallback'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    /* No text: the Img Not Found user icon. */
+    &:empty::before {
+      content: '';
+      width: var(--vd-avatar-icon);
+      height: var(--vd-avatar-icon);
+      background-color: currentColor;
+      mask: var(--vd-icon-user) center / contain no-repeat;
+    }
+  }
+
+  /* Avatar group (markup only; @ui-sdk has no group). Figma Avatar_group:
+     32px avatars, 4px padding; separate = 4px apart, overlapping = -5px.
+     Separate shows 3 then the count, overlapping shows 4 then the count.
+     Render it as a button or link when it opens the full list. */
+  [data-slot='avatar-group'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    font: inherit;
+    transition: background-color 100ms ease-in;
+
+    & > [data-slot='avatar'] {
+      --vd-avatar-size: 32px;
+      --vd-avatar-font: 16px;
+      --vd-avatar-icon: 20px;
+    }
+
+    &[data-variant='overlapping'] {
+      gap: 0;
+
+      & > * + * {
+        margin-left: -5px;
+      }
+    }
+
+    &:is(button, a) {
+      cursor: pointer;
+      outline: none;
+
+      &:hover {
+        background-color: var(--grayscale-opacity-200);
+      }
+
+      &:active {
+        background-color: var(--grayscale-opacity-300);
+      }
+
+      &:focus-visible {
+        box-shadow: var(--shadow-focus-primary);
+      }
+    }
+  }
+
+  [data-slot='avatar-group-count'] {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 6px 4px;
+    border: 1px solid var(--border-overlap);
+    border-radius: var(--radius-full);
+    background-color: var(--background);
+    color: var(--grayscale-opacity-800);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}

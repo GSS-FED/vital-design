@@ -4,10 +4,26 @@
   test/cross-framework.test.tsx: same cases, same props, same text.
 -->
 <script lang="ts">
+  import { Avatar, AvatarFallback } from '@ui-sdk/svelte/avatar';
   import { Button } from '@ui-sdk/svelte/button';
   import { Checkbox, CheckboxIndicator } from '@ui-sdk/svelte/checkbox';
   import { Field, FieldLabel } from '@ui-sdk/svelte/field';
   import { Input } from '@ui-sdk/svelte/input';
+  import {
+    NumberInput,
+    NumberInputControl,
+    NumberInputDecrement,
+    NumberInputGroup,
+    NumberInputIncrement,
+  } from '@ui-sdk/svelte/number-input';
+  import {
+    Pagination,
+    PaginationItem,
+    PaginationLink,
+    PaginationList,
+    PaginationNext,
+    PaginationPrevious,
+  } from '@ui-sdk/svelte/pagination';
   import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/svelte/radio';
   import {
     Select,
@@ -20,6 +36,7 @@
   import { Switch, SwitchThumb } from '@ui-sdk/svelte/switch';
   import { Tabs, TabsList, TabsTab } from '@ui-sdk/svelte/tabs';
   import { Textarea } from '@ui-sdk/svelte/textarea';
+  import { Toggle, ToggleGroup } from '@ui-sdk/svelte/toggle';
   import {
     SplitButton,
     SplitButtonAction,
@@ -97,5 +114,39 @@
       <SplitButtonSeparator />
       <SplitButtonTrigger />
     </SplitButton>
+  </div>
+
+  <div data-case="number-input">
+    <NumberInput defaultValue={12}>
+      <NumberInputGroup>
+        <NumberInputControl aria-label="Quantity" />
+        <NumberInputIncrement aria-label="Increase" />
+        <NumberInputDecrement aria-label="Decrease" />
+      </NumberInputGroup>
+    </NumberInput>
+  </div>
+
+  <div data-case="chips">
+    <ToggleGroup multiple defaultValue={['a']} data-variant="chips">
+      <Toggle value="a">Urgent</Toggle>
+      <Toggle value="b">Mine</Toggle>
+    </ToggleGroup>
+  </div>
+
+  <div data-case="avatar">
+    <Avatar data-size="sm" data-color="blue">
+      <AvatarFallback>VD</AvatarFallback>
+    </Avatar>
+  </div>
+
+  <div data-case="pagination">
+    <Pagination pageCount={3} defaultPage={2}>
+      <PaginationList>
+        <PaginationItem><PaginationPrevious /></PaginationItem>
+        <PaginationItem><PaginationLink page={1} /></PaginationItem>
+        <PaginationItem><PaginationLink page={2} /></PaginationItem>
+        <PaginationItem><PaginationNext /></PaginationItem>
+      </PaginationList>
+    </Pagination>
   </div>
 </div>

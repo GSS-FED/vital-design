@@ -264,6 +264,10 @@ The primitive sets `data-theme` and `data-size` from its `theme` and `size` opti
 | Popover, Tooltip | `popover`, `tooltip` | — |
 | Menu | `menu` | `destructive` prop |
 | Separator | `separator` | `data-orientation` |
+| Number Input | `number-input` | — |
+| Chips | `toggle` (ToggleGroup `multiple`) | `data-variant="chips"` (ToggleGroup) |
+| Avatar, Avatar group | `avatar`; group is markup only | `data-size`, `data-color`, `data-disabled`; `data-variant="overlapping"` (group) |
+| Pagination | `pagination` | — (ellipsis goes in a MenuTrigger) |
 | Badge, Tag, Card, Alert | markup only | Badge and Tag: `data-variant`, `data-size`, `data-color`… |
 
 Rules that are easy to miss:
