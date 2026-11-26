@@ -1,4 +1,18 @@
-import '@fed/vital-contract/web';
+import '@ui-sdk/web/button';
+import '@ui-sdk/web/checkbox';
+import '@ui-sdk/web/dialog';
+import '@ui-sdk/web/field';
+import '@ui-sdk/web/input';
+import '@ui-sdk/web/menu';
+import '@ui-sdk/web/popover';
+import '@ui-sdk/web/radio';
+import '@ui-sdk/web/select';
+import '@ui-sdk/web/separator';
+import '@ui-sdk/web/switch';
+import '@ui-sdk/web/tabs';
+import '@ui-sdk/web/textarea';
+import '@ui-sdk/web/tooltip';
+import './bindings/split-button-web';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page as screen, userEvent } from 'vitest/browser';
 import './tailwind-coexistence.css';
@@ -28,7 +42,7 @@ afterEach(() => {
   host = undefined;
 });
 
-describe('@fed/vital-contract/web live @ui-sdk/web integration', () => {
+describe('@fed/vital-contract styles on @ui-sdk/web', () => {
   test('standard custom elements (<ui-*>) render with styles.css above @layer ui-sdk', async () => {
     await mountHtml(`
       <div class="flex w-[420px] flex-col gap-4 p-4">

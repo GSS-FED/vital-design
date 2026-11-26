@@ -1,3 +1,4 @@
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
@@ -5,7 +6,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), svelte(), tailwindcss()],
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: {
@@ -22,13 +23,14 @@ export default defineConfig({
         __dirname,
         'src/primitives/index.ts',
       ),
-      '@fed/vital-contract/react': resolve(__dirname, 'src/react/index.ts'),
-      '@fed/vital-contract/web': resolve(__dirname, 'src/web/index.ts'),
     },
   },
   optimizeDeps: {
+    // @ui-sdk/svelte ships uncompiled .svelte files for vite-plugin-svelte to
+    // compile, so it can't be pre-bundled. Exclude @ui-sdk/core with it so
+    // every binding and our primitives share one copy of the core runtime.
+    exclude: ['@ui-sdk/svelte', '@ui-sdk/core'],
     include: [
-      '@ui-sdk/core',
       '@ui-sdk/react/button',
       '@ui-sdk/react/checkbox',
       '@ui-sdk/react/dialog',

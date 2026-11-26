@@ -1,7 +1,11 @@
 import {
   Button,
+} from '@ui-sdk/react/button';
+import {
   Checkbox,
   CheckboxIndicator,
+} from '@ui-sdk/react/checkbox';
+import {
   Dialog,
   DialogBackdrop,
   DialogClose,
@@ -9,11 +13,17 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+} from '@ui-sdk/react/dialog';
+import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
+} from '@ui-sdk/react/field';
+import {
   Input,
+} from '@ui-sdk/react/input';
+import {
   Menu,
   MenuContent,
   MenuGroup,
@@ -22,6 +32,8 @@ import {
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
+} from '@ui-sdk/react/menu';
+import {
   Popover,
   PopoverArrow,
   PopoverClose,
@@ -29,9 +41,13 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
+} from '@ui-sdk/react/popover';
+import {
   Radio,
   RadioGroup,
   RadioIndicator,
+} from '@ui-sdk/react/radio';
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -39,24 +55,36 @@ import {
   SelectItemText,
   SelectTrigger,
   SelectValue,
+} from '@ui-sdk/react/select';
+import {
   Separator,
-  SplitButton,
-  SplitButtonAction,
-  SplitButtonSeparator,
-  SplitButtonTrigger,
+} from '@ui-sdk/react/separator';
+import {
   Switch,
   SwitchThumb,
+} from '@ui-sdk/react/switch';
+import {
   Tabs,
   TabsIndicator,
   TabsList,
   TabsPanel,
   TabsTab,
+} from '@ui-sdk/react/tabs';
+import {
   Textarea,
+} from '@ui-sdk/react/textarea';
+import {
   Tooltip,
   TooltipArrow,
   TooltipContent,
   TooltipTrigger,
-} from '@fed/vital-contract/react';
+} from '@ui-sdk/react/tooltip';
+import {
+  SplitButton,
+  SplitButtonAction,
+  SplitButtonSeparator,
+  SplitButtonTrigger,
+} from './bindings/split-button-react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page as screen, userEvent } from 'vitest/browser';
@@ -77,7 +105,7 @@ const REGIONS = [
   { value: 'seoul', label: 'Seoul', disabled: true },
 ];
 
-describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
+describe('@fed/vital-contract styles on @ui-sdk/react', () => {
   test('standard re-exported components drive live DOM states matching styles.css', async () => {
     await render(
       <div className="flex w-[420px] flex-col gap-4 p-4">

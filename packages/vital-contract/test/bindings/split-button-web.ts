@@ -4,7 +4,7 @@ import {
   splitButton,
   type SplitButtonApi,
   type SplitButtonController,
-} from '../primitives/split-button';
+} from '@fed/vital-contract/primitives';
 
 export function defineSplitButtonElements() {
   return createParts(splitButton, {

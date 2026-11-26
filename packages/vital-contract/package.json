@@ -2,36 +2,33 @@
   "name": "@fed/vital-contract",
   "private": true,
   "version": "0.0.1",
-  "description": "Experimental framework-agnostic design tokens, [data-slot] CSS styles, and @ui-sdk/core primitives for Vital Design",
+  "description": "Experimental Vital Design contract: tokens and [data-slot] styles for any @ui-sdk framework binding, plus Vital Design-only primitives",
   "type": "module",
-  "sideEffects": ["**/*.css", "./src/web/**/*.ts"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./src/styles/index.css",
     "./styles/*.css": "./src/styles/*.css",
-    "./primitives": "./src/primitives/index.ts",
-    "./primitives/split-button": "./src/primitives/split-button.ts",
-    "./react": "./src/react/index.ts",
-    "./react/split-button": "./src/react/split-button.ts",
-    "./web": "./src/web/index.ts",
-    "./web/split-button": "./src/web/split-button.ts"
-  },
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.17"
+    "./primitives": "./src/primitives/index.ts"
   },
   "peerDependencies": {
-    "@ui-sdk/react": "^0.1.0-beta.17",
-    "@ui-sdk/web": "^0.1.0-beta.17",
-    "react": "^18.0.0 || ^19.0.0"
+    "@ui-sdk/core": "^0.1.0-beta.17"
   },
   "peerDependenciesMeta": {
-    "@ui-sdk/react": { "optional": true },
-    "@ui-sdk/web": { "optional": true },
-    "react": { "optional": true }
+    "@ui-sdk/core": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/react": "0.1.0-beta.17",
-    "@ui-sdk/web": "0.1.0-beta.17"
+    "@ui-sdk/svelte": "0.1.0-beta.17",
+    "@ui-sdk/web": "0.1.0-beta.17",
+    "svelte": "^5.59.2",
+    "vitest-browser-svelte": "^3.1.0"
   },
   "scripts": {
     "build:tokens": "node --import tsx ./scripts/sync-tokens.ts",

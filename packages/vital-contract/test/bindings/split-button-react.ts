@@ -11,7 +11,7 @@ import {
   type SplitButtonSize,
   type SplitButtonState,
   type SplitButtonTheme,
-} from '../primitives/split-button';
+} from '@fed/vital-contract/primitives';
 
 const parts = createParts(splitButton, {
   root: 'div',
