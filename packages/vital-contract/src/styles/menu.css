@@ -30,10 +30,6 @@
   :is(
       [data-slot='menu-item'],
       [data-slot='dropdown-menu-item'],
-      [data-slot='menu-checkbox-item'],
-      [data-slot='dropdown-menu-checkbox-item'],
-      [data-slot='menu-radio-item'],
-      [data-slot='dropdown-menu-radio-item'],
       [data-slot='menu-sub-trigger'],
       [data-slot='dropdown-menu-sub-trigger'],
       :where([data-slot='menu-content']) [data-slot='menu-trigger']
@@ -78,55 +74,8 @@
     }
   }
 
-  :is(
-      [data-slot='menu-checkbox-item'],
-      [data-slot='dropdown-menu-checkbox-item'],
-      [data-slot='menu-radio-item'],
-      [data-slot='dropdown-menu-radio-item']
-    ) {
-    padding-left: 40px;
-  }
-
-  :is(
-      [data-slot='menu-item-indicator'],
-      [data-slot='dropdown-menu-checkbox-item-indicator'],
-      [data-slot='dropdown-menu-radio-item-indicator']
-    ) {
-    position: absolute;
-    left: 16px;
-    display: grid;
-    place-content: center;
-    width: 16px;
-    height: 16px;
-    color: var(--primary-500);
-    pointer-events: none;
-
-    &[hidden]:not([hidden='until-found']) {
-      display: none;
-    }
-  }
-
-  :is([data-slot='menu-checkbox-item'], [data-slot='dropdown-menu-checkbox-item'])
-    :is([data-slot='menu-item-indicator'], [data-slot='dropdown-menu-checkbox-item-indicator']):not(
-      :has(svg)
-    )::before {
-    content: '';
-    display: block;
-    width: 16px;
-    height: 16px;
-    background-color: currentColor;
-    mask: var(--vd-icon-check) center / contain no-repeat;
-  }
-
-  :is([data-slot='menu-radio-item'], [data-slot='dropdown-menu-radio-item'])
-    :is([data-slot='menu-item-indicator'], [data-slot='dropdown-menu-radio-item-indicator']):empty::before {
-    content: '';
-    display: block;
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-full);
-    background-color: var(--primary-500);
-  }
+  /* Action menus have no checkbox or radio items: choosing data belongs to
+     Select. See the batch-4 contract reference. */
 
   :is(
       [data-slot='menu-sub-trigger'],

@@ -15,14 +15,10 @@ import {
   FieldLabel,
   Input,
   Menu,
-  MenuCheckboxItem,
   MenuContent,
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
-  MenuItemIndicator,
-  MenuRadioGroup,
-  MenuRadioItem,
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
@@ -607,41 +603,19 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
           <MenuContent data-testid="react-menu-content">
             <MenuGroup>
               <MenuGroupLabel data-testid="react-menu-label">View</MenuGroupLabel>
-              <MenuCheckboxItem
-                value="show-grid"
-                defaultChecked={false}
-                closeOnSelect={false}
-                data-testid="react-menu-check"
-              >
-                <MenuItemIndicator data-testid="react-menu-check-ind" />
-                Show grid
-              </MenuCheckboxItem>
+              <MenuItem value="share" data-testid="react-menu-share">
+                Share
+              </MenuItem>
             </MenuGroup>
-            <MenuSeparator data-testid="react-menu-sep" />
-            <MenuRadioGroup defaultValue="compact">
-              <MenuRadioItem
-                value="compact"
-                closeOnSelect={false}
-                data-testid="react-menu-radio-compact"
-              >
-                <MenuItemIndicator data-testid="react-menu-radio-compact-ind" />
-                Compact
-              </MenuRadioItem>
-              <MenuRadioItem
-                value="comfortable"
-                closeOnSelect={false}
-                data-testid="react-menu-radio-comfortable"
-              >
-                <MenuItemIndicator data-testid="react-menu-radio-comfortable-ind" />
-                Comfortable
-              </MenuRadioItem>
-            </MenuRadioGroup>
             <MenuSeparator />
             <MenuItem
               destructive
               onSelect={onDelete}
               data-testid="react-menu-delete"
             >
+              <svg data-testid="react-menu-delete-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <rect x="4" y="4" width="12" height="12" fill="currentColor" />
+              </svg>
               Delete
               <MenuShortcut>⌘⌫</MenuShortcut>
             </MenuItem>
@@ -694,37 +668,23 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     );
     await userEvent.unhover(screen.getByTestId('react-tooltip-trigger'));
 
-    // Menu opens, toggles checkbox & radio, styles destructive item, and fires onAction
+    // Menu opens with Figma row padding, styles the destructive item, and fires onAction
     await userEvent.click(screen.getByTestId('react-menu-trigger'));
     const menuContent = screen.getByTestId('react-menu-content').element();
     expect(menuContent).toBeVisible();
     expect(getComputedStyle(menuContent).boxShadow).not.toBe('none');
-
-    const checkItem = screen.getByTestId('react-menu-check');
-    expect(getComputedStyle(checkItem.element()).paddingLeft).toBe('40px');
-    expect(checkItem.element()).not.toHaveAttribute('data-checked');
-    await userEvent.click(checkItem);
-    expect(checkItem.element()).toHaveAttribute('data-checked');
     expect(
-      getComputedStyle(screen.getByTestId('react-menu-check-ind').element(), '::before').maskImage,
-    ).toContain('data:image/svg+xml');
-
-    const radioCompact = screen.getByTestId('react-menu-radio-compact').element();
-    const radioComfortable = screen.getByTestId('react-menu-radio-comfortable');
-    expect(getComputedStyle(radioCompact).paddingLeft).toBe('40px');
-    expect(radioCompact).toHaveAttribute('data-checked');
-    expect(
-      getComputedStyle(screen.getByTestId('react-menu-radio-compact-ind').element(), '::before')
-        .backgroundColor,
-    ).toBe(resolveColor('var(--primary-500)'));
-    await userEvent.click(radioComfortable);
-    expect(radioComfortable.element()).toHaveAttribute('data-checked');
-    expect(radioCompact).not.toHaveAttribute('data-checked');
+      getComputedStyle(screen.getByTestId('react-menu-share').element()).padding,
+    ).toBe('6px 16px');
 
     const deleteItem = screen.getByTestId('react-menu-delete');
     expect(getComputedStyle(deleteItem.element()).color).toBe(
       resolveColor('var(--destructive-500)'),
     );
+    // Figma: only the label turns red; the icon stays neutral
+    expect(
+      getComputedStyle(screen.getByTestId('react-menu-delete-icon').element()).color,
+    ).toBe(resolveColor('var(--grayscale-opacity-800)'));
     await userEvent.click(deleteItem);
     expect(onDelete).toHaveBeenCalledTimes(1);
     await expect.element(screen.getByTestId('react-menu-content')).not.toBeInTheDocument();

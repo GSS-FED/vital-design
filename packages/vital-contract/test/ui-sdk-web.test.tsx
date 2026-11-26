@@ -297,10 +297,7 @@ describe('@fed/vital-contract/web live @ui-sdk/web integration', () => {
           </ui-menu-trigger>
           <ui-menu-content data-testid="web-menu-content">
             <ui-menu-group-label>Options</ui-menu-group-label>
-            <ui-menu-checkbox-item value="pin" close-on-select="false" data-testid="web-menu-check">
-              <ui-menu-item-indicator data-testid="web-menu-check-ind"></ui-menu-item-indicator>
-              Pin tab
-            </ui-menu-checkbox-item>
+            <ui-menu-item value="pin" data-testid="web-menu-pin">Pin tab</ui-menu-item>
             <ui-menu-separator></ui-menu-separator>
             <ui-menu-item destructive data-testid="web-menu-delete">Delete</ui-menu-item>
           </ui-menu-content>
@@ -341,14 +338,12 @@ describe('@fed/vital-contract/web live @ui-sdk/web integration', () => {
     );
     await userEvent.unhover(screen.getByTestId('web-tooltip-trigger'));
 
-    // Menu open, checkbox indicator hidden when unchecked & visible when checked, destructive color
+    // Menu open with Figma row padding and destructive color
     await userEvent.click(screen.getByTestId('web-menu-trigger'));
     expect(menuContent).toBeVisible();
-    const checkInd = screen.getByTestId('web-menu-check-ind').element();
-    expect(getComputedStyle(checkInd).display).toBe('none');
-    await userEvent.click(screen.getByTestId('web-menu-check'));
-    expect(screen.getByTestId('web-menu-check').element()).toHaveAttribute('data-checked');
-    expect(getComputedStyle(checkInd).display).toBe('grid');
+    expect(getComputedStyle(screen.getByTestId('web-menu-pin').element()).padding).toBe(
+      '6px 16px',
+    );
     expect(getComputedStyle(screen.getByTestId('web-menu-delete').element()).color).toBe(
       resolveColor('var(--destructive-500)'),
     );
