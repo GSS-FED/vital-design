@@ -8,7 +8,8 @@
     width: fit-content;
     height: 30px;
     overflow: hidden;
-    border: 1px solid var(--grayscale-opacity-300);
+    /* Figma M Default: Border Color #DEDEE2 = --border-overlap */
+    border: 1px solid var(--border-overlap);
     border-radius: var(--radius-lg);
     background-color: var(--background);
     color: var(--grayscale-opacity-800);
@@ -21,8 +22,9 @@
       box-shadow 150ms ease-in-out,
       opacity 150ms ease-in-out;
 
+    /* Figma Default Disabled: text and icons G/300, no veil */
     &[data-disabled] {
-      opacity: 0.6;
+      color: var(--grayscale-opacity-300);
     }
 
     &[data-theme='primary'] {
@@ -30,6 +32,7 @@
       background-color: transparent;
       background-image: var(--gradient-primary-button);
       color: #ffffff;
+      font-weight: 500;
     }
 
     &[data-theme='success'] {
@@ -58,6 +61,32 @@
 
     &[data-theme='dangerous'] {
       color: var(--destructive-500);
+
+      &[data-disabled] {
+        color: var(--destructive-100);
+      }
+    }
+
+    /* Figma Primary Disabled: white 60% veil over the fill, content at 80%,
+       shadow kept. Applied to every solid theme. */
+    &:is(
+        [data-theme='primary'],
+        [data-theme='success'],
+        [data-theme='info'],
+        [data-theme='warning'],
+        [data-theme='alarm']
+      )[data-disabled] {
+      background-image: linear-gradient(
+        rgb(255 255 255 / 0.6),
+        rgb(255 255 255 / 0.6)
+      );
+      color: rgb(255 255 255 / 0.8);
+    }
+
+    &[data-theme='primary'][data-disabled] {
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6)),
+        var(--gradient-primary-button);
     }
 
     /* Large split buttons gain elevation shadow and subtle hover lift */
@@ -67,6 +96,15 @@
       font-size: 16px;
       line-height: 24px;
       box-shadow: var(--shadow-base);
+
+      /* Figma L Default: no border, G/200 divider */
+      &:is(:not([data-theme]), [data-theme='default']) {
+        border: 0;
+
+        & [data-slot='split-button-separator'] {
+          background-color: var(--grayscale-opacity-200);
+        }
+      }
 
       &:not([data-disabled]):hover {
         transform: translateY(-1px);
@@ -202,7 +240,7 @@
     width: 1px;
     align-self: stretch;
     flex-shrink: 0;
-    background-color: var(--grayscale-opacity-300);
+    background-color: var(--border-overlap);
   }
 
   [data-slot='split-button-trigger'] {

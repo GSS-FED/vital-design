@@ -291,10 +291,14 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     await userEvent.keyboard('{ArrowDown}');
     expect(triggerEl).toHaveAttribute('aria-expanded', 'true');
 
-    // Disabled SplitButton disables both segments and applies opacity
+    // Disabled SplitButton disables both segments; like Figma it dims the
+    // content color instead of fading the whole button
     const disabledRoot = screen.getByTestId('split-disabled').element();
     expect(disabledRoot).toHaveAttribute('data-disabled');
-    expect(getComputedStyle(disabledRoot).opacity).toBe('0.6');
+    expect(getComputedStyle(disabledRoot).opacity).toBe('1');
+    expect(getComputedStyle(disabledRoot).color).toBe(
+      resolveColor('var(--destructive-100)'),
+    );
     expect(
       screen.getByTestId('split-disabled-action').element(),
     ).toBeDisabled();
@@ -697,7 +701,7 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
     expect(getComputedStyle(menuContent).boxShadow).not.toBe('none');
 
     const checkItem = screen.getByTestId('react-menu-check');
-    expect(getComputedStyle(checkItem.element()).paddingLeft).toBe('32px');
+    expect(getComputedStyle(checkItem.element()).paddingLeft).toBe('40px');
     expect(checkItem.element()).not.toHaveAttribute('data-checked');
     await userEvent.click(checkItem);
     expect(checkItem.element()).toHaveAttribute('data-checked');
@@ -707,7 +711,7 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
 
     const radioCompact = screen.getByTestId('react-menu-radio-compact').element();
     const radioComfortable = screen.getByTestId('react-menu-radio-comfortable');
-    expect(getComputedStyle(radioCompact).paddingLeft).toBe('32px');
+    expect(getComputedStyle(radioCompact).paddingLeft).toBe('40px');
     expect(radioCompact).toHaveAttribute('data-checked');
     expect(
       getComputedStyle(screen.getByTestId('react-menu-radio-compact-ind').element(), '::before')
