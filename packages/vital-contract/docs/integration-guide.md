@@ -2,7 +2,7 @@
 
 This guide is for anyone, person or agent, who builds a screen with Vital Design (VD) in their own stack. It uses one example screen throughout: a notification settings form.
 
-The exact list of components, attributes and rules is in `support.json`, and in generated form in `dist/llms.txt`. This guide explains how to use them.
+The exact list of components, attributes and rules is in `support.yaml`, the design rules from Figma are in `guidelines.yaml`, and both are written out together in `dist/llms.txt`. This guide explains how to use them.
 
 ## 1. What VD gives you
 
@@ -19,15 +19,15 @@ That gives two layers:
 
 ## 2. Set up
 
-Install your framework's binding and the contract. All `@ui-sdk` packages share one version; use the range in `support.json` (`uiSdk`).
+Install your framework's binding and the contract. All `@ui-sdk` packages share one version; use the range in `support.yaml` (`uiSdk`).
 
-| Stack | Install |
-| --- | --- |
-| React | `@ui-sdk/react` |
-| Svelte 5 | `@ui-sdk/svelte` |
-| Vue | `@ui-sdk/vue` |
-| Solid | `@ui-sdk/solid` |
-| Web Components / plain HTML | `@ui-sdk/web` |
+| Stack                       | Install          |
+| --------------------------- | ---------------- |
+| React                       | `@ui-sdk/react`  |
+| Svelte 5                    | `@ui-sdk/svelte` |
+| Vue                         | `@ui-sdk/vue`    |
+| Solid                       | `@ui-sdk/solid`  |
+| Web Components / plain HTML | `@ui-sdk/web`    |
 
 ```sh
 pnpm add @ui-sdk/react @fed/vital-contract
@@ -73,7 +73,14 @@ The same screen in three stacks. The CSS is identical in all three; only the com
 import { Button } from '@ui-sdk/react/button';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
-import { Select, SelectContent, SelectItem, SelectItemText, SelectTrigger, SelectValue } from '@ui-sdk/react/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemText,
+  SelectTrigger,
+  SelectValue,
+} from '@ui-sdk/react/select';
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 
 export function NotificationSettings() {
@@ -98,8 +105,12 @@ export function NotificationSettings() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent sideOffset={8}>
-            <SelectItem value="taipei"><SelectItemText>Taipei</SelectItemText></SelectItem>
-            <SelectItem value="tokyo"><SelectItemText>Tokyo</SelectItemText></SelectItem>
+            <SelectItem value="taipei">
+              <SelectItemText>Taipei</SelectItemText>
+            </SelectItem>
+            <SelectItem value="tokyo">
+              <SelectItemText>Tokyo</SelectItemText>
+            </SelectItem>
           </SelectContent>
         </Select>
       </Field>
@@ -176,25 +187,45 @@ export function NotificationSettings() {
 
   <ui-field data-orientation="horizontal">
     <ui-field-label>Weekly digest</ui-field-label>
-    <ui-switch default-checked><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    <ui-switch default-checked
+      ><ui-switch-thumb></ui-switch-thumb
+    ></ui-switch>
   </ui-field>
 
   <ui-field name="region">
     <ui-field-label>Region</ui-field-label>
     <ui-select default-value="taipei">
       <ui-select-trigger>
-        <button type="button"><ui-select-value></ui-select-value></button>
+        <button type="button">
+          <ui-select-value></ui-select-value>
+        </button>
       </ui-select-trigger>
       <ui-select-content side-offset="8">
-        <ui-select-item value="taipei"><ui-select-item-text>Taipei</ui-select-item-text></ui-select-item>
-        <ui-select-item value="tokyo"><ui-select-item-text>Tokyo</ui-select-item-text></ui-select-item>
+        <ui-select-item value="taipei"
+          ><ui-select-item-text
+            >Taipei</ui-select-item-text
+          ></ui-select-item
+        >
+        <ui-select-item value="tokyo"
+          ><ui-select-item-text
+            >Tokyo</ui-select-item-text
+          ></ui-select-item
+        >
       </ui-select-content>
     </ui-select>
   </ui-field>
 
   <div class="form-actions">
-    <ui-button><button type="button" data-theme="default">Cancel</button></ui-button>
-    <ui-button><button type="button" data-theme="primary">Save</button></ui-button>
+    <ui-button
+      ><button type="button" data-theme="default">
+        Cancel
+      </button></ui-button
+    >
+    <ui-button
+      ><button type="button" data-theme="primary">
+        Save
+      </button></ui-button
+    >
   </div>
 </form>
 ```
@@ -203,7 +234,9 @@ Pure-style components (Badge, Tag, Card, inline Alert) need no `@ui-sdk` module 
 
 ```html
 <span data-slot="badge" data-variant="warning">New</span>
-<span data-slot="tag" data-variant="tint" data-color="teal">Beta</span>
+<span data-slot="tag" data-variant="tint" data-color="teal"
+  >Beta</span
+>
 ```
 
 ## 4. Where attributes go
@@ -222,7 +255,9 @@ SplitButton has no `@ui-sdk` equivalent. VD ships its behavior as a primitive; b
 ```ts
 // split-button.ts
 import { splitButton } from '@fed/vital-contract/primitives';
-import { createParts } from '@ui-sdk/react/primitive'; // or @ui-sdk/svelte/primitive
+import { createParts } from '@ui-sdk/react/primitive';
+
+// or @ui-sdk/svelte/primitive
 
 const parts = createParts(splitButton, {
   root: 'div',
@@ -249,30 +284,30 @@ The primitive sets `data-theme` and `data-size` from its `theme` and `size` opti
 
 ## 6. The contract at a glance
 
-`support.json` has the full detail for each row: slots, every attribute value, and rules.
+`support.yaml` has the full detail for each row: slots, every attribute value, and rules.
 
-| Component | Behavior from | VD attributes |
-| --- | --- | --- |
-| Button | `@ui-sdk/*/button` | `data-variant`, `data-theme`, `data-size` |
-| SplitButton | `primitives` (`splitButton`) | `theme`, `size` options |
-| Field, Input, Textarea | `field`, `input`, `textarea` | `data-orientation` (Field), `data-appearance` (Input) |
-| Select | `select` | — |
-| Checkbox, Radio, Switch | `checkbox`, `radio`, `switch` | Checkbox and Radio rows: `<label data-slot="choice">` |
-| Tabs | `tabs` | `data-variant="pill"` (Tabs), `data-bordered` (TabsList) |
-| Dialog | `dialog` | `data-size` (DialogContent) |
-| AlertDialog (confirmations) | `alert-dialog` | `data-size` (AlertDialogContent) |
-| Popover, Tooltip | `popover`, `tooltip` | — |
-| Menu | `menu` | `destructive` prop |
-| Separator | `separator` | `data-orientation` |
-| Number Input | `number-input` | — |
-| Chips | `toggle` (ToggleGroup `multiple`) | `data-variant="chips"` (ToggleGroup) |
-| Avatar, Avatar group | `avatar`; group is markup only | `data-size`, `data-color`, `data-disabled`; `data-variant="overlapping"` (group) |
-| Pagination | `pagination` | — (ellipsis goes in a MenuTrigger) |
-| Badge, Tag, Card, Alert | markup only | Badge and Tag: `data-variant`, `data-size`, `data-color`… |
+| Component                   | Behavior from                     | VD attributes                                                                    |
+| --------------------------- | --------------------------------- | -------------------------------------------------------------------------------- |
+| Button                      | `@ui-sdk/*/button`                | `data-variant`, `data-theme`, `data-size`                                        |
+| SplitButton                 | `primitives` (`splitButton`)      | `theme`, `size` options                                                          |
+| Field, Input, Textarea      | `field`, `input`, `textarea`      | `data-orientation` (Field), `data-appearance` (Input)                            |
+| Select                      | `select`                          | —                                                                                |
+| Checkbox, Radio, Switch     | `checkbox`, `radio`, `switch`     | Checkbox and Radio rows: `<label data-slot="choice">`                            |
+| Tabs                        | `tabs`                            | `data-variant="pill"` (Tabs), `data-bordered` (TabsList)                         |
+| Dialog                      | `dialog`                          | `data-size` (DialogContent)                                                      |
+| AlertDialog (confirmations) | `alert-dialog`                    | `data-size` (AlertDialogContent)                                                 |
+| Popover, Tooltip            | `popover`, `tooltip`              | —                                                                                |
+| Menu                        | `menu`                            | `destructive` prop                                                               |
+| Separator                   | `separator`                       | `data-orientation`                                                               |
+| Number Input                | `number-input`                    | —                                                                                |
+| Chips                       | `toggle` (ToggleGroup `multiple`) | `data-variant="chips"` (ToggleGroup)                                             |
+| Avatar, Avatar group        | `avatar`; group is markup only    | `data-size`, `data-color`, `data-disabled`; `data-variant="overlapping"` (group) |
+| Pagination                  | `pagination`                      | — (ellipsis goes in a MenuTrigger)                                               |
+| Badge, Tag, Card, Alert     | markup only                       | Badge and Tag: `data-variant`, `data-size`, `data-color`…                        |
 
 Rules that are easy to miss:
 
-- **Figma comes first.** Values marked `discouraged` in `support.json` exist only for older screens; don't use them.
+- **Figma comes first.** Values marked `discouraged` in `support.yaml` exist only for older screens; don't use them.
 - **Overlays sit 8px from their trigger**: pass `sideOffset={8}` (`side-offset="8"` on Web Components) to Select, Popover, Tooltip and Menu content.
 - **Menus don't hold checkbox or radio items.** For choosing data, use Select.
 - **Radio is for up to 5 options**; use Select beyond that.
@@ -307,7 +342,7 @@ For anything not in the table, such as a stats card, an empty state or a page la
 }
 ```
 
-`support.json` → `foundation` lists the tokens to pick from: text, border, surface, brand and status colors; radii; shadows; the font; the Figma type scale (H1 24/32 for page titles, H2 20/32 for sections, H3 16/24 for cards); the 4px spacing scale; and how to size and color icons. Dark mode then works without extra CSS, because every token has a `.dark` value.
+`support.yaml` → `foundation` lists the tokens to pick from: text, border, surface, brand and status colors; radii; shadows; the font; the 4px spacing scale; and how to size and color icons. Dark mode then works without extra CSS, because every token has a `.dark` value. The type scale (H1 24/32 for page titles, H2 20/32 for sections, H3 16/24 for blocks) is in `guidelines.yaml` → `foundations.type`.
 
 If you find yourself building something from the table yourself, use the contract component instead.
 
@@ -315,7 +350,7 @@ If you find yourself building something from the table yourself, use the contrac
 
 - [ ] `tokens.css` and `styles.css` are loaded once, tokens first.
 - [ ] Every contract component comes from the listed `@ui-sdk` module or VD primitive.
-- [ ] `data-*` values are in `support.json`, none are `discouraged`, and they sit on the `data-slot` element.
+- [ ] `data-*` values are in `support.yaml`, none are `discouraged`, and they sit on the `data-slot` element.
 - [ ] Overlays use `sideOffset={8}`.
 - [ ] Custom parts use only VD tokens: no hex colors, literal shadows or font families.
 - [ ] The screen looks right with `class="dark"` on `<html>`.

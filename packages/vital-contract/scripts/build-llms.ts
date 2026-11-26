@@ -1,9 +1,11 @@
-// Generates dist/llms.txt from support.json: the Vital Design contract in a
-// form an agent can read before generating UI. support.json stays the single
-// source; edit it, not the output.
+// Generates dist/llms.txt, the Vital Design guide an agent reads before
+// generating UI. Sources: support.yaml (the component contract) and
+// guidelines.yaml (explicit Figma rules; their node IDs are left out here).
+// Edit the sources, not the output.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 
 type Attribute = {
   on: string;
@@ -40,17 +42,32 @@ type Support = {
     radius: string[];
     shadow: string[];
     font: string[];
-    typography: Record<string, string>;
     spacing: string;
     icons: Record<string, string>;
   };
   components: Record<string, Component>;
 };
 
+type Rule = { rule: string; figma: string };
+
+type Guidelines = {
+  principles: Rule[];
+  foundations: Record<string, Rule[]>;
+  choose: Rule[];
+  components: Record<string, Rule[]>;
+  layout: Rule[];
+  patterns: Rule[];
+  writing: Rule[];
+  undefined: string[];
+};
+
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const support = JSON.parse(
-  readFileSync(resolve(pkgDir, 'support.json'), 'utf8'),
-) as Support;
+const read = (file: string): unknown =>
+  parse(readFileSync(resolve(pkgDir, file), 'utf8'));
+const support = read('support.yaml') as Support;
+const guidelines = read('guidelines.yaml') as Guidelines;
+const bullets = (rules: Rule[]) =>
+  rules.map(({ rule }) => `- ${rule}`).join('\n');
 
 const code = (value: string) => `\`${value}\``;
 const list = (values: string[]) => values.map(code).join(', ');
@@ -62,7 +79,8 @@ const title = (name: string) =>
 
 const FIGMA = {
   matched: 'matched to the Figma components',
-  partial: 'partly defined in Figma; the rest follows the React reference',
+  partial:
+    'partly defined in Figma; the rest follows the React reference',
   none: 'not in Figma; follows the React reference',
 };
 
@@ -70,8 +88,11 @@ function attributeLine(name: string, attribute: Attribute): string {
   const values = attribute.values.map((value) =>
     value === '' ? '(present, no value)' : code(value),
   );
-  const parts = [`- ${code(name)} on ${code(attribute.on)}: ${values.join(', ')}`];
-  if (attribute.default) parts.push(`if omitted: ${attribute.default}`);
+  const parts = [
+    `- ${code(name)} on ${code(attribute.on)}: ${values.join(', ')}`,
+  ];
+  if (attribute.default)
+    parts.push(`if omitted: ${attribute.default}`);
   if (attribute.set) parts.push(`set through the ${attribute.set}`);
   let line = parts.join('; ') + '.';
   if (attribute.note) line += ` ${attribute.note}.`;
@@ -81,7 +102,10 @@ function attributeLine(name: string, attribute: Attribute): string {
   return line;
 }
 
-function componentSection(name: string, component: Component): string {
+function componentSection(
+  name: string,
+  component: Component,
+): string {
   const lines = [`### ${title(name)}`, ''];
   if (component.uiSdk) {
     lines.push(
@@ -92,21 +116,31 @@ function componentSection(name: string, component: Component): string {
       `Behavior: ${code(component.primitive)}, bound with ${code('createParts')} from ${code('@ui-sdk/<framework>/primitive')}.`,
     );
   } else {
-    lines.push('Behavior: none. Write the markup yourself with these data-slot values.');
+    lines.push(
+      'Behavior: none. Write the markup yourself with these data-slot values.',
+    );
   }
   lines.push(`Slots: ${list(component.slots)}.`);
   lines.push(`Design source: ${FIGMA[component.figma]}.`);
   const attributes = Object.entries(component.attributes);
   if (attributes.length) {
     lines.push('', 'Attributes:');
-    for (const [attr, spec] of attributes) lines.push(attributeLine(attr, spec));
+    for (const [attr, spec] of attributes)
+      lines.push(attributeLine(attr, spec));
   }
-  if (component.rules.length) {
+  const rules = [
+    ...component.rules,
+    ...(guidelines.components[name] ?? []).map(({ rule }) => rule),
+  ];
+  if (rules.length) {
     lines.push('', 'Rules:');
-    for (const rule of component.rules) lines.push(`- ${rule}`);
+    for (const rule of rules) lines.push(`- ${rule}`);
   }
   if (component.styled?.length) {
-    lines.push('', `Already handled by the styles (don't add it yourself): ${component.styled.join('; ')}.`);
+    lines.push(
+      '',
+      `Already handled by the styles (don't add it yourself): ${component.styled.join('; ')}.`,
+    );
   }
   if (component.binding) {
     lines.push('', 'Binding:', '', '```ts', component.binding, '```');
@@ -143,22 +177,61 @@ ${Object.entries(foundation.color)
 - Radius: ${list(foundation.radius)}
 - Shadow: ${list(foundation.shadow)}
 - Font family: ${list(foundation.font)}
-${entries(foundation.typography)
-  .map(([role, value]) => `- Type, ${role}: ${value}`)
-  .join('\n')}
 - Spacing: ${foundation.spacing}
 
 ### Icons
 
 ${entries(foundation.icons)
-  .map(([key, value]) => `- ${key[0].toUpperCase() + key.slice(1)}: ${value}`)
+  .map(
+    ([key, value]) =>
+      `- ${key[0].toUpperCase() + key.slice(1)}: ${value}`,
+  )
   .join('\n')}
+
+## Principles
+
+${bullets(guidelines.principles)}
+
+## Foundation rules
+
+${Object.entries(guidelines.foundations)
+  .map(([topic, rules]) => `### ${title(topic)}\n\n${bullets(rules)}`)
+  .join('\n\n')}
+
+## Choosing a component
+
+${bullets(guidelines.choose)}
 
 ## Components
 
 ${Object.entries(components)
   .map(([name, component]) => componentSection(name, component))
   .join('\n\n')}
+
+## Not in the contract yet
+
+No VD styles for these; build them with the tokens and follow these rules.
+
+${Object.entries(guidelines.components)
+  .filter(([name]) => !(name in components))
+  .map(([name, rules]) => `### ${title(name)}\n\n${bullets(rules)}`)
+  .join('\n\n')}
+
+## Layout
+
+${bullets(guidelines.layout)}
+
+## Patterns
+
+${bullets(guidelines.patterns)}
+
+## Writing
+
+${bullets(guidelines.writing)}
+
+## Not decided
+
+${guidelines.undefined.map((item) => `- ${item}`).join('\n')}
 `;
 
 const target = resolve(pkgDir, 'dist/llms.txt');
