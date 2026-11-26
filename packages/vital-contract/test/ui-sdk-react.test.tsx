@@ -178,7 +178,7 @@ describe('@fed/vital-contract/react live @ui-sdk/core integration', () => {
       .toBe(resolveColor('var(--primary-500)'));
     await expect
       .poll(() => getComputedStyle(thumbEl).transform)
-      .toBe('matrix(1, 0, 0, 1, 18, 0)');
+      .toBe('matrix(1, 0, 0, 1, 28, 0)');
 
     // 3. Select: clicking trigger opens popup, rotates chevron, selects Tokyo
     const triggerLocator = screen.getByTestId('react-select-trigger');

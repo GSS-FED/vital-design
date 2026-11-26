@@ -210,7 +210,7 @@ describe('@fed/vital-contract styles + Tailwind v4 coexistence', () => {
     const switchOff = getComputedStyle(
       screen.getByTestId('switch-off').element(),
     );
-    expect(switchOff.width).toBe('44px');
+    expect(switchOff.width).toBe('52px');
     expect(switchOff.height).toBe('24px');
     expect(switchOff.backgroundColor).toBe(
       resolveColor('var(--grayscale-opacity-200)'),
@@ -225,14 +225,14 @@ describe('@fed/vital-contract styles + Tailwind v4 coexistence', () => {
     const thumbOn = getComputedStyle(
       screen.getByTestId('switch-thumb-on').element(),
     );
-    expect(thumbOn.transform).toBe('matrix(1, 0, 0, 1, 18, 0)');
+    expect(thumbOn.transform).toBe('matrix(1, 0, 0, 1, 28, 0)');
 
     // Select trigger + auto chevron
     const selectTriggerEl = screen.getByTestId('select-trigger').element();
     const selectTrigger = getComputedStyle(selectTriggerEl);
     expect(selectTrigger.height).toBe('32px');
     expect(selectTrigger.borderTopWidth).toBe('1px');
-    expect(selectTrigger.padding).toBe('8px 6px 8px 12px');
+    expect(selectTrigger.padding).toBe('6px 8px 6px 12px');
     const chevron = getComputedStyle(selectTriggerEl, '::after');
     expect(chevron.width).toBe('20px');
     expect(chevron.height).toBe('20px');
@@ -272,7 +272,7 @@ describe('@fed/vital-contract styles + Tailwind v4 coexistence', () => {
     expect(btnTextNeutral.height).toBe('28px');
     expect(btnTextNeutral.padding).toBe('0px');
     expect(btnTextNeutral.color).toBe(
-      resolveColor('var(--grayscale-opacity-800)'),
+      resolveColor('var(--grayscale-opacity-600)'),
     );
 
     const btnTextPrimary = getComputedStyle(

@@ -6,6 +6,7 @@
     z-index: 9999;
     display: flex;
     flex-direction: column;
+    max-width: 400px;
     margin: 0;
     padding: 16px;
     overflow: visible;
@@ -37,7 +38,7 @@
     font-size: 14px;
     line-height: 20px;
     font-weight: 400;
-    color: var(--grayscale-opacity-600);
+    color: var(--grayscale-opacity-800);
   }
 
   [data-slot='popover-close'] {
@@ -71,43 +72,44 @@
     }
   }
 
+  /* Figma: solid 12x6 triangle, tip radius 2, no stroke, same fill as the body,
+     inside the body's Depth3 shadow. The shape is drawn pointing up and rotated
+     per side. The arrow box is clipped at the body edge so its shadow never
+     lands on the body. */
   [data-slot='popover-arrow'] {
     pointer-events: none;
     display: block;
     width: 12px;
     height: 6px;
+    filter: drop-shadow(0 6px 10px rgba(35, 35, 50, 0.2));
 
     &::before {
       content: '';
-      display: block;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 6px;
       background-color: var(--background);
+      clip-path: path('M0 6 L4.5 1.2 Q6 -0.4 7.5 1.2 L12 6 Z');
+      transform: translate(-50%, -50%);
     }
   }
 
   [data-slot='popover-content'][data-side='top'] [data-slot='popover-arrow'],
   [data-slot='popover-arrow'][data-side='top'] {
     bottom: -6px;
-    width: 12px;
-    height: 6px;
-    filter: drop-shadow(0 2px 2px rgba(35, 35, 50, 0.14));
+    clip-path: inset(0 -24px -24px -24px);
 
     &::before {
-      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+      transform: translate(-50%, -50%) rotate(180deg);
     }
   }
 
   [data-slot='popover-content'][data-side='bottom'] [data-slot='popover-arrow'],
   [data-slot='popover-arrow'][data-side='bottom'] {
     top: -6px;
-    width: 12px;
-    height: 6px;
-    filter: drop-shadow(0 -2px 2px rgba(35, 35, 50, 0.14));
-
-    &::before {
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    }
+    clip-path: inset(-24px -24px 0 -24px);
   }
 
   [data-slot='popover-content'][data-side='left'] [data-slot='popover-arrow'],
@@ -115,10 +117,10 @@
     right: -6px;
     width: 6px;
     height: 12px;
-    filter: drop-shadow(2px 0 2px rgba(35, 35, 50, 0.14));
+    clip-path: inset(-24px -24px -24px 0);
 
     &::before {
-      clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+      transform: translate(-50%, -50%) rotate(90deg);
     }
   }
 
@@ -127,10 +129,10 @@
     left: -6px;
     width: 6px;
     height: 12px;
-    filter: drop-shadow(-2px 0 2px rgba(35, 35, 50, 0.14));
+    clip-path: inset(-24px 0 -24px -24px);
 
     &::before {
-      clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+      transform: translate(-50%, -50%) rotate(-90deg);
     }
   }
 }
