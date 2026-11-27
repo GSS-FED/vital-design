@@ -17,6 +17,11 @@
 @import './select.css';
 @import './tabs.css';
 @import './pagination.css';
+@import './breadcrumb.css';
+@import './search-bar.css';
+@import './progress.css';
+@import './slider.css';
+@import './toast.css';
 @import './dialog.css';
 @import './popover.css';
 @import './tooltip.css';

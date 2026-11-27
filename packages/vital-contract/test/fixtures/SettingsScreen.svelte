@@ -8,7 +8,7 @@
   import { Button } from '@ui-sdk/svelte/button';
   import { Checkbox, CheckboxIndicator } from '@ui-sdk/svelte/checkbox';
   import { Field, FieldLabel } from '@ui-sdk/svelte/field';
-  import { Input } from '@ui-sdk/svelte/input';
+  import { Input, InputClear, InputGroup } from '@ui-sdk/svelte/input';
   import {
     NumberInput,
     NumberInputControl,
@@ -24,6 +24,12 @@
     PaginationNext,
     PaginationPrevious,
   } from '@ui-sdk/svelte/pagination';
+  import {
+    Progress,
+    ProgressIndicator,
+    ProgressLabel,
+    ProgressTrack,
+  } from '@ui-sdk/svelte/progress';
   import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/svelte/radio';
   import {
     Select,
@@ -33,6 +39,13 @@
     SelectTrigger,
     SelectValue,
   } from '@ui-sdk/svelte/select';
+  import {
+    Slider,
+    SliderControl,
+    SliderIndicator,
+    SliderThumb,
+    SliderTrack,
+  } from '@ui-sdk/svelte/slider';
   import { Switch, SwitchThumb } from '@ui-sdk/svelte/switch';
   import { Tabs, TabsList, TabsTab } from '@ui-sdk/svelte/tabs';
   import { Textarea } from '@ui-sdk/svelte/textarea';
@@ -148,5 +161,32 @@
         <PaginationItem><PaginationNext /></PaginationItem>
       </PaginationList>
     </Pagination>
+  </div>
+
+  <div data-case="search">
+    <InputGroup data-variant="search-primary">
+      <Input aria-label="Search" defaultValue="Forms" />
+      <InputClear aria-label="Clear" />
+    </InputGroup>
+  </div>
+
+  <div data-case="progress">
+    <Progress value={80} data-status="warning">
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+      <ProgressLabel>Connection lost</ProgressLabel>
+    </Progress>
+  </div>
+
+  <div data-case="slider">
+    <Slider defaultValue={50} aria-label="Volume">
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+          <SliderThumb />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
   </div>
 </div>

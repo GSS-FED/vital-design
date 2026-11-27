@@ -303,6 +303,11 @@ The primitive sets `data-theme` and `data-size` from its `theme` and `size` opti
 | Chips                       | `toggle` (ToggleGroup `multiple`) | `data-variant="chips"` (ToggleGroup)                                             |
 | Avatar, Avatar group        | `avatar`; group is markup only    | `data-size`, `data-color`, `data-disabled`; `data-variant="overlapping"` (group) |
 | Pagination                  | `pagination`                      | — (ellipsis goes in a MenuTrigger)                                               |
+| Breadcrumb                  | — (markup)                        | `data-size="lg"` on `breadcrumb`; ellipsis goes in a MenuTrigger                 |
+| Search bar                  | `input` (InputGroup)              | `data-variant="search-primary"` or `"search-secondary"` on `input-group`         |
+| Progress                    | `progress`                        | `data-status="warning"` or `"success"` on `progress`                             |
+| Slider                      | `slider`                          | —                                                                                |
+| Toast                       | `toast`                           | `data-type` from `toast.success()` etc.; region `side="top" align="center"`      |
 | Badge, Tag, Card, Alert     | markup only                       | Badge and Tag: `data-variant`, `data-size`, `data-color`…                        |
 
 Rules that are easy to miss:

@@ -56,7 +56,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user). Radio draws its own dot.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Radio draws its own dot.'
 components:
   button:
     uiSdk: button
@@ -567,3 +567,115 @@ components:
     styled:
       - 30px round items, current page filled
       - the ellipsis inside a MenuTrigger looks like a page item
+  breadcrumb:
+    uiSdk: null
+    figma: matched
+    slots:
+      - breadcrumb
+      - breadcrumb-list
+      - breadcrumb-item
+      - breadcrumb-link
+      - breadcrumb-page
+      - breadcrumb-separator
+      - breadcrumb-ellipsis
+    attributes:
+      data-size:
+        on: breadcrumb
+        values:
+          - lg
+        default: sm (14/20)
+        note: lg (20/32, 500) is for page titles; sm for pages and inner blocks
+    rules:
+      - 'Markup: <nav data-slot="breadcrumb" aria-label="Breadcrumb"><ol data-slot="breadcrumb-list"> with <li data-slot="breadcrumb-item"> holding <a data-slot="breadcrumb-link"> or, for the current page, <span data-slot="breadcrumb-page" aria-current="page">. Put an empty <li data-slot="breadcrumb-separator" aria-hidden="true"> between items.'
+      - 'Collapsed levels: put an empty <span data-slot="breadcrumb-ellipsis"> inside a MenuTrigger (with an aria-label) in a breadcrumb-item, and list the hidden levels as MenuItems linking to them.'
+    styled:
+      - angle-right separators and the ellipsis icon
+      - ancestors gray, current page dark, hover primary
+  search-bar:
+    uiSdk: input
+    figma: matched
+    slots:
+      - input-group
+      - input
+      - input-clear
+    attributes:
+      data-variant:
+        on: input-group
+        values:
+          - search-primary
+          - search-secondary
+        note: 'required; search-primary: 36px filled, the main search of a page; search-secondary: 30px outlined, inside blocks'
+    rules:
+      - 'Build it from InputGroup + Input + InputClear: <InputGroup data-variant="search-primary"><Input aria-label="Search" /><InputClear aria-label="Clear" /></InputGroup>. Leave InputClear empty.'
+      - An advanced-search action goes last in the group as a Button with data-variant="text" data-theme="default".
+    styled:
+      - the magnifying glass in front, turning primary on focus
+      - InputClear shows only while the field has text
+      - parts 8px apart
+  progress:
+    uiSdk: progress
+    figma: matched
+    slots:
+      - progress
+      - progress-track
+      - progress-indicator
+      - progress-label
+      - progress-value
+    attributes:
+      data-status:
+        on: progress
+        values:
+          - warning
+          - success
+        note: colors the fill and the message, and adds the status icon
+    rules:
+      - Put ProgressTrack (with ProgressIndicator) first and the message (ProgressLabel or ProgressValue) after it; the message sits under the bar.
+      - 'Waiting to start or unknown progress: value={null}. It shows an empty track; write the message, e.g. "Waiting".'
+    styled:
+      - 4px bar, message 12/16 under it
+  slider:
+    uiSdk: slider
+    figma: partial
+    slots:
+      - slider
+      - slider-control
+      - slider-track
+      - slider-indicator
+      - slider-thumb
+      - slider-value
+    attributes: {}
+    rules:
+      - 'Compose Slider > SliderControl > SliderTrack > SliderIndicator + SliderThumb. Horizontal only; range, vertical and tick marks are not designed yet.'
+      - To show the number while dragging, use a Tooltip on the thumb.
+    styled:
+      - 4px track, 16px thumb ring, hover and press halos, disabled gray
+  toast:
+    uiSdk: toast
+    figma: matched
+    slots:
+      - toast-region
+      - toast-list
+      - toast
+      - toast-icon
+      - toast-title
+      - toast-description
+      - toast-action
+      - toast-close
+    attributes:
+      data-type:
+        on: toast
+        values:
+          - success
+          - error
+          - info
+          - warning
+        discouraged:
+          - loading
+        set: toast.success() / .error() / .info() / .warning()
+        note: plain toast() and info are gray
+    rules:
+      - Use for short result feedback. Place ToastRegion once with side="top" align="center"; keep the default 5s duration.
+      - 'Each toast: an optional empty <span data-slot="toast-icon"> first (it draws the status icon), then ToastTitle, then either ToastAction (a short text action) or an empty ToastClose, not both.'
+      - Keep it to one line; don't use ToastDescription.
+    styled:
+      - 32px, white text on the status color, top center, stacked 8px apart

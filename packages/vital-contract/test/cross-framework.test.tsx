@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback } from '@ui-sdk/react/avatar';
 import { Button } from '@ui-sdk/react/button';
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
-import { Input } from '@ui-sdk/react/input';
+import { Input, InputClear, InputGroup } from '@ui-sdk/react/input';
 import {
   NumberInput,
   NumberInputControl,
@@ -24,6 +24,12 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@ui-sdk/react/pagination';
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+} from '@ui-sdk/react/progress';
 import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/react/radio';
 import {
   Select,
@@ -33,6 +39,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@ui-sdk/react/select';
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from '@ui-sdk/react/slider';
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
 import { Tabs, TabsList, TabsTab } from '@ui-sdk/react/tabs';
 import { Textarea } from '@ui-sdk/react/textarea';
@@ -44,8 +57,10 @@ import '@ui-sdk/web/field';
 import '@ui-sdk/web/input';
 import '@ui-sdk/web/number-input';
 import '@ui-sdk/web/pagination';
+import '@ui-sdk/web/progress';
 import '@ui-sdk/web/radio';
 import '@ui-sdk/web/select';
+import '@ui-sdk/web/slider';
 import '@ui-sdk/web/switch';
 import '@ui-sdk/web/tabs';
 import '@ui-sdk/web/toggle';
@@ -184,6 +199,33 @@ function ReactSettingsScreen() {
           </PaginationList>
         </Pagination>
       </div>
+
+      <div data-case="search">
+        <InputGroup data-variant="search-primary">
+          <Input aria-label="Search" defaultValue="Forms" />
+          <InputClear aria-label="Clear" />
+        </InputGroup>
+      </div>
+
+      <div data-case="progress">
+        <Progress value={80} data-status="warning">
+          <ProgressTrack>
+            <ProgressIndicator />
+          </ProgressTrack>
+          <ProgressLabel>Connection lost</ProgressLabel>
+        </Progress>
+      </div>
+
+      <div data-case="slider">
+        <Slider defaultValue={50} aria-label="Volume">
+          <SliderControl>
+            <SliderTrack>
+              <SliderIndicator />
+              <SliderThumb />
+            </SliderTrack>
+          </SliderControl>
+        </Slider>
+      </div>
     </div>
   );
 }
@@ -291,6 +333,28 @@ const WEB_SETTINGS_SCREEN = `
         </ui-pagination-list>
       </ui-pagination>
     </div>
+
+    <div data-case="search">
+      <ui-input-group data-variant="search-primary">
+        <ui-input><input aria-label="Search" value="Forms" /></ui-input>
+        <ui-input-clear><button type="button" aria-label="Clear"></button></ui-input-clear>
+      </ui-input-group>
+    </div>
+
+    <div data-case="progress">
+      <ui-progress value="80" data-status="warning">
+        <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+        <ui-progress-label>Connection lost</ui-progress-label>
+      </ui-progress>
+    </div>
+
+    <div data-case="slider">
+      <ui-slider default-value="50" aria-label="Volume">
+        <ui-slider-control>
+          <ui-slider-track><ui-slider-indicator></ui-slider-indicator><ui-slider-thumb></ui-slider-thumb></ui-slider-track>
+        </ui-slider-control>
+      </ui-slider>
+    </div>
   </div>
 `;
 
@@ -314,6 +378,9 @@ const CASES: Record<string, string[]> = {
   chips: ['toggle-group', 'toggle'],
   avatar: ['avatar', 'avatar-fallback'],
   pagination: ['pagination-list', 'pagination-previous', 'pagination-link'],
+  search: ['input-group', 'input', 'input-clear'],
+  progress: ['progress', 'progress-track', 'progress-indicator', 'progress-label'],
+  slider: ['slider-control', 'slider-track', 'slider-indicator', 'slider-thumb'],
   split: [
     'split-button',
     'split-button-action',
@@ -424,6 +491,9 @@ describe('@fed/vital-contract styles across @ui-sdk bindings', () => {
     expect(react['chips › toggle']).toMatchObject({ height: '30px' });
     expect(react['avatar › avatar']).toMatchObject({ width: '32px' });
     expect(react['pagination › pagination-link']).toMatchObject({ height: '30px' });
+    expect(react['search › input-group']).toMatchObject({ height: '36px' });
+    expect(react['progress › progress-track']).toMatchObject({ height: '4px' });
+    expect(react['slider › slider-thumb']).toMatchObject({ width: '16px' });
     expect(react['split › split-button']).toMatchObject({
       height: '32px',
       fontWeight: '500',
