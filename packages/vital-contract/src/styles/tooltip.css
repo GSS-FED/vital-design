@@ -1,6 +1,12 @@
 @layer ui-sdk, theme, base, components, utilities;
 
 @layer components {
+  /* @ui-sdk/web's root only groups the parts (React and Svelte render no
+     element for it): keep it out of the layout. */
+  :where(ui-tooltip) {
+    display: contents;
+  }
+
   [data-slot='tooltip-content'] {
     box-sizing: border-box;
     z-index: 9999;

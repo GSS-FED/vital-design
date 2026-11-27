@@ -21,11 +21,19 @@
   [data-slot='pagination-item'] {
     display: flex;
 
-    &:has(> [data-slot='pagination-previous']) {
+    /* @ui-sdk/web puts a <ui-pagination-previous> wrapper (no data-slot)
+       between the item and the button. */
+    &:has(
+        > [data-slot='pagination-previous'],
+        > :not([data-slot]) > [data-slot='pagination-previous']
+      ) {
       margin-right: 4px;
     }
 
-    &:has(> [data-slot='pagination-next']) {
+    &:has(
+        > [data-slot='pagination-next'],
+        > :not([data-slot]) > [data-slot='pagination-next']
+      ) {
       margin-left: 4px;
     }
   }

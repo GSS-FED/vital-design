@@ -10,11 +10,6 @@
   font-size: 14px;
   line-height: 20px;
   color: var(--grayscale-opacity-800);
-
-  /* @ui-sdk/web roots that only group parts: keep them out of the layout. */
-  & :is(ui-menu, ui-tooltip) {
-    display: contents;
-  }
 }
 
 /* Breadcrumb, title and the main action. */
@@ -111,12 +106,8 @@
     padding-left: 16px;
   }
 
-  /* <ui-checkbox> is the control itself, other runtimes render a <button>:
-     inherit the cell's text so both compute the same. */
   & [data-slot='checkbox'] {
     vertical-align: middle;
-    font: inherit;
-    color: inherit;
   }
 }
 
@@ -219,17 +210,6 @@
 .sc-projects-footer {
   display: flex;
   justify-content: flex-end;
-
-  /* pagination.css spaces Previous/Next 4px from the pages with
-     :has(> [data-slot=…]); @ui-sdk/web puts its <ui-pagination-previous> /
-     <ui-pagination-next> wrapper in between, so match that too. */
-  & [data-slot='pagination-item']:has(> ui-pagination-previous) {
-    margin-right: 4px;
-  }
-
-  & [data-slot='pagination-item']:has(> ui-pagination-next) {
-    margin-left: 4px;
-  }
 }
 
 /* plain.html only: the open Menu and Tooltip, placed where @ui-sdk's anchor

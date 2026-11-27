@@ -35,12 +35,6 @@
 .sc-dialogs-actions {
   display: flex;
   gap: 8px;
-
-  /* <ui-popover> is a block box; React and Svelte's Popover renders no
-     element, so let 分享 be a flex item in every runtime. */
-  & > ui-popover {
-    display: contents;
-  }
 }
 
 .sc-dialogs-table {

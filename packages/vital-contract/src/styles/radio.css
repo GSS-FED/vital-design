@@ -12,6 +12,11 @@
   }
 
   :is([data-slot='radio'], [data-slot='radio-group-item']) {
+    /* A <button> in React and Svelte, a custom element in @ui-sdk/web: take
+       the surrounding text style either way instead of the browser's
+       13.33px black button font. */
+    font: inherit;
+    color: inherit;
     position: relative;
     box-sizing: border-box;
     display: inline-flex;

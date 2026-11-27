@@ -1,6 +1,12 @@
 @import './icons.css';
 
 @layer components {
+  /* @ui-sdk/web's root only groups the parts (React and Svelte render no
+     element for it): keep it out of the layout. */
+  :where(ui-menu) {
+    display: contents;
+  }
+
   :is(
       [data-slot='menu-content'],
       [data-slot='menu-sub-content'],

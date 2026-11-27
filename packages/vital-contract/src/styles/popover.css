@@ -1,6 +1,12 @@
 @import './icons.css';
 
 @layer components {
+  /* @ui-sdk/web's root only groups the parts (React and Svelte render no
+     element for it): keep it out of the layout. */
+  :where(ui-popover) {
+    display: contents;
+  }
+
   [data-slot='popover-content'] {
     box-sizing: border-box;
     z-index: 9999;

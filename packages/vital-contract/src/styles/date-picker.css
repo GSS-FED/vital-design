@@ -369,6 +369,7 @@
   }
 
   [data-slot='calendar-weekday'] {
+    vertical-align: middle;
     height: 20px;
     padding: 0 0 10px;
     font-size: 14px;
@@ -378,7 +379,10 @@
     text-align: center;
   }
 
+  /* vertical-align: <td>/<th> center by default; @ui-sdk/web's table-cell
+     custom elements don't. */
   [data-slot='calendar-day'] {
+    vertical-align: middle;
     --vd-band: var(--primary-50);
     position: relative;
     isolation: isolate;

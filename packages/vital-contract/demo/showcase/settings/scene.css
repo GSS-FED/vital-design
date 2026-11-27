@@ -85,26 +85,3 @@
 .sc-settings-font [data-slot='slider'] {
   width: 160px;
 }
-
-/* @ui-sdk/web renders days and weekdays as table-cell custom elements, which
-   don't get the vertical centering a <td> or <th> has by default. */
-.sc-settings
-  :is([data-slot='calendar-day'], [data-slot='calendar-weekday']) {
-  vertical-align: middle;
-}
-
-/* Switch, Checkbox and Radio are <button>s in React and Svelte but custom
-   elements in @ui-sdk/web, and the contract doesn't set their font or color.
-   Let the buttons inherit like the custom elements do (as Tailwind Preflight
-   would), in the base layer so the contract's components layer still wins. */
-@layer base {
-  .sc-settings
-    :is(
-      [data-slot='switch'],
-      [data-slot='checkbox'],
-      [data-slot='radio']
-    ) {
-    font: inherit;
-    color: inherit;
-  }
-}

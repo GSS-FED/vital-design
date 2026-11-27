@@ -21,6 +21,14 @@
     background: transparent;
     translate: -50% 0;
     pointer-events: none;
+
+    /* @ui-sdk's own sheet makes the region a flex column; set it here so plain
+       HTML and every runtime match. Only while shown: a closed popover keeps
+       the browser's display: none. */
+    &:is(:popover-open, :not([popover])) {
+      display: flex;
+      flex-direction: column;
+    }
   }
 
   [data-slot='toast-list'] {

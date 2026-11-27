@@ -254,8 +254,7 @@
           </div>
         </div>
 
-        <!-- The runtimes show the region in the top layer and @ui-sdk's own sheet
-             makes it a flex column; here inline styles do both. -->
+        <!-- The runtimes show the region in the top layer; here z-index does. -->
         <section
           data-slot="toast-region"
           data-side="top"
@@ -263,8 +262,6 @@
           aria-label="通知"
           style="
             z-index: 10000;
-            display: flex;
-            flex-direction: column;
           "
         >
           <ol data-slot="toast-list">
