@@ -76,6 +76,13 @@ const scenes: Record<
 const bodyOf = (html: string) =>
   new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
 
+// Measure end states: a part caught mid-transition (a dialog moving focus to
+// its first input, a hover color fading out) reads a color in between.
+const still = document.createElement('style');
+still.textContent =
+  '*, *::before, *::after { transition: none !important; animation: none !important; }';
+document.head.append(still);
+
 // Same width as the landing page's stage.
 const host = () => {
   const el = document.createElement('div');
