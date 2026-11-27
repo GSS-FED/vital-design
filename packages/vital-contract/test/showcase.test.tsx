@@ -4,6 +4,11 @@
  * and with @ui-sdk/react, @ui-sdk/svelte and @ui-sdk/web. Every contract part
  * must get the same computed styles in all four, and every VD data-* value
  * must be one support.yaml allows. The landing page runs the same check live.
+ *
+ * Each scene's styles are also pinned in __snapshots__/showcase-<scene>.txt,
+ * one line per part, so a @ui-sdk upgrade or a contract CSS change shows up as
+ * a reviewable diff even when all runtimes still agree. After an intended
+ * change, update them with `pnpm exec vitest run test/showcase.test.tsx -u`.
  */
 import type { ComponentType } from 'react';
 import type { Component } from 'svelte';
@@ -26,6 +31,7 @@ import settingsWeb from '../demo/showcase/settings/web';
 import '../demo/showcase/showcase.css';
 import {
   type Contract,
+  type SlotStyles,
   checkAttributes,
   contractSlots,
   diffSlotStyles,
@@ -77,6 +83,21 @@ const host = () => {
   document.body.append(el);
   return el;
 };
+/**
+ * One line per part. Width is left out: text widths depend on the fonts the
+ * machine has, while heights, spacing and colors come from the contract.
+ */
+const snapshotOf = (styles: SlotStyles) =>
+  Object.entries(styles)
+    .map(
+      ([part, props]) =>
+        `${part}\n  ${Object.entries(props)
+          .filter(([property]) => property !== 'width')
+          .map(([property, value]) => `${property}: ${value}`)
+          .join('; ')}`,
+    )
+    .join('\n') + '\n';
+
 const settle = () =>
   new Promise((resolve) => setTimeout(resolve, 300));
 
@@ -127,6 +148,9 @@ describe('showcase scenes', () => {
       expect(diffSlotStyles(plain, reactStyles)).toEqual([]);
       expect(diffSlotStyles(plain, svelteStyles)).toEqual([]);
       expect(diffSlotStyles(plain, webStyles)).toEqual([]);
+      await expect(snapshotOf(reactStyles)).toMatchFileSnapshot(
+        `./__snapshots__/showcase-${name}.txt`,
+      );
     });
   }
 

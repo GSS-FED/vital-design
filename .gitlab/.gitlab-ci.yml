@@ -68,6 +68,24 @@ test-job:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
 
+# Experimental @fed/vital-contract: browser tests that render the same screens
+# with plain HTML and each @ui-sdk runtime, compare their computed styles, and
+# check them against the committed snapshots (test/__snapshots__). A @ui-sdk
+# upgrade that shifts a style fails here with a readable diff.
+vital-contract-test:
+  stage: test
+  image: ${PLAYWRIGHT_IMAGE}
+  script:
+    - pnpm --filter @fed/vital-contract test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - packages/vital-contract/**/*
+        - tokens/**/*
+        - pnpm-lock.yaml
+        - .gitlab/.gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main"'
+
 # Errors fail the job (unknown classes, raw colors). Warnings (no-restyle,
 # require-static-classes) do not: they are design questions that stay open
 # until someone decides on code or policy, so the job publishes them as a
