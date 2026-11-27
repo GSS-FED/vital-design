@@ -7,6 +7,11 @@
   import { Avatar, AvatarFallback } from '@ui-sdk/svelte/avatar';
   import { Button } from '@ui-sdk/svelte/button';
   import { Checkbox, CheckboxIndicator } from '@ui-sdk/svelte/checkbox';
+  import {
+    DatePicker,
+    DatePickerInput,
+    DatePickerTrigger,
+  } from '@ui-sdk/svelte/date-picker';
   import { Field, FieldLabel } from '@ui-sdk/svelte/field';
   import { Input, InputClear, InputGroup } from '@ui-sdk/svelte/input';
   import {
@@ -182,6 +187,15 @@
       </ProgressTrack>
       <ProgressLabel>Connection lost</ProgressLabel>
     </Progress>
+  </div>
+
+  <div data-case="date">
+    <DatePicker defaultValue="2026-11-18">
+      <div data-slot="date-picker-field">
+        <DatePickerInput aria-label="Date" />
+        <DatePickerTrigger aria-label="Open calendar" />
+      </div>
+    </DatePicker>
   </div>
 
   <div data-case="segmented">

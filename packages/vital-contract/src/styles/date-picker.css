@@ -1,0 +1,621 @@
+@import './icons.css';
+
+@layer components {
+  /* Figma DatePicker. Wrap the inputs and buttons in
+     <div data-slot="date-picker-field">: one 32px frame (radius 4) with the
+     calendar icon on the right, swapped for the clear button once there is a
+     value. A range puts two DatePickerInputs in the frame with
+     <span data-slot="date-picker-separator"> (a long arrow) between them; the
+     focused end gets a primary underline. Date+Time puts a DatePickerInput
+     and a TimeInput side by side, 8px apart. */
+  [data-slot='date-picker-field'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 32px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--grayscale-opacity-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    transition:
+      border-color 200ms,
+      background-color 200ms;
+
+    &:hover:not(:focus-within, :has([data-disabled], :disabled)) {
+      border-color: var(--grayscale-opacity-500);
+    }
+
+    &:is(:focus-within, :has([data-open])) {
+      border-color: var(--primary-500);
+    }
+
+    &:has([data-invalid]) {
+      border-color: var(--destructive-500);
+    }
+
+    &:has([data-disabled], input:disabled) {
+      pointer-events: none;
+      background-color: var(--grayscale-opacity-200);
+      color: var(--grayscale-opacity-500);
+    }
+  }
+
+  [data-slot='date-picker-field']
+    :is([data-slot='date-picker-input'], [data-slot='time-input']) {
+    box-sizing: border-box;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    outline: none;
+
+    &::placeholder {
+      color: var(--grayscale-opacity-400);
+    }
+  }
+
+  [data-slot='date-picker-field'] [data-slot='date-picker-input'] {
+    flex: 1;
+  }
+
+  /* Range: both ends share the width; the focused one is underlined. */
+  [data-slot='date-picker-field']:has(
+      [data-slot='date-picker-separator']
+    )
+    [data-slot='date-picker-input'] {
+    &:focus {
+      box-shadow: inset 0 -3px 0 var(--primary-500);
+    }
+  }
+
+  [data-slot='date-picker-separator'] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background-color: var(--grayscale-opacity-400);
+    mask: var(--vd-icon-arrow-right-long) center / contain no-repeat;
+
+    [data-slot='date-picker-field']:focus-within > & {
+      background-color: var(--grayscale-opacity-600);
+    }
+  }
+
+  /* Date+Time: the date takes its text width, the time follows 8px later. */
+  [data-slot='date-picker-field']:has([data-slot='time-input'])
+    [data-slot='date-picker-input'] {
+    flex: none;
+    field-sizing: content;
+    min-width: 10ch;
+  }
+
+  [data-slot='date-picker-field'] [data-slot='time-input'] {
+    display: inline-flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  [data-slot='time-input-segment'] {
+    box-sizing: content-box;
+    width: 2ch;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    text-align: center;
+    outline: none;
+
+    &[data-type='literal'] {
+      width: auto;
+    }
+
+    &[data-empty] {
+      color: var(--grayscale-opacity-400);
+    }
+
+    &:focus {
+      background-color: var(--primary-100);
+      color: var(--grayscale-opacity-800);
+    }
+  }
+
+  :is(
+    [data-slot='date-picker-trigger'],
+    [data-slot='date-picker-clear']
+  ) {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--grayscale-opacity-600);
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+  }
+
+  [data-slot='date-picker-trigger']:empty::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask: var(--vd-icon-calendar-days) center / contain no-repeat;
+  }
+
+  [data-slot='date-picker-field']:focus-within
+    [data-slot='date-picker-trigger'] {
+    color: var(--grayscale-opacity-700);
+  }
+
+  /* Clear (Figma's duotone circle-xmark) replaces the calendar icon while
+     there is a value. */
+  [data-slot='date-picker-clear'] {
+    &[data-empty] {
+      display: none;
+    }
+
+    &:empty::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: var(--radius-full);
+      background-color: var(--grayscale-opacity-300);
+    }
+
+    &:empty::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background-color: currentColor;
+      mask: var(--vd-icon-xmark) center / contain no-repeat;
+    }
+  }
+
+  [data-slot='date-picker-field']:has(
+      [data-slot='date-picker-clear']:not([data-empty])
+    ):not(:has([data-disabled], input:disabled))
+    [data-slot='date-picker-trigger'] {
+    display: none;
+  }
+
+  /* Disabled keeps its fixed date and shows the calendar icon, no clear. */
+  [data-slot='date-picker-field']:has(
+      [data-disabled],
+      input:disabled
+    ) {
+    & [data-slot='date-picker-clear'] {
+      display: none;
+    }
+
+    & [data-slot='date-picker-trigger'] {
+      color: var(--grayscale-opacity-500);
+    }
+  }
+
+  /* The panel: white, radius 4, Depth3, no padding of its own. */
+  :is([data-slot='date-picker-content'], [data-slot='time-panel']) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+    outline: none;
+  }
+
+  /* Quick options: a row of outline pill buttons above the calendars. */
+  [data-slot='date-picker-presets'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 8px;
+  }
+
+  [data-slot='date-picker-preset'] {
+    box-sizing: border-box;
+    height: 30px;
+    margin: 0;
+    padding: 5px 16px;
+    border: 1px solid var(--grayscale-opacity-300);
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    color: var(--grayscale-opacity-800);
+    font: inherit;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition:
+      border-color 100ms ease-in,
+      background-color 100ms ease-in;
+
+    &:hover {
+      border-color: var(--grayscale-opacity-500);
+    }
+
+    &:active {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+  }
+
+  /* Calendar. Header 48px: single arrows step a month, double arrows a year
+     (put CalendarPrevious/Next and the year buttons in calendar-nav groups);
+     the year and month in the middle, 16/24 bold. */
+  [data-slot='calendar'] {
+    display: inline-block;
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+  }
+
+  [data-slot='calendar-header'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 48px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--grayscale-opacity-200);
+  }
+
+  [data-slot='calendar-nav'] {
+    display: flex;
+    gap: 4px;
+  }
+
+  [data-slot='calendar-heading'] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--grayscale-opacity-900);
+  }
+
+  :is(
+    [data-slot='calendar-previous'],
+    [data-slot='calendar-next'],
+    [data-slot='calendar-previous-year'],
+    [data-slot='calendar-next-year']
+  ) {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--grayscale-opacity-600);
+    font-size: 0;
+    cursor: pointer;
+    outline: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      mask: var(--vd-icon-angle-left) center / contain no-repeat;
+    }
+
+    &:hover:not([data-disabled]) {
+      color: var(--grayscale-opacity-800);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-300);
+    }
+  }
+
+  [data-slot='calendar-next']::after {
+    mask-image: var(--vd-icon-angle-right);
+  }
+
+  [data-slot='calendar-previous-year']::after {
+    mask-image: var(--vd-icon-angles-left);
+  }
+
+  [data-slot='calendar-next-year']::after {
+    mask-image: var(--vd-icon-angles-right);
+  }
+
+  /* Two months side by side (range): <div data-slot="calendar-months">. */
+  [data-slot='calendar-months'] {
+    display: flex;
+  }
+
+  /* Grid: 38px cells with no spacing, so the 34px day circle sits with the
+     Figma 4px gap around it and a range band runs through the gap. */
+  [data-slot='calendar-grid'] {
+    margin: 18px;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  [data-slot='calendar-weekday'] {
+    height: 20px;
+    padding: 0 0 10px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-600);
+    text-align: center;
+  }
+
+  [data-slot='calendar-day'] {
+    --vd-band: var(--primary-50);
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    background-repeat: no-repeat;
+    font-size: 14px;
+    line-height: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--grayscale-opacity-800);
+    cursor: pointer;
+    outline: none;
+
+    /* The 34px circle under the number. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      border-radius: var(--radius-full);
+    }
+
+    &[data-outside] {
+      font-weight: 400;
+      color: var(--grayscale-opacity-600);
+    }
+
+    &[data-today] {
+      color: var(--primary-500);
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 6px;
+        left: calc(50% - 2px);
+        width: 4px;
+        height: 4px;
+        border-radius: var(--radius-full);
+        background-color: currentColor;
+      }
+    }
+
+    &:hover:not(
+        [data-disabled],
+        [data-unavailable],
+        [data-selected]:not([data-range-middle])
+      )::before {
+      background-color: var(--background);
+      box-shadow: inset 0 0 0 2px var(--primary-500);
+    }
+
+    &:focus-visible::before {
+      box-shadow: inset 0 0 0 2px var(--primary-500);
+    }
+
+    &:is([data-disabled], [data-unavailable]) {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-300);
+    }
+
+    &[hidden] {
+      visibility: hidden;
+    }
+
+    /* Selected day, and both ends of a range. */
+    &:is(
+        [data-selected]:not(
+            [data-range-middle],
+            [data-range-start],
+            [data-range-end]
+          ),
+        [data-range-start],
+        [data-range-end]
+      ) {
+      color: #ffffff;
+
+      &::before {
+        background-color: var(--primary-500);
+      }
+    }
+
+    /* Range bands: /50 for the chosen range, /100 while previewing. */
+    &[data-preview] {
+      --vd-band: var(--primary-100);
+    }
+
+    &[data-range-middle],
+    &[data-preview]:not([data-range-start], [data-range-end]) {
+      background-image: linear-gradient(
+        var(--vd-band),
+        var(--vd-band)
+      );
+      background-size: 100% 34px;
+      background-position: center;
+    }
+
+    &[data-range-start]:not([data-range-end]):is(
+        [data-selected],
+        [data-preview]
+      ) {
+      background-image: linear-gradient(
+        var(--vd-band),
+        var(--vd-band)
+      );
+      background-size: 50% 34px;
+      background-position: right center;
+    }
+
+    &[data-range-end]:not([data-range-start]):is(
+        [data-selected],
+        [data-preview]
+      ) {
+      background-image: linear-gradient(
+        var(--vd-band),
+        var(--vd-band)
+      );
+      background-size: 50% 34px;
+      background-position: left center;
+    }
+
+    /* A row's first or last day; empty cells (no data-slot) belong to the other month. */
+    &:is(:first-child, :not([data-slot]) + *):is(
+        [data-range-middle],
+        [data-preview]:not([data-range-start], [data-range-end])
+      ),
+    &:is(:first-child, :not([data-slot]) + *)[data-range-end]:not(
+        [data-range-start]
+      ):is([data-selected], [data-preview]) {
+      background-image: radial-gradient(
+          circle 17px at 19px 50%,
+          var(--vd-band) 16.5px,
+          transparent 17px
+        ),
+        linear-gradient(var(--vd-band), var(--vd-band));
+      background-size:
+        100% 100%,
+        50% 34px;
+      background-position:
+        center,
+        right center;
+    }
+
+    &:is(:last-child, :has(+ :not([data-slot]))):is(
+        [data-range-middle],
+        [data-preview]:not([data-range-start], [data-range-end])
+      ),
+    &:is(
+        :last-child,
+        :has(+ :not([data-slot]))
+      )[data-range-start]:not([data-range-end]):is(
+        [data-selected],
+        [data-preview]
+      ) {
+      background-image: radial-gradient(
+          circle 17px at 19px 50%,
+          var(--vd-band) 16.5px,
+          transparent 17px
+        ),
+        linear-gradient(var(--vd-band), var(--vd-band));
+      background-size:
+        100% 100%,
+        50% 34px;
+      background-position:
+        center,
+        left center;
+    }
+
+    &:is([data-range-middle], [data-preview]):not(
+        [data-range-start],
+        [data-range-end]
+      )[data-today] {
+      color: var(--primary-500);
+    }
+  }
+
+  /* Time panel (no @ui-sdk part): <div data-slot="time-panel"> with one
+     <div data-slot="time-panel-column" role="listbox"> per unit (Figma HMS:
+     00-23, 00-59, 00-59), each holding <button data-slot="time-panel-item">.
+     Mark the current value data-current: primary text, no fill. */
+  [data-slot='time-panel'] {
+    display: inline-flex;
+    gap: 1px;
+    height: 300px;
+    background-color: var(--grayscale-opacity-200);
+  }
+
+  [data-slot='time-panel-column'] {
+    display: flex;
+    flex-direction: column;
+    width: 56px;
+    padding: 8px 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background-color: var(--background);
+  }
+
+  [data-slot='time-panel-item'] {
+    flex: none;
+    box-sizing: border-box;
+    height: 32px;
+    margin: 0;
+    padding: 6px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--grayscale-opacity-800);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 100ms ease-in;
+
+    &:hover {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:active {
+      background-color: var(--grayscale-opacity-200);
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--primary-500);
+    }
+
+    &:is([data-current], [aria-selected='true']) {
+      color: var(--primary-500);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-300);
+    }
+  }
+}

@@ -7,6 +7,11 @@
 import { Avatar, AvatarFallback } from '@ui-sdk/react/avatar';
 import { Button } from '@ui-sdk/react/button';
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
+import {
+  DatePicker,
+  DatePickerInput,
+  DatePickerTrigger,
+} from '@ui-sdk/react/date-picker';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input, InputClear, InputGroup } from '@ui-sdk/react/input';
 import {
@@ -58,6 +63,7 @@ import { Toggle, ToggleGroup } from '@ui-sdk/react/toggle';
 import '@ui-sdk/web/avatar';
 import '@ui-sdk/web/button';
 import '@ui-sdk/web/checkbox';
+import '@ui-sdk/web/date-picker';
 import '@ui-sdk/web/field';
 import '@ui-sdk/web/input';
 import '@ui-sdk/web/number-input';
@@ -222,6 +228,15 @@ function ReactSettingsScreen() {
         </Progress>
       </div>
 
+      <div data-case="date">
+        <DatePicker defaultValue="2026-11-18">
+          <div data-slot="date-picker-field">
+            <DatePickerInput aria-label="Date" />
+            <DatePickerTrigger aria-label="Open calendar" />
+          </div>
+        </DatePicker>
+      </div>
+
       <div data-case="segmented">
         <SegmentedControl aria-label="View" defaultValue="a">
           <SegmentedControlIndicator />
@@ -362,6 +377,15 @@ const WEB_SETTINGS_SCREEN = `
       </ui-progress>
     </div>
 
+    <div data-case="date">
+      <ui-date-picker default-value="2026-11-18">
+        <div data-slot="date-picker-field">
+          <ui-date-picker-input><input aria-label="Date" /></ui-date-picker-input>
+          <ui-date-picker-trigger><button type="button" aria-label="Open calendar"></button></ui-date-picker-trigger>
+        </div>
+      </ui-date-picker>
+    </div>
+
     <div data-case="segmented">
       <ui-segmented-control aria-label="View" default-value="a">
         <ui-segmented-control-indicator></ui-segmented-control-indicator>
@@ -402,6 +426,7 @@ const CASES: Record<string, string[]> = {
   pagination: ['pagination-list', 'pagination-previous', 'pagination-link'],
   search: ['input-group', 'input', 'input-clear'],
   progress: ['progress', 'progress-track', 'progress-indicator', 'progress-label'],
+  date: ['date-picker-field', 'date-picker-input', 'date-picker-trigger'],
   segmented: ['segmented-control', 'segmented-control-item'],
   slider: ['slider-control', 'slider-track', 'slider-indicator', 'slider-thumb'],
   split: [
@@ -516,6 +541,7 @@ describe('@fed/vital-contract styles across @ui-sdk bindings', () => {
     expect(react['pagination › pagination-link']).toMatchObject({ height: '30px' });
     expect(react['search › input-group']).toMatchObject({ height: '36px' });
     expect(react['progress › progress-track']).toMatchObject({ height: '4px' });
+    expect(react['date › date-picker-field']).toMatchObject({ height: '32px' });
     expect(react['segmented › segmented-control-item']).toMatchObject({ height: '32px' });
     expect(react['slider › slider-thumb']).toMatchObject({ width: '16px' });
     expect(react['split › split-button']).toMatchObject({

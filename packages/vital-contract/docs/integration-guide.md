@@ -312,6 +312,7 @@ The primitive sets `data-theme` and `data-size` from its `theme` and `size` opti
 | Combobox (Select + search)  | `combobox`                        | — (search goes in `combobox-search` inside the content)                          |
 | Autocomplete                | `autocomplete`                    | — (input and trigger in `autocomplete-group`)                                    |
 | Toolbar (batch actions)     | `toolbar`                         | `data-variant="batch"` on `toolbar`; `data-theme="primary"` for select-all      |
+| Date picker / Calendar      | `date-picker` (+ `time-input`)    | — (field, header, presets and time panel are `data-slot` wrappers; see `support.yaml`) |
 | Badge, Tag, Card, Alert     | markup only                       | Badge and Tag: `data-variant`, `data-size`, `data-color`…                        |
 
 Rules that are easy to miss:

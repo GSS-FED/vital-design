@@ -288,8 +288,12 @@ components:
         figma: '8159:15108',
       }
     - {
-        rule: 'Range: after one end, focus the other; closing with one end is invalid and resets.',
+        rule: 'Range: after one end, focus the other (either end may be picked first).',
         figma: '7560:32237',
+      }
+    - {
+        rule: 'Range: closing with only one end picked is invalid; the field returns to its default state.',
+        figma: '8184:19737',
       }
     - {
         rule: 'A disabled date field must hold a fixed date, never empty.',
@@ -405,3 +409,5 @@ undefined:
   - 'Pick several in a section with no Save button: Checkbox (pick several) or apply immediately like a Switch? Not decided (待設計確認); pick one per page and keep it consistent.'
   - 'Few options (3–5) for a setting value: Radio (≤5) or Select (choose a value)? Not decided (待設計確認).'
   - 'Helper text: the guideline says Caption 1 (13/20) but the Field component uses 12/16. Use FieldDescription; it is already styled.'
+  - 'Date typing: Figma syncs the panel while typing and adds the slashes; @ui-sdk DatePickerInput commits on Enter or blur. Follow @ui-sdk for now (待設計確認).'
+  - 'Date+Time time panel: when a pick counts as done is not defined; update the value on each column pick and close on outside click (待設計確認).'

@@ -56,7 +56,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search (magnifying glass), the empty close button and the More angle in a batch toolbar. Radio draws its own dot.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot.'
 components:
   button:
     uiSdk: button
@@ -766,3 +766,50 @@ components:
     styled:
       - floats 12px from the bottom, centered, 280–800px, dark surface
       - the close xmark and the More angle
+  date-picker:
+    uiSdk: date-picker
+    figma: partial
+    slots:
+      - date-picker
+      - date-picker-field
+      - date-picker-input
+      - date-picker-separator
+      - date-picker-trigger
+      - date-picker-clear
+      - date-picker-content
+      - date-picker-presets
+      - date-picker-preset
+      - calendar-header
+      - calendar-nav
+      - calendar-heading
+      - calendar-previous
+      - calendar-next
+      - calendar-previous-year
+      - calendar-next-year
+      - calendar-months
+      - calendar-grid
+      - calendar-weekday
+      - calendar-day
+      - time-input
+      - time-input-segment
+      - time-panel
+      - time-panel-column
+      - time-panel-item
+    attributes:
+      data-current:
+        on: time-panel-item
+        values:
+          - ''
+        note: the time's current value in each column
+    rules:
+      - 'Field: <div data-slot="date-picker-field"> holding DatePickerInput, an empty DatePickerClear and an empty DatePickerTrigger (both with aria-label). The clear button replaces the calendar icon once there is a value, so also open the popup when the input is clicked: control open/onOpenChange and set it open on input click.'
+      - 'Content: DatePickerContent sideOffset={8}, anchored to the field. Inside: <div data-slot="calendar-header"> with two <span data-slot="calendar-nav"> groups (a year button data-slot="calendar-previous-year" + CalendarPrevious; CalendarNext + data-slot="calendar-next-year") around CalendarHeading, then CalendarGrid. The year buttons are plain buttons that move the controlled month by 12.'
+      - Render each day as its number (<CalendarDay value={cell.date}>{day}</CalendarDay>) and set weekdayFormat="narrow"; zh-TW otherwise shows 1日 and 週日.
+      - 'Range: mode="range" months={2} pageBy="page"; two DatePickerInputs (the second with end) with an empty <span data-slot="date-picker-separator" aria-hidden="true"> between, and two CalendarGrids (offset 0 and 1) inside <div data-slot="calendar-months">. It closes once both ends are picked.'
+      - 'Quick options: <div data-slot="date-picker-presets"> above the calendar header, holding DatePickerPresets; your app computes the dates. Choosing one closes the panel.'
+      - 'Date+Time: one field with DatePickerInput then TimeInput (granularity="second", hourCycle={24}). The time panel is a separate Popover anchored to the TimeInput: <div data-slot="time-panel"> with three <div data-slot="time-panel-column" role="listbox"> (00–23, 00–59, 00–59) of <button data-slot="time-panel-item">. After a date is picked, move focus to the time. Never show both panels at once.'
+    styled:
+      - 32px field, calendar icon swapped for clear, the focused range end underlined
+      - 34px day circles with 4px gaps; hover ring, selected fill, today dot
+      - range bands (chosen /50, preview /100) rounded at row ends
+      - time panel 56px columns, current value in primary text
