@@ -2,6 +2,8 @@
 version: 1
 uiSdk: ^0.1.0-beta.17
 setup:
+  # Served by the docs site from dist/host; nothing to install.
+  hosted: https://vittal.design/vital-contract/v0/
   css:
     - '@fed/vital-contract/tokens.css'
     - '@fed/vital-contract/styles.css'

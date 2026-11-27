@@ -1,15 +1,17 @@
 // Prepares the experimental Vital Contract page (content/docs/experimental):
-// - copies llms.txt, support.yaml and guidelines.yaml from
-//   packages/vital-contract to public/vital-contract/ so agents can fetch them;
+// - copies the package's dist/host (CSS, ES modules, llms.txt, support.yaml,
+//   guidelines.yaml) to public/vital-contract/v0/, so pages and agents can
+//   load the contract by URL without installing it;
 // - writes components/contract/__data__.ts: the demo sources with Shiki
 //   highlighting, and the component list from support.yaml.
 // The live demos themselves are built by the package (pnpm run build:demo)
 // into public/vital-contract/demo/. `pnpm contract:build` runs all of it.
 import {
-  copyFileSync,
+  cpSync,
   mkdirSync,
   readFileSync,
   readdirSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,18 +28,11 @@ const pkgDir = join(
   'vital-contract',
 );
 
-const publicDir = join(docsDir, 'public', 'vital-contract');
-mkdirSync(publicDir, { recursive: true });
-for (const file of [
-  'dist/llms.txt',
-  'support.yaml',
-  'guidelines.yaml',
-]) {
-  copyFileSync(
-    join(pkgDir, file),
-    join(publicDir, file.replace('dist/', '')),
-  );
-}
+// The contract by URL, versioned so a breaking change can move to v1 while
+// pages and agents keep loading v0: the package builds it into dist/host.
+const hostDir = join(docsDir, 'public', 'vital-contract', 'v0');
+rmSync(hostDir, { recursive: true, force: true });
+cpSync(join(pkgDir, 'dist', 'host'), hostDir, { recursive: true });
 
 const demos = {
   react: { file: 'react/NotificationSettings.tsx', lang: 'tsx' },

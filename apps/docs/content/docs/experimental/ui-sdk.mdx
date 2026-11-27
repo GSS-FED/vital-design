@@ -48,6 +48,22 @@ The package tests render this screen with all three bindings and check that ever
 
 Don't set state attributes such as `data-checked` yourself; set the component's props and `@ui-sdk` renders them.
 
+### Without a build step
+
+A single HTML file works too, which is handy for prototypes and agents: load VD's CSS from this site and each `@ui-sdk/web` element from a CDN. Use the `@ui-sdk` version VD is tested with.
+
+```html
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+<script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.17/button"></script>
+<script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.17/switch"></script>
+
+<ui-button><button data-theme="primary">Save</button></ui-button>
+<ui-switch aria-label="Weekly digest"><ui-switch-thumb></ui-switch-thumb></ui-switch>
+```
+
+`https://vittal.design/vital-contract/v0/verify.js` checks the rendered page against the contract, and `primitives.js` next to it has the VD-only primitives.
+
 ## VD-only components
 
 SplitButton has no `@ui-sdk` equivalent. VD ships its behavior as a primitive built with `@ui-sdk/core`; bind it with your framework's `createParts`:

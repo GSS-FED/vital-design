@@ -47,6 +47,22 @@ import {
 
 不要自己設 `data-checked` 這類狀態屬性；設定元件的 props，`@ui-sdk` 會輸出它們。
 
+### 不用 build 工具
+
+單一 HTML 檔也能用，適合做原型或給 agent 試：VD 的 CSS 從本站載入，每個 `@ui-sdk/web` 元素從 CDN 載入。`@ui-sdk` 請用 VD 測試過的版本。
+
+```html
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+<script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.17/button"></script>
+<script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.17/switch"></script>
+
+<ui-button><button data-theme="primary">儲存</button></ui-button>
+<ui-switch aria-label="每週摘要"><ui-switch-thumb></ui-switch-thumb></ui-switch>
+```
+
+`https://vittal.design/vital-contract/v0/verify.js` 可以拿 contract 檢查畫出來的頁面，同一個目錄的 `primitives.js` 是 VD 獨有的 primitive。
+
 ## VD 獨有的元件
 
 SplitButton 沒有對應的 `@ui-sdk` 元件。VD 用 `@ui-sdk/core` 把它的行為做成 primitive，用你的框架的 `createParts` 綁定：

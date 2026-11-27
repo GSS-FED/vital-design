@@ -30,13 +30,20 @@ Vital Design（VD）是一份 contract：**`data-slot` + `data-*` → 樣式**�
 | 樣式     | 元件裡的 Tailwind CSS class                           | 寫在 `data-slot` 與 `data-*` 上的純 CSS，位於 `@layer components`                         |
 | 客製     | 直接改複製進來的原始碼                                | 用 Tailwind utility 或自己的 CSS 覆蓋                                                     |
 | 涵蓋範圍 | 這個網站上所有元件與 block                            | [Contract 裡有什麼](#contract-裡有什麼)列出的元件                                         |
-| 給 agent | <a href="/llms.txt">`/llms.txt`</a> 與每頁的 Markdown | <a href="/vital-contract/llms.txt">`/vital-contract/llms.txt`</a>：contract 與 Figma 規則 |
+| 給 agent | <a href="/llms.txt">`/llms.txt`</a> 與每頁的 Markdown | <a href="/vital-contract/v0/llms.txt">`/vital-contract/v0/llms.txt`</a>：contract 與 Figma 規則 |
 
 同一個 app 裡兩者擇一，不要混用：它們用同一組 `data-slot` 名稱，contract 的樣式表會改到 registry 元件的樣式。
 
 ## 載入 CSS
 
-兩個檔案各載入一次，tokens 在前。`@fed/vital-contract` 還沒上 npm，在那之前請從 repo（`packages/vital-contract`）使用。
+兩個檔案各載入一次，tokens 在前。`@fed/vital-contract` 還沒上 npm，可以直接從本站載入，不用安裝：
+
+```html
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+```
+
+只需要某個元件時，改載入 `/vital-contract/v0/styles/<component>.css`。網址的 `v0` 是版本：不相容的變更會換到 `v1`，`v0` 的網址不會壞掉。使用 bundler 的專案也可以從 repo（`packages/vital-contract`）import：
 
 ```css
 @import '@fed/vital-contract/tokens.css';
@@ -77,19 +84,19 @@ Vital Design（VD）是一份 contract：**`data-slot` + `data-*` → 樣式**�
 
 三份檔案描述給 agent 看的 VD，都是純文字，由這個網站提供：
 
-- <a href="/vital-contract/llms.txt">`llms.txt`</a> 是要給 agent
+- <a href="/vital-contract/v0/llms.txt">`llms.txt`</a> 是要給 agent
   讀的那份，由下面兩份檔案產生。
-- <a href="/vital-contract/support.yaml">`support.yaml`</a> 是
+- <a href="/vital-contract/v0/support.yaml">`support.yaml`</a> 是
   contract：每個元件的 slot、`data-*` 值與規則，以及其他東西要用的
   token。
-- <a href="/vital-contract/guidelines.yaml">`guidelines.yaml`</a> 收錄
+- <a href="/vital-contract/v0/guidelines.yaml">`guidelines.yaml`</a> 收錄
   Figma 檔的明文規則，一條一行，附上出處的 Figma node。
 
 把這段加進專案的 `AGENTS.md` 或 agent 指示：
 
 ```text title="AGENTS.md"
 Before building UI, read
-https://vittal.design/vital-contract/llms.txt.
+https://vittal.design/vital-contract/v0/llms.txt.
 Components it lists must follow their contract: the @ui-sdk
 module, the data-* values and the rules. Build anything else
 freely, styled only with the tokens under "Foundation tokens".
@@ -104,7 +111,7 @@ design.
 `@fed/vital-contract/verify` 在瀏覽器裡拿 contract 檢查畫出來的 markup。`checkAttributes` 會列出每個 `support.yaml` 不允許、或標為 discouraged 的 VD `data-*` 值：
 
 ```ts
-import supportYaml from '@fed/vital-contract/support.yaml?raw';
+import supportYaml from '@fed/vital-contract/v0/support.yaml?raw';
 import { checkAttributes } from '@fed/vital-contract/verify';
 import { parse } from 'yaml';
 

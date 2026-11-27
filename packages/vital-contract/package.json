@@ -40,7 +40,8 @@
   "scripts": {
     "build:tokens": "node --import tsx ./scripts/sync-tokens.ts",
     "build:llms": "node --import tsx ./scripts/build-llms.ts",
-    "build": "pnpm run build:tokens && pnpm run build:llms",
+    "build:host": "node --import tsx ./scripts/build-host.ts",
+    "build": "pnpm run build:tokens && pnpm run build:llms && pnpm run build:host",
     "build:demo": "vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "pnpm run build && vitest run"

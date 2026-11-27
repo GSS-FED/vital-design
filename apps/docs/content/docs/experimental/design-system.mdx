@@ -31,13 +31,20 @@ The rest of this site documents the registry: React components built on Base UI,
 | Styling          | Tailwind CSS classes inside each component                           | Plain CSS on `data-slot` and `data-*`, in `@layer components`                                       |
 | Customizing      | Edit the copied source                                               | Override with Tailwind utilities or your own CSS                                                    |
 | Coverage         | Every component and block on this site                               | The components in [What's in the contract](#whats-in-the-contract)                                  |
-| For agents       | <a href="/llms.txt">`/llms.txt`</a> and a Markdown copy of each page | <a href="/vital-contract/llms.txt">`/vital-contract/llms.txt`</a>: the contract and the Figma rules |
+| For agents       | <a href="/llms.txt">`/llms.txt`</a> and a Markdown copy of each page | <a href="/vital-contract/v0/llms.txt">`/vital-contract/v0/llms.txt`</a>: the contract and the Figma rules |
 
 Use one or the other in an app, not both: they use the same `data-slot` names, so the contract's stylesheet would restyle registry components.
 
 ## Load the CSS
 
-Load the two files once, tokens first. `@fed/vital-contract` isn't on npm yet; until it is, use it from the repository (`packages/vital-contract`).
+Load the two files once, tokens first. `@fed/vital-contract` isn't on npm yet, so load them from this site, with nothing to install:
+
+```html
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+```
+
+For one component, load `/vital-contract/v0/styles/<component>.css` instead. `v0` in the URL is the version: a breaking change moves to `v1`, and `v0` URLs keep working. With a bundler you can also import them from the repository (`packages/vital-contract`):
 
 ```css
 @import '@fed/vital-contract/tokens.css';
@@ -78,12 +85,12 @@ Interactive components also read state attributes, such as `data-checked`, `data
 
 Three files describe VD for agents. They're plain text, served from this site:
 
-- <a href="/vital-contract/llms.txt">`llms.txt`</a> is the one to give
+- <a href="/vital-contract/v0/llms.txt">`llms.txt`</a> is the one to give
   your agent. It's generated from the two files below.
-- <a href="/vital-contract/support.yaml">`support.yaml`</a> is the
+- <a href="/vital-contract/v0/support.yaml">`support.yaml`</a> is the
   contract: each component's slots, `data-*` values and rules, and the
   tokens for everything else.
-- <a href="/vital-contract/guidelines.yaml">`guidelines.yaml`</a> holds
+- <a href="/vital-contract/v0/guidelines.yaml">`guidelines.yaml`</a> holds
   the explicit rules from the Figma file, one line each, with the
   Figma node they come from.
 
@@ -91,7 +98,7 @@ Add this to your project's `AGENTS.md` or agent instructions:
 
 ```text title="AGENTS.md"
 Before building UI, read
-https://vittal.design/vital-contract/llms.txt.
+https://vittal.design/vital-contract/v0/llms.txt.
 Components it lists must follow their contract: the @ui-sdk
 module, the data-* values and the rules. Build anything else
 freely, styled only with the tokens under "Foundation tokens".
@@ -106,7 +113,7 @@ We test `llms.txt` by giving an agent nothing else and asking it to build a sett
 `@fed/vital-contract/verify` checks rendered markup against the contract in the browser. `checkAttributes` reports every VD `data-*` value that `support.yaml` doesn't allow or marks as discouraged:
 
 ```ts
-import supportYaml from '@fed/vital-contract/support.yaml?raw';
+import supportYaml from '@fed/vital-contract/v0/support.yaml?raw';
 import { checkAttributes } from '@fed/vital-contract/verify';
 import { parse } from 'yaml';
 

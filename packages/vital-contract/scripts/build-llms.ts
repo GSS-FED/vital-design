@@ -32,6 +32,7 @@ type Component = {
 type Support = {
   uiSdk: string;
   setup: {
+    hosted: string;
     css: string[];
     perComponentCss: string;
     darkMode: string;
@@ -62,6 +63,15 @@ type Guidelines = {
 };
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// The exact @ui-sdk version the contract is tested with, for CDN URLs.
+const uiSdkTested = (
+  JSON.parse(
+    readFileSync(resolve(pkgDir, 'package.json'), 'utf8'),
+  ) as {
+    devDependencies: Record<string, string>;
+  }
+).devDependencies['@ui-sdk/core'];
+
 const read = (file: string): unknown =>
   parse(readFileSync(resolve(pkgDir, file), 'utf8'));
 const support = read('support.yaml') as Support;
@@ -161,8 +171,8 @@ Components listed below must follow their contract. Anything else may be built f
 
 ## Setup
 
-- Install the @ui-sdk binding for your framework (${code(support.uiSdk)}) and ${code('@fed/vital-contract')}.
-- Load once, in this order: ${list(setup.css)}. One component only: ${code(setup.perComponentCss)}.
+- No install (any page, even a single HTML file): load ${code(`<link rel="stylesheet" href="${setup.hosted}tokens.css">`)} then ${code(`<link rel="stylesheet" href="${setup.hosted}styles.css">`)}. One component only: ${code(`${setup.hosted}styles/<component>.css`)}. For behavior, load each @ui-sdk/web custom element you use: ${code(`<script type="module" src="https://esm.sh/@ui-sdk/web@${uiSdkTested}/<component>"></script>`)}. ${code(`${setup.hosted}verify.js`)} checks a rendered page against the contract (${code('checkAttributes')}, ${code('slotStyles')}); ${code(`${setup.hosted}primitives.js`)} has the VD-only primitives.
+- With a bundler: install the @ui-sdk binding for your framework (${code(support.uiSdk)}) and load once, in this order: ${list(setup.css)}. One component only: ${code(setup.perComponentCss)}. (${code('@fed/vital-contract')} isn't on npm yet; use the hosted files or the repository.)
 - Dark mode: ${setup.darkMode}
 - Attribute placement: ${setup.attributePlacement}
 - Plain HTML: pure-style components work with markup alone; interactive ones need ${code('@ui-sdk/web')} custom elements.
