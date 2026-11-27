@@ -1,0 +1,12 @@
+/* The page around the screen inside the docs iframe; not part of the example. */
+body {
+  margin: 0;
+  padding: 24px;
+  background-color: var(--background);
+  font-family: var(--font-sans);
+}
+
+#app {
+  max-width: 360px;
+  margin: 0 auto;
+}

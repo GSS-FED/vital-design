@@ -85,6 +85,10 @@ import {
   SplitButtonSeparator,
   SplitButtonTrigger,
 } from './bindings/split-button-react';
+import '../demo/screen.css';
+import { NotificationSettings as ReactNotificationSettings } from '../demo/react/NotificationSettings';
+import SvelteNotificationSettings from '../demo/svelte/NotificationSettings.svelte';
+import webNotificationSettings from '../demo/web/NotificationSettings.html?raw';
 import './bindings/split-button-web';
 import SvelteSettingsScreen from './fixtures/SettingsScreen.svelte';
 import './tailwind-coexistence.css';
@@ -549,6 +553,67 @@ describe('@fed/vital-contract styles across @ui-sdk bindings', () => {
       fontWeight: '500',
     });
 
+    expect(web).toEqual(react);
+    expect(svelte).toEqual(react);
+  });
+
+  // The demos the docs page shows and embeds (demo/, apps/docs
+  // /docs/experimental/ui-sdk): the code readers copy must render the
+  // same in every framework too.
+  test('the docs demo renders identically in React, Web Components and Svelte', async () => {
+    // Every styled part on the screen, by slot and position.
+    const slots = (root: Element) =>
+      Object.fromEntries(
+        [
+          'field-group',
+          'field',
+          'field-label',
+          'input',
+          'switch',
+          'switch-thumb',
+          'select-trigger',
+          'select-value',
+          'button',
+        ].flatMap((slot) =>
+          [...root.querySelectorAll(`[data-slot="${slot}"]`)].map((el, index) => {
+            const style = getComputedStyle(el);
+            return [
+              `${slot} ${index}`,
+              Object.fromEntries(
+                PROPERTIES.map((property) => [property, style[property]]),
+              ),
+            ];
+          }),
+        ),
+      );
+
+    const reactHost = frame();
+    const { unmount: unmountReact } = await renderReact(<ReactNotificationSettings />, {
+      container: reactHost,
+    });
+    await settle();
+    const react = slots(reactHost);
+    await unmountReact();
+    reactHost.remove();
+
+    const webHost = frame();
+    webHost.innerHTML = webNotificationSettings;
+    await settle();
+    const web = slots(webHost);
+    webHost.remove();
+
+    const svelteHost = frame();
+    const { unmount: unmountSvelte } = await renderSvelte(SvelteNotificationSettings, {
+      target: svelteHost,
+    });
+    await settle();
+    const svelte = slots(svelteHost);
+    await unmountSvelte();
+    svelteHost.remove();
+
+    expect(Object.keys(react)).toEqual(
+      expect.arrayContaining(['field 2', 'switch-thumb 0', 'select-value 0', 'button 1']),
+    );
     expect(web).toEqual(react);
     expect(svelte).toEqual(react);
   });

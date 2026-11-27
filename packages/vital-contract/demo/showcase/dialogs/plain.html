@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Vital Design showcase: plain HTML</title>
+    <link rel="stylesheet" href="../showcase.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="sc-dialogs">
+        <header class="sc-dialogs-header">
+          <div>
+            <h1 class="sc-dialogs-title">專案</h1>
+            <p class="sc-dialogs-subtitle">
+              4 個專案・團隊空間「產品設計部」
+            </p>
+          </div>
+          <div class="sc-dialogs-actions">
+            <!-- Without script, CSS anchor positioning places the popover like
+                 @ui-sdk does: under 分享, aligned to its end, 8px away. -->
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="default"
+              aria-expanded="true"
+              data-open
+              style="anchor-name: --sc-dialogs-share"
+            >
+              分享
+            </button>
+            <div
+              role="dialog"
+              class="sc-dialogs-popover"
+              data-slot="popover-content"
+              data-open
+              data-side="bottom"
+              data-align="end"
+              style="
+                position: fixed;
+                position-anchor: --sc-dialogs-share;
+                top: anchor(bottom);
+                right: anchor(right);
+                margin: 8px 0 0;
+              "
+            >
+              <div
+                data-slot="popover-arrow"
+                data-side="bottom"
+                style="position: absolute; right: 25px"
+              ></div>
+              <h2 data-slot="popover-title">分享連結</h2>
+              <p data-slot="popover-description">
+                知道連結的團隊成員都能檢視這份專案清單。
+              </p>
+              <div class="sc-dialogs-share-row">
+                <input
+                  data-slot="input"
+                  data-readonly
+                  data-filled
+                  readonly
+                  aria-label="專案清單連結"
+                  value="vital.design/p/8f3k2q"
+                />
+                <button
+                  type="button"
+                  data-slot="button"
+                  data-theme="primary"
+                >
+                  複製連結
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="primary"
+            >
+              新增專案
+            </button>
+          </div>
+        </header>
+
+        <table class="sc-dialogs-table">
+          <thead>
+            <tr>
+              <th>專案名稱</th>
+              <th>負責人</th>
+              <th>狀態</th>
+              <th>更新時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>官網改版</td>
+              <td>林佳穎</td>
+              <td>
+                <span
+                  data-slot="tag"
+                  data-variant="tint"
+                  data-color="blue"
+                  >進行中</span
+                >
+              </td>
+              <td>11 月 26 日</td>
+            </tr>
+            <tr>
+              <td>行動 App</td>
+              <td>陳冠宇</td>
+              <td>
+                <span
+                  data-slot="tag"
+                  data-variant="tint"
+                  data-color="gold"
+                  >測試中</span
+                >
+              </td>
+              <td>11 月 25 日</td>
+            </tr>
+            <tr>
+              <td>年度報告</td>
+              <td>王怡君</td>
+              <td>
+                <span data-slot="tag" data-variant="tint"
+                  >已封存</span
+                >
+              </td>
+              <td>11 月 20 日</td>
+            </tr>
+            <tr>
+              <td>客服中心</td>
+              <td>張書豪</td>
+              <td>
+                <span
+                  data-slot="tag"
+                  data-variant="tint"
+                  data-color="blue"
+                  >進行中</span
+                >
+              </td>
+              <td>11 月 18 日</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- One backdrop for both dialogs; scene.css puts them side by side. -->
+        <div data-slot="dialog-backdrop" data-open></div>
+
+        <div
+          role="dialog"
+          aria-modal="true"
+          class="sc-dialogs-edit"
+          data-slot="dialog-content"
+          data-size="small"
+          data-open
+        >
+          <div data-slot="dialog-header">
+            <h2 data-slot="dialog-title">編輯專案</h2>
+            <button
+              type="button"
+              data-slot="dialog-close"
+              aria-label="關閉"
+            ></button>
+          </div>
+          <div data-slot="dialog-body">
+            <div data-slot="field-group">
+              <div data-slot="field" data-required>
+                <label
+                  data-slot="field-label"
+                  data-required
+                  for="sc-dialogs-name"
+                  >專案名稱</label
+                >
+                <input
+                  id="sc-dialogs-name"
+                  data-slot="input"
+                  data-required
+                  data-filled
+                  required
+                  name="name"
+                  value="官網改版"
+                />
+              </div>
+              <div data-slot="field">
+                <label
+                  data-slot="field-label"
+                  for="sc-dialogs-description"
+                  >說明</label
+                >
+                <textarea
+                  id="sc-dialogs-description"
+                  data-slot="textarea"
+                  data-filled
+                  name="description"
+                  rows="3"
+                >
+2027 年第一季上線，含品牌視覺與產品頁改版。</textarea
+                >
+              </div>
+            </div>
+          </div>
+          <div data-slot="dialog-footer">
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="default"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="primary"
+            >
+              儲存
+            </button>
+          </div>
+        </div>
+
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          class="sc-dialogs-delete"
+          data-slot="alert-dialog-content"
+          data-size="small"
+          data-open
+        >
+          <div data-slot="dialog-header">
+            <h2 data-slot="alert-dialog-title">刪除「行動 App」？</h2>
+          </div>
+          <div data-slot="dialog-body">
+            <p data-slot="alert-dialog-description">
+              專案與 12 份文件會一起刪除，無法復原。
+            </p>
+          </div>
+          <div data-slot="dialog-footer">
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="default"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              data-slot="button"
+              data-theme="dangerous"
+            >
+              刪除
+            </button>
+          </div>
+        </div>
+
+        <!-- The runtimes show the region in the top layer and @ui-sdk's own sheet
+             makes it a flex column; here inline styles do both. -->
+        <section
+          data-slot="toast-region"
+          data-side="top"
+          data-align="center"
+          aria-label="通知"
+          style="
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+          "
+        >
+          <ol data-slot="toast-list">
+            <li data-slot="toast" data-type="success" data-front>
+              <span data-slot="toast-icon"></span>
+              <div data-slot="toast-title">已封存「年度報告」</div>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

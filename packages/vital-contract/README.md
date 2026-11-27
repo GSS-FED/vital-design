@@ -106,4 +106,13 @@ pnpm --filter @fed/vital-contract typecheck
 pnpm --filter @fed/vital-contract test
 ```
 
-`test/cross-framework.test.tsx` renders the same settings screen with `@ui-sdk/react`, `@ui-sdk/web` and `@ui-sdk/svelte` and checks that every contract slot gets the same computed styles.
+`test/cross-framework.test.tsx` renders the same settings screen with `@ui-sdk/react`, `@ui-sdk/web` and `@ui-sdk/svelte` and checks that every contract slot gets the same computed styles. It does the same for `demo/`, the notification settings screen that the docs page `/docs/experimental/ui-sdk` shows and embeds.
+
+`test/showcase.test.tsx` checks the showcase scenes in `demo/showcase/` (the docs site's `/zh-tw/showcase` page): each scene is written as plain HTML with no JavaScript and with `@ui-sdk/react`, `@ui-sdk/svelte` and `@ui-sdk/web`, and every contract part must get the same computed styles in all four. Together the scenes use every component in the contract. `demo/showcase/agent/` is the page an agent built from `llms.txt` alone in the latest blind test, kept unchanged.
+
+`pnpm run build:demo` builds `demo/` into `apps/docs/public/vital-contract/demo/`.
+
+## Checking a page
+
+`@fed/vital-contract/verify` checks rendered markup against the contract in the browser, given `components` from `support.yaml`: `checkAttributes` reports VD `data-*` values the contract doesn't allow, and `slotStyles` / `diffSlotStyles` compare computed styles of every contract part between two renderings. The showcase page and `test/showcase.test.tsx` both use it.
+

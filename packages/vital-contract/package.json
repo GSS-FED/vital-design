@@ -5,13 +5,16 @@
   "description": "Experimental Vital Design contract: tokens and [data-slot] styles for any @ui-sdk framework binding, plus Vital Design-only primitives",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./test/bindings/*.ts",
+    "./demo/**"
   ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./src/styles/index.css",
     "./styles/*.css": "./src/styles/*.css",
     "./primitives": "./src/primitives/index.ts",
+    "./verify": "./src/verify.ts",
     "./support.yaml": "./support.yaml",
     "./guidelines.yaml": "./guidelines.yaml",
     "./llms.txt": "./dist/llms.txt"
@@ -38,6 +41,7 @@
     "build:tokens": "node --import tsx ./scripts/sync-tokens.ts",
     "build:llms": "node --import tsx ./scripts/build-llms.ts",
     "build": "pnpm run build:tokens && pnpm run build:llms",
+    "build:demo": "vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "pnpm run build && vitest run"
   }

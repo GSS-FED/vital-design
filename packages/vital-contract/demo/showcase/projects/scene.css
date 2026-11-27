@@ -1,0 +1,261 @@
+/* projects scene layout: VD tokens only. */
+.sc-projects {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 860px;
+  padding: 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grayscale-opacity-800);
+
+  /* @ui-sdk/web roots that only group parts: keep them out of the layout. */
+  & :is(ui-menu, ui-tooltip) {
+    display: contents;
+  }
+}
+
+/* Breadcrumb, title and the main action. */
+.sc-projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-projects-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sc-projects-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sc-projects-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--grayscale-opacity-900);
+}
+
+.sc-projects-total {
+  color: var(--grayscale-opacity-600);
+}
+
+/* Filters: search, quick chips, then the owner and tag fields. */
+.sc-projects-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-projects-search {
+  flex: none;
+  width: 240px;
+}
+
+.sc-projects-fields {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.sc-projects-field {
+  flex: none;
+  width: 148px;
+}
+
+/* The project table. */
+.sc-projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  & th {
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--grayscale-opacity-200);
+    background-color: var(--grayscale-opacity-100);
+    text-align: left;
+    font-weight: 500;
+    color: var(--grayscale-opacity-600);
+    white-space: nowrap;
+
+    &:first-child {
+      border-top-left-radius: var(--radius-sm);
+    }
+
+    &:last-child {
+      border-top-right-radius: var(--radius-sm);
+    }
+  }
+
+  & td {
+    box-sizing: border-box;
+    height: 60px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--grayscale-opacity-200);
+    vertical-align: middle;
+  }
+
+  & :is(th, td):first-child {
+    padding-right: 0;
+    padding-left: 16px;
+  }
+
+  /* <ui-checkbox> is the control itself, other runtimes render a <button>:
+     inherit the cell's text so both compute the same. */
+  & [data-slot='checkbox'] {
+    vertical-align: middle;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.sc-projects-row-selected td {
+  background-color: var(--primary-50);
+}
+
+.sc-projects-col-check {
+  width: 44px;
+}
+
+.sc-projects-col-category {
+  width: 100px;
+}
+
+.sc-projects-col-members {
+  width: 172px;
+}
+
+.sc-projects-col-progress {
+  width: 150px;
+}
+
+.sc-projects-col-actions {
+  width: 80px;
+}
+
+.sc-projects-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--grayscale-opacity-900);
+}
+
+.sc-projects-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grayscale-opacity-600);
+}
+
+/* The badge's tooltip trigger and the row's ⋯ menu trigger. */
+.sc-projects-unread {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  font: inherit;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+.sc-projects-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--grayscale-opacity-600);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 100ms ease-in;
+
+  &:hover {
+    background-color: var(--grayscale-opacity-100);
+  }
+
+  &:is([data-open], [aria-expanded='true']) {
+    background-color: var(--grayscale-opacity-200);
+    color: var(--grayscale-opacity-800);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: -2px;
+  }
+
+  & > svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.sc-projects-actions {
+  text-align: right;
+}
+
+.sc-projects-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  /* pagination.css spaces Previous/Next 4px from the pages with
+     :has(> [data-slot=…]); @ui-sdk/web puts its <ui-pagination-previous> /
+     <ui-pagination-next> wrapper in between, so match that too. */
+  & [data-slot='pagination-item']:has(> ui-pagination-previous) {
+    margin-right: 4px;
+  }
+
+  & [data-slot='pagination-item']:has(> ui-pagination-next) {
+    margin-left: 4px;
+  }
+}
+
+/* plain.html only: the open Menu and Tooltip, placed where @ui-sdk's anchor
+   positioning puts them (sideOffset 8). */
+.sc-projects-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.sc-projects-open-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  margin-top: 8px;
+}
+
+.sc-projects-open-tooltip {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: 100%;
+  width: max-content;
+  margin-left: 8px;
+
+  & [data-slot='tooltip-arrow'] {
+    position: absolute;
+    top: 10px;
+  }
+}

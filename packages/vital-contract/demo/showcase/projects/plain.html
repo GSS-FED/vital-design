@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vital Design showcase: plain HTML</title>
+    <link rel="stylesheet" href="../showcase.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="sc-projects">
+        <header class="sc-projects-head">
+          <nav data-slot="breadcrumb" aria-label="Breadcrumb">
+            <ol data-slot="breadcrumb-list"
+              ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#workspace">工作區</a></li
+              ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+              ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#projects">專案</a></li
+              ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+              ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">全部專案</span></li
+            ></ol>
+          </nav>
+          <div class="sc-projects-title-row">
+            <div class="sc-projects-heading">
+              <h1 class="sc-projects-title">專案列表</h1>
+              <span class="sc-projects-total">共 128 個專案</span>
+            </div>
+            <button type="button" data-slot="button" data-theme="primary">新增專案</button>
+          </div>
+        </header>
+
+        <div class="sc-projects-filters">
+          <!-- Search bar: the clear button shows once the field has text (data-filled). -->
+          <div class="sc-projects-search">
+            <div data-slot="input-group" data-variant="search-primary">
+              <input data-slot="input" aria-label="搜尋專案" placeholder="搜尋專案名稱或代號" />
+              <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+            </div>
+          </div>
+
+          <!-- Chips: a multiple toggle group; pressed chips carry data-pressed. -->
+          <div data-slot="toggle-group" data-variant="chips" role="group" aria-label="快速篩選">
+            <button type="button" data-slot="toggle" aria-pressed="true" data-pressed>我負責的</button>
+            <button type="button" data-slot="toggle" aria-pressed="false">進行中</button>
+          </div>
+
+          <div class="sc-projects-fields">
+            <!-- Combobox (a person must be an existing option), closed. -->
+            <div class="sc-projects-field">
+              <div data-slot="combobox-group">
+                <input data-slot="combobox-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="負責人" placeholder="負責人" />
+                <button type="button" data-slot="combobox-trigger" aria-label="選擇負責人" aria-expanded="false" tabindex="-1"></button>
+              </div>
+            </div>
+            <!-- Autocomplete (free text), closed. -->
+            <div class="sc-projects-field">
+              <div data-slot="autocomplete-group">
+                <input data-slot="autocomplete-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="標籤" placeholder="標籤" />
+                <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="false" tabindex="-1"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table class="sc-projects-table">
+          <thead>
+            <tr>
+              <th class="sc-projects-col-check">
+                <button type="button" data-slot="checkbox" role="checkbox" aria-checked="mixed" data-indeterminate aria-label="全選本頁">
+                  <span data-slot="checkbox-indicator" data-indeterminate></span>
+                </button>
+              </th>
+              <th>專案名稱</th>
+              <th class="sc-projects-col-category">類別</th>
+              <th class="sc-projects-col-members">成員</th>
+              <th class="sc-projects-col-progress">進度</th>
+              <th class="sc-projects-col-actions"><span hidden>操作</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sc-projects-row-selected">
+              <td>
+                <button type="button" data-slot="checkbox" role="checkbox" aria-checked="true" data-checked aria-label="選取 官網改版 2027">
+                  <span data-slot="checkbox-indicator" data-checked></span>
+                </button>
+              </td>
+              <td>
+                <div class="sc-projects-name">官網改版 2027</div>
+                <div class="sc-projects-meta">PRJ-2041 · 截止 12/20</div>
+              </td>
+              <td>
+                <span data-slot="tag" data-variant="tint" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">產品設計</span></span></span>
+              </td>
+              <td>
+                <div data-slot="avatar-group" data-variant="overlapping" aria-label="18 位成員">
+                  <span data-slot="avatar" data-color="blue"><span data-slot="avatar-fallback">王</span></span>
+                  <span data-slot="avatar" data-color="orange"><span data-slot="avatar-fallback">林</span></span>
+                  <span data-slot="avatar" data-color="green"><span data-slot="avatar-fallback">陳</span></span>
+                  <span data-slot="avatar" data-color="purple"><span data-slot="avatar-fallback">張</span></span>
+                  <span data-slot="avatar-group-count">+14</span>
+                </div>
+              </td>
+              <td>
+                <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                  <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 68%"></div></div>
+                  <span data-slot="progress-label">68%</span>
+                </div>
+              </td>
+              <td class="sc-projects-actions">
+                <!-- The open Menu, 8px under its trigger, aligned to its end. -->
+                <span class="sc-projects-anchor">
+                  <button type="button" class="sc-projects-more" aria-label="官網改版 2027 的更多操作" aria-haspopup="menu" aria-expanded="true" data-open>
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
+                  </button>
+                  <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="end" class="sc-projects-open-menu">
+                    <div data-slot="menu-item" role="menuitem">編輯</div>
+                    <div data-slot="menu-item" role="menuitem">複製連結</div>
+                    <div data-slot="menu-item" role="menuitem">封存</div>
+                    <div data-slot="menu-separator" role="separator"></div>
+                    <div data-slot="menu-item" role="menuitem" data-destructive>刪除</div>
+                  </div>
+                </span>
+              </td>
+            </tr>
+            <tr class="sc-projects-row-selected">
+              <td>
+                <button type="button" data-slot="checkbox" role="checkbox" aria-checked="true" data-checked aria-label="選取 行動 App 2.0">
+                  <span data-slot="checkbox-indicator" data-checked></span>
+                </button>
+              </td>
+              <td>
+                <div class="sc-projects-name">
+                  行動 App 2.0
+                  <!-- The open Tooltip, 8px to the right of the badge. -->
+                  <span class="sc-projects-anchor">
+                    <button type="button" class="sc-projects-unread" aria-label="3 則未讀留言"><span data-slot="badge" data-size="md">3</span></button>
+                    <div data-slot="tooltip-content" role="tooltip" data-open data-side="right" class="sc-projects-open-tooltip"><div data-slot="tooltip-arrow" data-side="right" aria-hidden="true"></div>3 則未讀留言</div>
+                  </span>
+                </div>
+                <div class="sc-projects-meta">PRJ-2057 · 截止 01/15</div>
+              </td>
+              <td>
+                <span data-slot="tag" data-variant="tint" data-color="blue"><span data-slot="tag-action"><span data-slot="tag-label">行動應用</span></span></span>
+              </td>
+              <td>
+                <div data-slot="avatar-group" data-variant="overlapping" aria-label="15 位成員">
+                  <span data-slot="avatar" data-color="pink"><span data-slot="avatar-fallback">李</span></span>
+                  <span data-slot="avatar" data-color="tiffany"><span data-slot="avatar-fallback">黃</span></span>
+                  <span data-slot="avatar" data-color="sky"><span data-slot="avatar-fallback">吳</span></span>
+                  <span data-slot="avatar" data-color="salmon"><span data-slot="avatar-fallback">劉</span></span>
+                  <span data-slot="avatar-group-count">+11</span>
+                </div>
+              </td>
+              <td>
+                <div data-slot="progress" data-status="warning" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+                  <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 35%"></div></div>
+                  <span data-slot="progress-label">落後 3 天</span>
+                </div>
+              </td>
+              <td class="sc-projects-actions">
+                <button type="button" class="sc-projects-more" aria-label="行動 App 2.0 的更多操作" aria-haspopup="menu" aria-expanded="false">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 會員資料平台"></button>
+              </td>
+              <td>
+                <div class="sc-projects-name">會員資料平台</div>
+                <div class="sc-projects-meta">PRJ-1988 · 截止 11/30</div>
+              </td>
+              <td>
+                <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">基礎建設</span></span></span>
+              </td>
+              <td>
+                <div data-slot="avatar-group" data-variant="overlapping" aria-label="23 位成員">
+                  <span data-slot="avatar" data-color="lavender"><span data-slot="avatar-fallback">蔡</span></span>
+                  <span data-slot="avatar" data-color="light-gold"><span data-slot="avatar-fallback">楊</span></span>
+                  <span data-slot="avatar" data-color="ice"><span data-slot="avatar-fallback">許</span></span>
+                  <span data-slot="avatar" data-color="green"><span data-slot="avatar-fallback">鄭</span></span>
+                  <span data-slot="avatar-group-count">+19</span>
+                </div>
+              </td>
+              <td>
+                <div data-slot="progress" data-status="success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                  <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 100%"></div></div>
+                  <span data-slot="progress-label">已完成</span>
+                </div>
+              </td>
+              <td class="sc-projects-actions">
+                <button type="button" class="sc-projects-more" aria-label="會員資料平台 的更多操作" aria-haspopup="menu" aria-expanded="false">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 春季行銷活動"></button>
+              </td>
+              <td>
+                <div class="sc-projects-name">春季行銷活動<span data-slot="badge" data-size="md">12</span></div>
+                <div class="sc-projects-meta">PRJ-2063 · 截止 03/01</div>
+              </td>
+              <td>
+                <span data-slot="tag" data-variant="tint" data-color="rose"><span data-slot="tag-action"><span data-slot="tag-label">行銷活動</span></span></span>
+              </td>
+              <td>
+                <div data-slot="avatar-group" data-variant="overlapping" aria-label="16 位成員">
+                  <span data-slot="avatar" data-color="orange"><span data-slot="avatar-fallback">周</span></span>
+                  <span data-slot="avatar" data-color="blue"><span data-slot="avatar-fallback">謝</span></span>
+                  <span data-slot="avatar" data-color="pink"><span data-slot="avatar-fallback">郭</span></span>
+                  <span data-slot="avatar" data-color="purple"><span data-slot="avatar-fallback">洪</span></span>
+                  <span data-slot="avatar-group-count">+12</span>
+                </div>
+              </td>
+              <td>
+                <!-- Not started: no value, an empty track. -->
+                <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                  <div data-slot="progress-track"><div data-slot="progress-indicator" data-indeterminate></div></div>
+                  <span data-slot="progress-label">等待開始</span>
+                </div>
+              </td>
+              <td class="sc-projects-actions">
+                <button type="button" class="sc-projects-more" aria-label="春季行銷活動 的更多操作" aria-haspopup="menu" aria-expanded="false">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <footer class="sc-projects-footer">
+          <nav data-slot="pagination" aria-label="專案分頁">
+            <ul data-slot="pagination-list"
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li
+              ><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li
+            ></ul>
+          </nav>
+        </footer>
+
+        <!-- Batch toolbar: floats 12px above the bottom of the viewport. -->
+        <div data-slot="toolbar" data-variant="batch" role="toolbar" aria-label="批次操作">
+          <div data-slot="toolbar-group" role="group">
+            <span data-slot="toolbar-count">已選 <strong>2</strong> 個</span>
+          </div>
+          <div data-slot="toolbar-group" role="group"
+            ><button type="button" data-slot="toolbar-button">封存</button
+            ><button type="button" data-slot="toolbar-button">移動</button
+            ><button type="button" data-slot="toolbar-button">刪除</button
+            ><div data-slot="toolbar-separator" role="separator" aria-orientation="vertical"></div
+            ><button type="button" data-slot="toolbar-button" aria-label="取消選取"></button
+          ></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

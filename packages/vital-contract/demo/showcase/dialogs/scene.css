@@ -1,0 +1,102 @@
+/* dialogs scene layout: VD tokens only. */
+.sc-dialogs {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  min-height: 640px;
+  padding: 24px 32px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grayscale-opacity-800);
+}
+
+.sc-dialogs-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sc-dialogs-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--grayscale-opacity-900);
+}
+
+.sc-dialogs-subtitle {
+  margin: 4px 0 0;
+  color: var(--grayscale-opacity-600);
+}
+
+.sc-dialogs-actions {
+  display: flex;
+  gap: 8px;
+
+  /* <ui-popover> is a block box; React and Svelte's Popover renders no
+     element, so let 分享 be a flex item in every runtime. */
+  & > ui-popover {
+    display: contents;
+  }
+}
+
+.sc-dialogs-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-base);
+  background-color: var(--background);
+
+  & th,
+  & td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--grayscale-opacity-200);
+    text-align: left;
+  }
+
+  & th {
+    background-color: var(--grayscale-opacity-100);
+    font-weight: 500;
+    color: var(--grayscale-opacity-600);
+  }
+
+  & tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* The popover sits under 分享 (side bottom, align end, 8px away). */
+.sc-dialogs-popover {
+  width: 320px;
+}
+
+/* Two modals at once: place them side by side instead of both centered.
+   Unlayered CSS overrides the contract's position in @layer components. */
+.sc-dialogs-edit,
+.sc-dialogs-delete {
+  top: 232px;
+  transform: none;
+}
+
+.sc-dialogs-edit {
+  left: 56px;
+}
+
+.sc-dialogs-delete {
+  left: 444px;
+}
+
+.sc-dialogs-share-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* The toast is already up when the scene is measured: skip its enter
+   transition so its opacity never depends on timing. */
+.sc-dialogs [data-slot='toast'] {
+  transition: none;
+}
