@@ -2,7 +2,7 @@ import {
   DocsContentPage,
   metadataFor,
   staticParamsFor,
-} from '~/app/docs/[[...slug]]/page';
+} from '~/lib/docs-page';
 
 export default async function Page({
   params,
