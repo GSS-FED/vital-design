@@ -1,0 +1,84 @@
+---
+title: Vital Design + ui-sdk
+description: Experimental. Use @ui-sdk as the runtime for the Vital Design contract in React, Svelte, Vue, Solid or Web Components.
+---
+
+import {
+  ContractScreen,
+  ContractSource,
+} from '~/components/contract/ContractScreen';
+
+<Callout type="warn" title="Experimental">
+  `@fed/vital-contract` isn't published yet, and its API may change.
+  For React apps, the [registry](/docs/registry) is the supported way
+  to use Vital Design.
+</Callout>
+
+The [Vital Design system](/docs/experimental/design-system) is CSS; it needs a runtime for behavior: state, keyboard, focus and ARIA. [`@ui-sdk`](https://ui-sdk.dev) is one such runtime. Its bindings for React, Svelte, Vue, Solid and Web Components render the same `data-slot` and state attributes, so VD's styles apply unchanged. VD adds nothing on top except primitives for the components only VD has.
+
+## One screen, three frameworks
+
+The same notification settings form, live. Only the component syntax changes between tabs.
+
+<ContractScreen />
+
+All three load the same stylesheet. The button row is layout you own, built from VD's spacing scale:
+
+<ContractSource file="css" />
+
+The package tests render this screen with all three bindings and check that every styled part gets the same computed styles (`packages/vital-contract/test/cross-framework.test.tsx`).
+
+## Set up
+
+1. Install your framework's binding. All `@ui-sdk` packages share one version.
+
+   | Stack                       | Binding          |
+   | --------------------------- | ---------------- |
+   | React                       | `@ui-sdk/react`  |
+   | Svelte 5                    | `@ui-sdk/svelte` |
+   | Vue                         | `@ui-sdk/vue`    |
+   | Solid                       | `@ui-sdk/solid`  |
+   | Web Components / plain HTML | `@ui-sdk/web`    |
+
+   React, Svelte and Web Components are tested. Vue and Solid use the same `@ui-sdk` contract but aren't tested yet.
+
+2. Load [VD's CSS](/docs/experimental/design-system#load-the-css).
+
+3. Use the `@ui-sdk` components and put VD's `data-*` attributes on the element that carries `data-slot`. In React, Svelte, Vue and Solid, pass them to the component. `@ui-sdk/web` wraps native controls, so they go on the inner element: `<ui-button><button data-theme="primary">`.
+
+Don't set state attributes such as `data-checked` yourself; set the component's props and `@ui-sdk` renders them.
+
+## VD-only components
+
+SplitButton has no `@ui-sdk` equivalent. VD ships its behavior as a primitive built with `@ui-sdk/core`; bind it with your framework's `createParts`:
+
+```ts
+import { splitButton } from '@fed/vital-contract/primitives';
+import { createParts } from '@ui-sdk/react/primitive';
+
+// or @ui-sdk/svelte/primitive
+
+const parts = createParts(splitButton, {
+  root: 'div',
+  action: 'button',
+  separator: 'span',
+  trigger: 'button',
+});
+
+export const SplitButton = parts.Root; // props: theme, size, disabled, onAction
+export const SplitButtonAction = parts.Action;
+export const SplitButtonSeparator = parts.Separator;
+export const SplitButtonTrigger = parts.Trigger; // give it an aria-label
+```
+
+`@ui-sdk/core` is an optional peer dependency of `@fed/vital-contract`, needed only for primitives. Use the same version as your binding.
+
+## Svelte with Vite
+
+`@ui-sdk/svelte` ships uncompiled `.svelte` files. When you use VD primitives, exclude both packages from pre-bundling so they share one `@ui-sdk/core`:
+
+```ts title="vite.config.ts"
+optimizeDeps: {
+  exclude: ['@ui-sdk/svelte', '@ui-sdk/core'],
+},
+```

@@ -1,0 +1,83 @@
+---
+title: Vital Design + ui-sdk
+description: 實驗性。用 @ui-sdk 當 Vital Design contract 的 runtime，支援 React、Svelte、Vue、Solid 與 Web Components。
+---
+
+import {
+  ContractScreen,
+  ContractSource,
+} from '~/components/contract/ContractScreen';
+
+<Callout type="warn" title="實驗性">
+  `@fed/vital-contract` 還沒發佈，API 也可能變動。React 專案請用
+  [registry](/zh-tw/docs/registry)，那是目前正式支援的用法。
+</Callout>
+
+[Vital Design 設計系統](/zh-tw/docs/experimental/design-system)是 CSS，行為（狀態、鍵盤、focus、ARIA）要靠 runtime 提供，[`@ui-sdk`](https://ui-sdk.dev) 是其中一種。它的 React、Svelte、Vue、Solid、Web Components binding 都輸出同樣的 `data-slot` 與狀態屬性，所以 VD 的樣式不用改就能套用。VD 只另外提供 VD 獨有元件的 primitive。
+
+## 同一個畫面，三種框架
+
+同一個通知設定表單，即時渲染。切換分頁時，只有元件寫法不同。
+
+<ContractScreen />
+
+三者載入同一份樣式表。按鈕列是你自己負責的版面，用 VD 的間距級距排出來：
+
+<ContractSource file="css" />
+
+套件測試會用三種 binding 渲染這個畫面，檢查每個有樣式的部件 computed style 都相同（`packages/vital-contract/test/cross-framework.test.tsx`）。
+
+## 設定
+
+1. 安裝你的框架的 binding。所有 `@ui-sdk` 套件用同一個版本。
+
+   | 技術棧                  | Binding          |
+   | ----------------------- | ---------------- |
+   | React                   | `@ui-sdk/react`  |
+   | Svelte 5                | `@ui-sdk/svelte` |
+   | Vue                     | `@ui-sdk/vue`    |
+   | Solid                   | `@ui-sdk/solid`  |
+   | Web Components／純 HTML | `@ui-sdk/web`    |
+
+   React、Svelte、Web Components 有測試。Vue 與 Solid 遵循同一份 `@ui-sdk` contract，但還沒測試。
+
+2. 載入 [VD 的 CSS](/zh-tw/docs/experimental/design-system#載入-css)。
+
+3. 使用 `@ui-sdk` 元件，把 VD 的 `data-*` 屬性放在帶 `data-slot` 的元素上。React、Svelte、Vue、Solid 直接傳給元件；`@ui-sdk/web` 包住原生控制項，所以要放在裡面的元素：`<ui-button><button data-theme="primary">`。
+
+不要自己設 `data-checked` 這類狀態屬性；設定元件的 props，`@ui-sdk` 會輸出它們。
+
+## VD 獨有的元件
+
+SplitButton 沒有對應的 `@ui-sdk` 元件。VD 用 `@ui-sdk/core` 把它的行為做成 primitive，用你的框架的 `createParts` 綁定：
+
+```ts
+import { splitButton } from '@fed/vital-contract/primitives';
+import { createParts } from '@ui-sdk/react/primitive';
+
+// 或 @ui-sdk/svelte/primitive
+
+const parts = createParts(splitButton, {
+  root: 'div',
+  action: 'button',
+  separator: 'span',
+  trigger: 'button',
+});
+
+export const SplitButton = parts.Root; // props: theme, size, disabled, onAction
+export const SplitButtonAction = parts.Action;
+export const SplitButtonSeparator = parts.Separator;
+export const SplitButtonTrigger = parts.Trigger; // 記得給 aria-label
+```
+
+`@ui-sdk/core` 是 `@fed/vital-contract` 的選用 peer dependency，只有用 primitive 時需要，版本請和你的 binding 一致。
+
+## Svelte 搭配 Vite
+
+`@ui-sdk/svelte` 發佈的是未編譯的 `.svelte` 檔。用到 VD primitive 時，兩個套件都要排除在 pre-bundling 之外，才會共用同一份 `@ui-sdk/core`：
+
+```ts title="vite.config.ts"
+optimizeDeps: {
+  exclude: ['@ui-sdk/svelte', '@ui-sdk/core'],
+},
+```

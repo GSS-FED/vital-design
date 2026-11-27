@@ -2,7 +2,9 @@
 // every page (scripts/markdown.mts), /llms-full.txt, and the Copy Markdown
 // button. JSX that only renders in the browser becomes Markdown:
 // <ComponentPreview> is replaced by its example's source, token palettes
-// by tables, and the component gallery by a list of links.
+// by tables, and the component gallery by a list of links. The Vital
+// Contract page's demos become their source files, and its component table
+// a Markdown table.
 import type { Code, RootContent, Table, TableRow } from 'mdast';
 import type {
   MdxJsxAttribute,
@@ -16,6 +18,11 @@ import remarkGfm from 'remark-gfm';
 import remarkMdx from 'remark-mdx';
 import { parse as parseYaml } from 'yaml';
 import { vitalThemeCssVars } from '../../../registry/vital-theme-vars';
+import {
+  contractTableLabels,
+  contractTableRows,
+} from '../components/contract/ContractTable';
+import { demoSources } from '../components/contract/__data__';
 import { previewSources } from '../components/previews/__sources__';
 import * as tokenData from '../components/tokens/data';
 
@@ -113,6 +120,67 @@ function transformJsx(node: JsxElement): RootContent[] {
         lang: 'tsx',
         value: entry.source,
       } satisfies Code,
+    ];
+  }
+
+  if (name === 'ContractScreen' || name === 'ContractSource') {
+    const files =
+      name === 'ContractScreen'
+        ? (['react', 'svelte', 'web'] as const)
+        : [stringAttr(node, 'file') as keyof typeof demoSources];
+    return files.map(
+      (file): Code => ({
+        type: 'code',
+        lang: demoSources[file].lang,
+        meta: `title="${demoSources[file].file}"`,
+        value: demoSources[file].source,
+      }),
+    );
+  }
+
+  if (name === 'ContractTable') {
+    const locale = (stringAttr(node, 'locale') ??
+      'en') as keyof typeof contractTableLabels;
+    const row = (cells: RootContent[][]): TableRow => ({
+      type: 'tableRow',
+      children: cells.map((children) => ({
+        type: 'tableCell',
+        children: children as never[],
+      })),
+    });
+    const text = (value: string): RootContent[] => [
+      { type: 'text', value },
+    ];
+    return [
+      {
+        type: 'table',
+        children: [
+          row(contractTableLabels[locale].columns.map(text)),
+          ...contractTableRows(locale).map(
+            ({ name, behavior, behaviorText, figma }) =>
+              row([
+                text(name),
+                behavior
+                  ? [{ type: 'inlineCode', value: behavior }]
+                  : text(behaviorText),
+                text(figma),
+              ]),
+          ),
+        ],
+      } satisfies Table,
+    ];
+  }
+
+  // Links to static files are written as <a> so Next.js doesn't route them.
+  if (name === 'a') {
+    return [
+      {
+        type: 'link',
+        url: stringAttr(node, 'href') ?? '',
+        children: transformChildren(
+          node.children as RootContent[],
+        ) as never[],
+      },
     ];
   }
 

@@ -1,0 +1,94 @@
+'use client';
+
+import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { useState } from 'react';
+import { CopySourceButton } from '~/components/preview/CopySourceButton';
+import { demoSources } from './__data__';
+
+const frameworks = [
+  { value: 'react', label: 'React', binding: '@ui-sdk/react' },
+  { value: 'svelte', label: 'Svelte', binding: '@ui-sdk/svelte' },
+  { value: 'web', label: 'Web Components', binding: '@ui-sdk/web' },
+] as const;
+
+type Framework = (typeof frameworks)[number]['value'];
+
+const tabClass =
+  'cursor-pointer rounded-md px-3 py-1 font-medium text-grayscale-opacity-700 outline-none transition-colors hover:text-grayscale-opacity-900 data-[active]:bg-background data-[active]:text-grayscale-opacity-900 data-[active]:shadow-sm';
+
+const codeClass =
+  'overflow-auto bg-grayscale-100 p-4 font-mono text-[13px] leading-6 [&_pre]:!m-0 [&_pre]:!bg-transparent';
+
+/**
+ * The same screen in each framework: a live demo next to its source. The
+ * demos are separate pages built by packages/vital-contract (build:demo) and
+ * embedded in an iframe, because the contract's styles target the same
+ * data-slot names as the docs site's own components. Each demo follows the
+ * site's dark mode itself (demo/frame.ts).
+ */
+export function ContractScreen() {
+  const [framework, setFramework] = useState<Framework>('react');
+  const source = demoSources[framework];
+  const binding = frameworks.find(
+    ({ value }) => value === framework,
+  )!.binding;
+
+  return (
+    <div className="not-prose my-6 flex flex-col gap-2">
+      <BaseTabs.Root
+        value={framework}
+        onValueChange={(value) => setFramework(value as Framework)}
+      >
+        <BaseTabs.List className="inline-flex w-fit items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-sm">
+          {frameworks.map(({ value, label }) => (
+            <BaseTabs.Tab
+              key={value}
+              value={value}
+              className={tabClass}
+            >
+              {label}
+            </BaseTabs.Tab>
+          ))}
+        </BaseTabs.List>
+      </BaseTabs.Root>
+
+      <div className="overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background">
+        <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-4 py-2 text-xs text-grayscale-opacity-600">
+          <code>{binding}</code>
+          <code>{source.file}</code>
+        </div>
+        <iframe
+          key={framework}
+          src={`/vital-contract/demo/${framework}.html`}
+          title={`Notification settings rendered with ${binding}`}
+          className="block h-[22rem] w-full border-0 border-b border-grayscale-opacity-200"
+        />
+        <div className="relative">
+          <CopySourceButton source={source.source} />
+          <div
+            className={`max-h-[28rem] ${codeClass}`}
+            dangerouslySetInnerHTML={{ __html: source.html }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One demo file, such as the stylesheet all three demos share. */
+export function ContractSource({
+  file,
+}: {
+  file: keyof typeof demoSources;
+}) {
+  const { source, html } = demoSources[file];
+  return (
+    <div className="not-prose relative my-6 overflow-hidden rounded-xl border border-grayscale-opacity-200">
+      <CopySourceButton source={source} />
+      <div
+        className={codeClass}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
+  );
+}
