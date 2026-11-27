@@ -32,6 +32,11 @@ import {
 } from '@ui-sdk/react/progress';
 import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/react/radio';
 import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from '@ui-sdk/react/segmented-control';
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -59,6 +64,7 @@ import '@ui-sdk/web/number-input';
 import '@ui-sdk/web/pagination';
 import '@ui-sdk/web/progress';
 import '@ui-sdk/web/radio';
+import '@ui-sdk/web/segmented-control';
 import '@ui-sdk/web/select';
 import '@ui-sdk/web/slider';
 import '@ui-sdk/web/switch';
@@ -216,6 +222,14 @@ function ReactSettingsScreen() {
         </Progress>
       </div>
 
+      <div data-case="segmented">
+        <SegmentedControl aria-label="View" defaultValue="a">
+          <SegmentedControlIndicator />
+          <SegmentedControlItem value="a">All</SegmentedControlItem>
+          <SegmentedControlItem value="b">Mine</SegmentedControlItem>
+        </SegmentedControl>
+      </div>
+
       <div data-case="slider">
         <Slider defaultValue={50} aria-label="Volume">
           <SliderControl>
@@ -348,6 +362,14 @@ const WEB_SETTINGS_SCREEN = `
       </ui-progress>
     </div>
 
+    <div data-case="segmented">
+      <ui-segmented-control aria-label="View" default-value="a">
+        <ui-segmented-control-indicator></ui-segmented-control-indicator>
+        <ui-segmented-control-item value="a">All</ui-segmented-control-item>
+        <ui-segmented-control-item value="b">Mine</ui-segmented-control-item>
+      </ui-segmented-control>
+    </div>
+
     <div data-case="slider">
       <ui-slider default-value="50" aria-label="Volume">
         <ui-slider-control>
@@ -380,6 +402,7 @@ const CASES: Record<string, string[]> = {
   pagination: ['pagination-list', 'pagination-previous', 'pagination-link'],
   search: ['input-group', 'input', 'input-clear'],
   progress: ['progress', 'progress-track', 'progress-indicator', 'progress-label'],
+  segmented: ['segmented-control', 'segmented-control-item'],
   slider: ['slider-control', 'slider-track', 'slider-indicator', 'slider-thumb'],
   split: [
     'split-button',
@@ -493,6 +516,7 @@ describe('@fed/vital-contract styles across @ui-sdk bindings', () => {
     expect(react['pagination › pagination-link']).toMatchObject({ height: '30px' });
     expect(react['search › input-group']).toMatchObject({ height: '36px' });
     expect(react['progress › progress-track']).toMatchObject({ height: '4px' });
+    expect(react['segmented › segmented-control-item']).toMatchObject({ height: '32px' });
     expect(react['slider › slider-thumb']).toMatchObject({ width: '16px' });
     expect(react['split › split-button']).toMatchObject({
       height: '32px',

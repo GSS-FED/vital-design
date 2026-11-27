@@ -1,0 +1,149 @@
+@import './icons.css';
+
+@layer components {
+  /* Figma Toolbar (batch actions on checked rows), on @ui-sdk Toolbar with
+     data-variant="batch". Floats 12px above the bottom, centered, 280-800px
+     wide, on a dark see-through surface with a 4px blur. Two toolbar-groups
+     40px apart: the count and select-all (16px apart), then the actions
+     (24px apart), a separator and an empty close button.
+     The surface keeps Figma's reverse palette in light and dark pages; VD has
+     no tokens for it yet, so the values are written here (待設計確認). */
+  [data-slot='toolbar'][data-variant='batch'] {
+    --vd-batch-surface: rgb(35 35 50 / 0.85);
+    --vd-batch-accent: #33cfff;
+    --vd-batch-accent-hover: #66dbff;
+    --vd-batch-accent-active: #33b0d9;
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    z-index: 900;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-width: 280px;
+    max-width: min(800px, calc(100vw - 32px));
+    padding: 12px 16px 12px 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--vd-batch-surface);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--shadow-emphasis);
+    translate: -50% 0;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+
+    & [data-slot='toolbar-group'] {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+
+      &:first-child {
+        gap: 16px;
+      }
+    }
+
+    /* "已選擇 <strong>5</strong> 筆" */
+    & [data-slot='toolbar-count'] {
+      display: inline-flex;
+      gap: 2px;
+      white-space: nowrap;
+
+      & :is(strong, b) {
+        font-weight: 500;
+        color: var(--vd-batch-accent);
+      }
+    }
+
+    & :is([data-slot='toolbar-button'], [data-slot='menu-trigger']) {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      color: rgb(255 255 255 / 0.7);
+      font: inherit;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      transition: color 100ms ease-in;
+
+      & > svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        color: rgb(255 255 255 / 0.85);
+      }
+
+      &:is(:active, [data-popup-open], [data-open]) {
+        color: rgb(255 255 255 / 0.55);
+      }
+
+      &:focus-visible {
+        box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6);
+      }
+
+      &:is(:disabled, [data-disabled]) {
+        cursor: not-allowed;
+        color: rgb(255 255 255 / 0.25);
+      }
+
+      /* Select-all: data-theme="primary". */
+      &[data-theme='primary'] {
+        color: var(--vd-batch-accent);
+
+        &:hover {
+          color: var(--vd-batch-accent-hover);
+        }
+
+        &:active {
+          color: var(--vd-batch-accent-active);
+        }
+      }
+
+      /* An empty button after the separator draws the close xmark. */
+      &:empty::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        background-color: currentColor;
+        mask: var(--vd-icon-xmark) center / contain no-repeat;
+      }
+    }
+
+    & [data-slot='toolbar-separator'] {
+      align-self: stretch;
+      width: 1px;
+      margin: 0 -8px 0 0;
+      background-color: rgb(255 255 255 / 0.25);
+    }
+
+    /* More: ToolbarButton rendered as a MenuTrigger (its data-slot becomes
+       menu-trigger). Its angle points up while open. */
+    & [data-slot='menu-trigger']:not(:empty)::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background-color: currentColor;
+      mask: var(--vd-icon-angle-down) center / contain no-repeat;
+      transition: transform 150ms;
+    }
+
+    &
+      [data-slot='menu-trigger']:is(
+        [data-popup-open],
+        [data-open]
+      )::after {
+      transform: rotate(180deg);
+    }
+  }
+}

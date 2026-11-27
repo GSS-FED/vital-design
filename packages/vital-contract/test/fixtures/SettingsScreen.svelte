@@ -32,6 +32,11 @@
   } from '@ui-sdk/svelte/progress';
   import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/svelte/radio';
   import {
+    SegmentedControl,
+    SegmentedControlIndicator,
+    SegmentedControlItem,
+  } from '@ui-sdk/svelte/segmented-control';
+  import {
     Select,
     SelectContent,
     SelectItem,
@@ -177,6 +182,14 @@
       </ProgressTrack>
       <ProgressLabel>Connection lost</ProgressLabel>
     </Progress>
+  </div>
+
+  <div data-case="segmented">
+    <SegmentedControl aria-label="View" defaultValue="a">
+      <SegmentedControlIndicator />
+      <SegmentedControlItem value="a">All</SegmentedControlItem>
+      <SegmentedControlItem value="b">Mine</SegmentedControlItem>
+    </SegmentedControl>
   </div>
 
   <div data-case="slider">

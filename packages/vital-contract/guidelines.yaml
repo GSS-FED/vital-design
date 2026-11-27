@@ -156,8 +156,12 @@ choose:
       figma: '9043:31637',
     }
   - {
-      rule: 'Pick several → Checkbox. Pick one of ≤5 → Radio. More than 5 → Select. Over 20 → Select with search. Huge data → Autocomplete (suggestions only).',
+      rule: 'Pick several → Checkbox. Pick one of ≤5 → Radio. More than 5 → Select.',
       figma: '7766:19647',
+    }
+  - {
+      rule: 'Over 20 options → Select with a search field in the panel (Combobox). Huge data → Autocomplete: type in the field, the panel shows suggestions only.',
+      figma: '18207:47987',
     }
   - {
       rule: 'Takes effect immediately → Switch. Saved with other changes → Checkbox.',
@@ -293,8 +297,8 @@ components:
       }
   toolbar:
     - {
-        rule: 'Batch actions on checked rows: floating, 12px from the bottom, centered, 280–800px wide; at most 4 actions plus More.',
-        figma: '22425:10187',
+        rule: 'Batch actions on checked rows: floating, 12px from the bottom, centered, 280–800px wide; up to 5 actions show directly; more than 5 → 4 plus a More menu. Select-all and close do not count.',
+        figma: '31485:25024',
       }
     - {
         rule: 'Offer select-all-in-list only when the whole page is selected.',

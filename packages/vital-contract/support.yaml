@@ -56,7 +56,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Radio draws its own dot.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search (magnifying glass), the empty close button and the More angle in a batch toolbar. Radio draws its own dot.'
 components:
   button:
     uiSdk: button
@@ -679,3 +679,90 @@ components:
       - Keep it to one line; don't use ToastDescription.
     styled:
       - 32px, white text on the status color, top center, stacked 8px apart
+  segmented:
+    uiSdk: segmented-control
+    figma: matched
+    slots:
+      - segmented-control
+      - segmented-control-item
+    attributes:
+      data-fill:
+        on: segmented-control
+        values:
+          - ''
+        default: items as wide as their text (Figma Hug)
+        note: full width with equal items (Figma Fill)
+    rules:
+      - Pick one of a few functions or views. To filter by data attributes, use Chips or secondary Tabs; to switch content areas, use Tabs.
+      - SegmentedControlIndicator is optional; the styles hide it and frame the checked item instead.
+    styled:
+      - 32px items sharing one border line, checked item framed in primary
+  combobox:
+    uiSdk: combobox
+    figma: partial
+    slots:
+      - combobox-trigger
+      - combobox-value
+      - combobox-content
+      - combobox-search
+      - combobox-input
+      - combobox-list
+      - combobox-item
+      - combobox-item-text
+      - combobox-item-indicator
+      - combobox-empty
+      - combobox-group
+      - combobox-clear
+    attributes: {}
+    rules:
+      - 'Select with search (over 20 options): ComboboxTrigger (with ComboboxValue) opens ComboboxContent sideOffset={8} anchored to it; its first child is <div data-slot="combobox-search"> holding ComboboxInput (placeholder "輸入關鍵字"), then ComboboxEmpty and ComboboxList. Clear the query when it opens.'
+      - 'Typing in the field, when the value must be an existing option (a customer, a person): <div data-slot="combobox-group"> holding ComboboxInput and an empty ComboboxTrigger. For free text, use Autocomplete instead.'
+      - Leave ComboboxItemIndicator and ComboboxTrigger empty to get VD's icons.
+    styled:
+      - field and rows match Select; the search header stays fixed and only the list scrolls
+      - matched text in items turns primary
+  autocomplete:
+    uiSdk: autocomplete
+    figma: partial
+    slots:
+      - autocomplete-group
+      - autocomplete-input
+      - autocomplete-trigger
+      - autocomplete-clear
+      - autocomplete-content
+      - autocomplete-list
+      - autocomplete-item
+      - autocomplete-item-text
+      - autocomplete-empty
+    attributes: {}
+    rules:
+      - 'For huge data where the value is free text (a search query): <div data-slot="autocomplete-group"> holding AutocompleteInput and an empty AutocompleteTrigger; AutocompleteContent sideOffset={8} lists suggestions only. No second search box.'
+      - If the value must be one of the options, use Combobox with combobox-group.
+    styled:
+      - 32px field like Select, angle up while open
+  toolbar:
+    uiSdk: toolbar
+    figma: matched
+    slots:
+      - toolbar
+      - toolbar-group
+      - toolbar-count
+      - toolbar-button
+      - toolbar-separator
+    attributes:
+      data-variant:
+        on: toolbar
+        values:
+          - batch
+        note: 'required for the batch-actions bar; without it the toolbar is unstyled'
+      data-theme:
+        on: toolbar-button
+        values:
+          - primary
+        note: the select-all button
+    rules:
+      - 'Batch bar for checked rows: <Toolbar data-variant="batch"> with two ToolbarGroups. First: <span data-slot="toolbar-count">已選擇 <strong>5</strong> 筆</span> and, when the whole page is checked, ToolbarButton data-theme="primary" 全選 N 筆. Second: the actions, a More menu if needed, ToolbarSeparator, and an empty ToolbarButton with aria-label for close.'
+      - 'More: <ToolbarButton render={<MenuTrigger />}>更多</ToolbarButton> inside a Menu, with MenuContent side="top".'
+    styled:
+      - floats 12px from the bottom, centered, 280–800px, dark surface
+      - the close xmark and the More angle
