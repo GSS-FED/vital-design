@@ -1,6 +1,7 @@
 // Generates dist/llms.txt, the Vital Design guide an agent reads before
-// generating UI. Sources: support.yaml (the component contract) and
-// guidelines.yaml (explicit Figma rules; their node IDs are left out here).
+// generating UI. Sources: support.yaml (the data-slot / data-* contract and
+// the tokens) and rules.lock.yaml (the vittal-design-rules commit the contract
+// follows; the rules are linked there, not copied).
 // Edit the sources, not the output.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -43,23 +44,18 @@ type Support = {
     radius: string[];
     shadow: string[];
     font: string[];
+    type: Record<string, string>;
     spacing: string;
     icons: Record<string, string>;
   };
   components: Record<string, Component>;
 };
 
-type Rule = { rule: string; figma: string };
-
-type Guidelines = {
-  principles: Rule[];
-  foundations: Record<string, Rule[]>;
-  choose: Rule[];
-  components: Record<string, Rule[]>;
-  layout: Rule[];
-  patterns: Rule[];
-  writing: Rule[];
-  undefined: string[];
+type RulesIndex = {
+  repo: string;
+  commit: string;
+  pending: number;
+  files: { path: string; about: string | null }[];
 };
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,9 +71,7 @@ const uiSdkTested = (
 const read = (file: string): unknown =>
   parse(readFileSync(resolve(pkgDir, file), 'utf8'));
 const support = read('support.yaml') as Support;
-const guidelines = read('guidelines.yaml') as Guidelines;
-const bullets = (rules: Rule[]) =>
-  rules.map(({ rule }) => `- ${rule}`).join('\n');
+const rulesIndex = read('rules.lock.yaml') as RulesIndex;
 
 const code = (value: string) => `\`${value}\``;
 const list = (values: string[]) => values.map(code).join(', ');
@@ -138,13 +132,9 @@ function componentSection(
     for (const [attr, spec] of attributes)
       lines.push(attributeLine(attr, spec));
   }
-  const rules = [
-    ...component.rules,
-    ...(guidelines.components[name] ?? []).map(({ rule }) => rule),
-  ];
-  if (rules.length) {
+  if (component.rules.length) {
     lines.push('', 'Rules:');
-    for (const rule of rules) lines.push(`- ${rule}`);
+    for (const rule of component.rules) lines.push(`- ${rule}`);
   }
   if (component.styled?.length) {
     lines.push(
@@ -157,6 +147,12 @@ function componentSection(
   }
   return lines.join('\n');
 }
+
+const RULE_GROUPS: [string, (path: string) => boolean][] = [
+  ['Page patterns', (path) => path.startsWith('patterns/')],
+  ['Components', (path) => path.startsWith('components/')],
+  ['Tokens and copy', (path) => !path.includes('/')],
+];
 
 const { setup, foundation, components } = support;
 const entries = (record: Record<string, string>) =>
@@ -187,6 +183,9 @@ ${Object.entries(foundation.color)
 - Radius: ${list(foundation.radius)}
 - Shadow: ${list(foundation.shadow)}
 - Font family: ${list(foundation.font)}
+${entries(foundation.type)
+  .map(([role, value]) => `- Type, ${role}: ${value}`)
+  .join('\n')}
 - Spacing: ${foundation.spacing}
 
 ### Icons
@@ -198,50 +197,34 @@ ${entries(foundation.icons)
   )
   .join('\n')}
 
-## Principles
-
-${bullets(guidelines.principles)}
-
-## Foundation rules
-
-${Object.entries(guidelines.foundations)
-  .map(([topic, rules]) => `### ${title(topic)}\n\n${bullets(rules)}`)
-  .join('\n\n')}
-
-## Choosing a component
-
-${bullets(guidelines.choose)}
-
 ## Components
 
 ${Object.entries(components)
   .map(([name, component]) => componentSection(name, component))
   .join('\n\n')}
 
-## Not in the contract yet
+## Design rules
 
-No VD styles for these; build them with the tokens and follow these rules.
+How screens should look and behave (page patterns, which component to pick, layout, copy) is in vittal-design-rules (${rulesIndex.repo}). The contract follows commit ${code(rulesIndex.commit.slice(0, 8))}; the links below open each file at that commit. Read only what the task needs: the page pattern first, then the components you use. Rules marked 待定, 待確認 or 草案 are not decided; don't invent an answer, leave a TODO for design.
 
-${Object.entries(guidelines.components)
-  .filter(([name]) => !(name in components))
-  .map(([name, rules]) => `### ${title(name)}\n\n${bullets(rules)}`)
-  .join('\n\n')}
+The rules are written for the React registry. Read them for this contract like this:
 
-## Layout
+- A VD component a rule names is the contract component of the same name above (DropdownMenu is ${code('menu')}). Its props become ${code('data-*')} attributes: ${code('<Button variant="default" theme="primary">')} is ${code('data-theme="primary"')}.
+- A Tailwind token class is the CSS variable of the same name under "Foundation tokens": ${code('text-h1')} is ${code('font-size: var(--text-h1); line-height: var(--text-h1--line-height)')}, ${code('bg-app-canvas')} is ${code('background: var(--app-canvas)')}, ${code('shadow-base')} is ${code('box-shadow: var(--shadow-base)')}.
+- Skip install steps, ${code('className')} workarounds and notes about React defaults; the contract's CSS already follows the decisions.
+- If a rule and the contract above disagree, follow the rule and report the difference.
 
-${bullets(guidelines.layout)}
-
-## Patterns
-
-${bullets(guidelines.patterns)}
-
-## Writing
-
-${bullets(guidelines.writing)}
-
-## Not decided
-
-${guidelines.undefined.map((item) => `- ${item}`).join('\n')}
+${RULE_GROUPS.map(
+  ([heading, prefix]) =>
+    `### ${heading}\n\n` +
+    rulesIndex.files
+      .filter(({ path }) => prefix(path))
+      .map(
+        ({ path, about }) =>
+          `- [${path}](${rulesIndex.repo}/-/blob/${rulesIndex.commit}/${path})${about ? `: ${about}` : ''}`,
+      )
+      .join('\n'),
+).join('\n\n')}
 `;
 
 const target = resolve(pkgDir, 'dist/llms.txt');

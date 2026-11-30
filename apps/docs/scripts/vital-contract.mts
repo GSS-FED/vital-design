@@ -1,6 +1,6 @@
 // Prepares the experimental Vital Contract page (content/docs/experimental):
 // - copies the package's dist/host (CSS, ES modules, llms.txt, support.yaml,
-//   guidelines.yaml) to public/vital-contract/v0/, so pages and agents can
+//   support.yaml) to public/vital-contract/v0/, so pages and agents can
 //   load the contract by URL without installing it;
 // - writes components/contract/__data__.ts: the demo sources with Shiki
 //   highlighting, and the component list from support.yaml.
@@ -17,7 +17,7 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeToHtml } from 'shiki';
-import { Document, parse, stringify, visit } from 'yaml';
+import { Document, parse, visit } from 'yaml';
 
 const docsDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkgDir = join(
@@ -121,40 +121,28 @@ const contract = Object.fromEntries(
   ),
 );
 
-type Rule = { rule: string; figma: string };
-const guidelines = parse(
-  readFileSync(join(pkgDir, 'guidelines.yaml'), 'utf8'),
-) as Record<string, unknown> & { undefined: string[] };
-const rules: Rule[] = [];
-const collect = (value: unknown): void => {
-  if (Array.isArray(value))
-    for (const item of value)
-      if (item && typeof item === 'object' && 'rule' in item)
-        rules.push(item as Rule);
-      else collect(item);
-  else if (value && typeof value === 'object')
-    for (const item of Object.values(value)) collect(item);
+// The design rules stay in vittal-design-rules; rules.lock.yaml has the
+// commit the contract follows and what each rule file covers.
+const rulesLock = parse(
+  readFileSync(join(pkgDir, 'rules.lock.yaml'), 'utf8'),
+) as {
+  repo: string;
+  commit: string;
+  pending: number;
+  files: { path: string; about: string | null }[];
 };
-for (const [section, value] of Object.entries(guidelines))
-  if (section !== 'undefined') collect(value);
-
-const llms = readFileSync(join(pkgDir, 'dist', 'llms.txt'), 'utf8');
-const notDecided = (
-  /## Not decided\n([\s\S]*?)(\n## |$)/.exec(llms)?.[1] ?? ''
-)
-  .split('\n')
-  .filter((line) => line.startsWith('- ')).length;
-
-const buttonRule = rules.find(({ rule }) =>
-  rule.includes('Max one primary'),
+const buttonRule = rulesLock.files.find(
+  ({ path }) => path === 'components/button.md',
 )!;
+// Figma's Button page (Vittal Design file), where the button rules start.
+const buttonFigma = '4971:20123';
 const button = support.components.button;
 const buttonCss = readFileSync(
   join(pkgDir, 'src', 'styles', 'button.css'),
   'utf8',
 );
 const trace = {
-  guideline: stringify({ choose: [buttonRule] }, { lineWidth: 36 }),
+  rule: `${buttonRule.path}:\n  ${buttonRule.about}`,
   support: (() => {
     const doc = new Document({
       button: {
@@ -183,7 +171,7 @@ const trace = {
   css: `[data-slot='button'] {\n${/^ {4}&\[data-size='lg'\] \{[\s\S]*?^ {4}\}/m
     .exec(buttonCss)![0]
     .replace(/^ {2}/gm, '')}\n}`,
-  figma: buttonRule.figma,
+  figma: buttonFigma,
 };
 
 // The agent's blind-test page: count hard-coded hex colors in its source.
@@ -207,7 +195,7 @@ writeFileSync(
     `export const demoSources = ${JSON.stringify(sources, null, 2)} as const;\n\n` +
     `export const contractComponents: {\n  id: string;\n  name: string;\n  behavior: string | null;\n  figma: 'matched' | 'partial' | 'none';\n}[] = ${JSON.stringify(components, null, 2)};\n\n` +
     `export const contract: import('../../../../packages/vital-contract/src/verify').Contract = ${JSON.stringify(contract, null, 2)};\n\n` +
-    `export const contractStats = ${JSON.stringify({ components: components.length, rules: rules.length, notDecided })} as const;\n\n` +
+    `export const contractStats = ${JSON.stringify({ components: components.length, rules: rulesLock.files.length, notDecided: rulesLock.pending })} as const;\n\n` +
     `export const buttonTrace = ${JSON.stringify(trace, null, 2)} as const;\n\n` +
     `export const agentHexColors = ${agentHexColors};\n`,
 );

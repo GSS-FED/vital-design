@@ -16,7 +16,7 @@
     "./primitives": "./src/primitives/index.ts",
     "./verify": "./src/verify.ts",
     "./support.yaml": "./support.yaml",
-    "./guidelines.yaml": "./guidelines.yaml",
+    "./rules.lock.yaml": "./rules.lock.yaml",
     "./llms.txt": "./dist/llms.txt"
   },
   "peerDependencies": {
@@ -40,6 +40,7 @@
   "scripts": {
     "build:tokens": "node --import tsx ./scripts/sync-tokens.ts",
     "build:llms": "node --import tsx ./scripts/build-llms.ts",
+    "sync:rules": "node --import tsx ./scripts/sync-rules.ts",
     "build:host": "node --import tsx ./scripts/build-host.ts",
     "build": "pnpm run build:tokens && pnpm run build:llms && pnpm run build:host",
     "build:demo": "vite build --config demo/vite.config.ts",

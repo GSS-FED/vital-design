@@ -2,7 +2,7 @@
 
 This guide is for anyone, person or agent, who builds a screen with Vital Design (VD) in their own stack. It uses one example screen throughout: a notification settings form.
 
-The exact list of components, attributes and rules is in `support.yaml`, the design rules from Figma are in `guidelines.yaml`, and both are written out together in `dist/llms.txt`. This guide explains how to use them.
+The exact list of components, attributes and rules is in `support.yaml`, the design rules (page patterns, component choice, layout, copy) stay in vittal-design-rules; `dist/llms.txt` writes out the contract with links to them at the commit in `rules.lock.yaml`. This guide explains how to use them.
 
 ## 1. What VD gives you
 
@@ -352,7 +352,7 @@ For anything not in the table, such as a stats card, an empty state or a page la
 }
 ```
 
-`support.yaml` → `foundation` lists the tokens to pick from: text, border, surface, brand and status colors; radii; shadows; the font; the 4px spacing scale; and how to size and color icons. Dark mode then works without extra CSS, because every token has a `.dark` value. The type scale (H1 24/32 for page titles, H2 20/32 for sections, H3 16/24 for blocks) is in `guidelines.yaml` → `foundations.type`.
+`support.yaml` → `foundation` lists the tokens to pick from: text, border, surface, brand and status colors; radii; shadows; the font; the 4px spacing scale; and how to size and color icons. Dark mode then works without extra CSS, because every token has a `.dark` value. The type scale (H1 24/32 for page titles, H2 20/32 for sections, H3 16/24 for blocks) is `foundation.type`: `font-size: var(--text-h1); line-height: var(--text-h1--line-height)`.
 
 If you find yourself building something from the table yourself, use the contract component instead.
 

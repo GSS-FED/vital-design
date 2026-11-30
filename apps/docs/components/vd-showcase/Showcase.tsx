@@ -186,9 +186,9 @@ export function Showcase() {
           </div>
           <Arrow />
           <TraceCard
-            title="guidelines.yaml"
-            code={buttonTrace.guideline}
-            mark={/primary per|button group/}
+            title="vd-rules · components/button.md"
+            code={buttonTrace.rule}
+            mark={/Primary/}
           />
           <Arrow />
           <TraceCard
@@ -206,11 +206,11 @@ export function Showcase() {
         <div className="mt-8 flex flex-wrap gap-10">
           {[
             [contractStats.components, '個元件在 contract 裡'],
-            [contractStats.rules, '條 Figma 明文規則'],
+            [contractStats.rules, '份設計規則，vd-rules 原文'],
             [1, '份 CSS，不綁 runtime'],
             [
               contractStats.notDecided,
-              '項待設計確認：Figma 沒寫的，列出來，不用猜的',
+              '處規則標著待定或待確認：列出來，不用猜的',
             ],
           ].map(([value, label]) => (
             <div key={label}>
@@ -333,7 +333,7 @@ export function Showcase() {
         >
           <b className="mb-1 block">Vital Design 設計系統（CSS）→</b>
           <span className="text-sm text-grayscale-opacity-700">
-            Tokens、data-slot contract、support.yaml、guidelines.yaml
+            Tokens、data-slot contract、support.yaml、設計規則
             與 llms.txt。不綁任何 runtime。
           </span>
         </Link>

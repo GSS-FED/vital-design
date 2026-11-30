@@ -16,7 +16,7 @@ Vital Design (VD) is a contract: **`data-slot` + `data-*` → style**. Load two 
 - **Tokens** (`tokens.css`): colors, radii, shadows and the font, with a dark value for each.
 - **Styles** (`styles.css`): every component in the contract, keyed on `data-slot` and `data-*`.
 - **The contract** (`support.yaml`): each component's slots, allowed `data-*` values and rules.
-- **The guidelines** (`guidelines.yaml`): the explicit rules from the Figma file, each with its Figma node.
+- **The design rules**: how screens should look and behave, kept in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules). `rules.lock.yaml` records the commit the contract follows. The contract covers markup and styles; the rules cover page patterns, component choice, layout and copy.
 
 ## How it differs from the registry
 
@@ -83,16 +83,16 @@ Interactive components also read state attributes, such as `data-checked`, `data
 
 ## Give it to your agent
 
-Three files describe VD for agents. They're plain text, served from this site:
+These describe VD for agents. They're plain text, served from this site:
 
 - <a href="/vital-contract/v0/llms.txt">`llms.txt`</a> is the one to give
-  your agent. It's generated from the two files below.
+  your agent. It's generated from the two below.
 - <a href="/vital-contract/v0/support.yaml">`support.yaml`</a> is the
   contract: each component's slots, `data-*` values and rules, and the
   tokens for everything else.
-- <a href="/vital-contract/v0/guidelines.yaml">`guidelines.yaml`</a> holds
-  the explicit rules from the Figma file, one line each, with the
-  Figma node they come from.
+- The design rules stay in vittal-design-rules, one Markdown file per
+  pattern or component. `llms.txt` links to them at the pinned commit,
+  so an agent reads only the ones its task needs.
 
 Add this to your project's `AGENTS.md` or agent instructions:
 

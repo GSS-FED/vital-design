@@ -15,7 +15,7 @@ Vital Design（VD）是一份 contract：**`data-slot` + `data-*` → 樣式**�
 - **Tokens**（`tokens.css`）：顏色、圓角、陰影與字型，每個都有暗色值。
 - **樣式**（`styles.css`）：contract 裡每個元件，依 `data-slot` 與 `data-*` 套用。
 - **Contract**（`support.yaml`）：每個元件的 slot、允許的 `data-*` 值與規則。
-- **Guidelines**（`guidelines.yaml`）：Figma 檔的明文規則，每條附上出處的 Figma node。
+- **設計規則**：畫面該長怎樣、怎麼運作，放在 [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules)。`rules.lock.yaml` 記錄 contract 對齊到哪個 commit。Contract 管 markup 與樣式；規則管版型、選哪個元件、版面與文案。
 
 ## 和 registry 的差別
 
@@ -82,15 +82,15 @@ Vital Design（VD）是一份 contract：**`data-slot` + `data-*` → 樣式**�
 
 ## 交給 agent
 
-三份檔案描述給 agent 看的 VD，都是純文字，由這個網站提供：
+下面這些描述給 agent 看的 VD，都是純文字，由這個網站提供：
 
 - <a href="/vital-contract/v0/llms.txt">`llms.txt`</a> 是要給 agent
-  讀的那份，由下面兩份檔案產生。
+  讀的那份，由下面兩項產生。
 - <a href="/vital-contract/v0/support.yaml">`support.yaml`</a> 是
   contract：每個元件的 slot、`data-*` 值與規則，以及其他東西要用的
   token。
-- <a href="/vital-contract/v0/guidelines.yaml">`guidelines.yaml`</a> 收錄
-  Figma 檔的明文規則，一條一行，附上出處的 Figma node。
+- 設計規則留在 vittal-design-rules，每個版型或元件一份 Markdown。
+  `llms.txt` 連到固定 commit 的檔案，agent 只讀任務需要的那幾份。
 
 把這段加進專案的 `AGENTS.md` 或 agent 指示：
 
