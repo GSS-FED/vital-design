@@ -309,13 +309,20 @@ function AvatarGroupCount({
   );
 }
 
+/** Kana, CJK ideographs, and Hangul: names in these scripts show one character. */
+const CJK_PATTERN =
+  /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]/;
+
 function getInitials(name: string | undefined) {
-  return name
-    ?.trim()
-    .split(/\s+/)
-    .filter(Boolean)
+  const words = name?.trim().split(/\s+/).filter(Boolean) ?? [];
+  const [firstWord] = words;
+  if (!firstWord) return undefined;
+  if (words.some((word) => CJK_PATTERN.test(word))) {
+    return Array.from(firstWord)[0];
+  }
+  return words
     .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
+    .map((word) => Array.from(word)[0]?.toUpperCase())
     .join('');
 }
 
