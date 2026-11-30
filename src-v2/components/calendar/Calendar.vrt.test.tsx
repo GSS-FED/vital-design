@@ -10,7 +10,7 @@ import { CalendarInsideDatePickerExample } from './examples/CalendarInsideDatePi
 describe('Calendar open', () => {
   test('date picker popover', async () => {
     await render(<CalendarInsideDatePickerExample />);
-    await screen.getByPlaceholder('Pick a date').click();
+    await screen.getByPlaceholder('Select a date').click();
     await vi.waitFor(() =>
       screen.getByRole('button', { name: /january 15/i }).element(),
     );
