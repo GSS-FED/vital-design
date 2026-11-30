@@ -3,6 +3,21 @@
 import { ReviewTaskTable } from '@/blocks/data-table/components/review-task-table';
 import { CloudSidebar } from '@/blocks/sidebar-cloud-01/components/app-sidebar';
 import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogBody,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogPopup,
+  AlertDialogPortal,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  AlertDialogViewport,
+} from '@/components/alert-dialog/AlertDialog';
+import {
   Alert,
   AlertDescription,
   AlertTitle,
@@ -27,20 +42,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/card/Card';
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogBody,
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
-  DialogViewport,
-} from '@/components/dialog/Dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -102,6 +103,7 @@ import {
 import { BellIcon } from '@/icons/BellIcon';
 import { CalendarDaysIcon } from '@/icons/CalendarDaysIcon';
 import { CheckIcon } from '@/icons/CheckIcon';
+import { CircleExclamationSolidIcon } from '@/icons/CircleExclamationSolidIcon';
 import { FlagIcon } from '@/icons/FlagIcon';
 import { MagnifyingGlassIcon } from '@/icons/MagnifyingGlassIcon';
 import { PanelLeftIcon } from '@/icons/PanelLeftIcon';
@@ -594,47 +596,58 @@ export function SettingsScreen() {
                 刪除後，你負責的任務會轉給專案管理者。
               </AlertDescription>
               <div className="mt-3">
-                <Dialog>
-                  <DialogTrigger
-                    render={<Button theme="alarm">刪除帳號</Button>}
+                <AlertDialog>
+                  <AlertDialogTrigger
+                    render={
+                      <Button theme="dangerous">刪除帳號</Button>
+                    }
                   />
-                  <DialogPortal>
-                    <DialogBackdrop />
-                    <DialogViewport>
-                      <DialogPopup>
-                        <DialogHeader>
-                          <div className="space-y-1">
-                            <DialogTitle>
+                  <AlertDialogPortal>
+                    <AlertDialogBackdrop />
+                    <AlertDialogViewport>
+                      <AlertDialogPopup>
+                        <AlertDialogBody>
+                          <AlertDialogMedia>
+                            <CircleExclamationSolidIcon className="text-warning-500" />
+                          </AlertDialogMedia>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>
                               確定要刪除帳號？
-                            </DialogTitle>
-                            <DialogDescription>
-                              此動作無法復原。
-                            </DialogDescription>
-                          </div>
-                          <DialogClose />
-                        </DialogHeader>
-                        <DialogBody>
-                          你的 12
-                          個任務會轉給專案管理者，個人設定會一併移除。
-                        </DialogBody>
-                        <DialogFooter>
-                          <DialogClose
+                            </AlertDialogTitle>
+                            <AlertDialogDescription>
+                              你的 12
+                              個任務會轉給專案管理者，個人設定會一併移除。此動作無法復原。
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                        </AlertDialogBody>
+                        <AlertDialogFooter>
+                          <AlertDialogClose
                             render={
-                              <Button variant="text" theme="default">
+                              <Button
+                                variant="text"
+                                size="lg"
+                                theme="default"
+                              >
                                 取消
                               </Button>
                             }
                           />
-                          <DialogClose
+                          <AlertDialogClose
                             render={
-                              <Button theme="alarm">刪除</Button>
+                              <Button
+                                variant="text"
+                                size="lg"
+                                theme="alarm"
+                              >
+                                刪除
+                              </Button>
                             }
                           />
-                        </DialogFooter>
-                      </DialogPopup>
-                    </DialogViewport>
-                  </DialogPortal>
-                </Dialog>
+                        </AlertDialogFooter>
+                      </AlertDialogPopup>
+                    </AlertDialogViewport>
+                  </AlertDialogPortal>
+                </AlertDialog>
               </div>
             </Alert>
           </div>

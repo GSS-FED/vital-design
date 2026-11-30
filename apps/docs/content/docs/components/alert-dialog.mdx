@@ -20,6 +20,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 Compose the root, trigger, portal, backdrop, viewport, and popup the same way as `Dialog`. Inside the popup, `AlertDialogBody` lays out an optional `AlertDialogMedia` icon next to `AlertDialogHeader`, which holds the title and description. Put the actions in `AlertDialogFooter` as text buttons, with the cancel action first: the first action gets focus when the dialog opens.
 
+The popup opens at the top center of the screen, 16px from the top. Under a fixed page header, move it below the header with the viewport's `className`, such as `pt-17` for a 60px header.
+
 The preview uses `Button` and a `CircleExclamationSolidIcon`; add `button` and `icon-circle-exclamation-solid` from the registry as well.
 
 ## Message

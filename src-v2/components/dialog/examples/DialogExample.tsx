@@ -15,39 +15,58 @@ import {
   DialogTrigger,
   DialogViewport,
 } from '@/components/dialog/Dialog';
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/field/Field';
+import { Input } from '@/components/input/input/Input';
 
 export function DialogExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button>Open dialog</Button>} />
+      <DialogTrigger render={<Button>Add member</Button>} />
       <DialogPortal>
         <DialogBackdrop />
         <DialogViewport>
           <DialogPopup>
             <DialogHeader>
-              <div className="space-y-1">
-                <DialogTitle>Submit request?</DialogTitle>
-                <DialogDescription>
-                  Review the details before sending this request for
-                  approval.
-                </DialogDescription>
-              </div>
-              <DialogClose />
+              <DialogTitle>Add member</DialogTitle>
+              <DialogDescription>
+                We will email an invitation to join this workspace.
+              </DialogDescription>
             </DialogHeader>
             <DialogBody>
-              This action will notify approvers and lock the current
-              draft while it is being reviewed.
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="dialog-member-name" required>
+                    Name
+                  </FieldLabel>
+                  <Input
+                    id="dialog-member-name"
+                    placeholder="Wendy Lee"
+                    required
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="dialog-member-email" required>
+                    Email
+                  </FieldLabel>
+                  <Input
+                    id="dialog-member-email"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                  />
+                </Field>
+              </FieldGroup>
             </DialogBody>
             <DialogFooter>
               <DialogClose
-                render={
-                  <Button variant="text" theme="default">
-                    Cancel
-                  </Button>
-                }
+                render={<Button theme="default">Cancel</Button>}
               />
               <DialogClose
-                render={<Button theme="primary">Submit</Button>}
+                render={<Button theme="primary">Add</Button>}
               />
             </DialogFooter>
           </DialogPopup>

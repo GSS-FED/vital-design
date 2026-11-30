@@ -7,7 +7,7 @@ import { ToastAnchoredExample } from '@/components/toast/examples/ToastAnchoredE
 import { ToastLoadingExample } from '@/components/toast/examples/ToastLoadingExample';
 import { ToastPositionsExample } from '@/components/toast/examples/ToastPositionsExample';
 import { ToastPromiseFlowExample } from '@/components/toast/examples/ToastPromiseFlowExample';
-import { ToastSolidBottomRightExample } from '@/components/toast/examples/ToastSolidBottomRightExample';
+import { ToastExample } from '@/components/toast/examples/ToastExample';
 import { ToastStackedExample } from '@/components/toast/examples/ToastStackedExample';
 import { ToastSubtleTopRightExample } from '@/components/toast/examples/ToastSubtleTopRightExample';
 import { ToastTwoChannelsExample } from '@/components/toast/examples/ToastTwoChannelsExample';
@@ -18,8 +18,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="ToastSolidBottomRightExample">
-  <ToastSolidBottomRightExample />
+<ComponentPreview name="ToastExample">
+  <ToastExample />
 </ComponentPreview>
 
 ## 用法 [#usage]
@@ -66,7 +66,7 @@ function SaveButton() {
 
 ## 位置 [#position]
 
-`ToastProvider` 接受 `position` prop，有六個錨點：`top-left`、`top-center`、`top-right`、`bottom-left`、`bottom-center`、`bottom-right`。一個 provider 對應一個位置。透過它的 manager 送出的 toast 會出現在該錨點。
+`ToastProvider` 接受 `position` prop，有六個錨點：`top-left`、`top-center`、`top-right`、`bottom-left`、`bottom-center`、`bottom-right`。預設是 `top-center`，設計稿的操作結果回饋放在這裡。一個 provider 對應一個位置。透過它的 manager 送出的 toast 會出現在該錨點。頁面有固定頁首時，用 `className` 把 viewport 移到頁首下方，例如頁首 60px 時用 `top-[68px]`。
 
 <ComponentPreview name="ToastPositionsExample" align="stretch">
   <ToastPositionsExample />
@@ -227,12 +227,12 @@ function CopyButton() {
 
 | Prop           | Type                                                                                              | Default          | 說明                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------- |
-| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-right'` | toast viewport 的錨點                                                      |
+| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'top-center'`   | toast viewport 的錨點                                                      |
 | `variant`      | `'solid' \| 'subtle'`                                                                             | `'solid'`        | 實心的狀態色表面，或 subtle 白底                                           |
 | `closable`     | `boolean`                                                                                         | `true`           | 渲染關閉的 X 按鈕                                                          |
 | `className`    | `string`                                                                                          | —                | viewport 的額外 class                                                      |
 | `toastManager` | `ToastManager`                                                                                    | `toastManager`   | 覆寫預設 singleton。傳入 `createToastManager` 的自訂 manager，開第二條通道 |
-| `timeout`      | `number`                                                                                          | `5000`           | 預設自動關閉的毫秒數（`0` 保持開啟）                                       |
+| `timeout`      | `number`                                                                                          | `4000`           | 預設自動關閉的毫秒數（`0` 保持開啟）。有 `actionProps` 的 toast 停留 6000 ms，`error` 不自動關閉，除非自己設 `timeout`                                       |
 | `limit`        | `number`                                                                                          | `3`              | 同時顯示的 toast 上限                                                      |
 
 ### AnchoredToastProvider
@@ -258,7 +258,7 @@ function CopyButton() {
 | `type`             | `'success' \| 'warning' \| 'error' \| 'info' \| 'loading'` | 狀態顏色                                                  |
 | `title`            | `ReactNode`                                                | 主要訊息                                                  |
 | `description`      | `ReactNode`                                                | 標題後面的次要文字                                        |
-| `timeout`          | `number`                                                   | 覆寫 provider 的 timeout（`0` 保持開啟）                  |
+| `timeout`          | `number`                                                   | 覆寫預設：4000 ms，有 `actionProps` 時 6000 ms，`error` 不自動關閉（`0` 保持開啟）                  |
 | `priority`         | `'low' \| 'high'`                                          | ARIA live region 的 politeness                            |
 | `actionProps`      | `ButtonHTMLAttributes`                                     | 動作按鈕的 props                                          |
 | `positionerProps`  | `{ anchor, side, ... }`                                    | 錨定 toast 用：要錨定的元素（傳給 `Toast.Positioner`）    |

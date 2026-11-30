@@ -152,6 +152,10 @@ const PopoverContent = function PopoverContent({
   );
 };
 
+/** Triangle pointing at the anchor, matching TooltipArrow in the popover surface color. */
+const POPOVER_ARROW_CLASSES =
+  'pointer-events-none bg-background data-[side=bottom]:-top-1.5 data-[side=bottom]:h-1.5 data-[side=bottom]:w-3 data-[side=bottom]:[clip-path:polygon(50%_0%,0%_100%,100%_100%)] data-[side=inline-end]:-left-1.5 data-[side=inline-end]:h-3 data-[side=inline-end]:w-1.5 data-[side=inline-end]:[clip-path:polygon(100%_0%,0%_50%,100%_100%)] data-[side=inline-start]:-right-1.5 data-[side=inline-start]:h-3 data-[side=inline-start]:w-1.5 data-[side=inline-start]:[clip-path:polygon(0%_0%,100%_50%,0%_100%)] data-[side=left]:-right-1.5 data-[side=left]:h-3 data-[side=left]:w-1.5 data-[side=left]:[clip-path:polygon(0%_0%,100%_50%,0%_100%)] data-[side=right]:-left-1.5 data-[side=right]:h-3 data-[side=right]:w-1.5 data-[side=right]:[clip-path:polygon(100%_0%,0%_50%,100%_100%)] data-[side=top]:-bottom-1.5 data-[side=top]:h-1.5 data-[side=top]:w-3 data-[side=top]:[clip-path:polygon(0%_0%,100%_0%,50%_100%)]';
+
 export type PopoverArrowProps = ComponentPropsWithoutRef<
   typeof BasePopover.Arrow
 >;
@@ -167,7 +171,7 @@ const PopoverArrow = function PopoverArrow({
     <BasePopover.Arrow
       ref={ref}
       data-slot="popover-arrow"
-      className={cn('text-background', className)}
+      className={cn(POPOVER_ARROW_CLASSES, className)}
       {...props}
     />
   );

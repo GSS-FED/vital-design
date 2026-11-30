@@ -125,14 +125,29 @@ describe('Toast', () => {
     );
   });
 
-  it('omits the icon slot unless an icon is supplied via toast data', async () => {
+  it('draws the status icon by default and hides it when icon is null', async () => {
     const { manager, baseElement } = setup();
     clickTrigger(manager, {});
 
     await screen.findByText('success 提示');
     expect(
-      queryByAttribute('data-slot', baseElement, 'toast-icon'),
-    ).not.toBeInTheDocument();
+      findSlot(baseElement, 'toast-icon'),
+    ).not.toBeEmptyDOMElement();
+
+    act(() => {
+      manager.close();
+      manager.add({
+        type: 'info',
+        title: 'no icon',
+        data: { icon: null },
+      });
+    });
+    await screen.findByText('no icon');
+    await waitFor(() =>
+      expect(
+        queryByAttribute('data-slot', baseElement, 'toast-icon'),
+      ).not.toBeInTheDocument(),
+    );
   });
 
   it('renders the supplied icon inside the icon slot', async () => {
@@ -146,19 +161,19 @@ describe('Toast', () => {
     expect(slot).toContainElement(screen.getByTestId('custom-icon'));
   });
 
-  it('positions the viewport at bottom-right by default', async () => {
+  it('positions the viewport at top-center by default', async () => {
     const { manager, baseElement } = setup();
     clickTrigger(manager, {});
 
     await screen.findByText('success 提示');
 
     const viewport = findSlot(baseElement, 'toast-viewport');
-    expect(viewport).toHaveAttribute('data-position', 'bottom-right');
-    expect(viewport).toHaveClass('bottom-4', 'right-4');
+    expect(viewport).toHaveAttribute('data-position', 'top-center');
+    expect(viewport).toHaveClass('top-4', 'left-1/2');
 
     const toast = findSlot(baseElement, 'toast');
-    expect(toast).toHaveAttribute('data-position', 'bottom-right');
-    expect(toast).toHaveClass('bottom-0', 'right-0');
+    expect(toast).toHaveAttribute('data-position', 'top-center');
+    expect(toast).toHaveClass('top-0', '[--toast-anchor-x:-50%]');
   });
 
   it('honors position on the viewport and toast anchor', async () => {
@@ -312,5 +327,44 @@ describe('Toast', () => {
       'data-status',
       'info',
     );
+  });
+
+  it('dismisses after 4s, keeps action toasts for 6s, and keeps errors open', async () => {
+    vi.useFakeTimers();
+    try {
+      const { manager } = setup();
+      act(() => {
+        manager.add({ type: 'success', title: 'saved' });
+        manager.add({
+          type: 'info',
+          title: 'with action',
+          actionProps: { children: 'Undo' },
+        });
+        manager.add({ type: 'error', title: 'failed' });
+        manager.add({
+          type: 'success',
+          title: 'custom',
+          timeout: 1000,
+        });
+      });
+
+      await act(() => vi.advanceTimersByTimeAsync(1500));
+      expect(screen.queryByText('custom')).not.toBeInTheDocument();
+      expect(screen.getByText('saved')).toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(3000));
+      expect(screen.queryByText('saved')).not.toBeInTheDocument();
+      expect(screen.getByText('with action')).toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(2000));
+      expect(
+        screen.queryByText('with action'),
+      ).not.toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(60_000));
+      expect(screen.getByText('failed')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

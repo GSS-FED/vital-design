@@ -1,0 +1,20 @@
+---
+title: Dialog, Toast, AlertDialog, Tooltip, Radio Group, and Field follow the design
+---
+
+These defaults now match the design, so you no longer pass them each time. Each one can still be overridden.
+
+#### Components
+
+- **Toast:** toasts appear at the top center instead of the bottom right (`position="top-center"`), where the design puts result feedback; pass `position` to keep another corner, or `className="top-[68px]"` to sit below a 60px page header. They close after 4 seconds instead of 5; toasts with `actionProps` stay 6 seconds; `error` toasts stay open until closed. A `timeout` on the toast or on `ToastProvider` still wins.
+- **Toast status icon:** success, warning, error, and info toasts show their status icon (`circle-check-solid`, `circle-exclamation-solid`, `circle-xmark-solid`, `circle-info-solid`) without `data.icon`. `data.icon` still replaces it; pass `data.icon: null` to show no icon. Installing `toast` now also installs these four icons.
+- **Dialog (breaking):** the dialog follows the design instead of the blue gradient header.
+  - The header is white with a dark 16/24 title and a bottom border; the footer is white at 60% with a blur; the backdrop is 25% gray with a blur.
+  - `DialogPopup` now renders the ✕ itself in the header's top-right corner, last in the DOM, so opening a dialog focuses its first field instead of the ✕. **Remove the `<DialogClose />` icon from your `DialogHeader`**, or you get two. You can also remove `initialFocus` where it only pointed at the first field. Pass `showCloseButton={false}` to hide the ✕.
+  - Sizes: `medium` is 600px (was 480px), `large` is 800px (was 640px), and a new `max` is 1200px; `small` stays 360px. The dialog keeps 40px from the left, right, and top of the window and 60px from the bottom (was 16px).
+  - `DialogClose` with text and no `render` is now dark text; it used to be white and was invisible in the footer.
+- **AlertDialog:** opens at the top center of the screen instead of the middle, as the design places confirmations, and uses the `shadow-top-level` shadow and the blurred 25% backdrop like Dialog. Use the viewport's `className`, such as `pt-17`, to sit below a fixed page header.
+- **Tooltip:** keeps 16px from the viewport edge (`collisionPadding`, was 5).
+- **Popover:** `PopoverArrow` now draws a triangle pointing at the trigger; before, it rendered nothing visible. Place it inside `PopoverContent` and pass `sideOffset={8}` to leave room for it. `PopoverContent` still has no arrow by default.
+- **Radio Group:** 16px between options (was 8). A disabled, selected radio now shows the primary fill at 40% like Checkbox; it used to render as a white dot on gray.
+- **Field:** in `horizontal` and wide `responsive` layouts, a `FieldLabel` placed before its control is 100px wide, so labels line up. You can remove `w-[100px]` and `min-w-[100px]` from such labels. A label after a checkbox, radio, or switch is unchanged.

@@ -105,7 +105,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 | `arrowPadding`          | `number`                                                                   | `5`                           | 箭頭與彈出層邊緣的最小距離               |
 | `collisionAvoidance`    | `{ side?, align?, fallbackAxisSide? }`                                     | `{ fallbackAxisSide: 'end' }` | 遇到碰撞時彈出層怎麼翻轉或位移           |
 | `collisionBoundary`     | `'clipping-ancestors' \| Element \| Element[] \| Rect`                     | `'clipping-ancestors'`        | 彈出層要留在裡面的範圍                   |
-| `collisionPadding`      | `number \| { top?, right?, bottom?, left? }`                               | `5`                           | 與碰撞邊界保留的距離                     |
+| `collisionPadding`      | `number \| { top?, right?, bottom?, left? }`                               | `16`                          | 與碰撞邊界保留的距離                     |
 | `disableAnchorTracking` | `boolean`                                                                  | `false`                       | 不再跟著錨點的版面位移更新位置           |
 | `positionMethod`        | `'absolute' \| 'fixed'`                                                    | `'absolute'`                  | positioner 的 CSS `position`             |
 | `sticky`                | `boolean`                                                                  | `false`                       | 錨點捲出畫面後，彈出層仍留在畫面內       |

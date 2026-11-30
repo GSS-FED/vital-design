@@ -651,6 +651,10 @@ export const ui = [
     dependencies: ['@base-ui/react', 'cn'],
     registryDependencies: [
       '@vital-design/utils',
+      '@vital-design/icon-circle-check-solid',
+      '@vital-design/icon-circle-exclamation-solid',
+      '@vital-design/icon-circle-info-solid',
+      '@vital-design/icon-circle-xmark-solid',
       '@vital-design/icon-xmark',
       '@vital-design/vital-theme',
     ],

@@ -7,7 +7,7 @@ import { ToastAnchoredExample } from '@/components/toast/examples/ToastAnchoredE
 import { ToastLoadingExample } from '@/components/toast/examples/ToastLoadingExample';
 import { ToastPositionsExample } from '@/components/toast/examples/ToastPositionsExample';
 import { ToastPromiseFlowExample } from '@/components/toast/examples/ToastPromiseFlowExample';
-import { ToastSolidBottomRightExample } from '@/components/toast/examples/ToastSolidBottomRightExample';
+import { ToastExample } from '@/components/toast/examples/ToastExample';
 import { ToastStackedExample } from '@/components/toast/examples/ToastStackedExample';
 import { ToastSubtleTopRightExample } from '@/components/toast/examples/ToastSubtleTopRightExample';
 import { ToastTwoChannelsExample } from '@/components/toast/examples/ToastTwoChannelsExample';
@@ -18,8 +18,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="ToastSolidBottomRightExample">
-  <ToastSolidBottomRightExample />
+<ComponentPreview name="ToastExample">
+  <ToastExample />
 </ComponentPreview>
 
 ## Usage
@@ -77,8 +77,11 @@ close X for a cancel button when `data.cancelProps` is supplied.
 
 `ToastProvider` accepts a `position` prop with six anchors:
 `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`,
-`bottom-right`. One provider serves one position — toasts dispatched
-through its manager render at that anchor.
+`bottom-right`. The default is `top-center`, which the design uses for
+result feedback. One provider serves one position — toasts dispatched
+through its manager render at that anchor. Under a fixed page header,
+move the viewport below it with `className`, such as `top-[68px]` for a
+60px header.
 
 <ComponentPreview name="ToastPositionsExample" align="stretch">
   <ToastPositionsExample />
@@ -255,12 +258,12 @@ function CopyButton() {
 
 | Prop           | Type                                                                                              | Default          | Description                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-right'` | Anchor for the toast viewport                                                                         |
+| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'top-center'`   | Anchor for the toast viewport                                                                         |
 | `variant`      | `'solid' \| 'subtle'`                                                                             | `'solid'`        | Solid status-coloured surface or subtle white bg                                                      |
 | `closable`     | `boolean`                                                                                         | `true`           | Render the close X button                                                                             |
 | `className`    | `string`                                                                                          | —                | Additional classes for the viewport                                                                   |
 | `toastManager` | `ToastManager`                                                                                    | `toastManager`   | Override the default singleton — pass a custom manager from `createToastManager` for a second channel |
-| `timeout`      | `number`                                                                                          | `5000`           | Default auto-dismiss in ms (`0` keeps it open)                                                        |
+| `timeout`      | `number`                                                                                          | `4000`           | Default auto-dismiss in ms (`0` keeps it open). Toasts with `actionProps` stay 6000 ms and `error` toasts stay open unless they set `timeout` |
 | `limit`        | `number`                                                                                          | `3`              | Max toasts shown at once                                                                              |
 
 ### AnchoredToastProvider
@@ -289,7 +292,7 @@ Defaults to the `anchoredToastManager` singleton.
 | `type`             | `'success' \| 'warning' \| 'error' \| 'info' \| 'loading'` | Status colour                                                                  |
 | `title`            | `ReactNode`                                                | Main message                                                                   |
 | `description`      | `ReactNode`                                                | Secondary text shown after the title                                           |
-| `timeout`          | `number`                                                   | Override provider timeout (`0` keeps it open)                                  |
+| `timeout`          | `number`                                                   | Override the default: 4000 ms, 6000 ms with `actionProps`, open for `error` (`0` keeps it open) |
 | `priority`         | `'low' \| 'high'`                                          | ARIA live region politeness                                                    |
 | `actionProps`      | `ButtonHTMLAttributes`                                     | Props for the action button                                                    |
 | `positionerProps`  | `{ anchor, side, ... }`                                    | For anchored toasts — element to anchor against (passed to `Toast.Positioner`) |

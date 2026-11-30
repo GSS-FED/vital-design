@@ -13,10 +13,7 @@ import type {
   DialogViewport as BaseDialogViewport,
 } from '@base-ui/react/dialog';
 import { type VariantProps, cva } from 'class-variance-authority';
-import { createContext, useContext } from 'react';
 import type { ComponentPropsWithoutRef, Ref } from 'react';
-
-const DialogHeaderContext = createContext(false);
 
 type ClassNameProp<State> =
   | string
@@ -34,13 +31,14 @@ function mergeClassName<State>(
 }
 
 const dialogPopupVariants = cva(
-  'box-border flex w-full max-h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-background font-sans text-grayscale-opacity-800 shadow-top-level outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+  'relative box-border flex w-full max-h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-background font-sans text-grayscale-opacity-800 shadow-top-level outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
   {
     variants: {
       size: {
         small: 'max-w-[360px]',
-        medium: 'max-w-[480px]',
-        large: 'max-w-[640px]',
+        medium: 'max-w-[600px]',
+        large: 'max-w-[800px]',
+        max: 'max-w-[1200px]',
       },
     },
     defaultVariants: {
@@ -97,7 +95,7 @@ const DialogBackdrop = function DialogBackdrop({
       ref={ref}
       data-slot="dialog-backdrop"
       className={mergeClassName<BaseDialogBackdrop.State>(
-        'fixed inset-0 z-[9998] bg-grayscale-opacity-900/40 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+        'fixed inset-0 z-[9998] bg-grayscale-opacity-400 backdrop-blur-[4px] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
         className,
       )}
       {...props}
@@ -117,7 +115,7 @@ const DialogViewport = function DialogViewport({
       ref={ref}
       data-slot="dialog-viewport"
       className={mergeClassName<BaseDialogViewport.State>(
-        'fixed inset-0 z-[9999] flex min-h-dvh items-center justify-center overflow-y-auto px-4 py-4',
+        'fixed inset-0 z-[9999] flex min-h-dvh items-center justify-center overflow-y-auto px-10 pt-10 pb-15',
         className,
       )}
       {...props}
@@ -130,10 +128,15 @@ export type DialogPopupVariants = VariantProps<
 >;
 
 export type DialogPopupProps = BaseDialogPopup.Props &
-  CvaProps<DialogPopupVariants>;
+  CvaProps<DialogPopupVariants> & {
+    /** Renders the ✕ in the header's top-right corner. */
+    showCloseButton?: boolean;
+  };
 
 const DialogPopup = function DialogPopup({
+  children,
   className,
+  showCloseButton = true,
   size = 'medium',
   ref,
   ...props
@@ -147,7 +150,13 @@ const DialogPopup = function DialogPopup({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+      {/* Last in the DOM so opening focuses the first field, not the ✕. */}
+      {showCloseButton && (
+        <DialogClose className="absolute top-2 right-3" />
+      )}
+    </BaseDialog.Popup>
   );
 };
 
@@ -160,17 +169,12 @@ const DialogTitle = function DialogTitle({
 }: Omit<DialogTitleProps, 'ref'> & {
   ref?: Ref<HTMLHeadingElement>;
 }) {
-  const isInHeader = useContext(DialogHeaderContext);
-
   return (
     <BaseDialog.Title
       ref={ref}
       data-slot="dialog-title"
       className={mergeClassName<BaseDialogTitle.State>(
-        cn(
-          'font-sans text-lg font-medium leading-6',
-          isInHeader ? 'text-white' : 'text-grayscale-opacity-900',
-        ),
+        'font-sans text-base leading-6 font-medium text-grayscale-opacity-900',
         className,
       )}
       {...props}
@@ -187,17 +191,12 @@ const DialogDescription = function DialogDescription({
 }: Omit<DialogDescriptionProps, 'ref'> & {
   ref?: Ref<HTMLParagraphElement>;
 }) {
-  const isInHeader = useContext(DialogHeaderContext);
-
   return (
     <BaseDialog.Description
       ref={ref}
       data-slot="dialog-description"
       className={mergeClassName<BaseDialogDescription.State>(
-        cn(
-          'font-sans text-sm leading-5',
-          isInHeader ? 'text-white' : 'text-grayscale-opacity-600',
-        ),
+        'font-sans text-sm leading-5 text-grayscale-opacity-600',
         className,
       )}
       {...props}
@@ -233,7 +232,7 @@ const DialogClose = function DialogClose({
         hasCustomRender
           ? className
           : mergeClassName<BaseDialogClose.State>(
-              'inline-flex h-6 cursor-pointer items-center justify-center font-sans text-sm leading-5 text-white transition-colors duration-200 hover:text-white/40 focus-visible:shadow-focus-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:text-white/40 data-disabled:cursor-not-allowed data-disabled:text-white/40',
+              'inline-flex h-6 cursor-pointer items-center justify-center rounded-sm font-sans text-sm leading-5 text-grayscale-opacity-800 transition-colors duration-200 hover:text-grayscale-opacity-600 focus-visible:shadow-focus-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:text-grayscale-opacity-300 data-disabled:cursor-not-allowed data-disabled:text-grayscale-opacity-300',
               className,
             )
       }
@@ -255,18 +254,17 @@ const DialogHeader = function DialogHeader({
   ref,
   ...props
 }: Omit<DialogHeaderProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
+  // Right padding leaves room for the popup's ✕ (12px inset + 24px + 12px gap).
   return (
-    <DialogHeaderContext.Provider value={true}>
-      <div
-        ref={ref}
-        data-slot="dialog-header"
-        className={cn(
-          'flex items-start justify-between gap-4 bg-(image:--gradient-primary) py-2.25 pl-4 pr-3.5',
-          className,
-        )}
-        {...props}
-      />
-    </DialogHeaderContext.Provider>
+    <div
+      ref={ref}
+      data-slot="dialog-header"
+      className={cn(
+        'flex flex-col gap-1 border-b border-b-border bg-background py-2 pr-12 pl-4',
+        className,
+      )}
+      {...props}
+    />
   );
 };
 
@@ -302,7 +300,7 @@ const DialogFooter = function DialogFooter({
       ref={ref}
       data-slot="dialog-footer"
       className={cn(
-        'flex items-center justify-end gap-2.5 border-t border-t-border bg-grayscale-opacity-100 px-5 py-2',
+        'flex items-center justify-end gap-2 border-t border-t-border bg-background/60 px-4 py-2 backdrop-blur-[4px]',
         className,
       )}
       {...props}

@@ -15,17 +15,20 @@ async function open(name: string) {
 describe('Dialog open', () => {
   test('default', async () => {
     await render(<DialogExample />);
-    await open('Open dialog');
+    await open('Add member');
     await expect(await renderedRegion()).toMatchScreenshot(
       'dialog-open',
     );
   });
 
-  test.each(['small', 'medium', 'large'])('size %s', async (size) => {
-    await render(<DialogSizesExample />);
-    await open(size);
-    await expect(await renderedRegion()).toMatchScreenshot(
-      `dialog-open-${size}`,
-    );
-  });
+  test.each(['small', 'medium', 'large', 'max'])(
+    'size %s',
+    async (size) => {
+      await render(<DialogSizesExample />);
+      await open(size);
+      await expect(await renderedRegion()).toMatchScreenshot(
+        `dialog-open-${size}`,
+      );
+    },
+  );
 });

@@ -20,14 +20,14 @@ const toasts: { type: ToastStatus; title: string }[] = [
   { type: 'info', title: 'New version available' },
 ];
 
-export function ToastSolidBottomRightExample() {
+export function ToastExample() {
   return (
     <ToastProvider toastManager={toast}>
       <div className="flex flex-wrap gap-2">
         {toasts.map(({ type, title }) => (
           <Button
             key={type}
-            theme="primary"
+            theme="default"
             onClick={() => toast.add({ type, title })}
           >
             {type}
