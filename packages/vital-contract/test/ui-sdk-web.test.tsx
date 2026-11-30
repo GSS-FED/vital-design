@@ -356,7 +356,7 @@ describe('@fed/vital-contract styles on @ui-sdk/web', () => {
     await userEvent.click(screen.getByTestId('web-menu-trigger'));
     expect(menuContent).toBeVisible();
     expect(getComputedStyle(screen.getByTestId('web-menu-pin').element()).padding).toBe(
-      '6px 16px',
+      '10px 16px',
     );
     expect(getComputedStyle(screen.getByTestId('web-menu-delete').element()).color).toBe(
       resolveColor('var(--destructive-500)'),

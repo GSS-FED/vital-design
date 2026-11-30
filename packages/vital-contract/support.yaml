@@ -25,6 +25,7 @@ foundation:
       - --border-overlap
     surface:
       - --background
+      - --app-canvas # the gray content area behind white cards; light only for now
       - --grayscale-opacity-100
       - --grayscale-opacity-200
     brand:
@@ -51,6 +52,14 @@ foundation:
     - --shadow-top-level
   font:
     - --font-sans
+  type:
+    # Figma text styles: font-size var(--text-<role>), line-height var(--text-<role>--line-height).
+    h1: '--text-h1 (24/32), weight 700: page title'
+    h2: '--text-h2 (20/32), weight 500: section title'
+    h3: '--text-h3 (16/24), weight 500 or 400: card and dialog titles'
+    body: '--text-body (14/20), weight 400; 500 for emphasis'
+    caption-1: '--text-caption-1 (13/20), weight 400 or 500: helper text'
+    caption-2: '--text-caption-2 (12/16), weight 400 or 500: labels, notes'
   spacing: 'Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.'
   icons:
     # VD has no icon package in the contract yet. Draw icons as inline SVG in the Font Awesome Regular style.
@@ -155,6 +164,7 @@ components:
         values:
           - horizontal
         default: vertical
+        note: horizontal puts a label that comes first in a fixed 100px column, 8px from the control; don't mix orientations in one form
     rules:
       - Stack the fields of a form in a field-group element (20px apart).
       - The required dot appears from data-required, which @ui-sdk sets from the control's required.
@@ -291,7 +301,9 @@ components:
         values:
           - small
           - large
-        default: 480px
+          - max
+        default: medium (600px)
+        note: 'small 360: a message or 1–2 fields; medium 600: a form; large 800: a long form or form + small table; max 1200: multi-step or two columns. At least 40px from the left, right and top edges and 60px from the bottom'
     rules:
       - dialog-header, dialog-body and dialog-footer are plain elements you add inside dialog-content.
       - An empty DialogClose draws the corner ✕ (put it in dialog-header with an aria-label). For Cancel/OK buttons in dialog-footer, render DialogClose as a Button.
@@ -311,7 +323,7 @@ components:
         values:
           - small
           - large
-        default: 480px
+        default: 420px
     rules:
       - Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.
       - 'Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.'
@@ -327,7 +339,7 @@ components:
       - popover-close
     attributes: {}
     rules:
-      - 'Open 8px from the trigger: sideOffset={8}.'
+      - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
       - For longer or interactive content; use Tooltip for short text.
     styled:
       - max width 400px
@@ -340,7 +352,7 @@ components:
       - tooltip-arrow
     attributes: {}
     rules:
-      - 'Open 8px from the trigger: sideOffset={8}.'
+      - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
       - No interactive content.
     styled:
       - max width 400px
@@ -676,7 +688,7 @@ components:
         set: toast.success() / .error() / .info() / .warning()
         note: plain toast() and info are gray
     rules:
-      - Use for short result feedback. Place ToastRegion once with side="top" align="center"; keep the default 5s duration.
+      - 'Use for short result feedback. Place ToastRegion once with side="top" align="center". Duration: 4s (createToaster({ duration: 4000 })), 6s for a toast with an action, and an error stays until closed (duration: Infinity).'
       - 'Each toast: an optional empty <span data-slot="toast-icon"> first (it draws the status icon), then ToastTitle, then either ToastAction (a short text action) or an empty ToastClose, not both.'
       - Keep it to one line; don't use ToastDescription.
     styled:

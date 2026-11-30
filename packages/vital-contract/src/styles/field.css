@@ -55,6 +55,12 @@
       &:has(> [data-slot='field-content']) {
         align-items: flex-start;
       }
+
+      /* vd-rules form.md: a label before its control is a fixed 100px column. */
+      & > [data-slot='field-label']:first-child {
+        flex: none;
+        width: 100px;
+      }
     }
   }
 

@@ -703,7 +703,7 @@ describe('@fed/vital-contract styles on @ui-sdk/react', () => {
     expect(getComputedStyle(menuContent).boxShadow).not.toBe('none');
     expect(
       getComputedStyle(screen.getByTestId('react-menu-share').element()).padding,
-    ).toBe('6px 16px');
+    ).toBe('10px 16px');
 
     const deleteItem = screen.getByTestId('react-menu-delete');
     expect(getComputedStyle(deleteItem.element()).color).toBe(
