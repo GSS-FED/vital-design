@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   SelectItemCheck,
   SelectItemCheckbox,
@@ -174,6 +175,29 @@ describe('Select', () => {
       'aria-invalid',
       'true',
     );
+  });
+
+  it('names the trigger with SelectFieldLabel and focuses it on label click without opening', () => {
+    render(
+      <Select items={fruitItems}>
+        <SelectFieldLabel>Fruit</SelectFieldLabel>
+        <SelectTrigger placeholder="Select a fruit" />
+        <SelectContent>
+          <SelectItem value="apple">
+            <SelectItemText>Apple</SelectItemText>
+          </SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+
+    const label = screen.getByText('Fruit');
+    const trigger = screen.getByRole('combobox', { name: 'Fruit' });
+
+    expect(label).toHaveAttribute('data-slot', 'select-field-label');
+    fireEvent.click(label);
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('option')).not.toBeInTheDocument();
   });
 
   it('supports the named export surface', () => {

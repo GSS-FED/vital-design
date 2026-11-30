@@ -141,3 +141,33 @@ it('does not render an empty error', () => {
 
   expect(container).toBeEmptyDOMElement();
 });
+
+it('spaces checkbox group options 16px apart, like radio groups', () => {
+  render(
+    <FieldGroup data-slot="checkbox-group" data-testid="group" />,
+  );
+  const group = screen.getByTestId('group');
+
+  expect(group).toHaveAttribute('data-slot', 'checkbox-group');
+  expect(group).toHaveClass('data-[slot=checkbox-group]:gap-4');
+  expect(group).not.toHaveClass('data-[slot=checkbox-group]:gap-3');
+});
+
+it('styles disabled and invalid fields from the bare data attributes', () => {
+  render(
+    <Field data-disabled data-invalid>
+      <FieldLabel>Email</FieldLabel>
+      <FieldContent>
+        <FieldTitle>Title</FieldTitle>
+      </FieldContent>
+    </Field>,
+  );
+  const disabledSelector =
+    'group-[[data-disabled]:not([data-disabled=false])]/field:opacity-50';
+
+  expect(screen.getByRole('group')).toHaveClass(
+    'data-invalid:not-data-[invalid=false]:text-destructive-500',
+  );
+  expect(screen.getByText('Email')).toHaveClass(disabledSelector);
+  expect(screen.getByText('Title')).toHaveClass(disabledSelector);
+});

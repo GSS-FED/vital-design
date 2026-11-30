@@ -55,7 +55,7 @@ function FieldGroup({ className, ...props }: FieldGroupProps) {
       data-slot="field-group"
       className={cn(
         'group/field-group @container/field-group flex w-full flex-col gap-5',
-        'data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4',
+        'data-[slot=checkbox-group]:gap-4 [&>[data-slot=field-group]]:gap-4',
         className,
       )}
       {...props}
@@ -64,7 +64,7 @@ function FieldGroup({ className, ...props }: FieldGroupProps) {
 }
 
 const fieldVariants = cva(
-  'group/field flex w-full data-[invalid=true]:text-destructive-500',
+  'group/field flex w-full data-invalid:not-data-[invalid=false]:text-destructive-500',
   {
     variants: {
       orientation: {
@@ -157,7 +157,7 @@ function FieldLabel({ className, ...props }: FieldLabelProps) {
       data-slot="field-label"
       className={cn(
         'group/field-label peer/field-label flex w-fit gap-2 font-normal leading-5',
-        'group-data-[disabled=true]/field:opacity-50',
+        'group-[[data-disabled]:not([data-disabled=false])]/field:opacity-50',
         'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col',
         'has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border',
         '[&>*]:data-[slot=field]:p-2.5',
@@ -177,7 +177,7 @@ function FieldTitle({ className, ...props }: FieldTitleProps) {
       data-slot="field-title"
       className={cn(
         'flex w-fit items-center gap-2 font-sans text-sm font-medium text-grayscale-opacity-800',
-        'group-data-[disabled=true]/field:opacity-50',
+        'group-[[data-disabled]:not([data-disabled=false])]/field:opacity-50',
         className,
       )}
       {...props}

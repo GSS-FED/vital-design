@@ -13,9 +13,9 @@ const cloudSidebarFiles = (name: string) => [
     type: 'registry:component' as const,
   },
   {
-    path: 'src-v2/public/images/cloud.jpg',
-    target: 'src/public/images/cloud.jpg',
-    type: 'registry:file' as const,
+    path: 'src-v2/lib/cloud-image.ts',
+    target: 'src/lib/cloud-image.ts',
+    type: 'registry:lib' as const,
   },
 ];
 

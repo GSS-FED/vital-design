@@ -108,6 +108,16 @@ Use `portalContainer` when the menu must stay inside a CSS-scoped root — style
 
 When using submenus, pass the **same** container to both `DropdownMenuContent` and `DropdownMenuSubContent` so main and nested menus share one portal environment.
 
+### DropdownMenuItem
+
+| Prop       | Type                         | Default     | Description                                                                 |
+| ---------- | ---------------------------- | ----------- | --------------------------------------------------------------------------- |
+| `variant`  | `'default' \| 'destructive'` | `'default'` | `destructive` shows the item in red for dangerous actions such as Delete    |
+| `disabled` | `boolean`                    | `false`     | Prevents selection and dims the item                                        |
+| `onClick`  | `(event) => void`            | -           | Fires when the item is selected                                             |
+
+Put destructive items last, after a `DropdownMenuSeparator`. An inline icon inherits the red text color.
+
 ## Exports
 
 | Export                     | Description                                               |

@@ -96,13 +96,13 @@ Use `FieldSet` + `FieldLegend` for grouped form sections, with
 
 ## Field Props
 
-| Prop            | Type                                         | Default      | Description                             |
-| --------------- | -------------------------------------------- | ------------ | --------------------------------------- |
-| `orientation`   | `'vertical' \| 'horizontal' \| 'responsive'` | `'vertical'` | Controls layout direction               |
-| `data-invalid`  | `boolean`                                    | —            | Marks the field as invalid for styling  |
-| `data-disabled` | `boolean`                                    | —            | Marks the field as disabled for styling |
-| `className`     | `string`                                     | —            | Additional CSS classes                  |
-| `...props`      | `ComponentProps<'div'>`                      | —            | Native `div` props and events           |
+| Prop            | Type                                         | Default      | Description                                                                                                    |
+| --------------- | -------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `orientation`   | `'vertical' \| 'horizontal' \| 'responsive'` | `'vertical'` | Controls layout direction                                                                                      |
+| `data-invalid`  | `boolean`                                    | —            | Marks the field as invalid for styling. Any value except `false` counts, including the bare attribute          |
+| `data-disabled` | `boolean`                                    | —            | Marks the field as disabled and dims its labels. Any value except `false` counts, including the bare attribute |
+| `className`     | `string`                                     | —            | Additional CSS classes                                                                                         |
+| `...props`      | `ComponentProps<'div'>`                      | —            | Native `div` props and events                                                                                  |
 
 ## FieldLegend Props
 

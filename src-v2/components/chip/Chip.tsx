@@ -5,7 +5,7 @@ import type { ComponentProps, ReactNode } from 'react';
 const chipVariants = cva(
   // Base classes
   [
-    'relative inline-flex gap-1 text-sm leading-[18px]',
+    'relative inline-flex gap-1 whitespace-nowrap text-sm leading-[18px]',
     'py-1.5 px-4 rounded-full cursor-pointer',
     'font-sans box-border',
     'transition-colors duration-100',
@@ -68,7 +68,7 @@ export function Chip(props: ChipProps) {
       data-state={selected ? 'selected' : 'unselected'}
       className={cn(
         chipVariants({ selected }),
-        '[&:has(>[data-slot=chip-icon])]:pl-3.5',
+        '[&:has(>[data-slot=chip-icon])]:pl-3',
         className,
       )}
     >

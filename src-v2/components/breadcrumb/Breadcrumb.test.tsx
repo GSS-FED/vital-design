@@ -70,7 +70,7 @@ it('renders links as anchors with muted and hover styles', () => {
   expect(link).toHaveAttribute('href', '/');
   expect(link).toHaveAttribute('data-slot', 'breadcrumb-link');
   expect(link).toHaveClass(
-    'text-grayscale-500',
+    'text-grayscale-opacity-500',
     'hover:text-primary-400',
   );
 });
@@ -82,7 +82,7 @@ it('marks the current page', () => {
   expect(page).toHaveAttribute('data-slot', 'breadcrumb-page');
   expect(page).toHaveAttribute('aria-current', 'page');
   expect(page).toHaveAttribute('aria-disabled', 'true');
-  expect(page).toHaveClass('text-grayscale-900');
+  expect(page).toHaveClass('text-grayscale-opacity-900');
 });
 
 it('renders a presentational separator with default content', () => {

@@ -29,13 +29,14 @@ When `src` is provided, the image is displayed. While it loads, or if it fails, 
   <AvatarAllSizesExample />
 </ComponentPreview>
 
-| Size | Dimensions           |
-| ---- | -------------------- |
-| `xs` | 24 × 24 px           |
-| `sm` | 32 × 32 px           |
-| `md` | 40 × 40 px (default) |
-| `lg` | 48 × 48 px           |
-| `xl` | 60 × 60 px           |
+| Size  | Dimensions                                    |
+| ----- | --------------------------------------------- |
+| `2xs` | 20 × 20 px (inside inputs and person pickers) |
+| `xs`  | 24 × 24 px                                    |
+| `sm`  | 32 × 32 px                                    |
+| `md`  | 40 × 40 px (default)                          |
+| `lg`  | 48 × 48 px                                    |
+| `xl`  | 60 × 60 px                                    |
 
 ## Color Variants
 
@@ -88,7 +89,7 @@ Use `AvatarRoot`, `AvatarImage`, and `AvatarFallback` when you need full control
 | `name`                  | `string`                                                                                                                                    | —           | Used to generate initials fallback              |
 | `src`                   | `string`                                                                                                                                    | —           | Image URL; falls back to initials if load fails |
 | `alt`                   | `string`                                                                                                                                    | —           | Alt text for the image                          |
-| `size`                  | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                                      | `'md'`      | Avatar dimensions                               |
+| `size`                  | `'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                             | `'md'`      | Avatar dimensions                               |
 | `color`                 | `'default' \| 'tiffany' \| 'green' \| 'orange' \| 'pink' \| 'blue' \| 'sky' \| 'purple' \| 'light-gold' \| 'salmon' \| 'ice' \| 'lavender'` | `'default'` | Background and text color variant               |
 | `bordered`              | `boolean`                                                                                                                                   | `true`      | Adds a colored border ring                      |
 | `disabled`              | `boolean`                                                                                                                                   | `false`     | Applies disabled overlay                        |

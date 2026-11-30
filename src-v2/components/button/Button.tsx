@@ -211,12 +211,6 @@ const buttonVariants = cva(BUTTON_BASE_CLASSES, {
     {
       variant: 'default',
       size: ['lg', 'icon-lg'],
-      class:
-        'hover:not-disabled:not-data-[disabled]:-translate-y-px active:not-disabled:not-data-[disabled]:translate-y-0',
-    },
-    {
-      variant: 'default',
-      size: ['lg', 'icon-lg'],
       theme: 'primary',
       class:
         'shadow-button-primary active:not-disabled:not-data-[disabled]:shadow-button-primary-active',

@@ -22,6 +22,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 平面選值用 `Select`。觸發器要自訂外觀時，仍以 `Select` 為 root，只改 `SelectTrigger`；不要把選擇器搬進 `DropdownMenu`。
 
+適合 6–20 個選項。2–5 個互斥選項用 [RadioGroup](/zh-tw/docs/components/radio-group)；超過 20 個或需要搜尋時用 [Combobox](/zh-tw/docs/components/combobox)。
+
+用放在 `Select` 裡、`SelectTrigger` 前面的 `SelectFieldLabel` 加上標籤，兩者再包進 `Field`；也要從 registry 加入 `field`。`SelectFieldLabel` 會成為觸發器的無障礙名稱，點它會聚焦觸發器、不會打開清單。不要用 `FieldLabel htmlFor` 指向觸發器：瀏覽器會把標籤上的點擊轉給觸發器按鈕，清單就會打開。`SelectLabel` 是另一個部件：清單裡 `SelectGroup` 的標題。
+
 ## 多選 [#multiple]
 
 <ComponentPreview name="SelectMultipleExample">
@@ -45,6 +49,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectItem,
   SelectItemCheck,
@@ -105,6 +110,10 @@ import {
 | `positionMethod`        | `'absolute' \| 'fixed'`                                | `'absolute'`                   | positioner 的 CSS `position`             |
 | `sticky`                | `boolean`                                              | `false`                        | 錨點捲出畫面後，彈出層仍留在畫面內       |
 | `portalContainer`       | `HTMLElement \| ShadowRoot \| RefObject \| null`       | —                              | 自訂 portal 容器（預設 `document.body`） |
+
+### SelectFieldLabel
+
+接受 Base UI `Select.Label` 的 props，render 成 `<div>`。必須放在 `Select` 裡。
 
 ### SelectTrigger
 

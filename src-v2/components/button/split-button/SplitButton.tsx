@@ -20,8 +20,6 @@ const SPLIT_BUTTON_SEGMENT_CLASSES = [
   '[&>[data-slot=button]]:opacity-100!',
   // The group clips Button's focus ring, so segments keep the browser outline.
   '[&>[data-slot=button]:focus-visible]:[outline-style:auto]!',
-  '[&>[data-slot=button]:hover]:translate-y-0!',
-  '[&>[data-slot=button]:active]:translate-y-0!',
   '[&>[data-slot=button]:active]:shadow-none!',
 ] as const;
 
@@ -80,11 +78,6 @@ const splitButtonGroupVariants = cva(
         size: 'lg',
         theme: ['default', 'dangerous'],
         class: 'shadow-base',
-      },
-      {
-        size: 'lg',
-        disabled: false,
-        class: 'hover:-translate-y-px active:translate-y-0',
       },
       {
         size: 'lg',

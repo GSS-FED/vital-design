@@ -31,7 +31,7 @@ const Breadcrumb = function Breadcrumb({
 };
 
 const breadcrumbListVariants = cva(
-  'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-500',
+  'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
   {
     variants: {
       size: {
@@ -107,7 +107,7 @@ const BreadcrumbLink = function BreadcrumbLink({
     props: mergeProps<'a'>(
       {
         className: cn(
-          'cursor-pointer rounded-xs text-grayscale-500 outline-none transition-colors duration-200',
+          'cursor-pointer rounded-xs text-grayscale-opacity-500 outline-none transition-colors duration-200',
           'hover:text-primary-400',
           'focus-visible:shadow-focus-primary',
           className,
@@ -134,7 +134,7 @@ const BreadcrumbPage = function BreadcrumbPage({
       aria-disabled="true"
       aria-current="page"
       data-slot="breadcrumb-page"
-      className={cn('text-grayscale-900', className)}
+      className={cn('text-grayscale-opacity-900', className)}
       {...props}
     />
   );
@@ -157,7 +157,7 @@ const BreadcrumbSeparator = function BreadcrumbSeparator({
       aria-hidden="true"
       data-slot="breadcrumb-separator"
       className={cn(
-        'inline-flex items-center justify-center text-grayscale-500 [&>svg]:size-4',
+        'inline-flex items-center justify-center text-grayscale-opacity-500 [&>svg]:size-4',
         className,
       )}
       {...props}
@@ -183,7 +183,7 @@ const BreadcrumbEllipsis = function BreadcrumbEllipsis({
       ref={ref}
       data-slot="breadcrumb-ellipsis"
       className={cn(
-        'inline-flex items-center justify-center text-grayscale-500 [&>svg]:size-5',
+        'inline-flex items-center justify-center text-grayscale-opacity-500 [&>svg]:size-5',
         className,
       )}
       {...props}

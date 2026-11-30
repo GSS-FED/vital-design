@@ -29,13 +29,14 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <AvatarAllSizesExample />
 </ComponentPreview>
 
-| 尺寸 | 寬高               |
-| ---- | ------------------ |
-| `xs` | 24 × 24 px         |
-| `sm` | 32 × 32 px         |
-| `md` | 40 × 40 px（預設） |
-| `lg` | 48 × 48 px         |
-| `xl` | 60 × 60 px         |
+| 尺寸  | 寬高                                       |
+| ----- | ------------------------------------------ |
+| `2xs` | 20 × 20 px（用在輸入框內、選人的下拉選單） |
+| `xs`  | 24 × 24 px                                 |
+| `sm`  | 32 × 32 px                                 |
+| `md`  | 40 × 40 px（預設）                         |
+| `lg`  | 48 × 48 px                                 |
+| `xl`  | 60 × 60 px                                 |
 
 ## 色彩變體 [#color-variants]
 
@@ -88,7 +89,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 | `name`                  | `string`                                                                                                                                    | —           | 用來產生 fallback 用的姓名縮寫   |
 | `src`                   | `string`                                                                                                                                    | —           | 圖片 URL；載入失敗時改用姓名縮寫 |
 | `alt`                   | `string`                                                                                                                                    | —           | 圖片的替代文字                   |
-| `size`                  | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                                      | `'md'`      | Avatar 尺寸                      |
+| `size`                  | `'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                             | `'md'`      | Avatar 尺寸                      |
 | `color`                 | `'default' \| 'tiffany' \| 'green' \| 'orange' \| 'pink' \| 'blue' \| 'sky' \| 'purple' \| 'light-gold' \| 'salmon' \| 'ice' \| 'lavender'` | `'default'` | 背景與文字的色彩變體             |
 | `bordered`              | `boolean`                                                                                                                                   | `true`      | 加上有顏色的邊框環               |
 | `disabled`              | `boolean`                                                                                                                                   | `false`     | 套用停用遮罩                     |

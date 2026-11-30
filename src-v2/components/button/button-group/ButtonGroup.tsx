@@ -18,12 +18,17 @@ const buttonGroupVariants = cva(
     '[&>input]:flex-1',
   ],
   {
+    // While a popup is open, Base UI puts hidden focus guards
+    // ([data-base-ui-focus-guard]) and a portal owner (span[aria-owns]) next
+    // to its trigger. They are not group items, so first/last is counted
+    // without them (`:nth-child(1 of …)`). Items next to a nested group keep
+    // their corners.
     variants: {
       orientation: {
         horizontal:
-          '[&>:not([data-slot=button-group])+*:not([data-slot=button-group])]:rounded-l-none [&>:not([data-slot=button-group])+*:not([data-slot=button-group])]:border-l-0 [&>:not([data-slot=button-group]):has(+*:not([data-slot=button-group]))]:rounded-r-none',
+          '[&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not([data-slot=button-group]+*)]:rounded-l-none [&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not([data-slot=button-group]+*)]:border-l-0 [&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-last-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not(:has(+[data-slot=button-group]))]:rounded-r-none',
         vertical:
-          'flex-col [&>:not([data-slot=button-group])+*:not([data-slot=button-group])]:rounded-t-none [&>:not([data-slot=button-group])+*:not([data-slot=button-group])]:border-t-0 [&>:not([data-slot=button-group]):has(+*:not([data-slot=button-group]))]:rounded-b-none',
+          'flex-col [&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not([data-slot=button-group]+*)]:rounded-t-none [&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not([data-slot=button-group]+*)]:border-t-0 [&>:not([data-slot=button-group],[data-base-ui-focus-guard],span[aria-owns]):not(:nth-last-child(1_of_:not([data-base-ui-focus-guard],span[aria-owns]))):not(:has(+[data-slot=button-group]))]:rounded-b-none',
       },
     },
     defaultVariants: {

@@ -2488,6 +2488,7 @@
       "description": "Action menu with checkbox items, radio items, and submenus",
       "dependencies": [
         "@base-ui/react",
+        "class-variance-authority",
         "cn"
       ],
       "registryDependencies": [
@@ -3009,9 +3010,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3048,9 +3049,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3089,9 +3090,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3131,9 +3132,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3173,9 +3174,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3214,9 +3215,9 @@
           "type": "registry:component"
         },
         {
-          "path": "src-v2/public/images/cloud.jpg",
-          "target": "src/public/images/cloud.jpg",
-          "type": "registry:file"
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
         }
       ]
     },

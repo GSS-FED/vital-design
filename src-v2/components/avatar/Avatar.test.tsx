@@ -222,6 +222,30 @@ describe('Avatar', () => {
     );
   });
 
+  it('renders the 20px 2xs size with 10px text', () => {
+    render(
+      <AvatarGroup>
+        <Avatar data-testid="avatar" size="2xs" />
+        <AvatarGroupCount data-testid="avatar-group-count">
+          +2
+        </AvatarGroupCount>
+      </AvatarGroup>,
+    );
+
+    const avatar = screen.getByTestId('avatar');
+    expect(avatar).toHaveAttribute('data-size', '2xs');
+    expect(avatar).toHaveClass(
+      'w-5',
+      'text-[10px]',
+      '[&_[data-slot=avatar-placeholder-icon]]:size-3.5',
+    );
+    expect(avatar).not.toHaveClass('w-10');
+    expect(screen.getByTestId('avatar-group-count')).toHaveClass(
+      'group-has-data-[size=2xs]/avatar-group:size-5',
+      'group-has-data-[size=2xs]/avatar-group:text-[10px]',
+    );
+  });
+
   it('renders AvatarGroup and count with Vital avatar sizing hooks', () => {
     const { container } = render(
       <AvatarGroup data-testid="avatar-group">

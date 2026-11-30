@@ -22,6 +22,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 Use `Select` for flat value picking. If the trigger needs custom visuals, keep `Select` as the root and customize `SelectTrigger`; do not move the picker into `DropdownMenu`.
 
+Use it for 6–20 options. For 2–5 mutually exclusive options, use [RadioGroup](/docs/components/radio-group); for more than 20 or a searchable list, use [Combobox](/docs/components/combobox).
+
+Label it with `SelectFieldLabel` inside `Select`, before `SelectTrigger`, and wrap both in `Field`; add `field` from the registry too. `SelectFieldLabel` gives the trigger its accessible name, and clicking it focuses the trigger without opening the list. Do not point a `FieldLabel htmlFor` at the trigger: the browser passes the label click on to the trigger button, which opens the list. `SelectLabel` is a different part: the heading of a `SelectGroup` inside the list.
+
 ## Multiple
 
 <ComponentPreview name="SelectMultipleExample">
@@ -45,6 +49,7 @@ Use `Combobox` for searchable pickers, autocomplete, or removable chip values.
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectItem,
   SelectItemCheck,
@@ -105,6 +110,10 @@ Disable the whole select with `disabled` on `Select`, and mark an invalid value 
 | `positionMethod`        | `'absolute' \| 'fixed'`                                | `'absolute'`                   | CSS `position` of the positioner                          |
 | `sticky`                | `boolean`                                              | `false`                        | Keep the popup in view after the anchor scrolls out       |
 | `portalContainer`       | `HTMLElement \| ShadowRoot \| RefObject \| null`       | —                              | Custom portal container (defaults to `document.body`)     |
+
+### SelectFieldLabel
+
+Accepts Base UI `Select.Label` props and renders a `<div>`. It must be inside `Select`.
 
 ### SelectTrigger
 
