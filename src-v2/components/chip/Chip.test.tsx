@@ -68,3 +68,32 @@ it('applies custom class names and styles', () => {
   expect(chip).toHaveClass(props.className);
   expect(chip).toHaveStyle(props.style);
 });
+
+it('exposes the selected state as aria-pressed', () => {
+  const { rerender } = render(<Chip selected={false}>Chip</Chip>);
+  const chip = screen.getByRole('button', { name: 'Chip' });
+  expect(chip).toHaveAttribute('aria-pressed', 'false');
+  rerender(<Chip selected>Chip</Chip>);
+  expect(chip).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('forwards native button props', async () => {
+  const onClick = vi.fn();
+  const onChange = vi.fn();
+  render(
+    <Chip
+      selected={false}
+      onChange={onChange}
+      onClick={onClick}
+      aria-describedby="chip-hint"
+      data-testid="chip"
+    >
+      Chip
+    </Chip>,
+  );
+  const chip = screen.getByTestId('chip');
+  expect(chip).toHaveAttribute('aria-describedby', 'chip-hint');
+  await userEvent.click(chip);
+  expect(onClick).toHaveBeenCalledTimes(1);
+  expect(onChange).toHaveBeenCalledWith(true);
+});

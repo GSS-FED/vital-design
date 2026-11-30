@@ -5,6 +5,7 @@ description: 從任一側滑入的對話框，用來做導覽、篩選、表單�
 
 import { SheetExample } from '@/components/sheet/examples/SheetExample';
 import { SheetHiddenCloseButtonExample } from '@/components/sheet/examples/SheetHiddenCloseButtonExample';
+import { SheetModalFormExample } from '@/components/sheet/examples/SheetModalFormExample';
 import { SheetNonModalDockedPanelExample } from '@/components/sheet/examples/SheetNonModalDockedPanelExample';
 import { SheetSidesExample } from '@/components/sheet/examples/SheetSidesExample';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
@@ -18,6 +19,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 ## 用法 [#usage]
 
 `Sheet` 建立在 Base UI Dialog 上。`SheetContent` 把 portal、overlay、popup 與角落關閉按鈕包在一起，常見情況只要組一次。
+
+顯示某筆資料詳細內容的側邊面板，在 root 上傳 `modal={false}` 與 `disablePointerDismissal`：頁面不會變暗、保持可互動，點面板外面也不會關閉。用角落的關閉按鈕或 Escape 關閉，footer 不放主要按鈕。
 
 ## 側邊 [#sides]
 
@@ -36,6 +39,14 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 </ComponentPreview>
 
 overlay 的渲染會自動跟著 `modal`：sheet 非模態時不會渲染背景遮罩。
+
+## 模態表單 [#modal-form]
+
+使用者要先完成或取消、才回到頁面的短任務（例如編輯表單），維持預設的模態 sheet。背景遮罩會讓頁面變暗，焦點留在 sheet 裡。
+
+<ComponentPreview name="SheetModalFormExample">
+  <SheetModalFormExample />
+</ComponentPreview>
 
 ## 隱藏關閉按鈕 [#hidden-close-button]
 

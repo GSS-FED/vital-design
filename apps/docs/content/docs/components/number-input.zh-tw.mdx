@@ -21,6 +21,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `NumberInput` 建立在 Base UI 的 [Number Field](https://base-ui.com/react/components/number-field) 上。root 管理數值、範圍限制、格式化，以及每個部件的停用狀態。組合 `NumberInputGroup`、`NumberInputControl` 與 `NumberInputSteppers` 來渲染欄位。
 
+一定要設定 `min` 與 `max`，並把範圍寫在 `FieldDescription`。預覽也設了 `allowWheelScrub`，欄位聚焦時可以用滑鼠滾輪調整。用 `Field` 與 `FieldLabel` 加上標籤；`NumberInput` 的 `id` 會給輸入框。也要從 registry 加入 `field`。
+
 ## 最小值、最大值與步進 [#min-max-and-step]
 
 `min` 與 `max` 會限制來自增減按鈕、鍵盤與滾輪的值。`step` 控制每次按方向鍵的增量；按住 meta 或 Shift 時分別使用 `smallStep` 與 `largeStep`。

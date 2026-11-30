@@ -14,13 +14,23 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="CalendarExample">
-  <CalendarExample />
+<ComponentPreview name="CalendarInsideDatePickerExample">
+  <CalendarInsideDatePickerExample />
 </ComponentPreview>
 
 ## Usage
 
+There is no separate `DatePicker` component. Compose an input-style trigger, `Popover`, and `Calendar`: the read-only input shows the value as `yyyy/MM/dd`, the field is 280px wide, and the panel opens 8px below it. Without a value the field shows a calendar icon; with a value it shows a clear button. `captionLayout="dropdown"` with `startMonth` / `endMonth` lets users jump to a month and year, and `defaultMonth={date}` reopens the calendar on the picked month.
+
+The field uses [`InputGroup`](/docs/components/input-group), so add `input-group`, `icon-calendar-days`, `icon-circle-xmark`, and the `date-fns` package too.
+
+## Calendar Only
+
 Control the selection with `selected` and `onSelect`; their shape follows `mode`. The calendar opens on the current month. Pass `defaultMonth` to open on another one.
+
+<ComponentPreview name="CalendarExample">
+  <CalendarExample />
+</ComponentPreview>
 
 ## Range Selection
 
@@ -70,14 +80,6 @@ Layer a formatter on top of the locale to reshape an already-localized value. Th
 ## Navigation
 
 The header ships with year-jump arrows (`«` `»`) flanking the single-month steps (`‹` `›`); year jumps respect `startMonth` / `endMonth`. To use single-month navigation only (e.g. inside a date-time picker), override the `Nav` slot via `components`.
-
-## Date Picker (Popover + Calendar)
-
-There is no separate `DatePicker` component — compose `Popover`, `Calendar`, and an input-style trigger. `defaultMonth={date}` reopens the calendar on the picked month:
-
-<ComponentPreview name="CalendarInsideDatePickerExample">
-  <CalendarInsideDatePickerExample />
-</ComponentPreview>
 
 ## Props
 

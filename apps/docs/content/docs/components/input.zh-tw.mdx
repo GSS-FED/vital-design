@@ -24,6 +24,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `Input` 建立在 Base UI 的 input primitive 上。受控更新優先用 `onValueChange`；`onChange`、`name`、`type`、`disabled`、`aria-invalid` 這類原生 input props 仍會傳進去。
 
+在表單裡，把輸入框放進 `Field`，搭配 `htmlFor` 對到輸入框 `id` 的 `FieldLabel`；說明文字寫在 `FieldDescription`，不要寫在 placeholder。也要從 registry 加入 `field`。
+
 ### 無邊框 [#ghost]
 
 設定 `appearance="ghost"` 得到平時沒有框線、hover 與 focus 時才顯示框線的輸入框，例如放在表格或工具列裡。

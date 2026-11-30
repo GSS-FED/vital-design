@@ -40,7 +40,7 @@ describe('SplitButton', () => {
 
   test('menu open', async () => {
     await render(<SplitButtonExample />);
-    // Open from the keyboard: a click leaves the pointer on the lg button,
+    // Open from the keyboard: a click leaves the pointer on the button,
     // whose hover lift moves the anchor while the menu is positioned.
     await userEvent.keyboard('{Tab}{Tab}{Enter}');
     await vi.waitFor(() => screen.getByRole('menu').element());

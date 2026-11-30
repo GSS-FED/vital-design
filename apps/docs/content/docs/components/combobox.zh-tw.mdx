@@ -17,7 +17,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 用法 [#usage]
 
-選擇器會渲染輸入框時使用 `Combobox`：搜尋、自動完成，或可移除的 chip。
+選擇器會渲染輸入框時使用 `Combobox`：搜尋、自動完成，或可移除的 chip。它適合超過 20 個選項的清單；選項較少的平面清單改用 [Select](/zh-tw/docs/components/select)。
+
+用 `Field` 與 `FieldLabel` 加上標籤，並把標籤的 `htmlFor` 對到 `ComboboxTrigger` 的 `id`。也要從 registry 加入 `field`。
 
 彈出層是可搜尋的值選擇器時，以 `Combobox` 為 root。如果只改觸發器，自訂 `ComboboxTrigger`；不要把 combobox 包進 `DropdownMenu`。
 

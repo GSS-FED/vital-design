@@ -8,7 +8,7 @@ export function AvatarExample() {
       <Avatar src="/images/ray.jpg" alt="Ray" name="Ray" size="lg" />
       <Avatar name="Arthur Lu" color="blue" size="lg" />
       <Avatar name="Sean Chen" color="tiffany" size="lg" />
-      <Avatar size="lg" />
+      <Avatar name="Wendy Lee" color="purple" size="lg" />
     </div>
   );
 }

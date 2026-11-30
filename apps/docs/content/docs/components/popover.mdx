@@ -21,6 +21,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `Popover` is a thin styled wrapper around Base UI Popover. The trigger is render-prop based — pass any element via `render` and the popover wires up open state, focus, and ARIA attributes automatically.
 
+The design spacing is not the default yet, so pass it on `PopoverContent`: `sideOffset={8}`, `collisionPadding={16}`, and `max-w-[400px]`. Lay out the title, body, and actions with `flex flex-col gap-2`, and put a `PopoverArrow` inside the content. The preview uses `Button`; add `button` from the registry as well.
+
 ## Placement
 
 `PopoverContent` accepts `side` (`top` | `right` | `bottom` | `left`), `align` (`start` | `center` | `end`), and `sideOffset` props for positioning. Defaults are `align='start'`, `sideOffset=4`.

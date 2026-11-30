@@ -17,6 +17,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `Textarea` renders a native `<textarea>`; read the value from `event.currentTarget.value` in `onChange`. Set `rows` for a taller default height.
 
+In a form, put the textarea in a `Field` with a `FieldLabel` whose `htmlFor` matches the textarea `id`. Add `field` from the registry too.
+
 ## States
 
 Use `disabled` to disable the textarea, `aria-invalid` to apply the destructive border treatment, and `readOnly` for text that can be selected but not edited.

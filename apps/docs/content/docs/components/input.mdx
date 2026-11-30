@@ -26,6 +26,10 @@ The base single-line input primitive.
 for controlled value updates; native input props such as `onChange`,
 `name`, `type`, `disabled`, and `aria-invalid` still pass through.
 
+In a form, put the input in a `Field` with a `FieldLabel` whose `htmlFor`
+matches the input `id`, and write help text in `FieldDescription`, not
+the placeholder. Add `field` from the registry too.
+
 ### Ghost
 
 Set `appearance="ghost"` for a borderless input that shows its border on hover and focus, for example inline in a table or toolbar.

@@ -13,6 +13,11 @@ import {
   AutocompleteStatus,
   AutocompleteTrigger,
 } from '@/components/autocomplete/Autocomplete';
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from '@/components/field/Field';
 
 type Tag = {
   id: string;
@@ -35,34 +40,40 @@ const tags: Tag[] = [
 
 export function AutocompleteLimitedResultsExample() {
   return (
-    <Autocomplete<Tag>
-      items={tags}
-      itemToStringValue={(tag) => tag.value}
-      limit={4}
-      openOnInputClick
-    >
-      <label className="flex w-80 flex-col gap-1 font-sans text-sm leading-5 text-grayscale-opacity-800">
-        Limit results to 4
+    <Field className="w-80">
+      <FieldLabel htmlFor="autocomplete-limited-tags">
+        Tags
+      </FieldLabel>
+      <Autocomplete<Tag>
+        items={tags}
+        itemToStringValue={(tag) => tag.value}
+        limit={4}
+        openOnInputClick
+      >
         <AutocompleteInputGroup>
           <AutocompleteIcon />
-          <AutocompleteInput placeholder="Search tags" />
+          <AutocompleteInput
+            id="autocomplete-limited-tags"
+            placeholder="Search tags"
+          />
           <AutocompleteClear />
           <AutocompleteTrigger />
         </AutocompleteInputGroup>
-      </label>
-      <AutocompleteContent>
-        <AutocompleteStatus>
-          Keep typing to narrow the result list.
-        </AutocompleteStatus>
-        <AutocompleteList>
-          {(tag: Tag) => (
-            <AutocompleteItem key={tag.id} value={tag}>
-              {tag.value}
-            </AutocompleteItem>
-          )}
-        </AutocompleteList>
-        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
-      </AutocompleteContent>
-    </Autocomplete>
+        <AutocompleteContent>
+          <AutocompleteStatus>
+            Keep typing to narrow the result list.
+          </AutocompleteStatus>
+          <AutocompleteList>
+            {(tag: Tag) => (
+              <AutocompleteItem key={tag.id} value={tag}>
+                {tag.value}
+              </AutocompleteItem>
+            )}
+          </AutocompleteList>
+          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
+        </AutocompleteContent>
+      </Autocomplete>
+      <FieldDescription>Shows up to 4 suggestions.</FieldDescription>
+    </Field>
   );
 }

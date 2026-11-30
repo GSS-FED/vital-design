@@ -5,7 +5,7 @@ import { Label } from '@/components/label/Label';
 
 export function LabelRequiredExample() {
   return (
-    <div className="flex w-80 flex-col gap-2">
+    <div className="flex w-80 flex-col gap-1">
       <Label htmlFor="required-email" required>
         Email
       </Label>

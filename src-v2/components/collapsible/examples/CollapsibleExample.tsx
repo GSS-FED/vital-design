@@ -16,15 +16,13 @@ export function CollapsibleExample() {
           <Button
             variant="text"
             theme="default"
-            className="w-full [&[data-panel-open]_[data-icon]]:rotate-180"
+            className="w-full justify-start [&[data-panel-open]_[data-icon]]:rotate-180"
           >
-            <span className="flex-1 text-left">
-              Can I use this in my project?
-            </span>
             <AngleDownIcon
-              data-icon="inline-end"
+              data-icon="inline-start"
               className="transition-transform duration-150"
             />
+            Can I use this in my project?
           </Button>
         }
       />

@@ -11,6 +11,11 @@ import {
   AutocompleteItemText,
   AutocompleteTrigger,
 } from '@/components/autocomplete/Autocomplete';
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from '@/components/field/Field';
 
 type Tag = {
   id: string;
@@ -33,27 +38,33 @@ const tags: Tag[] = [
 
 export function AutocompleteExample() {
   return (
-    <Autocomplete<Tag>
-      items={tags}
-      itemToStringValue={(tag) => tag.value}
-      openOnInputClick
-    >
-      <label className="flex w-80 flex-col gap-1 font-sans text-sm leading-5 text-grayscale-opacity-800">
-        Search tags
+    <Field className="w-80">
+      <FieldLabel htmlFor="autocomplete-tags">Tags</FieldLabel>
+      <Autocomplete<Tag>
+        items={tags}
+        itemToStringValue={(tag) => tag.value}
+        openOnInputClick
+      >
         <AutocompleteInputGroup>
           <AutocompleteIcon />
-          <AutocompleteInput placeholder="e.g. feature" />
+          <AutocompleteInput
+            id="autocomplete-tags"
+            placeholder="e.g. feature"
+          />
           <AutocompleteClear />
           <AutocompleteTrigger />
         </AutocompleteInputGroup>
-      </label>
-      <AutocompleteContent emptyText="No tags found.">
-        {(tag: Tag) => (
-          <AutocompleteItem key={tag.id} value={tag}>
-            <AutocompleteItemText>{tag.value}</AutocompleteItemText>
-          </AutocompleteItem>
-        )}
-      </AutocompleteContent>
-    </Autocomplete>
+        <AutocompleteContent emptyText="No tags found.">
+          {(tag: Tag) => (
+            <AutocompleteItem key={tag.id} value={tag}>
+              <AutocompleteItemText>{tag.value}</AutocompleteItemText>
+            </AutocompleteItem>
+          )}
+        </AutocompleteContent>
+      </Autocomplete>
+      <FieldDescription>
+        Type any tag, or pick one from the suggestions.
+      </FieldDescription>
+    </Field>
   );
 }

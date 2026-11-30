@@ -1,0 +1,7 @@
+---
+title: Chip 會報讀選取狀態
+---
+
+#### 元件
+
+- **Chip：** 依 `selected` 設定 `aria-pressed`，螢幕閱讀器會報讀 chip 是否選取。其他 `<button>` props（例如 `aria-*`、`id`、`onClick`、`ref`）也會傳給按鈕，原本會被丟掉。一組 chip 請包在有 `role="group"` 與 `aria-label`（寫出篩選的名稱）的元素裡。

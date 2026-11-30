@@ -5,9 +5,10 @@ import { ButtonGroup } from '@/components/button/button-group/ButtonGroup';
 
 export function ButtonGroupExample() {
   return (
-    <ButtonGroup>
-      <Button theme="default">Save</Button>
-      <Button theme="default">More</Button>
+    <ButtonGroup aria-label="Calendar navigation">
+      <Button theme="default">Previous</Button>
+      <Button theme="default">Today</Button>
+      <Button theme="default">Next</Button>
     </ButtonGroup>
   );
 }

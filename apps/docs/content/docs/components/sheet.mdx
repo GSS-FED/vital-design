@@ -5,6 +5,7 @@ description: A side-anchored dialog that slides in from any edge — for navigat
 
 import { SheetExample } from '@/components/sheet/examples/SheetExample';
 import { SheetHiddenCloseButtonExample } from '@/components/sheet/examples/SheetHiddenCloseButtonExample';
+import { SheetModalFormExample } from '@/components/sheet/examples/SheetModalFormExample';
 import { SheetNonModalDockedPanelExample } from '@/components/sheet/examples/SheetNonModalDockedPanelExample';
 import { SheetSidesExample } from '@/components/sheet/examples/SheetSidesExample';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
@@ -18,6 +19,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 ## Usage
 
 `Sheet` is built on Base UI Dialog. The `SheetContent` part bundles the portal, overlay, popup, and a corner close button so the common case is a single composition.
+
+For a side panel that shows the details of a record, pass `modal={false}` and `disablePointerDismissal` on the root: the page is not dimmed, stays interactive, and clicking outside does not close the panel. Close it from the corner button or Escape, and keep primary actions out of the footer.
 
 ## Sides
 
@@ -36,6 +39,14 @@ Pass `modal={false}` on the `Sheet` root to drop the backdrop and keep the page 
 </ComponentPreview>
 
 The overlay rendering is tied to `modal` automatically — when the sheet is non-modal, no backdrop is rendered.
+
+## Modal form
+
+Keep the default modal sheet for a short task that the user finishes or cancels before going back to the page, such as an edit form. The backdrop dims the page and focus stays inside the sheet.
+
+<ComponentPreview name="SheetModalFormExample">
+  <SheetModalFormExample />
+</ComponentPreview>
 
 ## Hidden Close Button
 

@@ -21,6 +21,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 Wrap `Button`s in `ButtonGroup` to join them into one control. The group only
 handles layout; each button keeps its own `variant`, `theme`, and `size`.
 
+Use it only for connected controls, such as calendar navigation. Lay out
+separate actions with `flex gap-2` instead, and use
+[SplitButton](/docs/components/split-button) for an action with a menu.
+
 ## With Separator
 
 <ComponentPreview name="ButtonGroupWithSeparatorExample">

@@ -15,7 +15,7 @@ export function CheckboxExample() {
         onCheckedChange={setChecked}
       />
       <FieldLabel htmlFor="checkbox-terms">
-        Accept terms and conditions
+        I have read and agree to the terms and conditions
       </FieldLabel>
     </Field>
   );

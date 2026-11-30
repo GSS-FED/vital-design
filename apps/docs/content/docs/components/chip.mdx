@@ -16,7 +16,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Usage
 
-`Chip` is controlled: keep `selected` in state and update it from `onChange`, which receives the next selected value.
+`Chip` is controlled: keep `selected` in state and update it from `onChange`, which receives the next selected value. The chip sets `aria-pressed` from `selected`.
+
+Use chips as a group of at least two filter options above a list. Wrap them in `flex flex-wrap gap-2` with `role="group"` and an `aria-label` that names the filter. For a single on/off option, use `Checkbox` or `Switch` instead.
 
 ## With Icon
 
@@ -36,14 +38,18 @@ When `selected` is `true`, the chip renders with a primary blue background and t
 
 ## Multiple Chips (Filter Group)
 
-A common pattern is a group of chips acting as mutually exclusive filters:
+The preview lets users select several chips. To make the chips mutually exclusive, keep a single value in state instead:
 
 ```tsx
 const filters = ['All', 'Active', 'Inactive', 'Pending'];
 const [selected, setSelected] = useState('All');
 
-{
-  filters.map((filter) => (
+<div
+  role="group"
+  aria-label="Status filter"
+  className="flex flex-wrap gap-2"
+>
+  {filters.map((filter) => (
     <Chip
       key={filter}
       selected={selected === filter}
@@ -51,8 +57,8 @@ const [selected, setSelected] = useState('All');
     >
       {filter}
     </Chip>
-  ));
-}
+  ))}
+</div>;
 ```
 
 ## Props
@@ -61,7 +67,8 @@ const [selected, setSelected] = useState('All');
 | ----------- | ----------------------------- | ------- | ----------------------------------------------- |
 | `children`  | `ReactNode`                   | —       | Chip label content                              |
 | `selected`  | `boolean`                     | —       | **Required.** Controls the selected state       |
-| `onChange`  | `(selected: boolean) => void` | —       | **Required.** Called when the chip is clicked   |
+| `onChange`  | `(selected: boolean) => void` | —       | Called with the next selected value on click    |
 | `icon`      | `ReactNode`                   | —       | Optional icon rendered to the left of the label |
 | `className` | `string`                      | —       | Additional CSS classes                          |
-| `style`     | `CSSProperties`               | —       | Inline styles                                   |
+
+Other `<button>` props, such as `aria-*`, `id`, `style`, `onClick` and `ref`, are passed to the button.
