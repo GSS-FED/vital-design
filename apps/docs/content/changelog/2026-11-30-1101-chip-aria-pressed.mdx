@@ -1,0 +1,7 @@
+---
+title: Chip announces its selected state
+---
+
+#### Components
+
+- **Chip:** now sets `aria-pressed` from `selected`, so screen readers announce whether a chip is on or off. It also passes other `<button>` props, such as `aria-*`, `id`, `onClick` and `ref`, to the button; before, they were dropped. Wrap a set of chips in an element with `role="group"` and an `aria-label` that names the filter.

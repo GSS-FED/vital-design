@@ -1,6 +1,6 @@
 import { type CvaProps, cn } from '@/lib/utils';
 import { type VariantProps, cva } from 'class-variance-authority';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 const chipVariants = cva(
   // Base classes
@@ -33,25 +33,36 @@ const chipVariants = cva(
 
 export type ChipVariants = VariantProps<typeof chipVariants>;
 
-export type ChipProps = {
+export type ChipProps = Omit<
+  ComponentProps<'button'>,
+  'children' | 'onChange'
+> & {
   children: ReactNode;
   onChange?: (selected: boolean) => void;
   icon?: ReactNode;
-  className?: string;
-  style?: CSSProperties;
 } & CvaProps<ChipVariants> & {
     selected: NonNullable<ChipVariants['selected']>;
   };
 
 export function Chip(props: ChipProps) {
-  const { children, selected, onChange, icon, className, style } =
-    props;
+  const {
+    children,
+    selected,
+    onChange,
+    onClick,
+    icon,
+    className,
+    ...rest
+  } = props;
 
   return (
     <button
       type="button"
+      {...rest}
       data-slot="chip"
-      onClick={() => {
+      aria-pressed={selected}
+      onClick={(event) => {
+        onClick?.(event);
         onChange?.(!selected);
       }}
       data-state={selected ? 'selected' : 'unselected'}
@@ -60,7 +71,6 @@ export function Chip(props: ChipProps) {
         '[&:has(>[data-slot=chip-icon])]:pl-3.5',
         className,
       )}
-      style={style}
     >
       {icon && (
         <span data-slot="chip-icon" className="flex items-center">
