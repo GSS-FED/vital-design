@@ -47,6 +47,7 @@ export function AlertDialogExample() {
                 render={
                   <Button
                     variant="text"
+                    size="lg"
                     className="text-grayscale-opacity-600"
                   >
                     Cancel
@@ -55,7 +56,7 @@ export function AlertDialogExample() {
               />
               <AlertDialogClose
                 render={
-                  <Button variant="text" theme="alarm">
+                  <Button variant="text" size="lg" theme="alarm">
                     Delete
                   </Button>
                 }
