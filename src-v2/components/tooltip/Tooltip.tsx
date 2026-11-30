@@ -140,7 +140,7 @@ const TooltipContent = function TooltipContent({
   className,
   collisionAvoidance,
   collisionBoundary,
-  collisionPadding,
+  collisionPadding = 16,
   disableAnchorTracking,
   keepMounted,
   portalContainer,

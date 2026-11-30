@@ -40,11 +40,7 @@ export function DialogSizesExample() {
                 </DialogBody>
                 <DialogFooter>
                   <DialogClose
-                    render={
-                      <Button variant="text" theme="default">
-                        Close
-                      </Button>
-                    }
+                    render={<Button theme="default">Close</Button>}
                   />
                 </DialogFooter>
               </DialogPopup>

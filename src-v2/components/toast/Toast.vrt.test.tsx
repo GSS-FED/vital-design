@@ -6,9 +6,9 @@ import { page as screen } from 'vitest/browser';
 import { renderedRegion } from '../../../visual/capture';
 import type { ToastStatus } from './Toast';
 import { ToastAnchoredExample } from './examples/ToastAnchoredExample';
+import { ToastExample } from './examples/ToastExample';
 import { ToastLoadingExample } from './examples/ToastLoadingExample';
 import { ToastPositionsExample } from './examples/ToastPositionsExample';
-import { ToastSolidBottomRightExample } from './examples/ToastSolidBottomRightExample';
 import { ToastStackedExample } from './examples/ToastStackedExample';
 import { ToastSubtleTopRightExample } from './examples/ToastSubtleTopRightExample';
 import { ToastWithActionExample } from './examples/ToastWithActionExample';
@@ -38,8 +38,8 @@ const titles: Record<Exclude<ToastStatus, 'loading'>, string> = {
 
 describe('Toast shown', () => {
   for (const [status, title] of Object.entries(titles)) {
-    test(`solid ${status}, bottom-right`, async () => {
-      await render(<ToastSolidBottomRightExample />);
+    test(`solid ${status}, top-center`, async () => {
+      await render(<ToastExample />);
       await show(status, title);
       await expect(await renderedRegion()).toMatchScreenshot(
         `toast-solid-${status}`,

@@ -72,6 +72,8 @@ const fieldVariants = cva(
         horizontal: [
           'flex-row items-start gap-2',
           '[&>[data-slot=field-label]]:flex-auto',
+          // A label before its control gets the form's fixed 100px column.
+          '[&>[data-slot=field-label]:first-child]:w-[100px] [&>[data-slot=field-label]:first-child]:flex-none',
           '[&>[data-slot=checkbox]]:mt-px',
           '[&>[data-slot=radio-group-item]]:mt-px',
           'not-data-[disabled]:hover:[&>[data-slot=checkbox]]:border-primary-500',
@@ -89,6 +91,7 @@ const fieldVariants = cva(
           'flex-col gap-1 @md/field-group:flex-row @md/field-group:items-start @md/field-group:gap-2',
           '[&>*]:w-full @md/field-group:[&>*]:w-auto [&>.sr-only]:w-auto',
           '@md/field-group:[&>[data-slot=field-label]]:flex-auto',
+          '@md/field-group:[&>[data-slot=field-label]:first-child]:w-[100px] @md/field-group:[&>[data-slot=field-label]:first-child]:flex-none',
           '@md/field-group:[&>[data-slot=checkbox]]:mt-px',
           '@md/field-group:[&>[data-slot=radio-group-item]]:mt-px',
           '@md/field-group:not-data-[disabled]:hover:[&>[data-slot=checkbox]]:border-primary-500',

@@ -109,7 +109,7 @@ const AlertDialogViewport = function AlertDialogViewport({
       ref={ref}
       data-slot="alert-dialog-viewport"
       className={mergeClassName<AlertDialogViewportState>(
-        'fixed inset-0 z-[9999] flex min-h-dvh items-center justify-center overflow-y-auto p-4',
+        'fixed inset-0 z-[9999] flex min-h-dvh items-start justify-center overflow-y-auto p-4',
         className,
       )}
       {...props}
@@ -131,7 +131,7 @@ const AlertDialogPopup = function AlertDialogPopup({
       ref={ref}
       data-slot="alert-dialog-popup"
       className={mergeClassName<AlertDialogPopupState>(
-        'box-border flex w-full max-w-[420px] max-h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-background font-sans text-grayscale-opacity-800 shadow-emphasis outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+        'box-border flex w-full max-w-[420px] max-h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-background font-sans text-grayscale-opacity-800 shadow-top-level outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
         className,
       )}
       {...props}

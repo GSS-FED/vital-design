@@ -1,0 +1,15 @@
+---
+title: Toast、AlertDialog、Tooltip、Radio Group、Field 的預設值改照設計稿
+---
+
+這些預設值改成和設計稿一致，不用每次自己傳。每一項仍然可以覆寫。
+
+#### 元件
+
+- **Toast：** 改成出現在畫面上方置中（`position="top-center"`），原本是右下角；設計稿的操作結果回饋放在這裡。要維持其他位置就傳 `position`，頁首 60px 時可用 `className="top-[68px]"` 放到頁首下方。4 秒後關閉（原本 5 秒）；有 `actionProps` 的停留 6 秒；`error` 不自動關閉，要手動關。toast 或 `ToastProvider` 上設定的 `timeout` 仍然優先。
+- **Toast 狀態圖示：** success、warning、error、info 的 toast 不傳 `data.icon` 也會顯示狀態圖示（`circle-check-solid`、`circle-exclamation-solid`、`circle-xmark-solid`、`circle-info-solid`）。`data.icon` 仍可替換；傳 `data.icon: null` 就不顯示圖示。安裝 `toast` 時會一併安裝這四個 icon。
+- **AlertDialog：** 改在畫面頂端置中打開（原本在正中間），設計稿的確認對話框放在這裡；陰影改成和其他 modal 一樣的 `shadow-top-level`。頁面有固定頁首時，用 viewport 的 `className`（例如 `pt-17`）放到頁首下方。
+- **Tooltip：** 和視窗邊緣保留 16px（`collisionPadding`，原本 5）。
+- **Popover：** `PopoverArrow` 現在會畫出指向 trigger 的三角形；原本畫不出任何東西。放進 `PopoverContent`，並傳 `sideOffset={8}` 留出箭頭的空間。`PopoverContent` 預設仍然沒有箭頭。
+- **Radio Group：** 選項間距 16px（原本 8）。停用且已選的選項改成和 Checkbox 一樣顯示 40% 的主色，原本會變成灰底白點。
+- **Field：** `horizontal` 與寬版 `responsive` 排列時，放在控制項前面的 `FieldLabel` 寬 100px，同一個表單的標籤會對齊。這類標籤上的 `w-[100px]`、`min-w-[100px]` 可以拿掉。放在勾選框、單選或開關後面的標籤不受影響。

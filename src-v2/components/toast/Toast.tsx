@@ -3,9 +3,14 @@
  * anchoredToastManager) and the hook (useToast) alongside components so
  * registry consumers get everything in a single file.
  */
+import { CircleCheckSolidIcon } from '@/icons/CircleCheckSolidIcon';
+import { CircleExclamationSolidIcon } from '@/icons/CircleExclamationSolidIcon';
+import { CircleInfoSolidIcon } from '@/icons/CircleInfoSolidIcon';
+import { CircleXmarkSolidIcon } from '@/icons/CircleXmarkSolidIcon';
 import { XmarkIcon } from '@/icons/XmarkIcon';
 import { cn } from '@/lib/utils';
 import { Toast as BaseToast } from '@base-ui/react/toast';
+import { useEffect } from 'react';
 import type {
   ComponentPropsWithoutRef,
   ComponentRef,
@@ -62,6 +67,37 @@ const VIEWPORT_BY_POSITION: Record<ToastPosition, string> = {
     'bottom-4 right-4 [--toast-stack-direction:-1] [--toast-enter-y:100%]',
 };
 
+/** Default auto-dismiss time. A toast with an action stays longer; an error stays until closed. */
+const DEFAULT_TIMEOUT = 4000;
+const ACTION_TIMEOUT = 6000;
+
+type ToastManagerApi = ReturnType<typeof useToast<ToasterToastData>>;
+
+/**
+ * Applies the action and error durations to toasts that did not set
+ * `timeout`. Runs on the rendered list, so it covers `add`, `update`, and
+ * `promise` from any manager or `useToast()`.
+ */
+function useStatusTimeouts(manager: ToastManagerApi) {
+  const { toasts, update } = manager;
+
+  useEffect(() => {
+    for (const toast of toasts) {
+      if (
+        toast.timeout !== undefined ||
+        toast.transitionStatus === 'ending'
+      ) {
+        continue;
+      }
+      if (toast.type === 'error') {
+        update(toast.id, { timeout: 0 });
+      } else if (toast.actionProps) {
+        update(toast.id, { timeout: ACTION_TIMEOUT });
+      }
+    }
+  }, [toasts, update]);
+}
+
 type BaseProviderProps = ComponentPropsWithoutRef<
   typeof BaseToast.Provider
 >;
@@ -80,6 +116,7 @@ function ToastProvider({
   children,
   className,
   closable,
+  timeout = DEFAULT_TIMEOUT,
   position,
   toastManager: providedManager,
   variant,
@@ -88,6 +125,7 @@ function ToastProvider({
   return (
     <BaseToast.Provider
       toastManager={providedManager ?? toastManager}
+      timeout={timeout}
       {...providerProps}
     >
       {children}
@@ -108,6 +146,7 @@ function AnchoredToastProvider({
   children,
   className,
   closable,
+  timeout = DEFAULT_TIMEOUT,
   toastManager: providedManager,
   variant,
   ...providerProps
@@ -115,6 +154,7 @@ function AnchoredToastProvider({
   return (
     <BaseToast.Provider
       toastManager={providedManager ?? anchoredToastManager}
+      timeout={timeout}
       {...providerProps}
     >
       {children}
@@ -141,7 +181,7 @@ export type ToastViewportProps = ComponentPropsWithoutRef<
 
 const ToastViewport = function ToastViewport({
   className,
-  position = 'bottom-right',
+  position = 'top-center',
   ref,
   ...props
 }: Omit<ToastViewportProps, 'ref'> & {
@@ -195,7 +235,7 @@ export type ToastProps = Omit<
 
 const Toast = function Toast({
   className,
-  position = 'bottom-right',
+  position = 'top-center',
   status,
   toast,
   ref,
@@ -417,6 +457,14 @@ const SUBTLE_ICON: Record<ToastStatus, string> = {
   loading: 'text-primary-500',
 };
 
+/** Shown when a toast has no `data.icon`. Pass `data.icon: null` to hide it. */
+const STATUS_ICON: Partial<Record<ToastStatus, ReactNode>> = {
+  success: <CircleCheckSolidIcon className="size-5" />,
+  warning: <CircleExclamationSolidIcon className="size-5" />,
+  error: <CircleXmarkSolidIcon className="size-5" />,
+  info: <CircleInfoSolidIcon className="size-5" />,
+};
+
 type ToastObject = ReturnType<
   typeof useToast<ToasterToastData>
 >['toasts'][number];
@@ -437,7 +485,10 @@ function ToasterItem({
   onCancel,
 }: ToasterItemProps) {
   const status = (toast.type as ToastStatus | undefined) ?? 'info';
-  const icon = toast.data?.icon;
+  const icon =
+    toast.data?.icon !== undefined
+      ? toast.data.icon
+      : STATUS_ICON[status];
   const cancelProps = toast.data?.cancelProps;
   const isLoading = status === 'loading';
   const showClose = closable && !isLoading && !cancelProps;
@@ -537,10 +588,11 @@ export type ToasterProps = ViewportOptionProps;
 function Toaster({
   className,
   closable = true,
-  position = 'bottom-right',
+  position = 'top-center',
   variant = 'solid',
 }: ToasterProps) {
   const manager = useToast<ToasterToastData>();
+  useStatusTimeouts(manager);
 
   return (
     <ToastPortal>
@@ -643,6 +695,7 @@ function AnchoredToaster({
   variant = 'solid',
 }: AnchoredToasterProps) {
   const manager = useToast<ToasterToastData>();
+  useStatusTimeouts(manager);
 
   return (
     <ToastPortal>

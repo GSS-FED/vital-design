@@ -20,6 +20,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 root、觸發器、portal、backdrop、viewport 與 popup 的組法和 `Dialog` 相同。popup 裡由 `AlertDialogBody` 把選用的 `AlertDialogMedia` 圖示排在 `AlertDialogHeader` 旁邊，標題與說明放在 `AlertDialogHeader`。動作以文字按鈕放在 `AlertDialogFooter`，取消放第一個：對話框打開時焦點會落在第一個動作上。
 
+popup 出現在畫面頂端置中，離頂端 16px。頁面有固定頁首時，用 viewport 的 `className` 把它移到頁首下方，例如頁首 60px 時用 `pt-17`。
+
 預覽用到 `Button` 與 `CircleExclamationSolidIcon`，也要從 registry 加入 `button` 與 `icon-circle-exclamation-solid`。
 
 ## 訊息 [#message]

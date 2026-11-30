@@ -8,7 +8,7 @@ function RadioGroup({ className, ...props }: RadioGroupProps) {
   return (
     <BaseRadioGroup
       data-slot="radio-group"
-      className={cn('grid w-full gap-2', className)}
+      className={cn('grid w-full gap-4', className)}
       {...props}
     />
   );
@@ -32,6 +32,7 @@ function RadioGroupItem({
         'data-disabled:hover:border-grayscale-opacity-300 data-disabled:hover:shadow-none',
         'aria-invalid:border-destructive-500 aria-invalid:shadow-(--shadow-focus-ring-destructive) aria-invalid:hover:border-destructive-500 aria-invalid:hover:shadow-(--shadow-focus-ring-destructive)',
         'data-checked:border-transparent data-checked:bg-primary-500',
+        'data-disabled:data-checked:border-transparent data-disabled:data-checked:bg-primary-500 data-disabled:data-checked:opacity-40',
         className,
       )}
       {...props}
