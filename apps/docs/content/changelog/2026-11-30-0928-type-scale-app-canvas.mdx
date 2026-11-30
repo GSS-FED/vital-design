@@ -1,0 +1,14 @@
+---
+title: Added the type scale and app-canvas to the theme
+---
+
+#### Tokens
+
+- **Type scale:** `vital-theme` now includes the six Figma text styles as Tailwind font sizes, each with its line height: `text-h1` (24/32), `text-h2` (20/32), `text-h3` (16/24), `text-body` (14/20), `text-caption-1` (13/20), and `text-caption-2` (12/16). Set the weight separately: `font-bold` for `text-h1`, otherwise `font-medium` or `font-normal`. See [Typography](/docs/design-tokens/typography).
+- **`app-canvas`:** a new color, `#F5F7FA`, for the gray page area behind cards (`bg-app-canvas`). It has no dark value yet, so it stays light under `.dark`.
+
+#### Utils
+
+- **`cn()`:** now treats `text-h1` … `text-caption-2` as font sizes. Before, it read them as text colors, so `cn('text-body', 'text-grayscale-opacity-700')` dropped `text-body`.
+
+If your project defined these tokens itself, reinstall `vital-theme` and `utils`, then remove your own `--text-h1` … `--text-caption-2` and `--app-canvas` definitions and the `font-size` group you added to `cn` in `utils.ts`. The values are the same, so pages do not change.

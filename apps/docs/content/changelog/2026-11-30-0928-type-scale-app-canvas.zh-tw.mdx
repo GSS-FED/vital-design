@@ -1,0 +1,14 @@
+---
+title: theme 加入字級與 app-canvas
+---
+
+#### Token
+
+- **字級：** `vital-theme` 加入 Figma 的六個文字樣式，做成 Tailwind 的 font-size，各自帶行高：`text-h1`（24/32）、`text-h2`（20/32）、`text-h3`（16/24）、`text-body`（14/20）、`text-caption-1`（13/20）、`text-caption-2`（12/16）。字重另外指定：`text-h1` 用 `font-bold`，其他用 `font-medium` 或 `font-normal`。見[字體](/zh-tw/docs/design-tokens/typography)。
+- **`app-canvas`：** 新增顏色 `#F5F7FA`，用在卡片後面的灰色內容區（`bg-app-canvas`）。還沒有暗色值，在 `.dark` 底下仍是淺色。
+
+#### Utils
+
+- **`cn()`：** 把 `text-h1`～`text-caption-2` 當成字級。原本會被當成文字顏色，`cn('text-body', 'text-grayscale-opacity-700')` 會把 `text-body` 刪掉。
+
+如果專案自己定義過這些 token，重新安裝 `vital-theme` 和 `utils` 之後，刪掉自己寫的 `--text-h1`～`--text-caption-2`、`--app-canvas`，以及 `utils.ts` 裡加給 `cn` 的 `font-size` 群組。數值相同，畫面不會變。

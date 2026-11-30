@@ -93,6 +93,7 @@ export const semanticSurfaceTokens: ColorEntry[] = [
     name: '--background',
     utility: 'bg-background',
   },
+  { name: '--app-canvas', utility: 'bg-app-canvas' },
   {
     name: '--foreground',
     utility: 'text-foreground',

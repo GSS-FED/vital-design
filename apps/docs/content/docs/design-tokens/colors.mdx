@@ -162,9 +162,11 @@ remains legible regardless of theme overrides.
 ### Surfaces
 
 Page chrome, cards, popovers, and muted/accent regions. `background`
-is the page; `card` and `popover` are elevated containers; `muted`
-and `accent` are subtle background tints (e.g. table stripes, hover
-states).
+is the paper that components draw on; `app-canvas` is the gray page
+area behind cards in an app layout; `card` and `popover` are elevated
+containers; `muted` and `accent` are subtle background tints (e.g.
+table stripes, hover states). `app-canvas` has no dark value yet, so
+it stays light under `.dark`.
 
 <ColorPalette tokens={semanticSurfaceTokens} columns={2} />
 

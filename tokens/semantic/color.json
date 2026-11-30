@@ -1,6 +1,11 @@
 {
   "theme": {
     "background": { "$value": "#FFFFFF", "$type": "color" },
+    "app-canvas": {
+      "$value": "#F5F7FA",
+      "$type": "color",
+      "$description": "Page area behind cards (Figma Background). Light only: dark mode is not designed yet."
+    },
     "foreground": {
       "$value": "{grayscale-opacity.900}",
       "$type": "color"
