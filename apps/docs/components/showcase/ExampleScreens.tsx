@@ -623,14 +623,22 @@ export function SettingsScreen() {
                         <AlertDialogFooter>
                           <AlertDialogClose
                             render={
-                              <Button variant="text" theme="default">
+                              <Button
+                                variant="text"
+                                size="lg"
+                                theme="default"
+                              >
                                 取消
                               </Button>
                             }
                           />
                           <AlertDialogClose
                             render={
-                              <Button variant="text" theme="alarm">
+                              <Button
+                                variant="text"
+                                size="lg"
+                                theme="alarm"
+                              >
                                 刪除
                               </Button>
                             }
