@@ -32,13 +32,10 @@ function renderDialog({
         <DialogViewport>
           <DialogPopup>
             <DialogHeader data-testid="dialog-header">
-              <div>
-                <DialogTitle>Confirm changes</DialogTitle>
-                <DialogDescription>
-                  Review your updates before continuing.
-                </DialogDescription>
-              </div>
-              <DialogClose />
+              <DialogTitle>Confirm changes</DialogTitle>
+              <DialogDescription>
+                Review your updates before continuing.
+              </DialogDescription>
             </DialogHeader>
             <DialogBody>Dialog body content</DialogBody>
             <DialogFooter>
@@ -132,7 +129,7 @@ it('applies popup size, custom className, and style', () => {
   );
 
   const popup = screen.getByTestId('dialog-popup');
-  expect(popup).toHaveClass('max-w-[640px]');
+  expect(popup).toHaveClass('max-w-[800px]');
   expect(popup).toHaveClass('custom-dialog-popup');
   expect(popup).toHaveStyle({ width: '520px' });
 });
@@ -172,16 +169,14 @@ it('supports the styled parts', () => {
     screen.getByRole('dialog', { name: 'Confirm changes' }),
   ).toBeInTheDocument();
   expect(screen.getByTestId('dialog-header')).toHaveClass(
-    'bg-(image:--gradient-primary)',
+    'bg-background',
+    'border-b',
   );
   expect(screen.getByText('Confirm changes')).toHaveClass(
-    'text-white',
+    'text-grayscale-opacity-900',
   );
-  expect(
-    screen.getByText('Review your updates before continuing.'),
-  ).toHaveClass('text-white');
   expect(screen.getByRole('button', { name: 'Close' })).toHaveClass(
-    'text-white',
+    'text-grayscale-opacity-800',
   );
   expect(screen.getByText('Dialog body content')).toBeInTheDocument();
 });
@@ -196,7 +191,6 @@ it('supports the named export surface', () => {
           <DialogPopup>
             <DialogHeader>
               <DialogTitle>Named dialog</DialogTitle>
-              <DialogClose />
             </DialogHeader>
             <DialogBody>
               <DialogDescription>
@@ -230,4 +224,56 @@ it('does not paint default trigger styles onto a composed Button', () => {
   const trigger = screen.getByRole('button', { name: 'Open' });
   expect(trigger).toHaveClass('bg-destructive-500');
   expect(trigger).not.toHaveClass('bg-primary-500');
+});
+
+it('renders the close button last so opening focuses the first field', async () => {
+  const user = userEvent.setup();
+  render(
+    <Dialog>
+      <DialogTrigger>Open Dialog</DialogTrigger>
+      <DialogPortal>
+        <DialogViewport>
+          <DialogPopup>
+            <DialogHeader>
+              <DialogTitle>Rename</DialogTitle>
+            </DialogHeader>
+            <DialogBody>
+              <input aria-label="Name" />
+            </DialogBody>
+          </DialogPopup>
+        </DialogViewport>
+      </DialogPortal>
+    </Dialog>,
+  );
+
+  await user.click(
+    screen.getByRole('button', { name: 'Open Dialog' }),
+  );
+
+  await waitFor(() =>
+    expect(
+      screen.getByRole('textbox', { name: 'Name' }),
+    ).toHaveFocus(),
+  );
+  expect(
+    screen.getByRole('button', { name: 'Close' }),
+  ).toBeInTheDocument();
+});
+
+it('omits the close button with showCloseButton={false}', () => {
+  render(
+    <Dialog defaultOpen>
+      <DialogPortal>
+        <DialogViewport>
+          <DialogPopup showCloseButton={false}>
+            <DialogTitle>No close button</DialogTitle>
+          </DialogPopup>
+        </DialogViewport>
+      </DialogPortal>
+    </Dialog>,
+  );
+
+  expect(
+    screen.queryByRole('button', { name: 'Close' }),
+  ).not.toBeInTheDocument();
 });

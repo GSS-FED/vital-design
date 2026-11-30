@@ -15,7 +15,7 @@ import {
   DialogViewport,
 } from '@/components/dialog/Dialog';
 
-const sizes = ['small', 'medium', 'large'] as const;
+const sizes = ['small', 'medium', 'large', 'max'] as const;
 
 export function DialogSizesExample() {
   return (
@@ -33,7 +33,6 @@ export function DialogSizesExample() {
                   <DialogTitle className="capitalize">
                     {size} dialog
                   </DialogTitle>
-                  <DialogClose />
                 </DialogHeader>
                 <DialogBody>
                   Dialog popup width is controlled by the size prop.

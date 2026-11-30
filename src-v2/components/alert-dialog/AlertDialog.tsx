@@ -87,7 +87,7 @@ const AlertDialogBackdrop = function AlertDialogBackdrop({
       ref={ref}
       data-slot="alert-dialog-backdrop"
       className={mergeClassName<AlertDialogBackdropState>(
-        'fixed inset-0 z-[9998] bg-grayscale-opacity-300 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+        'fixed inset-0 z-[9998] bg-grayscale-opacity-400 backdrop-blur-[4px] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
         className,
       )}
       {...props}

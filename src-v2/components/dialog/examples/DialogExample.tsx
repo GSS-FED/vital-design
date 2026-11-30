@@ -21,28 +21,20 @@ import {
   FieldLabel,
 } from '@/components/field/Field';
 import { Input } from '@/components/input/input/Input';
-import { useRef } from 'react';
 
 export function DialogExample() {
-  // The close button comes first in the header, so point initial focus at
-  // the first field.
-  const nameRef = useRef<HTMLInputElement>(null);
-
   return (
     <Dialog>
       <DialogTrigger render={<Button>Add member</Button>} />
       <DialogPortal>
         <DialogBackdrop />
         <DialogViewport>
-          <DialogPopup initialFocus={nameRef}>
+          <DialogPopup>
             <DialogHeader>
-              <div className="space-y-1">
-                <DialogTitle>Add member</DialogTitle>
-                <DialogDescription>
-                  We will email an invitation to join this workspace.
-                </DialogDescription>
-              </div>
-              <DialogClose />
+              <DialogTitle>Add member</DialogTitle>
+              <DialogDescription>
+                We will email an invitation to join this workspace.
+              </DialogDescription>
             </DialogHeader>
             <DialogBody>
               <FieldGroup>
@@ -51,7 +43,6 @@ export function DialogExample() {
                     Name
                   </FieldLabel>
                   <Input
-                    ref={nameRef}
                     id="dialog-member-name"
                     placeholder="Wendy Lee"
                     required

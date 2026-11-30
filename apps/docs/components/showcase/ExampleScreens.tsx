@@ -603,15 +603,10 @@ export function SettingsScreen() {
                     <DialogViewport>
                       <DialogPopup>
                         <DialogHeader>
-                          <div className="space-y-1">
-                            <DialogTitle>
-                              確定要刪除帳號？
-                            </DialogTitle>
-                            <DialogDescription>
-                              此動作無法復原。
-                            </DialogDescription>
-                          </div>
-                          <DialogClose />
+                          <DialogTitle>確定要刪除帳號？</DialogTitle>
+                          <DialogDescription>
+                            此動作無法復原。
+                          </DialogDescription>
                         </DialogHeader>
                         <DialogBody>
                           你的 12
