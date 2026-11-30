@@ -1,0 +1,8 @@
+---
+title: 修正 Avatar 中文縮寫與 Toast 被 Sheet 蓋住
+---
+
+#### 元件
+
+- **Avatar：** `name` 是中文、日文或韓文時，只顯示第一個字，例如「小明 王」顯示「小」。原本取每個詞的第一個字，「小明 王」會變成「小王」並在圓框裡換行。英文名字仍取兩個字母，例如 Wendy Lee 顯示 WL。`name` 只有空白時，改顯示預設圖示，不再是空的圓框。如果你之前用 `fallback` 繞過這個問題，可以拿掉。
+- **Toast：** Toast 改疊在 Sheet、Dialog、Popover 等浮層上面（`z-10000`）。原本大家都是 `z-9999`，Sheet 開著的時候新增的 Toast 會被 Sheet 蓋住。如果你自己調高過 Toast 的層級（例如用 `[data-slot=toast-viewport]` 覆寫），可以拿掉。

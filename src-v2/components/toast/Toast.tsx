@@ -45,7 +45,7 @@ export const anchoredToastManager =
   createToastManager<ToasterToastData>();
 
 const VIEWPORT_BASE_CLASSES =
-  'fixed z-9999 outline-none [--gap:0.5rem]';
+  'fixed z-10000 outline-none [--gap:0.5rem]';
 
 const VIEWPORT_BY_POSITION: Record<ToastPosition, string> = {
   'top-left':
@@ -650,7 +650,7 @@ function AnchoredToaster({
         <ToastPositioner
           key={toast.id}
           toast={toast}
-          className={cn('z-9999', className)}
+          className={cn('z-10000', className)}
           {...toast.positionerProps}
         >
           <AnchoredToasterItem

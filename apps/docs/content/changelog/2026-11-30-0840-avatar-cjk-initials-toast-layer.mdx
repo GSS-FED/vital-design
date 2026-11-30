@@ -1,0 +1,8 @@
+---
+title: Fixed Avatar initials for CJK names and toasts behind sheets
+---
+
+#### Components
+
+- **Avatar:** a `name` in Chinese, Japanese, or Korean now shows only its first character, such as 小 for 小明 王. It used to take the first character of each word, so 小明 王 became 小王 and wrapped inside the circle. Latin names still show two letters, such as WL for Wendy Lee. A `name` that is only spaces now shows the default icon instead of an empty circle. If you passed `fallback` to work around this, you can remove it.
+- **Toast:** toasts now sit above Sheet, Dialog, Popover, and other overlays (`z-10000`). They shared `z-9999`, so a toast added while a sheet was open was hidden behind the sheet. If you raised the toast layer yourself, such as with a `[data-slot=toast-viewport]` rule, you can remove it.

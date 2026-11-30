@@ -156,6 +156,16 @@ describe('Avatar', () => {
     expect(screen.getByText('JD')).toBeInTheDocument();
   });
 
+  it('renders only the first character for CJK names', () => {
+    const { rerender } = render(<Avatar name="小明 王" alt="頭像" />);
+
+    expect(screen.getByText('小')).toBeInTheDocument();
+
+    rerender(<Avatar name="美玲" alt="頭像" />);
+
+    expect(screen.getByText('美')).toBeInTheDocument();
+  });
+
   it('renders one initial for a single word name', () => {
     render(<Avatar name="John" alt="頭像" />);
 
