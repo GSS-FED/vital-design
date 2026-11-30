@@ -22,7 +22,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 `Tooltip` 建立在 Base UI 的
 [Tooltip](https://base-ui.com/react/components/tooltip) 上。
 用 `TooltipProvider` 包住一區 trigger，共用開啟與關閉的延遲，再組成 `Tooltip`、`TooltipTrigger` 與 `TooltipContent`。
-預設偏移與設計一致（距離錨點 8 px）。
+預設偏移與設計一致（距離錨點 8 px）；傳 `collisionPadding={16}`，與視窗邊緣保持 16 px。
+
+最主要的用法是只有圖示的按鈕：加上 `aria-label`，再配一個同樣文字的 tooltip。預覽用到 `Button` 與 `GearIcon`，也要從 registry 加入 `button` 與 `icon-gear`。
 
 ## 加上圖示 [#with-icon]
 

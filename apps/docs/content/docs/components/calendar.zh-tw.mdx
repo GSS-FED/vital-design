@@ -14,13 +14,23 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="CalendarExample">
-  <CalendarExample />
+<ComponentPreview name="CalendarInsideDatePickerExample">
+  <CalendarInsideDatePickerExample />
 </ComponentPreview>
 
 ## 用法 [#usage]
 
+沒有獨立的 `DatePicker` 元件。用輸入框風格的觸發器、`Popover` 和 `Calendar` 組出來：唯讀輸入框以 `yyyy/MM/dd` 顯示值，欄位寬 280px，面板在下方 8px 打開。沒有值時欄位顯示月曆圖示，有值時顯示清除按鈕。`captionLayout="dropdown"` 搭配 `startMonth` / `endMonth` 讓使用者直接跳到某年某月，`defaultMonth={date}` 讓月曆重新打開時停在選好的月份。
+
+欄位用的是 [`InputGroup`](/zh-tw/docs/components/input-group)，所以也要加入 `input-group`、`icon-calendar-days`、`icon-circle-xmark` 與 `date-fns` 套件。
+
+## 只用月曆 [#calendar-only]
+
 用 `selected` 與 `onSelect` 控制選取，值的形狀依 `mode` 而定。月曆預設開在本月；要開在別的月份，傳入 `defaultMonth`。
+
+<ComponentPreview name="CalendarExample">
+  <CalendarExample />
+</ComponentPreview>
 
 ## 範圍選擇 [#range-selection]
 
@@ -70,14 +80,6 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 ## 導覽 [#navigation]
 
 標題列預設有跳年箭頭（`«` `»`），夾在單月步進（`‹` `›`）兩側；跳年會遵守 `startMonth` / `endMonth`。只要單月導覽時（例如放在日期時間選擇器裡），透過 `components` 覆寫 `Nav` slot。
-
-## 日期選擇器（Popover + Calendar） [#date-picker-popover--calendar]
-
-沒有獨立的 `DatePicker` 元件。用 `Popover`、`Calendar` 和輸入框風格的觸發器組出來。`defaultMonth={date}` 讓月曆重新打開時停在選好的月份：
-
-<ComponentPreview name="CalendarInsideDatePickerExample">
-  <CalendarInsideDatePickerExample />
-</ComponentPreview>
 
 ## Props [#props]
 

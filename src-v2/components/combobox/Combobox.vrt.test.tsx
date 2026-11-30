@@ -103,7 +103,7 @@ function MultipleWrap() {
 describe('Combobox', () => {
   test('open', async () => {
     await render(<ComboboxExample />);
-    await open('Open countries');
+    await open('Country');
     await expect(await renderedRegion()).toMatchScreenshot(
       'combobox-open',
     );
@@ -111,10 +111,10 @@ describe('Combobox', () => {
 
   test('filtered after typing', async () => {
     await render(<ComboboxExample />);
-    await open('Open countries');
-    await screen.getByPlaceholder('Search countries').fill('an');
+    await open('Country');
+    await screen.getByPlaceholder('Search countries').fill('land');
     await vi.waitFor(() => {
-      if (screen.getByRole('option').all().length !== 2) {
+      if (screen.getByRole('option').all().length !== 3) {
         throw new Error('list not filtered yet');
       }
     });
@@ -125,7 +125,7 @@ describe('Combobox', () => {
 
   test('no results', async () => {
     await render(<ComboboxExample />);
-    await open('Open countries');
+    await open('Country');
     await screen.getByPlaceholder('Search countries').fill('xyz');
     await vi.waitFor(() => screen.getByText('No results').element());
     await expect(await renderedRegion()).toMatchScreenshot(

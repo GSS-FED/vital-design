@@ -4,48 +4,47 @@ import { Button } from '@/components/button/Button';
 import {
   Sheet,
   SheetBody,
-  SheetClose,
   SheetContent,
   SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from '@/components/sheet/Sheet';
 
+const details = [
+  { label: 'Customer', value: 'Jamie Chen' },
+  { label: 'Status', value: 'Awaiting shipment' },
+  { label: 'Placed on', value: 'Nov 28, 2026' },
+  { label: 'Total', value: '$248.00' },
+];
+
 export function SheetExample() {
   return (
-    <Sheet>
-      <SheetTrigger render={<Button>Open Sheet</Button>} />
+    <Sheet modal={false} disablePointerDismissal>
+      <SheetTrigger
+        render={<Button theme="default">View order details</Button>}
+      />
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
+          <SheetTitle>Order #1024</SheetTitle>
           <SheetDescription>
-            Make changes to your profile here. Click save when you are
-            done.
+            The page stays interactive while this panel is open.
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
-          <div className="space-y-3 py-2">
-            <p>
-              Sheet body content — drop forms, lists, or any custom
-              layout here.
-            </p>
-            <p>
-              It scrolls independently from the header and footer.
-            </p>
-          </div>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+            {details.map(({ label, value }) => (
+              <div key={label} className="contents">
+                <dt className="text-grayscale-opacity-600">
+                  {label}
+                </dt>
+                <dd className="text-grayscale-opacity-800">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </SheetBody>
-        <SheetFooter>
-          <SheetClose
-            render={
-              <Button variant="text" theme="default">
-                Cancel
-              </Button>
-            }
-          />
-          <SheetClose render={<Button>Save</Button>} />
-        </SheetFooter>
       </SheetContent>
     </Sheet>
   );

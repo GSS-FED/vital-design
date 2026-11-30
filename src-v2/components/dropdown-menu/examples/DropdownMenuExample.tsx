@@ -10,11 +10,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/dropdown-menu/DropdownMenu';
+import { AngleDownIcon } from '@/icons/AngleDownIcon';
 
 export function DropdownMenuExample() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button>Account</Button>} />
+      <DropdownMenuTrigger
+        render={
+          <Button theme="default">
+            Account
+            <AngleDownIcon data-icon="inline-end" />
+          </Button>
+        }
+      />
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>My account</DropdownMenuLabel>

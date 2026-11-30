@@ -23,7 +23,12 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 [Tooltip](https://base-ui.com/react/components/tooltip).
 Wrap a region of triggers in `TooltipProvider` to share open and close
 delays, then compose `Tooltip`, `TooltipTrigger`, and `TooltipContent`.
-The default offset matches the design (8 px from the anchor).
+The default offset matches the design (8 px from the anchor); pass
+`collisionPadding={16}` to keep 16 px from the viewport edge.
+
+The main use is an icon-only button: give it an `aria-label` and a tooltip with
+the same text. The preview uses `Button` and `GearIcon`; add `button` and
+`icon-gear` from the registry as well.
 
 ## With Icon
 

@@ -20,6 +20,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 把 `Button` 包在 `ButtonGroup` 裡，讓它們連成一個控制項。群組只負責版面；每個按鈕的 `variant`、`theme` 與 `size` 照常設定。
 
+只有相連的控制項才用它，例如日曆的前後切換；獨立的動作改用 `flex gap-2` 排列，一個動作加上選單則用 [SplitButton](/zh-tw/docs/components/split-button)。
+
 ## 加上分隔線 [#with-separator]
 
 <ComponentPreview name="ButtonGroupWithSeparatorExample">

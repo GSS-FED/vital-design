@@ -24,6 +24,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 `Autocomplete` 建立在 Base UI 的
 [Autocomplete](https://base-ui.com/react/components/autocomplete) 上。使用者可以輸入任意值、建議只是輔助時，用它。如果元件必須把選到的選項記成元件狀態，改用 `Combobox`。
 
+用 `Field` 與 `FieldLabel` 加上標籤，並把標籤的 `htmlFor` 對到 `AutocompleteInput` 的 `id`。也要從 registry 加入 `field`。
+
 ## 模式 [#modes]
 
 預設 `mode="list"` 只篩選建議清單，不改輸入值。標示中的項目也要暫時把文字補進行內時，用 `mode="both"`。

@@ -6,6 +6,7 @@ import { page as screen } from 'vitest/browser';
 import { renderedRegion } from '../../../visual/capture';
 import { SheetExample } from './examples/SheetExample';
 import { SheetHiddenCloseButtonExample } from './examples/SheetHiddenCloseButtonExample';
+import { SheetModalFormExample } from './examples/SheetModalFormExample';
 import { SheetNonModalDockedPanelExample } from './examples/SheetNonModalDockedPanelExample';
 import { SheetSidesExample } from './examples/SheetSidesExample';
 
@@ -17,9 +18,17 @@ async function open(name: string) {
 describe('Sheet open', () => {
   test('default', async () => {
     await render(<SheetExample />);
-    await open('Open Sheet');
+    await open('View order details');
     await expect(await renderedRegion()).toMatchScreenshot(
       'sheet-open',
+    );
+  });
+
+  test('modal form', async () => {
+    await render(<SheetModalFormExample />);
+    await open('Open Sheet');
+    await expect(await renderedRegion()).toMatchScreenshot(
+      'sheet-open-modal-form',
     );
   });
 

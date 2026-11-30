@@ -19,7 +19,7 @@ async function open(name: string) {
 describe('Popover open', () => {
   test('default', async () => {
     await render(<PopoverExample />);
-    await open('Open');
+    await open('View sync status');
     await expect(await renderedRegion()).toMatchScreenshot(
       'popover-open',
     );

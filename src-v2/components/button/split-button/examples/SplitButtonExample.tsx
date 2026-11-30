@@ -17,7 +17,6 @@ export function SplitButtonExample() {
       <DropdownMenu>
         <SplitButton
           theme="primary"
-          size="lg"
           onClick={() => setLastAction('Saved')}
           splitRender={<DropdownMenuTrigger />}
         >

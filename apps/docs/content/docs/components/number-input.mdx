@@ -25,6 +25,12 @@ The root manages the numeric value, clamping, formatting, and the
 disabled state of every part. Compose `NumberInputGroup`,
 `NumberInputControl`, and `NumberInputSteppers` to render the field.
 
+Always set `min` and `max`, and state the range in `FieldDescription`.
+The preview also sets `allowWheelScrub` so a focused field can be
+adjusted with the mouse wheel. Label it with `Field` and `FieldLabel`;
+the `id` on `NumberInput` goes to the input. Add `field` from the
+registry too.
+
 ## Min, Max, And Step
 
 `min` and `max` clamp values from the steppers, keyboard, and wheel.

@@ -17,7 +17,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Usage
 
-Use `Combobox` when the picker renders an input: search, autocomplete, or removable chips.
+Use `Combobox` when the picker renders an input: search, autocomplete, or removable chips. It fits lists with more than 20 options; for a shorter flat list, use [Select](/docs/components/select).
+
+Label it with `Field` and `FieldLabel`, and pair the label's `htmlFor` with the `ComboboxTrigger` `id`. Add `field` from the registry too.
 
 Keep `Combobox` as the root when the popup is a searchable value picker. If only the trigger changes, customize `ComboboxTrigger`; do not wrap the combobox in `DropdownMenu`.
 

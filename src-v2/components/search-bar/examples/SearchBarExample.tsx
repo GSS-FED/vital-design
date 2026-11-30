@@ -9,10 +9,10 @@ export function SearchBarExample() {
   return (
     <div className="flex flex-col items-center gap-2">
       <SearchBar
-        aria-label="Search"
+        aria-label="Search tickets"
         isSearchIconClickable
-        placeholder="Search..."
-        width="280px"
+        placeholder="Search by ticket number or device"
+        width="320px"
         onSearch={setLastSearch}
       />
       {lastSearch && (

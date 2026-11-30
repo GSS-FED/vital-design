@@ -21,6 +21,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `Popover` 是 Base UI Popover 的薄樣式包裝。觸發器是 render prop：透過 `render` 傳入任何元素，popover 會自動接上開啟狀態、焦點與 ARIA 屬性。
 
+設計的間距還不是預設值，要在 `PopoverContent` 上傳：`sideOffset={8}`、`collisionPadding={16}` 與 `max-w-[400px]`。標題、內文與操作用 `flex flex-col gap-2` 排列，並在內容裡放 `PopoverArrow`。預覽用到 `Button`，也要從 registry 加入 `button`。
+
 ## 位置 [#placement]
 
 `PopoverContent` 接受 `side`（`top` | `right` | `bottom` | `left`）、`align`（`start` | `center` | `end`）與 `sideOffset` 來定位。預設是 `align='start'`、`sideOffset=4`。
