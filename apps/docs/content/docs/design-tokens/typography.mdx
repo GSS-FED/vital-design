@@ -35,138 +35,88 @@ The stack prioritises:
 
 ## Type Scale
 
-Vittal Design relies on Tailwind's default type scale — there are no
-project-specific font-size tokens. Reach for these utilities for
-content typography.
+The theme ships the Figma type scale as Tailwind font-size tokens. Each
+utility sets the font size and its line height. Set the weight
+separately with a `font-*` utility, as listed below.
 
-### Heading 1 — `text-4xl`
+| Utility | Figma style | Size / line height (px) | Weight | Use |
+| --- | --- | --- | --- | --- |
+| `text-h1` | H1 | 24 / 32 | `font-bold` | Page title |
+| `text-h2` | H2 | 20 / 32 | `font-medium` | Section title |
+| `text-h3` | H3 | 16 / 24 | `font-medium` or `font-normal` | Card and subsection title |
+| `text-body` | Body | 14 / 20 | `font-medium` or `font-normal` | Body text, table cells, form values |
+| `text-caption-1` | Caption 1 | 13 / 20 | `font-normal` | Secondary descriptions |
+| `text-caption-2` | Caption 2 | 12 / 16 | `font-normal` | Labels, metadata, badges |
 
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <h1 className="text-4xl font-semibold tracking-tight text-grayscale-opacity-900">
-    Build elegant interfaces faster.
-  </h1>
-</div>
-
-```html
-<h1 class="text-4xl font-semibold tracking-tight">…</h1>
-```
-
-### Heading 2 — `text-3xl`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <h2 className="text-3xl font-semibold tracking-tight text-grayscale-opacity-900">
-    Composable, accessible primitives.
-  </h2>
-</div>
-
-```html
-<h2 class="text-3xl font-semibold tracking-tight">…</h2>
-```
-
-### Heading 3 — `text-2xl`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <h3 className="text-2xl font-semibold text-grayscale-opacity-900">
-    Section heading
-  </h3>
-</div>
-
-```html
-<h3 class="text-2xl font-semibold">…</h3>
-```
-
-### Heading 4 — `text-xl`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <h4 className="text-xl font-semibold text-grayscale-opacity-900">
-    Subsection heading
-  </h4>
-</div>
-
-```html
-<h4 class="text-xl font-semibold">…</h4>
-```
-
-### Lead — `text-lg`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-lg text-grayscale-opacity-700">
-    A larger paragraph used to introduce a section or summarize the
-    page.
+<div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <p className="text-h1 font-bold text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h1</span>
+    Customer list
+  </p>
+  <p className="text-h2 font-medium text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h2</span>
+    Basic information
+  </p>
+  <p className="text-h3 font-medium text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h3</span>
+    Contact person
+  </p>
+  <p className="text-body font-normal text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-body</span>
+    Orders placed in the last 30 days.
+  </p>
+  <p className="text-caption-1 font-normal text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-1</span>
+    Updated 5 minutes ago
+  </p>
+  <p className="text-caption-2 font-normal text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-2</span>
+    ID 20261130
   </p>
 </div>
 
 ```html
-<p class="text-lg text-grayscale-opacity-700">…</p>
+<h1 class="text-h1 font-bold">Customer list</h1>
+<p class="text-body text-grayscale-opacity-800">…</p>
 ```
 
-### Paragraph — `text-base`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-opacity-800">
-    The default body size. Use this for paragraph copy in
-    long-form content.
-  </p>
-</div>
-
-```html
-<p class="text-base text-grayscale-opacity-800">…</p>
-```
-
-### Small — `text-sm`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-sm text-grayscale-opacity-700">
-    Form labels, table cells, button text, and other UI copy default
-    to this size.
-  </p>
-</div>
-
-```html
-<p class="text-sm text-grayscale-opacity-700">…</p>
-```
-
-### Caption — `text-xs`
-
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-xs text-grayscale-opacity-600">
-    Helper text, captions, metadata, and small labels.
-  </p>
-</div>
-
-```html
-<p class="text-xs text-grayscale-opacity-600">…</p>
-```
-
-> See the [Tailwind type scale docs](https://tailwindcss.com/docs/font-size)
-> for the full range (`text-xs` through `text-9xl`).
+- Use these utilities for the text you write on pages. Tailwind's
+  default scale matches only four of the six levels: `text-xl` has a
+  28px line height instead of 32px, and there is no 13px size.
+  Components keep their own internal sizes, such as `text-sm`.
+- Sizes that are not on the scale move to a level instead of adding a
+  new one: 11px becomes `text-caption-2`; 18px becomes `text-h3` or
+  `text-h2`, and 22px becomes `text-h2` or `text-h1`, depending on the
+  text's level on the page.
+- The `cn()` in the `utils` registry item knows these six names, so
+  `cn('text-body', 'text-grayscale-opacity-700')` keeps both classes.
+  If you use your own `cn`, add them to its `font-size` class group;
+  otherwise it reads them as colors and drops one.
 
 ## Weights
 
+UI text uses Regular and Medium. Bold is only for the page title
+(`text-h1`). There is no SemiBold in the design.
+
 <div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base font-normal text-grayscale-opacity-900">
-    <span className="mr-3 font-mono text-xs text-grayscale-opacity-500">font-normal</span>
-    The quick brown fox jumps over the lazy dog.
+  <p className="text-body font-normal text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-normal</span>
+    Regular — body text, captions
   </p>
-  <p className="text-base font-medium text-grayscale-opacity-900">
-    <span className="mr-3 font-mono text-xs text-grayscale-opacity-500">font-medium</span>
-    The quick brown fox jumps over the lazy dog.
+  <p className="text-body font-medium text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-medium</span>
+    Medium — section titles, emphasized text
   </p>
-  <p className="text-base font-semibold text-grayscale-opacity-900">
-    <span className="mr-3 font-mono text-xs text-grayscale-opacity-500">font-semibold</span>
-    The quick brown fox jumps over the lazy dog.
-  </p>
-  <p className="text-base font-bold text-grayscale-opacity-900">
-    <span className="mr-3 font-mono text-xs text-grayscale-opacity-500">font-bold</span>
-    The quick brown fox jumps over the lazy dog.
+  <p className="text-body font-bold text-grayscale-opacity-900">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-bold</span>
+    Bold — page title only
   </p>
 </div>
 
 ```html
 <p class="font-normal">Body text</p>
-<p class="font-medium">Form labels and emphasised UI text</p>
-<p class="font-semibold">Headings and high-weight UI text</p>
-<p class="font-bold">Reserved for marketing and display text</p>
+<p class="font-medium">Section titles and emphasized text</p>
+<h1 class="text-h1 font-bold">Page title</h1>
 ```
 
 ## Text Color

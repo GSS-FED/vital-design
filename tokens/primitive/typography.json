@@ -4,5 +4,29 @@
       "$value": "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
       "$type": "fontFamily"
     }
+  },
+  "text": {
+    "$description": "Figma type scale (Noto Sans TC). Each size pairs with Tailwind's --text-<name>--line-height; set the weight separately with font-*.",
+    "h1": { "$value": "1.5rem", "$type": "dimension" },
+    "h1--line-height": { "$value": "2rem", "$type": "dimension" },
+    "h2": { "$value": "1.25rem", "$type": "dimension" },
+    "h2--line-height": { "$value": "2rem", "$type": "dimension" },
+    "h3": { "$value": "1rem", "$type": "dimension" },
+    "h3--line-height": { "$value": "1.5rem", "$type": "dimension" },
+    "body": { "$value": "0.875rem", "$type": "dimension" },
+    "body--line-height": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "caption-1": { "$value": "0.8125rem", "$type": "dimension" },
+    "caption-1--line-height": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "caption-2": { "$value": "0.75rem", "$type": "dimension" },
+    "caption-2--line-height": {
+      "$value": "1rem",
+      "$type": "dimension"
+    }
   }
 }
