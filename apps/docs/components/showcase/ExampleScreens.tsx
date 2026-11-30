@@ -64,6 +64,7 @@ import { SearchBar } from '@/components/search-bar/SearchBar';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   SelectItemCheck,
   SelectItemText,
@@ -490,12 +491,12 @@ export function SettingsScreen() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel>時區</FieldLabel>
                 <Select
                   items={timezones}
                   value={timezone}
                   onValueChange={setTimezone}
                 >
+                  <SelectFieldLabel>時區</SelectFieldLabel>
                   <SelectTrigger placeholder="選擇時區" />
                   <SelectContent>
                     {timezones.map((item) => (

@@ -243,7 +243,7 @@ function ColumnVisibilityPopover({
         align="end"
         className="w-[350px] bg-transparent p-0 shadow-none"
       >
-        <Card className="max-h-[350px] overflow-hidden">
+        <Card className="max-h-[350px] overflow-hidden shadow-emphasis">
           <CardHeader className="gap-y-0 border-b pt-4">
             <CardTitle className="text-grayscale-opacity-800">
               顯示欄位

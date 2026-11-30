@@ -667,7 +667,11 @@ export const ui = [
     title: 'Dropdown Menu',
     description:
       'Action menu with checkbox items, radio items, and submenus',
-    dependencies: ['@base-ui/react', 'cn'],
+    dependencies: [
+      '@base-ui/react',
+      'class-variance-authority',
+      'cn',
+    ],
     registryDependencies: [
       '@vital-design/utils',
       '@vital-design/icon-check',

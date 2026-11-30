@@ -1,0 +1,23 @@
+---
+title: Fixed the cloud sidebar image, ButtonGroup corners, and Select labels; more defaults follow the design
+---
+
+#### Fixes
+
+- **Cloud sidebars:** `sidebar-cloud-01` to `-06` used to install a corrupted frost photo. They now install it as `src/lib/cloud-image.ts`, a data URI the sidebar imports, so it shows with no network access or image import setup. You can delete the old `src/public/images/cloud.jpg`.
+- **ButtonGroup:** the first and last buttons keep their rounded corners while a menu or popover opened from one of them is open.
+- **AvatarGroup:** `lg` and `xl` avatars now overlap by 12px as intended; a selector bug kept every size at 8px.
+- **Select:** new `SelectFieldLabel`, placed inside `Select`, names the trigger; clicking it focuses the trigger without opening the list. Use it instead of `FieldLabel htmlFor`, whose click opens the list.
+
+#### Components
+
+- **Card:** uses the lighter `shadow-base` for cards on a page (was `shadow-emphasis`). Add `className="shadow-emphasis"` to a Card shown inside a popup; the Data Table column picker already does.
+- **Sheet:** uses `shadow-emphasis` instead of `shadow-top-level`, which stays for Dialog.
+- **Breadcrumb:** text uses the translucent grays: links, separators, and the ellipsis `grayscale-opacity-500`, the current page `grayscale-opacity-900`.
+- **Chip:** 12px padding on the icon side (was 14px), and the text no longer wraps.
+- **Tag:** the default gray tint has 85% text (`grayscale-opacity-800`, was 70%).
+- **Button, SplitButton:** `lg` no longer moves up on hover; hover only changes color.
+- **Popups:** Select, DropdownMenu, Popover, Tooltip, Combobox, and Autocomplete open in 100ms with ease-out and close in 75ms with ease-in.
+- **DropdownMenu:** items have 10px top and bottom padding, so rows are 40px tall. New `<DropdownMenuItem variant="destructive">` shows a dangerous action such as Delete in red, icon included. Installing `dropdown-menu` now also installs `class-variance-authority`.
+- **Field:** checkbox group options are 16px apart (was 12px), like radio groups. A bare `data-disabled` or `data-invalid` now counts like `"true"`; `"false"` still counts as off. `Label` follows the same rule inside a disabled group.
+- **Avatar:** new `size="2xs"` (20px, 10px initials) for people shown inside inputs and person pickers.

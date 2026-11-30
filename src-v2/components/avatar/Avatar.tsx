@@ -20,6 +20,8 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
+        '2xs':
+          'w-5 text-[10px] [&_[data-slot=avatar-placeholder-icon]]:size-3.5',
         xs: 'w-6 text-xs [&_[data-slot=avatar-placeholder-icon]]:size-4',
         sm: 'w-8 text-base [&_[data-slot=avatar-placeholder-icon]]:size-5',
         md: 'w-10 text-xl [&_[data-slot=avatar-placeholder-icon]]:size-6',
@@ -280,7 +282,8 @@ function AvatarGroup({
     <div
       data-slot="avatar-group"
       className={cn(
-        'group/avatar-group flex -space-x-2 group-has-data-[size=lg]/avatar-group:-space-x-3 group-has-data-[size=xl]/avatar-group:-space-x-3 *:data-[color=default]:bg-background *:data-[slot=avatar]:isolate *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+        // The root is the group itself, so size its overlap with has-*, not group-has-*.
+        'group/avatar-group flex -space-x-2 has-data-[size=lg]:-space-x-3 has-data-[size=xl]:-space-x-3 *:data-[color=default]:bg-background *:data-[slot=avatar]:isolate *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
         className,
       )}
       {...props}
@@ -297,6 +300,7 @@ function AvatarGroupCount({
       data-slot="avatar-group-count"
       className={cn(
         'relative isolate inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-overlap bg-background font-sans text-xl leading-none text-grayscale-opacity-700 ring-2 ring-background',
+        'group-has-data-[size=2xs]/avatar-group:size-5 group-has-data-[size=2xs]/avatar-group:text-[10px] group-has-data-[size=2xs]/avatar-group:[&>svg]:size-2',
         'group-has-data-[size=xs]/avatar-group:size-6 group-has-data-[size=xs]/avatar-group:text-xs group-has-data-[size=xs]/avatar-group:[&>svg]:size-2.5',
         'group-has-data-[size=sm]/avatar-group:size-8 group-has-data-[size=sm]/avatar-group:text-base group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
         'group-has-data-[size=lg]/avatar-group:size-12 group-has-data-[size=lg]/avatar-group:text-2xl group-has-data-[size=lg]/avatar-group:[&>svg]:size-4.5',

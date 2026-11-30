@@ -46,7 +46,7 @@ const tagVariants = cva(
       {
         color: 'default',
         colorVariant: 'tint',
-        class: 'text-grayscale-opacity-700 bg-grayscale-opacity-200',
+        class: 'text-grayscale-opacity-800 bg-grayscale-opacity-200',
       },
       // teal
       {

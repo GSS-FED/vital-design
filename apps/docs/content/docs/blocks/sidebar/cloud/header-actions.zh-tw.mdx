@@ -19,7 +19,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 npx shadcn@latest add @vital-design/sidebar-cloud-05
 ```
 
-會安裝 **`app-sidebar.tsx`** 與 `src/public/images/cloud.jpg`（由元件引入）。它依賴 `@vital-design/sidebar`，再加上 button、badge、avatar、dropdown-menu，以及範例樹裡用到的 icon。在應用裡自己組 `SidebarProvider` 與 `SidebarInset`。
+會安裝 **`app-sidebar.tsx`** 與 `src/lib/cloud-image.ts`（霧面照片的 data URI，由元件引入）。它依賴 `@vital-design/sidebar`，再加上 button、badge、avatar、dropdown-menu，以及範例樹裡用到的 icon。在應用裡自己組 `SidebarProvider` 與 `SidebarInset`。
 
 > **素材：** 毛玻璃照片會被引入並一起安裝。範例 logo / avatar 用公開路徑（`/images/vital-logo.svg`、`/images/ray.jpg`），只有文件範例有這些檔；registry 不會安裝。
 

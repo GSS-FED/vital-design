@@ -4,6 +4,7 @@ import {
   SidebarTrigger,
 } from '@/components/sidebar/Sidebar';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { cloudImage } from '@/lib/cloud-image';
 import '@testing-library/jest-dom/vitest';
 import {
   queryAllByAttribute,
@@ -14,7 +15,6 @@ import {
 } from '@testing-library/react';
 import type { CSSProperties, ComponentProps, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import cloudImage from '../../public/images/cloud.jpg';
 import { CloudSidebar } from './components/app-sidebar';
 
 vi.mock('@/hooks/useIsMobile', () => ({

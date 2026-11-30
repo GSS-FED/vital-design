@@ -19,22 +19,14 @@ import { FlagIcon } from '@/icons/FlagIcon';
 import { MagnifyingGlassIcon } from '@/icons/MagnifyingGlassIcon';
 import { PanelLeftIcon } from '@/icons/PanelLeftIcon';
 import { UserIcon } from '@/icons/UserIcon';
+import { cloudImage } from '@/lib/cloud-image';
 import { cn } from '@/lib/utils';
-import cloudImage from '@/public/images/cloud.jpg';
 import {
   type CSSProperties,
   type ComponentProps,
   type ReactNode,
   type Ref,
 } from 'react';
-
-type ImportedImage = string | { src: string };
-
-function getImageSrc(image: ImportedImage) {
-  return typeof image === 'string' ? image : image.src;
-}
-
-const cloudImageSrc = getImageSrc(cloudImage as ImportedImage);
 
 const data = {
   logos: {
@@ -281,7 +273,7 @@ export const CloudSidebar = function CloudSidebar({
       )}
       style={
         {
-          ['--cloud-bg-image' as string]: `url(${cloudImageSrc})`,
+          ['--cloud-bg-image' as string]: `url(${cloudImage})`,
           ['--sidebar-width-icon' as string]: '56px',
           ...style,
         } as CSSProperties

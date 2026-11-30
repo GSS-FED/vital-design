@@ -56,3 +56,12 @@ it('applies custom label props', () => {
   expect(label).toHaveClass('text-primary-500');
   expect(label).toHaveStyle({ marginTop: '4px' });
 });
+
+it('dims inside a group marked with data-disabled, unless it is "false"', () => {
+  render(<Label data-testid="label">Email</Label>);
+
+  expect(screen.getByTestId('label')).toHaveClass(
+    'group-[[data-disabled]:not([data-disabled=false])]:pointer-events-none',
+    'group-[[data-disabled]:not([data-disabled=false])]:opacity-50',
+  );
+});

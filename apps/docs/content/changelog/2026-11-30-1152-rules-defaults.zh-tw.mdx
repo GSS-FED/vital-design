@@ -1,0 +1,23 @@
+---
+title: 修正雲朵側欄圖片、ButtonGroup 圓角與 Select 標籤；更多預設值改照設計稿
+---
+
+#### 修正
+
+- **雲朵側欄：** `sidebar-cloud-01`～`-06` 原本裝到的霧面照片是壞檔。現在改成安裝 `src/lib/cloud-image.ts`（側欄 import 的 data URI），不用連網、也不用設定圖片 import 就能顯示。舊的 `src/public/images/cloud.jpg` 可以刪掉。
+- **ButtonGroup：** 從第一個或最後一個按鈕打開選單或 popover 時，圓角不再消失。
+- **AvatarGroup：** `lg` 與 `xl` 頭像改成照原本設計重疊 12px；選擇器寫錯，原本所有尺寸都只重疊 8px。
+- **Select：** 新增 `SelectFieldLabel`，放在 `Select` 裡面，作為 trigger 的名稱；點它只會聚焦 trigger，不會打開選單。用它取代 `FieldLabel htmlFor`，後者點下去會直接打開選單。
+
+#### 元件
+
+- **Card：** 頁面上的卡片改用較淺的 `shadow-base`（原本 `shadow-emphasis`）。放在浮層裡的 Card 請加 `className="shadow-emphasis"`；Data Table 的欄位選單已經改好。
+- **Sheet：** 陰影改成 `shadow-emphasis`，`shadow-top-level` 留給 Dialog。
+- **Breadcrumb：** 文字改用透明灰：連結、分隔符與省略符號 `grayscale-opacity-500`，目前頁面 `grayscale-opacity-900`。
+- **Chip：** 有圖示那側的 padding 改成 12px（原本 14px），文字不再換行。
+- **Tag：** 預設灰色 tint 的文字改成 85%（`grayscale-opacity-800`，原本 70%）。
+- **Button、SplitButton：** `lg` hover 時不再往上移，只改顏色。
+- **浮層：** Select、DropdownMenu、Popover、Tooltip、Combobox、Autocomplete 打開 100ms ease-out，關閉改成 75ms ease-in。
+- **DropdownMenu：** 選項上下 padding 改成 10px，每列 40px 高。新增 `<DropdownMenuItem variant="destructive">`，刪除等危險動作連同圖示顯示紅色。安裝 `dropdown-menu` 時會一併安裝 `class-variance-authority`。
+- **Field：** 勾選框群組的選項間距改成 16px（原本 12px），和單選群組一致。只寫 `data-disabled` 或 `data-invalid`（沒有值）也會生效，`"false"` 仍視為關閉。`Label` 在停用的群組裡也照同樣規則。
+- **Avatar：** 新增 `size="2xs"`（20px，縮寫 10px），用在輸入框裡與選人下拉選單。

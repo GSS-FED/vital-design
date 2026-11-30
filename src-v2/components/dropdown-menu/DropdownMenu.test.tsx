@@ -94,8 +94,11 @@ describe('DropdownMenu', () => {
     expect(content).toHaveClass(
       'origin-(--transform-origin)',
       'duration-100',
+      'ease-out',
       'data-open:animate-in',
       'data-closed:animate-out',
+      'data-closed:duration-75',
+      'data-closed:ease-in',
       'data-[side=bottom]:slide-in-from-top-2',
     );
   });
@@ -136,6 +139,37 @@ describe('DropdownMenu', () => {
       expect(screen.getByText('Account')).toBeInTheDocument();
     });
     expect(screen.getByText('Profile')).toBeInTheDocument();
+  });
+
+  it('styles a destructive item with red text', async () => {
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive">
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    fireEvent.click(screen.getByText('Open'));
+
+    const destructive = await screen.findByRole('menuitem', {
+      name: 'Delete',
+    });
+    const regular = screen.getByRole('menuitem', { name: 'Edit' });
+
+    expect(destructive).toHaveAttribute(
+      'data-variant',
+      'destructive',
+    );
+    expect(destructive).toHaveClass('text-destructive-500');
+    expect(destructive).not.toHaveClass('text-grayscale-opacity-800');
+    expect(regular).toHaveAttribute('data-variant', 'default');
+    expect(regular).toHaveClass('text-grayscale-opacity-800');
+    expect(regular).not.toHaveClass('text-destructive-500');
   });
 
   it('fires onClick on item select', async () => {

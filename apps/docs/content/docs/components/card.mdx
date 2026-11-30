@@ -41,14 +41,14 @@ A card can hold only `CardHeader`, for example as a compact group summary.
 
 ## Compound Parts
 
-| Part              | Description                                                                                        |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| `Card`            | Root surface — rounded white background with emphasis shadow                                       |
-| `CardHeader`      | Grid header that auto-lays out title, description, and action                                      |
-| `CardTitle`       | Primary heading slot (`text-base`, `font-medium`)                                                  |
-| `CardDescription` | Secondary text slot (`text-sm`, grayscale-opacity-600)                                             |
-| `CardAction`      | Trailing slot in the header (e.g., menu button); only shown when present, header switches to 2-col |
-| `CardContent`     | Body region with default padding                                                                   |
-| `CardFooter`      | Footer region with flex layout                                                                     |
+| Part              | Description                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `Card`            | Root surface — rounded white background with base shadow; add `shadow-emphasis` when it floats in a popup |
+| `CardHeader`      | Grid header that auto-lays out title, description, and action                                             |
+| `CardTitle`       | Primary heading slot (`text-base`, `font-medium`)                                                         |
+| `CardDescription` | Secondary text slot (`text-sm`, grayscale-opacity-600)                                                    |
+| `CardAction`      | Trailing slot in the header (e.g., menu button); only shown when present, header switches to 2-col        |
+| `CardContent`     | Body region with default padding                                                                          |
+| `CardFooter`      | Footer region with flex layout                                                                            |
 
 All parts accept native `div` props (`className`, `style`, `...rest`) and forward `ref`.

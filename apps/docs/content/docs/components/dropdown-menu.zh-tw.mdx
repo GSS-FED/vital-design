@@ -106,6 +106,16 @@ SplitButton 的主題、尺寸與 props 請看 [SplitButton](/zh-tw/docs/compone
 
 使用子選單時，`DropdownMenuContent` 與 `DropdownMenuSubContent` 要傳**同一個**容器，主選單與巢狀選單才會共用一個 portal 環境。
 
+### DropdownMenuItem
+
+| Prop       | Type                         | Default     | 說明                                             |
+| ---------- | ---------------------------- | ----------- | ------------------------------------------------ |
+| `variant`  | `'default' \| 'destructive'` | `'default'` | `destructive` 以紅字顯示刪除等危險動作           |
+| `disabled` | `boolean`                    | `false`     | 不可選取，文字變淡                               |
+| `onClick`  | `(event) => void`            | -           | 選取項目時觸發                                   |
+
+危險項目放在最後，前面加 `DropdownMenuSeparator`。項目裡的圖示跟著文字一起變紅。
+
 ## 匯出 [#exports]
 
 | 匯出                       | 說明                                              |

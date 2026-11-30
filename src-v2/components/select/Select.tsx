@@ -63,6 +63,36 @@ const SelectValue = function SelectValue({
   );
 };
 
+export type SelectFieldLabelProps = ComponentPropsWithoutRef<
+  typeof BaseSelect.Label
+>;
+
+/**
+ * Visible label for the select. Names the trigger and focuses it on click
+ * without opening the popup. Use it instead of `FieldLabel htmlFor`, whose
+ * native click would open the popup.
+ */
+const SelectFieldLabel = function SelectFieldLabel({
+  className,
+  ref,
+  ...props
+}: Omit<SelectFieldLabelProps, 'ref'> & {
+  ref?: Ref<ComponentRef<typeof BaseSelect.Label>>;
+}) {
+  return (
+    <BaseSelect.Label
+      ref={ref}
+      data-slot="select-field-label"
+      className={cn(
+        'relative flex w-fit items-center gap-2 font-sans text-sm leading-5 font-normal text-grayscale-opacity-800 select-none',
+        'group-[[data-disabled]:not([data-disabled=false])]/field:opacity-50',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
+
 export type SelectTriggerProps = ComponentPropsWithoutRef<
   typeof BaseSelect.Trigger
 > & {
@@ -187,7 +217,7 @@ const SelectContent = function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            'box-border max-h-75 w-[var(--anchor-width)] origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            'box-border max-h-75 w-[var(--anchor-width)] origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis duration-100 ease-out data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-75 data-closed:ease-in',
             className,
           )}
           {...props}
@@ -444,6 +474,7 @@ const SelectScrollDownButton = function SelectScrollDownButton({
 export {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectItem,
   SelectItemCheck,

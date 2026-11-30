@@ -1,7 +1,8 @@
 import { AngleRightIcon } from '@/icons/AngleRightIcon';
 import { CheckIcon } from '@/icons/CheckIcon';
-import { cn } from '@/lib/utils';
+import { type CvaProps, cn } from '@/lib/utils';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
+import { type VariantProps, cva } from 'class-variance-authority';
 import type {
   ComponentPropsWithoutRef,
   ComponentRef,
@@ -9,7 +10,7 @@ import type {
 } from 'react';
 
 const ITEM_BASE_CLASSES =
-  'relative flex cursor-pointer items-center gap-2 py-1.5 px-3 text-sm leading-5 font-normal text-grayscale-opacity-800 outline-none select-none transition-colors duration-200';
+  'relative flex cursor-pointer items-center gap-2 py-2.5 px-3 text-sm leading-5 font-normal text-grayscale-opacity-800 outline-none select-none transition-colors duration-200';
 
 const ITEM_STATE_CLASSES =
   'data-[highlighted]:bg-grayscale-opacity-100 data-[disabled]:pointer-events-none data-[disabled]:text-grayscale-opacity-500';
@@ -136,7 +137,7 @@ const DropdownMenuContent = function DropdownMenuContent({
           ref={ref}
           data-slot="dropdown-menu-content"
           className={cn(
-            'box-border min-w-32 origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            'box-border min-w-32 origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis outline-none duration-100 ease-out data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-75 data-closed:ease-in',
             className,
           )}
           {...props}
@@ -197,7 +198,7 @@ const DropdownMenuSubContent = function DropdownMenuSubContent({
           ref={ref}
           data-slot="dropdown-menu-sub-content"
           className={cn(
-            'box-border min-w-32 origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+            'box-border min-w-32 origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis outline-none duration-100 ease-out data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-75 data-closed:ease-in',
             className,
           )}
           {...props}
@@ -209,12 +210,30 @@ const DropdownMenuSubContent = function DropdownMenuSubContent({
   );
 };
 
+const dropdownMenuItemVariants = cva('', {
+  variants: {
+    variant: {
+      default: '',
+      destructive: 'text-destructive-500',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});
+
+export type DropdownMenuItemVariants = VariantProps<
+  typeof dropdownMenuItemVariants
+>;
+
 export type DropdownMenuItemProps = ComponentPropsWithoutRef<
   typeof BaseMenu.Item
->;
+> &
+  CvaProps<DropdownMenuItemVariants>;
 
 const DropdownMenuItem = function DropdownMenuItem({
   className,
+  variant = 'default',
   ref,
   ...props
 }: Omit<DropdownMenuItemProps, 'ref'> & {
@@ -224,7 +243,13 @@ const DropdownMenuItem = function DropdownMenuItem({
     <BaseMenu.Item
       ref={ref}
       data-slot="dropdown-menu-item"
-      className={cn(ITEM_BASE_CLASSES, ITEM_STATE_CLASSES, className)}
+      data-variant={variant}
+      className={cn(
+        ITEM_BASE_CLASSES,
+        ITEM_STATE_CLASSES,
+        dropdownMenuItemVariants({ variant }),
+        className,
+      )}
       {...props}
     />
   );

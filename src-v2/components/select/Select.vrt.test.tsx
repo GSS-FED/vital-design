@@ -30,7 +30,7 @@ describe('Select open', () => {
   test('selected item', async () => {
     await render(<SelectExample />);
     await open();
-    await screen.getByRole('option', { name: 'Option 2' }).click();
+    await screen.getByRole('option', { name: 'Japanese' }).click();
     await open();
     await expect(await renderedRegion()).toMatchScreenshot(
       'select-open-selected',

@@ -1,8 +1,10 @@
 'use client';
 
+import { Field } from '@/components/field/Field';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   SelectItemCheck,
   SelectItemText,
@@ -10,21 +12,31 @@ import {
 } from '@/components/select/Select';
 import { useState } from 'react';
 
-const items = [
-  { label: 'Option 1', value: '1' },
-  { label: 'Option 2', value: '2' },
-  { label: 'Option 3', value: '3' },
+const languages = [
+  { label: 'English', value: 'en' },
+  { label: 'Traditional Chinese', value: 'zh-TW' },
+  { label: 'Simplified Chinese', value: 'zh-CN' },
+  { label: 'Japanese', value: 'ja' },
+  { label: 'Korean', value: 'ko' },
+  { label: 'French', value: 'fr' },
+  { label: 'German', value: 'de' },
+  { label: 'Spanish', value: 'es' },
 ];
 
 export function SelectExample() {
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <div className="w-50">
-      <Select items={items} value={value} onValueChange={setValue}>
-        <SelectTrigger placeholder="Select an option" />
+    <Field className="w-60">
+      <Select
+        items={languages}
+        value={value}
+        onValueChange={setValue}
+      >
+        <SelectFieldLabel>Language</SelectFieldLabel>
+        <SelectTrigger placeholder="Select a language" />
         <SelectContent>
-          {items.map((item) => (
+          {languages.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               <SelectItemText>{item.label}</SelectItemText>
               <SelectItemCheck />
@@ -32,6 +44,6 @@ export function SelectExample() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }
