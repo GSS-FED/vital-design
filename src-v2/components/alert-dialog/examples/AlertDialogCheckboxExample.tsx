@@ -2,18 +2,15 @@
 
 import {
   AlertDialog,
-  AlertDialogBackdrop,
   AlertDialogBody,
   AlertDialogClose,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
-  AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
-  AlertDialogViewport,
 } from '@/components/alert-dialog/AlertDialog';
 import { Button } from '@/components/button/Button';
 import { Checkbox } from '@/components/checkbox/Checkbox';
@@ -29,57 +26,52 @@ export function AlertDialogCheckboxExample() {
       <AlertDialogTrigger
         render={<Button theme="default">Merge items</Button>}
       />
-      <AlertDialogPortal>
-        <AlertDialogBackdrop />
-        <AlertDialogViewport>
-          <AlertDialogPopup>
-            <AlertDialogBody>
-              <AlertDialogMedia className="text-warning-500">
-                <CircleExclamationSolidIcon />
-              </AlertDialogMedia>
-              <AlertDialogHeader>
-                <AlertDialogTitle>
-                  Merge the selected items?
-                </AlertDialogTitle>
-                <AlertDialogDescription>
-                  Their comments and attachments will be combined into
-                  one item.
-                </AlertDialogDescription>
-                <Field orientation="horizontal" className="mt-2">
-                  <Checkbox
-                    id="alert-dialog-skip-today"
-                    checked={skipToday}
-                    onCheckedChange={setSkipToday}
-                  />
-                  <FieldLabel htmlFor="alert-dialog-skip-today">
-                    Don&apos;t ask again today
-                  </FieldLabel>
-                </Field>
-              </AlertDialogHeader>
-            </AlertDialogBody>
-            <AlertDialogFooter>
-              <AlertDialogClose
-                render={
-                  <Button
-                    variant="text"
-                    size="lg"
-                    className="text-grayscale-opacity-600"
-                  >
-                    Cancel
-                  </Button>
-                }
+      <AlertDialogContent>
+        <AlertDialogBody>
+          <AlertDialogMedia className="text-warning-500">
+            <CircleExclamationSolidIcon />
+          </AlertDialogMedia>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              Merge the selected items?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Their comments and attachments will be combined into one
+              item.
+            </AlertDialogDescription>
+            <Field orientation="horizontal" className="mt-2">
+              <Checkbox
+                id="alert-dialog-skip-today"
+                checked={skipToday}
+                onCheckedChange={setSkipToday}
               />
-              <AlertDialogClose
-                render={
-                  <Button variant="text" size="lg" theme="primary">
-                    Merge
-                  </Button>
-                }
-              />
-            </AlertDialogFooter>
-          </AlertDialogPopup>
-        </AlertDialogViewport>
-      </AlertDialogPortal>
+              <FieldLabel htmlFor="alert-dialog-skip-today">
+                Don&apos;t ask again today
+              </FieldLabel>
+            </Field>
+          </AlertDialogHeader>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogClose
+            render={
+              <Button
+                variant="text"
+                size="lg"
+                className="text-grayscale-opacity-600"
+              >
+                Cancel
+              </Button>
+            }
+          />
+          <AlertDialogClose
+            render={
+              <Button variant="text" size="lg" theme="primary">
+                Merge
+              </Button>
+            }
+          />
+        </AlertDialogFooter>
+      </AlertDialogContent>
     </AlertDialog>
   );
 }

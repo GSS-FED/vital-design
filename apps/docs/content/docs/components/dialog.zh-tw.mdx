@@ -15,9 +15,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 用法 [#usage]
 
-`Dialog` 建立在 Base UI Dialog 上。把具名的 root、觸發器、portal、backdrop、viewport、popup 與內容部分組在一起，標題和說明才會對輔助科技保持可及。
+`Dialog` 建立在 Base UI Dialog 上。在 root 裡、觸發器旁邊放 `DialogContent`：它會畫出 portal、backdrop、viewport 與 popup。標題列、標題、說明、內文與頁尾都組在它裡面，標題和說明才會對輔助科技保持可及。
 
-`DialogPopup` 會在標題列右上角畫出 ✕。它在 DOM 的最後面，所以打開對話框時焦點會落在第一個表單欄位；沒有欄位時落在頁尾第一個按鈕。不要再把 `DialogClose` 圖示放進 `DialogHeader`；要隱藏 ✕ 時傳 `showCloseButton={false}`。頁尾的取消按鈕用 Default 按鈕（`theme="default"`），放在主要動作左邊。
+`DialogContent` 會在標題列右上角畫出 ✕。它在 DOM 的最後面，所以打開對話框時焦點會落在第一個表單欄位；沒有欄位時落在頁尾第一個按鈕。不要再把 `DialogClose` 圖示放進 `DialogHeader`；要隱藏 ✕ 時傳 `showCloseButton={false}`。頁尾的取消按鈕用 Default 按鈕（`theme="default"`），放在主要動作左邊。
 
 ## 尺寸 [#sizes]
 
@@ -39,27 +39,35 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 ```tsx
 <Dialog>
   <DialogTrigger />
-  <DialogPortal>
-    <DialogBackdrop />
-    <DialogViewport>
-      <DialogPopup>
-        <DialogHeader>
-          <DialogTitle />
-          <DialogDescription />
-        </DialogHeader>
-        <DialogBody />
-        <DialogFooter />
-      </DialogPopup>
-    </DialogViewport>
-  </DialogPortal>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle />
+      <DialogDescription />
+    </DialogHeader>
+    <DialogBody />
+    <DialogFooter />
+  </DialogContent>
 </Dialog>
+```
+
+`DialogContent` 是下面這些分開部分的簡寫。其中一個部分需要自己的 props 時（例如 `DialogPortal` 的 `container`），改用分開的部分：
+
+```tsx
+<DialogPortal>
+  <DialogBackdrop />
+  <DialogViewport>
+    <DialogPopup>{/* header, body, footer */}</DialogPopup>
+  </DialogViewport>
+</DialogPortal>
 ```
 
 ## Props [#props]
 
 `Dialog` 接受 Base UI `Dialog.Root` 的 props，包含 `open`、`defaultOpen`、`onOpenChange`、`modal` 與 `disablePointerDismissal`。
 
-### DialogPopup
+### DialogContent
+
+`DialogPopup` 接受相同的 props。
 
 | Prop        | Type                             | Default    | 說明               |
 | ----------- | -------------------------------- | ---------- | ------------------ |
@@ -67,6 +75,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 | `showCloseButton` | `boolean` | `true` | 在標題列右上角畫出 ✕ |
 | `className` | `string`                         | -          | 額外的 CSS class   |
 | `children`  | `ReactNode`                      | -          | 對話框內容與子部分 |
+
+popup 帶有 `data-slot="dialog-content"`（組 `DialogPopup` 時是 `dialog-popup`），以及值為尺寸的 `data-size`，預設的 `medium` 也會寫出。
 
 ### DialogClose
 

@@ -1,12 +1,14 @@
 import { Button } from '@/components/button/Button';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { expect, it, vi } from 'vitest';
 import {
   Dialog,
   DialogBackdrop,
   DialogBody,
   DialogClose,
+  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -129,6 +131,8 @@ it('applies popup size, custom className, and style', () => {
   );
 
   const popup = screen.getByTestId('dialog-popup');
+  expect(popup).toHaveAttribute('data-slot', 'dialog-popup');
+  expect(popup).toHaveAttribute('data-size', 'large');
   expect(popup).toHaveClass('max-w-[800px]');
   expect(popup).toHaveClass('custom-dialog-popup');
   expect(popup).toHaveStyle({ width: '520px' });
@@ -273,6 +277,54 @@ it('omits the close button with showCloseButton={false}', () => {
     </Dialog>,
   );
 
+  expect(
+    screen.queryByRole('button', { name: 'Close' }),
+  ).not.toBeInTheDocument();
+});
+
+it('DialogContent renders the portal, backdrop, viewport and popup', () => {
+  const ref = createRef<HTMLDivElement>();
+  render(
+    <Dialog defaultOpen>
+      <DialogContent ref={ref} className="custom-content">
+        <DialogTitle>Content dialog</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  );
+
+  const popup = screen.getByRole('dialog', {
+    name: 'Content dialog',
+  });
+  expect(ref.current).toBe(popup);
+  expect(popup).toHaveAttribute('data-slot', 'dialog-content');
+  expect(popup).toHaveAttribute('data-size', 'medium');
+  expect(popup).toHaveClass('max-w-[600px]', 'custom-content');
+  // eslint-disable-next-line testing-library/no-node-access
+  expect(popup.parentElement).toHaveAttribute(
+    'data-slot',
+    'dialog-viewport',
+  );
+  expect(
+    // eslint-disable-next-line testing-library/no-node-access
+    document.querySelector('[data-slot="dialog-backdrop"]'),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Close' }),
+  ).toBeInTheDocument();
+});
+
+it('DialogContent takes the popup props', () => {
+  render(
+    <Dialog defaultOpen>
+      <DialogContent size="small" showCloseButton={false}>
+        <DialogTitle>Small dialog</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  );
+
+  const popup = screen.getByRole('dialog', { name: 'Small dialog' });
+  expect(popup).toHaveAttribute('data-size', 'small');
+  expect(popup).toHaveClass('max-w-[360px]');
   expect(
     screen.queryByRole('button', { name: 'Close' }),
   ).not.toBeInTheDocument();

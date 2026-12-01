@@ -139,6 +139,33 @@ const AlertDialogPopup = function AlertDialogPopup({
   );
 };
 
+export type AlertDialogContentProps = AlertDialogPopupProps;
+
+/**
+ * The popup with its portal, backdrop and viewport, like shadcn's
+ * `AlertDialogContent`. Takes the same props as `AlertDialogPopup`; use the
+ * separate parts when the backdrop or viewport needs its own props.
+ */
+const AlertDialogContent = function AlertDialogContent({
+  ref,
+  ...props
+}: Omit<AlertDialogContentProps, 'ref'> & {
+  ref?: Ref<HTMLDivElement>;
+}) {
+  return (
+    <AlertDialogPortal>
+      <AlertDialogBackdrop />
+      <AlertDialogViewport>
+        <AlertDialogPopup
+          ref={ref}
+          data-slot="alert-dialog-content"
+          {...props}
+        />
+      </AlertDialogViewport>
+    </AlertDialogPortal>
+  );
+};
+
 export type AlertDialogBodyProps = ComponentPropsWithoutRef<'div'>;
 
 const AlertDialogBody = function AlertDialogBody({
@@ -297,6 +324,7 @@ export {
   AlertDialogBackdrop,
   AlertDialogBody,
   AlertDialogClose,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,

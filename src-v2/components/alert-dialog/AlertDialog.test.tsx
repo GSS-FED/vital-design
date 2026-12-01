@@ -6,6 +6,7 @@ import {
   AlertDialogBackdrop,
   AlertDialogBody,
   AlertDialogClose,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
@@ -136,4 +137,36 @@ it('hides the media icon from assistive technology', () => {
     'aria-hidden',
     'true',
   );
+});
+
+it('AlertDialogContent renders the portal, backdrop, viewport and popup', async () => {
+  const user = userEvent.setup();
+  render(
+    <AlertDialog>
+      <AlertDialogTrigger>Delete</AlertDialogTrigger>
+      <AlertDialogContent className="custom-content">
+        <AlertDialogTitle>Delete this item?</AlertDialogTitle>
+        <AlertDialogFooter>
+          <AlertDialogClose>Cancel</AlertDialogClose>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>,
+  );
+
+  await user.click(screen.getByRole('button', { name: 'Delete' }));
+
+  const popup = await screen.findByRole('alertdialog', {
+    name: 'Delete this item?',
+  });
+  expect(popup).toHaveAttribute('data-slot', 'alert-dialog-content');
+  expect(popup).toHaveClass('max-w-[420px]', 'custom-content');
+  // eslint-disable-next-line testing-library/no-node-access
+  expect(popup.parentElement).toHaveAttribute(
+    'data-slot',
+    'alert-dialog-viewport',
+  );
+  expect(
+    // eslint-disable-next-line testing-library/no-node-access
+    document.querySelector('[data-slot="alert-dialog-backdrop"]'),
+  ).toBeInTheDocument();
 });

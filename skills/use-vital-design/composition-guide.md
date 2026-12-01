@@ -20,7 +20,7 @@ Recipes and registry ids for consumer assembly.
 | `Collapsible`   | `collapsible`    | Expand/collapse disclosure panel                     | Accordion sections, nested sidebar menus                 |
 | `Combobox`      | `combobox`       | Searchable bound value picker (single or multi-chip) | Dense option pickers, tag multi-select                   |
 | `Command`       | `command`        | Command palette / searchable list (`cmdk`)           | Search palettes, `tree-select` block (in `Popover`)      |
-| `Dialog`        | `dialog`         | Modal overlay (`DialogTrigger`, `DialogPopup`, `DialogHeader`, `DialogBody`, `DialogFooter`) | Confirmations, focused forms |
+| `Dialog`        | `dialog`         | Modal overlay (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogBody`, `DialogFooter`) | Confirmations, focused forms |
 | `DropdownMenu`  | `dropdown-menu`  | Action menu (`DropdownMenuItem` closes on pick)      | Language, account, row overflow actions                  |
 | `Editable`      | `editable`       | Inline click-to-edit text or textarea field          | Editable titles, inline table cells                      |
 | `Field`         | `field`          | Form field layout (`FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`) | Form rows, horizontal/vertical field layouts |

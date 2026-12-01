@@ -15,9 +15,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Usage
 
-`Dialog` is built on Base UI Dialog. Compose the named root, trigger, portal, backdrop, viewport, popup, and content parts together so the title and description remain accessible to assistive technology.
+`Dialog` is built on Base UI Dialog. Put `DialogContent` in the root next to the trigger: it renders the portal, backdrop, viewport, and popup. Compose the header, title, description, body, and footer inside it so the title and description remain accessible to assistive technology.
 
-`DialogPopup` renders the ✕ in the header's top-right corner. It comes last in the DOM, so opening the dialog focuses the first form field, or the first footer button when there is none. Do not put a `DialogClose` icon in `DialogHeader`; pass `showCloseButton={false}` to hide the ✕. In the footer, the cancel button is a Default button (`theme="default"`) left of the primary action.
+`DialogContent` renders the ✕ in the header's top-right corner. It comes last in the DOM, so opening the dialog focuses the first form field, or the first footer button when there is none. Do not put a `DialogClose` icon in `DialogHeader`; pass `showCloseButton={false}` to hide the ✕. In the footer, the cancel button is a Default button (`theme="default"`) left of the primary action.
 
 ## Sizes
 
@@ -39,27 +39,35 @@ The dialog keeps 40px from the left, right, and top of the window and 60px from 
 ```tsx
 <Dialog>
   <DialogTrigger />
-  <DialogPortal>
-    <DialogBackdrop />
-    <DialogViewport>
-      <DialogPopup>
-        <DialogHeader>
-          <DialogTitle />
-          <DialogDescription />
-        </DialogHeader>
-        <DialogBody />
-        <DialogFooter />
-      </DialogPopup>
-    </DialogViewport>
-  </DialogPortal>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle />
+      <DialogDescription />
+    </DialogHeader>
+    <DialogBody />
+    <DialogFooter />
+  </DialogContent>
 </Dialog>
+```
+
+`DialogContent` is short for the separate parts below. Use them when one of them needs its own props, such as `container` on `DialogPortal`:
+
+```tsx
+<DialogPortal>
+  <DialogBackdrop />
+  <DialogViewport>
+    <DialogPopup>{/* header, body, footer */}</DialogPopup>
+  </DialogViewport>
+</DialogPortal>
 ```
 
 ## Props
 
 `Dialog` accepts Base UI `Dialog.Root` props, including `open`, `defaultOpen`, `onOpenChange`, `modal`, and `disablePointerDismissal`.
 
-### DialogPopup
+### DialogContent
+
+`DialogPopup` takes the same props.
 
 | Prop        | Type                             | Default    | Description                  |
 | ----------- | -------------------------------- | ---------- | ---------------------------- |
@@ -67,6 +75,8 @@ The dialog keeps 40px from the left, right, and top of the window and 60px from 
 | `showCloseButton` | `boolean` | `true` | Renders the ✕ in the header's top-right corner |
 | `className` | `string`                         | -          | Additional CSS classes       |
 | `children`  | `ReactNode`                      | -          | Dialog content and sub-parts |
+
+The popup has `data-slot="dialog-content"` (`dialog-popup` when you compose `DialogPopup`) and `data-size` set to the size, including the default `medium`.
 
 ### DialogClose
 
