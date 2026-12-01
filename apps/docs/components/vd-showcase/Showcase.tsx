@@ -48,7 +48,7 @@ function Section({
   );
 }
 
-/** A code card in the Figma → CSS trace; lines matching `mark` are highlighted. */
+/** A code card in the sources → CSS trace; lines matching `mark` are highlighted. */
 function TraceCard({
   title,
   code,
@@ -137,7 +137,7 @@ export function Showcase() {
           </span>
         </h1>
         <p className="mx-auto mb-7 max-w-2xl text-lg text-grayscale-opacity-700">
-          Vital Design 是從 Figma 整理出的 contract：
+          Vital Design 是從 Figma 與設計規則整理出的 contract：
           <code>data-slot</code> + <code>data-*</code> →
           樣式。任何東西只要輸出這些屬性，看起來就是 Vital
           Design；這一頁會在你的瀏覽器裡現場驗證。
@@ -160,36 +160,36 @@ export function Showcase() {
 
       <Section
         eyebrow="① 設計系統"
-        title="從 Figma 來，只寫一次"
-        lead="Contract 裡每條規則都對得回一個 Figma 節點。拿 Button 走一遍：從設計稿到畫面上的像素。"
+        title="兩個來源，一份 contract"
+        lead="Figma 定元件長怎樣，設計師的規則定什麼時候用、怎麼用；兩者整理成同一份 contract，再變成 CSS。拿 Button 走一遍：從來源到畫面上的像素。"
       >
-        <div className="grid gap-3 lg:grid-cols-[1fr_1.5rem_1fr_1.5rem_1.2fr_1.5rem_1fr]">
-          <div className="rounded-2xl bg-[#1e1e1e] p-4 text-[#ddd]">
-            <p className="mb-2 text-xs text-[#999]">Figma</p>
-            <div className="mb-3 rounded-md border border-dashed border-[#6b6b6b] py-5 text-center">
-              <span className="inline-flex h-8 items-center rounded-2xl bg-[image:var(--gradient-primary-button)] px-4 text-base font-medium text-white">
-                儲存
-              </span>
+        <div className="grid gap-3 lg:grid-cols-[1.1fr_1.5rem_1.2fr_1.5rem_1fr]">
+          {/* Two sources side by side in time: neither is derived from the other. */}
+          <div className="grid min-w-0 gap-3">
+            <div className="rounded-2xl bg-[#1e1e1e] p-4 text-[#ddd]">
+              <p className="mb-2 text-xs text-[#999]">來源 · Figma：元件外觀</p>
+              <div className="mb-3 rounded-md border border-dashed border-[#6b6b6b] py-5 text-center">
+                <span className="inline-flex h-8 items-center rounded-2xl bg-[image:var(--gradient-primary-button)] px-4 text-base font-medium text-white">
+                  儲存
+                </span>
+              </div>
+              <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+                <dt className="text-[#999]">元件</dt>
+                <dd className="m-0">Button / Primary / L</dd>
+                <dt className="text-[#999]">高度</dt>
+                <dd className="m-0">32</dd>
+                <dt className="text-[#999]">文字</dt>
+                <dd className="m-0">16 / 24 · 500</dd>
+                <dt className="text-[#999]">節點</dt>
+                <dd className="m-0">{buttonTrace.figma}</dd>
+              </dl>
             </div>
-            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
-              <dt className="text-[#999]">元件</dt>
-              <dd className="m-0">Button / Primary / L</dd>
-              <dt className="text-[#999]">高度</dt>
-              <dd className="m-0">32</dd>
-              <dt className="text-[#999]">文字</dt>
-              <dd className="m-0">16 / 24 · 500</dd>
-              <dt className="text-[#999]">規則</dt>
-              <dd className="m-0">一組按鈕最多一個 primary</dd>
-              <dt className="text-[#999]">節點</dt>
-              <dd className="m-0">{buttonTrace.figma}</dd>
-            </dl>
+            <TraceCard
+              title="來源 · 設計規則：什麼時候用、怎麼用"
+              code={buttonTrace.rule}
+              mark={/Primary/}
+            />
           </div>
-          <Arrow />
-          <TraceCard
-            title="vd-rules · components/button.md"
-            code={buttonTrace.rule}
-            mark={/Primary/}
-          />
           <Arrow />
           <TraceCard
             title="support.yaml"
@@ -206,7 +206,7 @@ export function Showcase() {
         <div className="mt-8 flex flex-wrap gap-10">
           {[
             [contractStats.components, '個元件在 contract 裡'],
-            [contractStats.rules, '份設計規則，vd-rules 原文'],
+            [contractStats.rules, '份設計規則，contract 對齊同一版'],
             [1, '份 CSS，不綁 runtime'],
             [
               contractStats.notDecided,
