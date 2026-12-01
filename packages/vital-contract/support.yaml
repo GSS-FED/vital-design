@@ -1,6 +1,6 @@
 # Hand-written. The Vital Design contract: data-slot + data-* -> style. Components listed here must follow it; anything else may be generated freely but must be styled with Vital Design tokens. Keep in step with src/styles/*.css.
 version: 1
-uiSdk: ^0.1.0-beta.17
+uiSdk: ^0.1.0-beta.23
 setup:
   # Served by the docs site from dist/host; nothing to install.
   hosted: https://vittal.design/vital-contract/v0/
