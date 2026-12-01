@@ -1,0 +1,18 @@
+---
+title: DialogContent、AlertDialogContent，設計 props 寫成 data 屬性
+---
+
+都是新增，原本的用法不變。重新安裝元件就會拿到。
+
+#### 元件
+
+- **Dialog：** 新增 `DialogContent`，一個部分就畫出 portal、backdrop、viewport 與 popup，和 shadcn 的 `DialogContent` 一樣。它接受和 `DialogPopup` 相同的 props（`size`、`showCloseButton`…），popup 帶 `data-slot="dialog-content"`。`DialogPopup` 與分開的部分照常可用；其中一個部分需要自己的 props 時（例如 `DialogPortal` 的 `container`）就用它們。
+- **AlertDialog：** 新增 `AlertDialogContent`，同樣的簡寫，帶 `data-slot="alert-dialog-content"`。`AlertDialogPopup` 照常可用。
+- **設計 props 出現在 DOM 上：** 這些部分現在會把設計 props 寫成 `data-*` 屬性，CSS 與測試可以直接選取：
+  - `Button` 與 `LinkButton`：`data-theme`，和原有的 `data-variant`、`data-size` 並列。
+  - `DialogPopup` 與 `DialogContent`：`data-size`。
+  - `Tag`：`data-variant`（來自 `colorVariant`）、`data-color`，選取時有 `data-selected`。
+  - `Chip`：選取時有 `data-selected`；`data-state` 保留。
+  - `Breadcrumb` 與 `BreadcrumbList`：`data-size`。root 從它的 `BreadcrumbList` 子元素取得尺寸。
+
+  值是實際套用的值，預設值也會寫出（`data-theme="primary"`、`data-size="medium"`）。`data-selected` 只出現在已選取的項目上，用 `[data-selected]` 選取。

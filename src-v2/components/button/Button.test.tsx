@@ -34,6 +34,7 @@ describe('Button', () => {
     expect(button).toHaveAttribute('data-slot', 'button');
     expect(button).toHaveAttribute('data-variant', 'default');
     expect(button).toHaveAttribute('data-size', 'md');
+    expect(button).toHaveAttribute('data-theme', 'primary');
     expect(button).toHaveClass(
       'bg-[image:var(--gradient-primary-button)]',
     );
@@ -108,6 +109,7 @@ describe('Button', () => {
     });
 
     expect(button).toHaveAttribute('data-variant', 'text');
+    expect(button).toHaveAttribute('data-theme', 'default');
     expect(button).toHaveClass('text-grayscale-opacity-800');
   });
 
@@ -117,6 +119,10 @@ describe('Button', () => {
       render(<Button theme={theme}>Button</Button>);
 
       expect(screen.getByRole('button')).toHaveClass(expectedClass);
+      expect(screen.getByRole('button')).toHaveAttribute(
+        'data-theme',
+        theme,
+      );
     },
   );
 
@@ -313,6 +319,7 @@ describe('LinkButton', () => {
     expect(link).toHaveAttribute('data-slot', 'link-button');
     expect(link).toHaveAttribute('data-variant', 'default');
     expect(link).toHaveAttribute('data-size', 'md');
+    expect(link).toHaveAttribute('data-theme', 'primary');
     expect(link).toHaveClass(
       'bg-[image:var(--gradient-primary-button)]',
     );

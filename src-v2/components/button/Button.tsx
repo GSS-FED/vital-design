@@ -340,6 +340,7 @@ const Button = function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-theme={theme}
       disabled={disabled}
       focusableWhenDisabled={focusableWhenDisabled}
       onClick={isDisabled ? undefined : onClick}
@@ -392,7 +393,7 @@ const LinkButton = function LinkButton({
     ref,
     render,
     defaultTagName: 'a',
-    state: { slot: 'link-button', variant, size },
+    state: { slot: 'link-button', variant, size, theme },
     props: mergeProps<'a'>(
       {
         className: cn(

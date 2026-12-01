@@ -4,31 +4,48 @@ import { type CvaProps, cn } from '@/lib/utils';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps, cva } from 'class-variance-authority';
-import type {
-  ComponentPropsWithoutRef,
-  ComponentRef,
-  Ref,
+import {
+  Children,
+  type ComponentPropsWithoutRef,
+  type ComponentRef,
+  type ReactElement,
+  type Ref,
+  isValidElement,
 } from 'react';
 
 export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'>;
 
 const Breadcrumb = function Breadcrumb({
+  children,
   className,
   ref,
   ...props
 }: Omit<BreadcrumbProps, 'ref'> & {
   ref?: Ref<ComponentRef<'nav'>>;
 }) {
+  // `size` is a BreadcrumbList prop; mirror it on the root so the root's
+  // `data-size` matches. Reading the direct child keeps this hook-free, so
+  // the root still renders in a server component.
+  const list = Children.toArray(children).find(
+    (child): child is ReactElement<BreadcrumbListProps> =>
+      isValidElement(child) && child.type === BreadcrumbList,
+  );
+
   return (
     <nav
       ref={ref}
       aria-label="breadcrumb"
       data-slot="breadcrumb"
+      data-size={list?.props.size ?? DEFAULT_SIZE}
       className={className}
       {...props}
-    />
+    >
+      {children}
+    </nav>
   );
 };
+
+const DEFAULT_SIZE = 'sm';
 
 const breadcrumbListVariants = cva(
   'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
@@ -40,7 +57,7 @@ const breadcrumbListVariants = cva(
       },
     },
     defaultVariants: {
-      size: 'sm',
+      size: DEFAULT_SIZE,
     },
   },
 );
@@ -54,7 +71,7 @@ export type BreadcrumbListProps = ComponentPropsWithoutRef<'ol'> &
 
 const BreadcrumbList = function BreadcrumbList({
   className,
-  size,
+  size = DEFAULT_SIZE,
   ref,
   ...props
 }: Omit<BreadcrumbListProps, 'ref'> & {
@@ -64,6 +81,7 @@ const BreadcrumbList = function BreadcrumbList({
     <ol
       ref={ref}
       data-slot="breadcrumb-list"
+      data-size={size}
       className={cn(breadcrumbListVariants({ size }), className)}
       {...props}
     />

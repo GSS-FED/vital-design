@@ -112,6 +112,11 @@ it('renders a presentational separator with default content', () => {
 it('uses small typography by default', () => {
   renderBreadcrumb();
 
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'sm');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'sm');
+
   expect(screen.getByRole('list')).toHaveClass(
     'text-sm',
     'leading-5',
@@ -121,6 +126,11 @@ it('uses small typography by default', () => {
 
 it('applies the large size typography on the list', () => {
   renderBreadcrumb('lg');
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
 
   expect(screen.getByRole('list')).toHaveClass(
     'text-xl',

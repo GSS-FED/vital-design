@@ -66,6 +66,7 @@ export function Chip(props: ChipProps) {
         onChange?.(!selected);
       }}
       data-state={selected ? 'selected' : 'unselected'}
+      data-selected={selected ? '' : undefined}
       className={cn(
         chipVariants({ selected }),
         '[&:has(>[data-slot=chip-icon])]:pl-3',
