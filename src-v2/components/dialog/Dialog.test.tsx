@@ -347,3 +347,17 @@ it('keeps the resolved dialog size when a data-size attribute is also passed', (
   expect(popup).toHaveAttribute('data-size', 'large');
   expect(popup).toHaveClass('max-w-[800px]');
 });
+
+it('labels the close button with closeLabel', () => {
+  render(
+    <Dialog defaultOpen>
+      <DialogContent closeLabel="關閉">
+        <DialogTitle>重新命名</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  );
+
+  expect(
+    screen.getByRole('button', { name: '關閉' }),
+  ).toBeInTheDocument();
+});

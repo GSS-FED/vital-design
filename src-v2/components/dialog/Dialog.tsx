@@ -131,11 +131,14 @@ export type DialogPopupProps = BaseDialogPopup.Props &
   CvaProps<DialogPopupVariants> & {
     /** Renders the ✕ in the header's top-right corner. */
     showCloseButton?: boolean;
+    /** Accessible label of the ✕, such as `關閉`. */
+    closeLabel?: string;
   };
 
 const DialogPopup = function DialogPopup({
   children,
   className,
+  closeLabel = 'Close',
   showCloseButton = true,
   size = 'medium',
   ref,
@@ -155,7 +158,10 @@ const DialogPopup = function DialogPopup({
       {children}
       {/* Last in the DOM so opening focuses the first field, not the ✕. */}
       {showCloseButton && (
-        <DialogClose className="absolute top-2 right-3" />
+        <DialogClose
+          aria-label={closeLabel}
+          className="absolute top-2 right-3"
+        />
       )}
     </BaseDialog.Popup>
   );

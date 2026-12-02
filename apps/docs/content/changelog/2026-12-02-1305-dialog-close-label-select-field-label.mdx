@@ -1,0 +1,8 @@
+---
+title: Dialog close label and required Select labels
+---
+
+#### Components
+
+- **Dialog:** new `closeLabel` on `DialogPopup` sets the accessible name of the ✕, such as `closeLabel="關閉"`. It defaults to `"Close"`, like `SheetContent`.
+- **Select:** `SelectFieldLabel` accepts `required` and shows the same required dot as `FieldLabel`. In a `horizontal` or wide `responsive` `Field`, it now gets the same 100px label column as `FieldLabel`, so a required or horizontal Select no longer needs `FieldLabel htmlFor`, whose click opens the list.
