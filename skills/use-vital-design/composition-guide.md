@@ -4,57 +4,57 @@ Recipes and registry ids for consumer assembly.
 
 ## Component Matrix
 
-| Primitive         | Registry id         | Role                                                                                              | Typical Use                                              |
-| :---------------- | :------------------ | :------------------------------------------------------------------------------------------------ | :------------------------------------------------------- |
-| `Alert`           | `alert`             | Inline status message (`AlertTitle`, `AlertDescription`, `AlertAction`)                           | Load errors, warnings, contextual tips                   |
-| `Autocomplete`    | `autocomplete`      | Free-form text input with filtered suggestions                                                    | Search inputs with suggestions, inline completion        |
-| `Avatar`          | `avatar`            | User identity display (image, initials, icon)                                                     | Navbars, user cards, table rows                          |
-| `Badge`           | `badge`             | Notification count or dot indicator                                                               | Unread counts, icon badges (use `Tag` for status labels) |
-| `Breadcrumb`      | `breadcrumb`        | Navigation trail of parent pages (`BreadcrumbEllipsis` in a `DropdownMenu` for hidden levels)     | Detail pages, nested settings                            |
-| `Button`          | `button`            | Action button. `LinkButton` is the styled link                                                    | CTAs, toolbar actions. Nav links use `LinkButton`        |
-| `ButtonGroup`     | `button-group`      | Grouped button container                                                                          | Toolbars, segmented actions, pagination                  |
-| `Calendar`        | `calendar`          | Date picker calendar (`react-day-picker`)                                                         | Single, range, or multi-date selection                   |
-| `Card`            | `card`              | Surface (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`) | Page sections, settings panels, summary cards            |
-| `Checkbox`        | `checkbox`          | Multi-select toggle with `indeterminate` prop                                                     | Forms, table row selection, settings                     |
-| `Chip`            | `chip`              | Selectable or removable filter pill                                                               | Active filter criteria, multi-select toggles             |
-| `Collapsible`     | `collapsible`       | Expand/collapse disclosure panel                                                                  | Accordion sections, nested sidebar menus                 |
-| `Combobox`        | `combobox`          | Searchable bound value picker (single or multi-chip)                                              | Dense option pickers, tag multi-select                   |
-| `Command`         | `command`           | Command palette / searchable list (`cmdk`)                                                        | Search palettes, `tree-select` block (in `Popover`)      |
-| `Dialog`          | `dialog`            | Modal overlay (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogBody`, `DialogFooter`)    | Focused forms, short tasks                               |
-| `AlertDialog`     | `alert-dialog`      | Confirmation that must be answered (`AlertDialogContent`, `AlertDialogFooter`)                    | Delete, discard, and other irreversible actions          |
-| `DropdownMenu`    | `dropdown-menu`     | Action menu (`DropdownMenuItem` closes on pick)                                                   | Language, account, row overflow actions                  |
-| `Editable`        | `editable`          | Inline click-to-edit text or textarea field                                                       | Editable titles, inline table cells                      |
-| `Field`           | `field`             | Form field layout (`FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`)                  | Form rows, horizontal/vertical field layouts             |
-| `Input`           | `input`             | Single-line text input                                                                            | Forms, settings                                          |
-| `InputGroup`      | `input-group`       | Compound input container with addons/buttons                                                      | Custom prefix/suffix/action inputs                       |
-| `Item`            | `item`              | Content row (`size="list"` for list density)                                                      | Detail lists, settings rows                              |
-| `Label`           | `label`             | Accessible form label                                                                             | Form controls                                            |
-| `NumberInput`     | `number-input`      | Numeric input with steppers and scrub area                                                        | Quantities, thresholds, bounded numbers                  |
-| `PasswordInput`   | `password-input`    | Masked password input with visibility toggle                                                      | Login and auth forms                                     |
-| `Popover`         | `popover`           | Anchored floating panel                                                                           | Rich contextual overlays, date/time pickers, `Command`   |
-| `Progress`        | `progress`          | Linear progress bar and segmented bar (`ProgressSegments`)                                        | Uploads, quotas, multi-segment status                    |
-| `RadioGroup`      | `radio-group`       | Single-select radio button group                                                                  | Settings, mutually exclusive choices                     |
-| `Resizable`       | `resizable`         | Resizable split panels (`ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`)               | Split views, inspector layouts                           |
-| `ScrollArea`      | `scroll-area`       | Custom scrollbar viewport (`fadeEdges` optional)                                                  | Scrollable lists, sidebars, popovers                     |
-| `SearchBar`       | `search-bar`        | Search input with icon (`onChange` + `onSearch`)                                                  | Navbars, filter bars, toolbars                           |
-| `Select`          | `select`            | Flat dropdown value picker (pass `items` for labels)                                              | Filter bars, forms                                       |
-| `Separator`       | `separator`         | Horizontal or vertical semantic divider                                                           | Section divisions, toolbars, menus                       |
-| `Sheet`           | `sheet`             | Side-anchored slide-over dialog (`modal={false}` for docked)                                      | Filters, detail drawers, mobile nav                      |
-| `Sidebar`         | `sidebar`           | App sidebar shell (`SidebarProvider`, `Sidebar`, `SidebarInset`, menu parts)                      | Application navigation layouts                           |
-| `Skeleton`        | `skeleton`          | Pulse loading placeholder                                                                         | Pending cards, table rows, avatars                       |
-| `Slider`          | `slider`            | Numeric value or range slider                                                                     | Volume, thresholds, range filters                        |
-| `Spinner`         | `spinner`           | Accessible spinning loader (`role="status"`)                                                      | Pending buttons (`data-icon`), async panels              |
-| `SplitButton`     | `split-button`      | Action + chevron segment                                                                          | Primary action with a menu (`splitRender`)               |
-| `Switch`          | `switch`            | Boolean on/off toggle                                                                             | Settings rows, inline table toggles                      |
-| `Table`           | `table`             | Semantic table primitives (`striped` optional)                                                    | Data tables, static comparison tables                    |
-| `TableOfContents` | `table-of-contents` | Section rail that expands into the heading list on hover/focus                                    | In-page navigation beside long content                   |
-| `Tabs`            | `tabs`              | Tabbed panel switcher (`underline` or `pill`)                                                     | Detail views, segmented page sections                    |
-| `Tag`             | `tag`               | Status or category label (solid/tint, removable)                                                  | Row status, role badges, categories                      |
-| `Textarea`        | `textarea`          | Multi-line text input                                                                             | Comments, descriptions                                   |
-| `TimePicker`      | `time-picker`       | Three-column scroll-snap time picker (`HH:mm:ss`)                                                 | Time selection (often inside `Popover`)                  |
-| `Toast`           | `toast`             | Imperative notification (`Toaster` + `toast.*`)                                                   | Save, delete, and async feedback                         |
-| `Toolbar`         | `toolbar`           | Flex toolbar (`ToolbarGroup`, `ToolbarSpacer`, `ToolbarSeparator`, `variant="outline"`)           | Table and editor action bars                             |
-| `Tooltip`         | `tooltip`           | Hover/focus hint (`TooltipProvider`, `TooltipTrigger`, `TooltipContent`)                          | Icon button labels, truncated text hints                 |
+| Primitive       | Registry id      | Role                                                 | Typical Use                                              |
+| :-------------- | :--------------- | :--------------------------------------------------- | :------------------------------------------------------- |
+| `Alert`         | `alert`          | Inline status message (`AlertTitle`, `AlertDescription`, `AlertAction`) | Load errors, warnings, contextual tips                   |
+| `Autocomplete`  | `autocomplete`   | Free-form text input with filtered suggestions       | Search inputs with suggestions, inline completion        |
+| `Avatar`        | `avatar`         | User identity display (image, initials, icon)        | Navbars, user cards, table rows                          |
+| `Badge`         | `badge`          | Notification count or dot indicator                  | Unread counts, icon badges (use `Tag` for status labels) |
+| `Breadcrumb`    | `breadcrumb`     | Navigation trail of parent pages (`BreadcrumbEllipsis` in a `DropdownMenu` for hidden levels) | Detail pages, nested settings |
+| `Button`        | `button`         | Action button. `LinkButton` is the styled link       | CTAs, toolbar actions. Nav links use `LinkButton`        |
+| `ButtonGroup`   | `button-group`   | Grouped button container                             | Toolbars, segmented actions, pagination                  |
+| `Calendar`      | `calendar`       | Date picker calendar (`react-day-picker`)            | Single, range, or multi-date selection                   |
+| `Card`          | `card`           | Surface (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`) | Page sections, settings panels, summary cards |
+| `Checkbox`      | `checkbox`       | Multi-select toggle with `indeterminate` prop        | Forms, table row selection, settings                     |
+| `Chip`          | `chip`           | Selectable or removable filter pill                  | Active filter criteria, multi-select toggles             |
+| `Collapsible`   | `collapsible`    | Expand/collapse disclosure panel                     | Accordion sections, nested sidebar menus                 |
+| `Combobox`      | `combobox`       | Searchable bound value picker (single or multi-chip) | Dense option pickers, tag multi-select                   |
+| `Command`       | `command`        | Command palette / searchable list (`cmdk`)           | Search palettes, `tree-select` block (in `Popover`)      |
+| `Dialog`        | `dialog`         | Modal overlay (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogBody`, `DialogFooter`) | Focused forms, short tasks |
+| `AlertDialog`   | `alert-dialog`   | Confirmation that must be answered (`AlertDialogContent`, `AlertDialogFooter`) | Delete, discard, and other irreversible actions |
+| `DropdownMenu`  | `dropdown-menu`  | Action menu (`DropdownMenuItem` closes on pick)      | Language, account, row overflow actions                  |
+| `Editable`      | `editable`       | Inline click-to-edit text or textarea field          | Editable titles, inline table cells                      |
+| `Field`         | `field`          | Form field layout (`FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`) | Form rows, horizontal/vertical field layouts |
+| `Input`         | `input`          | Single-line text input                               | Forms, settings                                          |
+| `InputGroup`    | `input-group`    | Compound input container with addons/buttons         | Custom prefix/suffix/action inputs                       |
+| `Item`          | `item`           | Content row (`size="list"` for list density)         | Detail lists, settings rows                              |
+| `Label`         | `label`          | Accessible form label                                | Form controls                                            |
+| `NumberInput`   | `number-input`   | Numeric input with steppers and scrub area           | Quantities, thresholds, bounded numbers                  |
+| `PasswordInput` | `password-input` | Masked password input with visibility toggle         | Login and auth forms                                     |
+| `Popover`       | `popover`        | Anchored floating panel                              | Rich contextual overlays, date/time pickers, `Command`   |
+| `Progress`      | `progress`       | Linear progress bar and segmented bar (`ProgressSegments`) | Uploads, quotas, multi-segment status              |
+| `RadioGroup`    | `radio-group`    | Single-select radio button group                     | Settings, mutually exclusive choices                     |
+| `Resizable`     | `resizable`      | Resizable split panels (`ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`) | Split views, inspector layouts |
+| `ScrollArea`    | `scroll-area`    | Custom scrollbar viewport (`fadeEdges` optional)     | Scrollable lists, sidebars, popovers                     |
+| `SearchBar`     | `search-bar`     | Search input with icon (`onChange` + `onSearch`)     | Navbars, filter bars, toolbars                           |
+| `Select`        | `select`         | Flat dropdown value picker (pass `items` for labels) | Filter bars, forms                                       |
+| `Separator`     | `separator`      | Horizontal or vertical semantic divider              | Section divisions, toolbars, menus                       |
+| `Sheet`         | `sheet`          | Side-anchored slide-over dialog (`modal={false}` for docked) | Filters, detail drawers, mobile nav              |
+| `Sidebar`       | `sidebar`        | App sidebar shell (`SidebarProvider`, `Sidebar`, `SidebarInset`, menu parts) | Application navigation layouts  |
+| `Skeleton`      | `skeleton`       | Pulse loading placeholder                            | Pending cards, table rows, avatars                       |
+| `Slider`        | `slider`         | Numeric value or range slider                        | Volume, thresholds, range filters                        |
+| `Spinner`       | `spinner`        | Accessible spinning loader (`role="status"`)         | Pending buttons (`data-icon`), async panels              |
+| `SplitButton`   | `split-button`   | Action + chevron segment                             | Primary action with a menu (`splitRender`)               |
+| `Switch`        | `switch`         | Boolean on/off toggle                                | Settings rows, inline table toggles                      |
+| `Table`         | `table`          | Semantic table primitives (`striped` optional)       | Data tables, static comparison tables                    |
+| `TableOfContents` | `table-of-contents` | Section rail that expands into the heading list on hover/focus | In-page navigation beside long content |
+| `Tabs`          | `tabs`           | Tabbed panel switcher (`underline` or `pill`)        | Detail views, segmented page sections                    |
+| `Tag`           | `tag`            | Status or category label (solid/tint, removable)     | Row status, role badges, categories                      |
+| `Textarea`      | `textarea`       | Multi-line text input                                | Comments, descriptions                                   |
+| `TimePicker`    | `time-picker`    | Three-column scroll-snap time picker (`HH:mm:ss`)    | Time selection (often inside `Popover`)                  |
+| `Toast`         | `toast`          | Imperative notification (`Toaster` + `toast.*`)      | Save, delete, and async feedback                         |
+| `Toolbar`       | `toolbar`        | Flex toolbar (`ToolbarGroup`, `ToolbarSpacer`, `ToolbarSeparator`, `variant="outline"`) | Table and editor action bars |
+| `Tooltip`       | `tooltip`        | Hover/focus hint (`TooltipProvider`, `TooltipTrigger`, `TooltipContent`) | Icon button labels, truncated text hints |
 
 The registry has no pagination item: build pagination from `ButtonGroup` + `Button` (`aria-current="page"` on the active page).
 

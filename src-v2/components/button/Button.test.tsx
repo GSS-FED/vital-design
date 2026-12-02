@@ -113,6 +113,15 @@ describe('Button', () => {
     expect(button).toHaveClass('text-grayscale-opacity-800');
   });
 
+  it('keeps a data-slot passed in by a trigger', () => {
+    render(<Button data-slot="dialog-trigger">Open</Button>);
+    const button = screen.getByRole('button', { name: 'Open' });
+
+    expect(button).toHaveAttribute('data-slot', 'dialog-trigger');
+    expect(button).toHaveAttribute('data-theme', 'primary');
+    expect(button).toHaveAttribute('data-size', 'md');
+  });
+
   it('keeps the resolved theme when a data-theme attribute is also passed', () => {
     render(
       <Button theme="primary" data-theme="alarm">
@@ -367,6 +376,23 @@ describe('LinkButton', () => {
     expect(link).toHaveClass('text-primary-500');
     expect(link).toHaveAttribute('data-theme', 'primary');
     expect(link).toHaveAttribute('data-variant', 'text');
+  });
+
+  it('keeps a passed data-slot and the resolved theme', () => {
+    render(
+      <LinkButton
+        href="/docs"
+        data-slot="tooltip-trigger"
+        data-theme="alarm"
+      >
+        Docs
+      </LinkButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Docs' });
+
+    expect(link).toHaveAttribute('data-slot', 'tooltip-trigger');
+    expect(link).toHaveAttribute('data-theme', 'primary');
+    expect(link).toHaveAttribute('data-size', 'md');
   });
 
   it('uses the default text theme and ignores a passed data-theme', () => {

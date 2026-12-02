@@ -228,6 +228,8 @@ it('does not paint default trigger styles onto a composed Button', () => {
   const trigger = screen.getByRole('button', { name: 'Open' });
   expect(trigger).toHaveClass('bg-destructive-500');
   expect(trigger).not.toHaveClass('bg-primary-500');
+  expect(trigger).toHaveAttribute('data-slot', 'dialog-trigger');
+  expect(trigger).toHaveAttribute('data-theme', 'alarm');
 });
 
 it('renders the close button last so opening focuses the first field', async () => {

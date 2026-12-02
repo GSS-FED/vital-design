@@ -337,6 +337,7 @@ const Button = function Button({
     <BaseButton
       ref={ref}
       type={type}
+      data-slot="button"
       disabled={disabled}
       focusableWhenDisabled={focusableWhenDisabled}
       onClick={isDisabled ? undefined : onClick}
@@ -350,7 +351,6 @@ const Button = function Button({
         className,
       )}
       {...buttonProps}
-      data-slot="button"
       data-variant={variant}
       data-size={size}
       data-theme={theme}
@@ -418,7 +418,6 @@ const LinkButton = function LinkButton({
 
 function omitResolvedData<T extends object>(props: T): T {
   const rest = { ...props } as T & Record<string, unknown>;
-  delete rest['data-slot'];
   delete rest['data-variant'];
   delete rest['data-size'];
   delete rest['data-theme'];

@@ -25,12 +25,12 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <DialogSizesExample />
 </ComponentPreview>
 
-| Size     | Max width | Use                                                             |
-| -------- | --------- | --------------------------------------------------------------- |
-| `small`  | 360px     | A message or one or two fields                                  |
-| `medium` | 600px     | A common form, settings with descriptions, a single list choice |
-| `large`  | 800px     | Longer forms, or a form with a small table                      |
-| `max`    | 1200px    | Multi-step flows or two columns                                 |
+| Size | Max width | Use |
+| --- | --- | --- |
+| `small` | 360px | A message or one or two fields |
+| `medium` | 600px | A common form, settings with descriptions, a single list choice |
+| `large` | 800px | Longer forms, or a form with a small table |
+| `max` | 1200px | Multi-step flows or two columns |
 
 The dialog keeps 40px from the left, right, and top of the window and 60px from the bottom; when the window is smaller it fills that space and only `DialogBody` scrolls.
 
@@ -69,12 +69,12 @@ The dialog keeps 40px from the left, right, and top of the window and 60px from 
 
 `DialogPopup` takes the same props.
 
-| Prop              | Type                                      | Default    | Description                                    |
-| ----------------- | ----------------------------------------- | ---------- | ---------------------------------------------- |
-| `size`            | `'small' \| 'medium' \| 'large' \| 'max'` | `'medium'` | Controls the maximum width                     |
-| `showCloseButton` | `boolean`                                 | `true`     | Renders the ✕ in the header's top-right corner |
-| `className`       | `string`                                  | -          | Additional CSS classes                         |
-| `children`        | `ReactNode`                               | -          | Dialog content and sub-parts                   |
+| Prop        | Type                             | Default    | Description                  |
+| ----------- | -------------------------------- | ---------- | ---------------------------- |
+| `size`      | `'small' \| 'medium' \| 'large' \| 'max'` | `'medium'` | Controls the maximum width   |
+| `showCloseButton` | `boolean` | `true` | Renders the ✕ in the header's top-right corner |
+| `className` | `string`                         | -          | Additional CSS classes       |
+| `children`  | `ReactNode`                      | -          | Dialog content and sub-parts |
 
 The popup has `data-slot="dialog-content"` (`dialog-popup` when you compose `DialogPopup`) and `data-size` set to the size, including the default `medium`.
 

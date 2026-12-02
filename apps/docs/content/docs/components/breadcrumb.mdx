@@ -35,9 +35,11 @@ import { Link } from 'react-router-dom';
 
 ## Sizes
 
-Set `size` on `Breadcrumb`. The default is `sm`, and `BreadcrumbList` uses that same size.
+Set `size` on `Breadcrumb` or on `BreadcrumbList`, not on both. The default is `sm`.
 
-You can instead set `size` on `BreadcrumbList` when the list is a direct child, or nested only in a fragment. The nav copies it. When another component wraps the list, set `size` on `Breadcrumb`. If the nav cannot see a size, it leaves `data-size` unset instead of writing `sm`.
+`Breadcrumb`'s `size` is written on the nav as `data-size`, and the list's type follows that nav. A `size` on `BreadcrumbList` is copied onto the nav when the list is a direct child, or nested only in a fragment. When another component wraps the list, the nav cannot see that `size`: set `size` on `Breadcrumb`, or the nav leaves `data-size` unset instead of writing `sm`. The wrapped list still uses its own `size`.
+
+If both are set and they differ, the nav's `size` controls the type. The list keeps its own `data-size`.
 
 <ComponentPreview name="BreadcrumbSizesExample">
   <BreadcrumbSizesExample />
@@ -66,7 +68,7 @@ Render the trigger as a `BreadcrumbLink` with `render={<button type="button" />}
 | Part                  | Element | Description                                                                                                       |
 | --------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
 | `Breadcrumb`          | `nav`   | Navigation landmark. `aria-label` defaults to `breadcrumb`. Takes `size`: `'sm'` (default) or `'lg'`              |
-| `BreadcrumbList`      | `ol`    | Ordered list of levels. Uses the `size` from `Breadcrumb`                                                         |
+| `BreadcrumbList`      | `ol`    | Ordered list of levels. Takes `size`. When the nav also has a `size`, the nav's size controls the type            |
 | `BreadcrumbItem`      | `li`    | One level                                                                                                         |
 | `BreadcrumbLink`      | `a`     | Link to a parent level. Takes `render` for router links                                                           |
 | `BreadcrumbPage`      | `span`  | Current page, with `aria-current="page"`                                                                          |

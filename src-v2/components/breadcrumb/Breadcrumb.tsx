@@ -11,19 +11,16 @@ import {
   Fragment,
   type ReactNode,
   type Ref,
-  createContext,
   isValidElement,
-  useContext,
 } from 'react';
 
 type BreadcrumbSize = 'sm' | 'lg';
 
-const BreadcrumbSizeContext = createContext<
-  BreadcrumbSize | undefined
->(undefined);
-
 export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
-  /** Size of the whole trail. The list uses this same value. */
+  /**
+   * Size of the trail, written on the nav. The list's type follows this
+   * via `group/breadcrumb`. Set this or `BreadcrumbList`'s `size`, not both.
+   */
   size?: BreadcrumbSize;
 };
 
@@ -43,29 +40,35 @@ const Breadcrumb = function Breadcrumb({
   const resolved = size ?? findBreadcrumbSize(children);
 
   return (
-    <BreadcrumbSizeContext.Provider value={resolved}>
-      <nav
-        ref={ref}
-        aria-label="breadcrumb"
-        data-slot="breadcrumb"
-        className={className}
-        {...props}
-        data-size={resolved}
-      >
-        {children}
-      </nav>
-    </BreadcrumbSizeContext.Provider>
+    <nav
+      ref={ref}
+      aria-label="breadcrumb"
+      data-slot="breadcrumb"
+      className={cn('group/breadcrumb', className)}
+      {...props}
+      data-size={resolved}
+    >
+      {children}
+    </nav>
   );
 };
 
 const DEFAULT_SIZE = 'sm';
 
 const breadcrumbListVariants = cva(
-  'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
+  [
+    'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
+    'text-sm leading-5 font-normal',
+    // The nav's data-size wins over a size set on the list.
+    'group-data-[size=sm]/breadcrumb:text-sm group-data-[size=sm]/breadcrumb:leading-5 group-data-[size=sm]/breadcrumb:font-normal',
+    'group-data-[size=sm]/breadcrumb:[&_[data-slot=breadcrumb-ellipsis]>svg]:size-5 group-data-[size=sm]/breadcrumb:[&_[data-slot=breadcrumb-separator]>svg]:size-4',
+    'group-data-[size=lg]/breadcrumb:text-xl group-data-[size=lg]/breadcrumb:leading-8 group-data-[size=lg]/breadcrumb:font-medium',
+    'group-data-[size=lg]/breadcrumb:[&_[data-slot=breadcrumb-ellipsis]>svg]:size-6 group-data-[size=lg]/breadcrumb:[&_[data-slot=breadcrumb-separator]>svg]:size-6',
+  ],
   {
     variants: {
       size: {
-        sm: 'text-sm leading-5 font-normal',
+        sm: '',
         lg: 'text-xl leading-8 font-medium [&_[data-slot=breadcrumb-ellipsis]>svg]:size-6 [&_[data-slot=breadcrumb-separator]>svg]:size-6',
       },
     },
@@ -90,8 +93,7 @@ const BreadcrumbList = function BreadcrumbList({
 }: Omit<BreadcrumbListProps, 'ref'> & {
   ref?: Ref<ComponentRef<'ol'>>;
 }) {
-  const inherited = useContext(BreadcrumbSizeContext);
-  const resolved = inherited ?? size ?? DEFAULT_SIZE;
+  const resolved = size ?? DEFAULT_SIZE;
 
   return (
     <ol
