@@ -144,12 +144,13 @@ const DialogPopup = function DialogPopup({
   return (
     <BaseDialog.Popup
       ref={ref}
-      data-slot="dialog-popup"
       className={mergeClassName<BaseDialogPopup.State>(
         dialogPopupVariants({ size }),
         className,
       )}
+      data-slot="dialog-popup"
       {...props}
+      data-size={size}
     >
       {children}
       {/* Last in the DOM so opening focuses the first field, not the ✕. */}
@@ -157,6 +158,31 @@ const DialogPopup = function DialogPopup({
         <DialogClose className="absolute top-2 right-3" />
       )}
     </BaseDialog.Popup>
+  );
+};
+
+export type DialogContentProps = DialogPopupProps;
+
+/**
+ * The popup with its portal, backdrop and viewport, like shadcn's
+ * `DialogContent`. Takes the same props as `DialogPopup`; use the separate
+ * parts when the backdrop or viewport needs its own props.
+ */
+const DialogContent = function DialogContent({
+  ref,
+  ...props
+}: Omit<DialogContentProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
+  return (
+    <DialogPortal>
+      <DialogBackdrop />
+      <DialogViewport>
+        <DialogPopup
+          ref={ref}
+          {...props}
+          data-slot="dialog-content"
+        />
+      </DialogViewport>
+    </DialogPortal>
   );
 };
 
@@ -313,6 +339,7 @@ export {
   DialogBackdrop,
   DialogBody,
   DialogClose,
+  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,

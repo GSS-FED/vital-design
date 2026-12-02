@@ -2,18 +2,15 @@
 
 import {
   AlertDialog,
-  AlertDialogBackdrop,
   AlertDialogBody,
   AlertDialogClose,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
-  AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
-  AlertDialogViewport,
 } from '@/components/alert-dialog/AlertDialog';
 import { Button } from '@/components/button/Button';
 import { CircleCheckSolidIcon } from '@/icons/CircleCheckSolidIcon';
@@ -56,37 +53,26 @@ export function AlertDialogMessageExample() {
           <AlertDialogTrigger
             render={<Button theme="default">{message.status}</Button>}
           />
-          <AlertDialogPortal>
-            <AlertDialogBackdrop />
-            <AlertDialogViewport>
-              <AlertDialogPopup>
-                <AlertDialogBody>
-                  <AlertDialogMedia>{message.icon}</AlertDialogMedia>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>
-                      {message.title}
-                    </AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {message.description}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                </AlertDialogBody>
-                <AlertDialogFooter>
-                  <AlertDialogClose
-                    render={
-                      <Button
-                        variant="text"
-                        size="lg"
-                        theme="primary"
-                      >
-                        OK
-                      </Button>
-                    }
-                  />
-                </AlertDialogFooter>
-              </AlertDialogPopup>
-            </AlertDialogViewport>
-          </AlertDialogPortal>
+          <AlertDialogContent>
+            <AlertDialogBody>
+              <AlertDialogMedia>{message.icon}</AlertDialogMedia>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{message.title}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {message.description}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+            </AlertDialogBody>
+            <AlertDialogFooter>
+              <AlertDialogClose
+                render={
+                  <Button variant="text" size="lg" theme="primary">
+                    OK
+                  </Button>
+                }
+              />
+            </AlertDialogFooter>
+          </AlertDialogContent>
         </AlertDialog>
       ))}
     </div>

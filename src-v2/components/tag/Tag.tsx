@@ -212,6 +212,9 @@ export function Tag(props: TagProps) {
   return (
     <div
       data-slot="tag"
+      data-variant={colorVariant}
+      data-color={color}
+      data-selected={isSelected ? '' : undefined}
       className={cn(
         tagVariants({ color, colorVariant, selected: isSelected }),
         className,

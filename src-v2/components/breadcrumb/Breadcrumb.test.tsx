@@ -112,6 +112,11 @@ it('renders a presentational separator with default content', () => {
 it('uses small typography by default', () => {
   renderBreadcrumb();
 
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'sm');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'sm');
+
   expect(screen.getByRole('list')).toHaveClass(
     'text-sm',
     'leading-5',
@@ -122,10 +127,109 @@ it('uses small typography by default', () => {
 it('applies the large size typography on the list', () => {
   renderBreadcrumb('lg');
 
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+
   expect(screen.getByRole('list')).toHaveClass(
     'text-xl',
     'leading-8',
     'font-medium',
+  );
+});
+
+it('copies size through a fragment onto the nav', () => {
+  render(
+    <Breadcrumb>
+      <>
+        <BreadcrumbList size="lg">
+          <BreadcrumbItem>
+            <BreadcrumbPage>Current</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </>
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass('text-xl');
+});
+
+it('uses Breadcrumb size for a list wrapped in another component', () => {
+  function WrappedList() {
+    return (
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    );
+  }
+
+  render(
+    <Breadcrumb size="lg">
+      <WrappedList />
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass(
+    'group-data-[size=lg]/breadcrumb:text-xl',
+    'group-data-[size=lg]/breadcrumb:leading-8',
+    'group-data-[size=lg]/breadcrumb:font-medium',
+  );
+});
+
+it('does not claim sm when a wrapped list is the only place size is set', () => {
+  function WrappedList() {
+    return (
+      <BreadcrumbList size="lg">
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    );
+  }
+
+  render(
+    <Breadcrumb>
+      <WrappedList />
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).not.toHaveAttribute('data-size');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass('text-xl');
+});
+
+it('lets the nav size override a different list size', () => {
+  render(
+    <Breadcrumb size="sm">
+      <BreadcrumbList size="lg">
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>,
+  );
+
+  const list = screen.getByRole('list');
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'sm');
+  expect(list).toHaveAttribute('data-size', 'lg');
+  expect(list).toHaveClass(
+    'text-xl',
+    'group-data-[size=sm]/breadcrumb:text-sm',
+    'group-data-[size=sm]/breadcrumb:font-normal',
   );
 });
 

@@ -3,16 +3,13 @@
 import { Button } from '@/components/button/Button';
 import {
   Dialog,
-  DialogBackdrop,
   DialogBody,
   DialogClose,
+  DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogPopup,
-  DialogPortal,
   DialogTitle,
   DialogTrigger,
-  DialogViewport,
 } from '@/components/dialog/Dialog';
 
 const sizes = ['small', 'medium', 'large', 'max'] as const;
@@ -25,26 +22,21 @@ export function DialogSizesExample() {
           <DialogTrigger
             render={<Button className="capitalize">{size}</Button>}
           />
-          <DialogPortal>
-            <DialogBackdrop />
-            <DialogViewport>
-              <DialogPopup size={size}>
-                <DialogHeader>
-                  <DialogTitle className="capitalize">
-                    {size} dialog
-                  </DialogTitle>
-                </DialogHeader>
-                <DialogBody>
-                  Dialog popup width is controlled by the size prop.
-                </DialogBody>
-                <DialogFooter>
-                  <DialogClose
-                    render={<Button theme="default">Close</Button>}
-                  />
-                </DialogFooter>
-              </DialogPopup>
-            </DialogViewport>
-          </DialogPortal>
+          <DialogContent size={size}>
+            <DialogHeader>
+              <DialogTitle className="capitalize">
+                {size} dialog
+              </DialogTitle>
+            </DialogHeader>
+            <DialogBody>
+              Dialog popup width is controlled by the size prop.
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose
+                render={<Button theme="default">Close</Button>}
+              />
+            </DialogFooter>
+          </DialogContent>
         </Dialog>
       ))}
     </div>

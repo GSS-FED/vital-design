@@ -14,6 +14,7 @@ it('renders an unselected chip', () => {
   expect(chip).toBeInTheDocument();
   expect(chip).toHaveAttribute('data-slot', 'chip');
   expect(chip).toHaveAttribute('data-state', 'unselected');
+  expect(chip).not.toHaveAttribute('data-selected');
 });
 
 it('renders a selected chip', () => {
@@ -25,6 +26,7 @@ it('renders a selected chip', () => {
   const chip = screen.getByRole('button');
   expect(chip).toBeInTheDocument();
   expect(chip).toHaveAttribute('data-state', 'selected');
+  expect(chip).toHaveAttribute('data-selected', '');
 });
 
 it('renders a chip with an icon', () => {

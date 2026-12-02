@@ -4,43 +4,76 @@ import { type CvaProps, cn } from '@/lib/utils';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps, cva } from 'class-variance-authority';
-import type {
-  ComponentPropsWithoutRef,
-  ComponentRef,
-  Ref,
+import {
+  Children,
+  type ComponentPropsWithoutRef,
+  type ComponentRef,
+  Fragment,
+  type ReactNode,
+  type Ref,
+  isValidElement,
 } from 'react';
 
-export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'>;
+type BreadcrumbSize = 'sm' | 'lg';
+
+export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
+  /**
+   * Size of the trail, written on the nav. The list's type follows this
+   * via `group/breadcrumb`. Set this or `BreadcrumbList`'s `size`, not both.
+   */
+  size?: BreadcrumbSize;
+};
 
 const Breadcrumb = function Breadcrumb({
+  children,
   className,
   ref,
+  size,
   ...props
 }: Omit<BreadcrumbProps, 'ref'> & {
   ref?: Ref<ComponentRef<'nav'>>;
 }) {
+  // The nav owns `data-size` (that is what CSS selects). A list that is a
+  // direct child, or nested only in fragments, can still supply the size.
+  // A list inside another component is invisible here, so the attribute is
+  // left unset instead of claiming the default.
+  const resolved = size ?? findBreadcrumbSize(children);
+
   return (
     <nav
       ref={ref}
       aria-label="breadcrumb"
       data-slot="breadcrumb"
-      className={className}
+      className={cn('group/breadcrumb', className)}
       {...props}
-    />
+      data-size={resolved}
+    >
+      {children}
+    </nav>
   );
 };
 
+const DEFAULT_SIZE = 'sm';
+
 const breadcrumbListVariants = cva(
-  'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
+  [
+    'flex flex-wrap items-center gap-1 break-words font-sans text-grayscale-opacity-500',
+    'text-sm leading-5 font-normal',
+    // The nav's data-size wins over a size set on the list.
+    'group-data-[size=sm]/breadcrumb:text-sm group-data-[size=sm]/breadcrumb:leading-5 group-data-[size=sm]/breadcrumb:font-normal',
+    'group-data-[size=sm]/breadcrumb:[&_[data-slot=breadcrumb-ellipsis]>svg]:size-5 group-data-[size=sm]/breadcrumb:[&_[data-slot=breadcrumb-separator]>svg]:size-4',
+    'group-data-[size=lg]/breadcrumb:text-xl group-data-[size=lg]/breadcrumb:leading-8 group-data-[size=lg]/breadcrumb:font-medium',
+    'group-data-[size=lg]/breadcrumb:[&_[data-slot=breadcrumb-ellipsis]>svg]:size-6 group-data-[size=lg]/breadcrumb:[&_[data-slot=breadcrumb-separator]>svg]:size-6',
+  ],
   {
     variants: {
       size: {
-        sm: 'text-sm leading-5 font-normal',
+        sm: '',
         lg: 'text-xl leading-8 font-medium [&_[data-slot=breadcrumb-ellipsis]>svg]:size-6 [&_[data-slot=breadcrumb-separator]>svg]:size-6',
       },
     },
     defaultVariants: {
-      size: 'sm',
+      size: DEFAULT_SIZE,
     },
   },
 );
@@ -60,15 +93,40 @@ const BreadcrumbList = function BreadcrumbList({
 }: Omit<BreadcrumbListProps, 'ref'> & {
   ref?: Ref<ComponentRef<'ol'>>;
 }) {
+  const resolved = size ?? DEFAULT_SIZE;
+
   return (
     <ol
       ref={ref}
       data-slot="breadcrumb-list"
-      className={cn(breadcrumbListVariants({ size }), className)}
+      className={cn(
+        breadcrumbListVariants({ size: resolved }),
+        className,
+      )}
       {...props}
+      data-size={resolved}
     />
   );
 };
+
+function findBreadcrumbSize(
+  children: ReactNode,
+): BreadcrumbSize | undefined {
+  for (const child of Children.toArray(children)) {
+    if (!isValidElement(child)) continue;
+    if (child.type === BreadcrumbList) {
+      const { size } = child.props as { size?: BreadcrumbSize };
+      return size ?? DEFAULT_SIZE;
+    }
+    if (child.type === Fragment) {
+      const nested = findBreadcrumbSize(
+        (child.props as { children?: ReactNode }).children,
+      );
+      if (nested) return nested;
+    }
+  }
+  return undefined;
+}
 
 export type BreadcrumbItemProps = ComponentPropsWithoutRef<'li'>;
 

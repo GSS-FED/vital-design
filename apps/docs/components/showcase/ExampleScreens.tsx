@@ -4,18 +4,15 @@ import { ReviewTaskTable } from '@/blocks/data-table/components/review-task-tabl
 import { CloudSidebar } from '@/blocks/sidebar-cloud-01/components/app-sidebar';
 import {
   AlertDialog,
-  AlertDialogBackdrop,
   AlertDialogBody,
   AlertDialogClose,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
-  AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
-  AlertDialogViewport,
 } from '@/components/alert-dialog/AlertDialog';
 import {
   Alert,
@@ -603,51 +600,46 @@ export function SettingsScreen() {
                       <Button theme="dangerous">刪除帳號</Button>
                     }
                   />
-                  <AlertDialogPortal>
-                    <AlertDialogBackdrop />
-                    <AlertDialogViewport>
-                      <AlertDialogPopup>
-                        <AlertDialogBody>
-                          <AlertDialogMedia>
-                            <CircleExclamationSolidIcon className="text-warning-500" />
-                          </AlertDialogMedia>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle>
-                              確定要刪除帳號？
-                            </AlertDialogTitle>
-                            <AlertDialogDescription>
-                              你的 12
-                              個任務會轉給專案管理者，個人設定會一併移除。此動作無法復原。
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                        </AlertDialogBody>
-                        <AlertDialogFooter>
-                          <AlertDialogClose
-                            render={
-                              <Button
-                                variant="text"
-                                size="lg"
-                                theme="default"
-                              >
-                                取消
-                              </Button>
-                            }
-                          />
-                          <AlertDialogClose
-                            render={
-                              <Button
-                                variant="text"
-                                size="lg"
-                                theme="alarm"
-                              >
-                                刪除
-                              </Button>
-                            }
-                          />
-                        </AlertDialogFooter>
-                      </AlertDialogPopup>
-                    </AlertDialogViewport>
-                  </AlertDialogPortal>
+                  <AlertDialogContent>
+                    <AlertDialogBody>
+                      <AlertDialogMedia>
+                        <CircleExclamationSolidIcon className="text-warning-500" />
+                      </AlertDialogMedia>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          確定要刪除帳號？
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          你的 12
+                          個任務會轉給專案管理者，個人設定會一併移除。此動作無法復原。
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                      <AlertDialogClose
+                        render={
+                          <Button
+                            variant="text"
+                            size="lg"
+                            theme="default"
+                          >
+                            取消
+                          </Button>
+                        }
+                      />
+                      <AlertDialogClose
+                        render={
+                          <Button
+                            variant="text"
+                            size="lg"
+                            theme="alarm"
+                          >
+                            刪除
+                          </Button>
+                        }
+                      />
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
                 </AlertDialog>
               </div>
             </Alert>

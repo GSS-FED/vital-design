@@ -115,3 +115,21 @@ it('applies custom class names and styles', () => {
   expect(tag).toHaveClass(props.className);
   expect(tag).toHaveStyle(props.style);
 });
+
+it('exposes variant, color and selection as data attributes on the root', () => {
+  const { container, rerender } = render(<Tag>Tag</Tag>);
+  // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+  const tag = container.querySelector('[data-slot="tag"]');
+  expect(tag).toHaveAttribute('data-variant', 'solid');
+  expect(tag).toHaveAttribute('data-color', 'default');
+  expect(tag).not.toHaveAttribute('data-selected');
+
+  rerender(
+    <Tag color="teal" colorVariant="tint" selected>
+      Tag
+    </Tag>,
+  );
+  expect(tag).toHaveAttribute('data-variant', 'tint');
+  expect(tag).toHaveAttribute('data-color', 'teal');
+  expect(tag).toHaveAttribute('data-selected', '');
+});

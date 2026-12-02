@@ -18,9 +18,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `AlertDialog` is built on Base UI Alert Dialog. Use it instead of [Dialog](/docs/components/dialog) when the user must answer before continuing, such as confirming a deletion. It renders with `role="alertdialog"` and does not close when the user clicks outside it; it closes from an `AlertDialogClose` action or the Escape key.
 
-Compose the root, trigger, portal, backdrop, viewport, and popup the same way as `Dialog`. Inside the popup, `AlertDialogBody` lays out an optional `AlertDialogMedia` icon next to `AlertDialogHeader`, which holds the title and description. Put the actions in `AlertDialogFooter` as text buttons, with the cancel action first: the first action gets focus when the dialog opens.
+Put `AlertDialogContent` in the root next to the trigger; like `DialogContent`, it renders the portal, backdrop, viewport, and popup. Inside it, `AlertDialogBody` lays out an optional `AlertDialogMedia` icon next to `AlertDialogHeader`, which holds the title and description. Put the actions in `AlertDialogFooter` as text buttons, with the cancel action first: the first action gets focus when the dialog opens.
 
-The popup opens at the top center of the screen, 16px from the top. Under a fixed page header, move it below the header with the viewport's `className`, such as `pt-17` for a 60px header.
+The popup opens at the top center of the screen, 16px from the top. Under a fixed page header, compose the separate parts (see [Anatomy](#anatomy)) and move the popup below the header with `AlertDialogViewport`'s `className`, such as `pt-17` for a 60px header.
 
 The preview uses `Button` and a `CircleExclamationSolidIcon`; add `button` and `icon-circle-exclamation-solid` from the registry as well.
 
@@ -45,24 +45,30 @@ Extra controls, such as a "Don't ask again today" checkbox, go in `AlertDialogHe
 ```tsx
 <AlertDialog>
   <AlertDialogTrigger />
-  <AlertDialogPortal>
-    <AlertDialogBackdrop />
-    <AlertDialogViewport>
-      <AlertDialogPopup>
-        <AlertDialogBody>
-          <AlertDialogMedia />
-          <AlertDialogHeader>
-            <AlertDialogTitle />
-            <AlertDialogDescription />
-          </AlertDialogHeader>
-        </AlertDialogBody>
-        <AlertDialogFooter>
-          <AlertDialogClose />
-        </AlertDialogFooter>
-      </AlertDialogPopup>
-    </AlertDialogViewport>
-  </AlertDialogPortal>
+  <AlertDialogContent>
+    <AlertDialogBody>
+      <AlertDialogMedia />
+      <AlertDialogHeader>
+        <AlertDialogTitle />
+        <AlertDialogDescription />
+      </AlertDialogHeader>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogClose />
+    </AlertDialogFooter>
+  </AlertDialogContent>
 </AlertDialog>
+```
+
+`AlertDialogContent` is short for the separate parts below, and the popup has `data-slot="alert-dialog-content"` (`alert-dialog-popup` when you compose `AlertDialogPopup`). Use the separate parts when one of them needs its own props, such as `container` on `AlertDialogPortal` or `className` on `AlertDialogViewport`:
+
+```tsx
+<AlertDialogPortal>
+  <AlertDialogBackdrop />
+  <AlertDialogViewport>
+    <AlertDialogPopup>{/* body, footer */}</AlertDialogPopup>
+  </AlertDialogViewport>
+</AlertDialogPortal>
 ```
 
 ## Props
