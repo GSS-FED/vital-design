@@ -323,9 +323,25 @@ it('DialogContent takes the popup props', () => {
   );
 
   const popup = screen.getByRole('dialog', { name: 'Small dialog' });
+  expect(popup).toHaveAttribute('data-slot', 'dialog-content');
   expect(popup).toHaveAttribute('data-size', 'small');
   expect(popup).toHaveClass('max-w-[360px]');
   expect(
     screen.queryByRole('button', { name: 'Close' }),
   ).not.toBeInTheDocument();
+});
+
+it('keeps the resolved dialog size when a data-size attribute is also passed', () => {
+  render(
+    <Dialog defaultOpen>
+      <DialogContent size="large" data-size="small">
+        <DialogTitle>Large dialog</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  );
+
+  const popup = screen.getByRole('dialog', { name: 'Large dialog' });
+  expect(popup).toHaveAttribute('data-slot', 'dialog-content');
+  expect(popup).toHaveAttribute('data-size', 'large');
+  expect(popup).toHaveClass('max-w-[800px]');
 });

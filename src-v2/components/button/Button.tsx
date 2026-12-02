@@ -337,10 +337,6 @@ const Button = function Button({
     <BaseButton
       ref={ref}
       type={type}
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      data-theme={theme}
       disabled={disabled}
       focusableWhenDisabled={focusableWhenDisabled}
       onClick={isDisabled ? undefined : onClick}
@@ -354,6 +350,10 @@ const Button = function Button({
         className,
       )}
       {...buttonProps}
+      data-slot="button"
+      data-variant={variant}
+      data-size={size}
+      data-theme={theme}
     >
       <span
         data-slot="button-content"
@@ -388,6 +388,7 @@ const LinkButton = function LinkButton({
   const variant = variantProp ?? 'default';
   const theme =
     themeProp ?? (variant === 'text' ? 'default' : 'primary');
+  const linkRest = omitResolvedData(linkProps);
 
   return useRender({
     ref,
@@ -410,9 +411,18 @@ const LinkButton = function LinkButton({
           </span>
         ),
       },
-      linkProps,
+      linkRest,
     ),
   });
 };
+
+function omitResolvedData<T extends object>(props: T): T {
+  const rest = { ...props } as T & Record<string, unknown>;
+  delete rest['data-slot'];
+  delete rest['data-variant'];
+  delete rest['data-size'];
+  delete rest['data-theme'];
+  return rest;
+}
 
 export { Button, LinkButton };

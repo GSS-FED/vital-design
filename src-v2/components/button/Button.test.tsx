@@ -113,6 +113,20 @@ describe('Button', () => {
     expect(button).toHaveClass('text-grayscale-opacity-800');
   });
 
+  it('keeps the resolved theme when a data-theme attribute is also passed', () => {
+    render(
+      <Button theme="primary" data-theme="alarm">
+        Button
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Button' });
+
+    expect(button).toHaveAttribute('data-theme', 'primary');
+    expect(button).toHaveClass(
+      'bg-[image:var(--gradient-primary-button)]',
+    );
+  });
+
   it.each(defaultThemeCases)(
     'renders the default variant %s theme',
     (theme, expectedClass) => {
@@ -351,6 +365,21 @@ describe('LinkButton', () => {
     expect(link).toHaveAttribute('data-router-link');
     expect(link).toHaveAttribute('href', '/docs');
     expect(link).toHaveClass('text-primary-500');
+    expect(link).toHaveAttribute('data-theme', 'primary');
+    expect(link).toHaveAttribute('data-variant', 'text');
+  });
+
+  it('uses the default text theme and ignores a passed data-theme', () => {
+    render(
+      <LinkButton href="/docs" variant="text" data-theme="alarm">
+        Docs
+      </LinkButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Docs' });
+
+    expect(link).toHaveAttribute('data-variant', 'text');
+    expect(link).toHaveAttribute('data-theme', 'default');
+    expect(link).toHaveClass('text-grayscale-opacity-800');
   });
 
   it('wraps children in the content slot', () => {

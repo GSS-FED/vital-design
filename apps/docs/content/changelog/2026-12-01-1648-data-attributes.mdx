@@ -9,10 +9,11 @@ Nothing you already use changes; these are additions. Re-install the components 
 - **Dialog:** new `DialogContent` renders the portal, backdrop, viewport, and popup in one part, like shadcn's `DialogContent`. It takes the same props as `DialogPopup` (`size`, `showCloseButton`, …) and its popup has `data-slot="dialog-content"`. `DialogPopup` and the separate parts still work; use them when one part needs its own props, such as `container` on `DialogPortal`.
 - **AlertDialog:** new `AlertDialogContent`, the same shorthand, with `data-slot="alert-dialog-content"`. `AlertDialogPopup` still works.
 - **Design props in the DOM:** these parts now write their design props as `data-*` attributes, so CSS and tests can select them:
+
   - `Button` and `LinkButton`: `data-theme`, next to the existing `data-variant` and `data-size`.
   - `DialogPopup` and `DialogContent`: `data-size`.
   - `Tag`: `data-variant` (from `colorVariant`), `data-color`, and `data-selected` when selected.
   - `Chip`: `data-selected` when selected; `data-state` stays.
-  - `Breadcrumb` and `BreadcrumbList`: `data-size`. The root takes it from its `BreadcrumbList` child.
+  - `Breadcrumb` and `BreadcrumbList`: `data-size`. Set `size` on `Breadcrumb` and the list follows it. A `size` on `BreadcrumbList` is copied onto the nav when the list is a direct child or nested only in a fragment. When another component wraps the list and the nav has no `size`, the nav leaves `data-size` unset instead of writing `sm`.
 
-  Values are the resolved ones, defaults included (`data-theme="primary"`, `data-size="medium"`). `data-selected` is present only on selected items, so select it with `[data-selected]`.
+  Values are the resolved ones, defaults included (`data-theme="primary"`, `data-size="medium"`). A passed `data-theme` or `data-size` does not override that resolved value. `data-selected` is present only on selected items, so select it with `[data-selected]`.

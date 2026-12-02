@@ -139,6 +139,92 @@ it('applies the large size typography on the list', () => {
   );
 });
 
+it('copies size through a fragment onto the nav', () => {
+  render(
+    <Breadcrumb>
+      <>
+        <BreadcrumbList size="lg">
+          <BreadcrumbItem>
+            <BreadcrumbPage>Current</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </>
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass('text-xl');
+});
+
+it('uses Breadcrumb size for a list wrapped in another component', () => {
+  function WrappedList() {
+    return (
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    );
+  }
+
+  render(
+    <Breadcrumb size="lg">
+      <WrappedList />
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass('text-xl');
+});
+
+it('does not claim sm when a wrapped list is the only place size is set', () => {
+  function WrappedList() {
+    return (
+      <BreadcrumbList size="lg">
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    );
+  }
+
+  render(
+    <Breadcrumb>
+      <WrappedList />
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).not.toHaveAttribute('data-size');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'lg');
+  expect(screen.getByRole('list')).toHaveClass('text-xl');
+});
+
+it('lets Breadcrumb size win over a different list size', () => {
+  render(
+    <Breadcrumb size="sm">
+      <BreadcrumbList size="lg">
+        <BreadcrumbItem>
+          <BreadcrumbPage>Current</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>,
+  );
+
+  expect(
+    screen.getByRole('navigation', { name: 'breadcrumb' }),
+  ).toHaveAttribute('data-size', 'sm');
+  expect(screen.getByRole('list')).toHaveAttribute('data-size', 'sm');
+  expect(screen.getByRole('list')).toHaveClass('text-sm');
+});
+
 it('supports the render prop for custom link elements', () => {
   render(
     <BreadcrumbLink render={<button type="button" />}>

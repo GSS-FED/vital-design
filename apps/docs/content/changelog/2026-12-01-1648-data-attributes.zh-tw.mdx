@@ -9,10 +9,11 @@ title: DialogContent、AlertDialogContent，設計 props 寫成 data 屬性
 - **Dialog：** 新增 `DialogContent`，一個部分就畫出 portal、backdrop、viewport 與 popup，和 shadcn 的 `DialogContent` 一樣。它接受和 `DialogPopup` 相同的 props（`size`、`showCloseButton`…），popup 帶 `data-slot="dialog-content"`。`DialogPopup` 與分開的部分照常可用；其中一個部分需要自己的 props 時（例如 `DialogPortal` 的 `container`）就用它們。
 - **AlertDialog：** 新增 `AlertDialogContent`，同樣的簡寫，帶 `data-slot="alert-dialog-content"`。`AlertDialogPopup` 照常可用。
 - **設計 props 出現在 DOM 上：** 這些部分現在會把設計 props 寫成 `data-*` 屬性，CSS 與測試可以直接選取：
+
   - `Button` 與 `LinkButton`：`data-theme`，和原有的 `data-variant`、`data-size` 並列。
   - `DialogPopup` 與 `DialogContent`：`data-size`。
   - `Tag`：`data-variant`（來自 `colorVariant`）、`data-color`，選取時有 `data-selected`。
   - `Chip`：選取時有 `data-selected`；`data-state` 保留。
-  - `Breadcrumb` 與 `BreadcrumbList`：`data-size`。root 從它的 `BreadcrumbList` 子元素取得尺寸。
+  - `Breadcrumb` 與 `BreadcrumbList`：`data-size`。把 `size` 設在 `Breadcrumb`，list 會跟著走。list 是直接子元素，或只包在 fragment 裡時，也可以把 `size` 設在 `BreadcrumbList`，nav 會抄過來。list 被別的元件包住、nav 又沒有 `size` 時，nav 不寫 `data-size`，不會標成 `sm`。
 
-  值是實際套用的值，預設值也會寫出（`data-theme="primary"`、`data-size="medium"`）。`data-selected` 只出現在已選取的項目上，用 `[data-selected]` 選取。
+  值是實際套用的值，預設值也會寫出（`data-theme="primary"`、`data-size="medium"`）。另外傳的 `data-theme` 或 `data-size` 不會蓋過這個結果。`data-selected` 只出現在已選取的項目上，用 `[data-selected]` 選取。

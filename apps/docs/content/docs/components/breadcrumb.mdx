@@ -35,7 +35,9 @@ import { Link } from 'react-router-dom';
 
 ## Sizes
 
-Set `size` on `BreadcrumbList`. The default is `sm`.
+Set `size` on `Breadcrumb`. The default is `sm`, and `BreadcrumbList` uses that same size.
+
+You can instead set `size` on `BreadcrumbList` when the list is a direct child, or nested only in a fragment. The nav copies it. When another component wraps the list, set `size` on `Breadcrumb`. If the nav cannot see a size, it leaves `data-size` unset instead of writing `sm`.
 
 <ComponentPreview name="BreadcrumbSizesExample">
   <BreadcrumbSizesExample />
@@ -63,8 +65,8 @@ Render the trigger as a `BreadcrumbLink` with `render={<button type="button" />}
 
 | Part                  | Element | Description                                                                                                       |
 | --------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| `Breadcrumb`          | `nav`   | Navigation landmark. `aria-label` defaults to `breadcrumb`                                                        |
-| `BreadcrumbList`      | `ol`    | Ordered list of levels. Takes `size`: `'sm'` (default) or `'lg'`                                                  |
+| `Breadcrumb`          | `nav`   | Navigation landmark. `aria-label` defaults to `breadcrumb`. Takes `size`: `'sm'` (default) or `'lg'`              |
+| `BreadcrumbList`      | `ol`    | Ordered list of levels. Uses the `size` from `Breadcrumb`                                                         |
 | `BreadcrumbItem`      | `li`    | One level                                                                                                         |
 | `BreadcrumbLink`      | `a`     | Link to a parent level. Takes `render` for router links                                                           |
 | `BreadcrumbPage`      | `span`  | Current page, with `aria-current="page"`                                                                          |

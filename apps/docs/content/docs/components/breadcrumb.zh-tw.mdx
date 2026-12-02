@@ -35,7 +35,9 @@ import { Link } from 'react-router-dom';
 
 ## 尺寸 [#sizes]
 
-在 `BreadcrumbList` 設定 `size`，預設是 `sm`。
+在 `Breadcrumb` 設定 `size`，預設是 `sm`，`BreadcrumbList` 用同一個尺寸。
+
+list 是直接子元素，或只包在 fragment 裡時，也可以把 `size` 設在 `BreadcrumbList`，nav 會抄過來。list 被別的元件包住時，把 `size` 設在 `Breadcrumb`。nav 看不到尺寸時不寫 `data-size`，不會標成 `sm`。
 
 <ComponentPreview name="BreadcrumbSizesExample">
   <BreadcrumbSizesExample />
@@ -63,8 +65,8 @@ import { Link } from 'react-router-dom';
 
 | Part                  | 元素   | 說明                                                                                       |
 | --------------------- | ------ | ------------------------------------------------------------------------------------------ |
-| `Breadcrumb`          | `nav`  | 導覽地標。`aria-label` 預設為 `breadcrumb`                                                 |
-| `BreadcrumbList`      | `ol`   | 層級的有序清單。可設 `size`：`'sm'`（預設）或 `'lg'`                                       |
+| `Breadcrumb`          | `nav`  | 導覽地標。`aria-label` 預設為 `breadcrumb`。可設 `size`：`'sm'`（預設）或 `'lg'`           |
+| `BreadcrumbList`      | `ol`   | 層級的有序清單。尺寸跟 `Breadcrumb` 走                                                     |
 | `BreadcrumbItem`      | `li`   | 一個層級                                                                                   |
 | `BreadcrumbLink`      | `a`    | 連到上層的連結。路由連結用 `render` 傳入                                                   |
 | `BreadcrumbPage`      | `span` | 目前頁面，帶 `aria-current="page"`                                                         |

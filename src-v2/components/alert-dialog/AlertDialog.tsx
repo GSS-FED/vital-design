@@ -158,8 +158,8 @@ const AlertDialogContent = function AlertDialogContent({
       <AlertDialogViewport>
         <AlertDialogPopup
           ref={ref}
-          data-slot="alert-dialog-content"
           {...props}
+          data-slot="alert-dialog-content"
         />
       </AlertDialogViewport>
     </AlertDialogPortal>

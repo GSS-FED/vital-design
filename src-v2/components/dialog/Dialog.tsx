@@ -141,16 +141,24 @@ const DialogPopup = function DialogPopup({
   ref,
   ...props
 }: Omit<DialogPopupProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
+  const popupProps = { ...props } as typeof props &
+    Record<string, unknown>;
+  const dataSlot = popupProps['data-slot'];
+  delete popupProps['data-slot'];
+  delete popupProps['data-size'];
+
   return (
     <BaseDialog.Popup
       ref={ref}
-      data-slot="dialog-popup"
-      data-size={size}
       className={mergeClassName<BaseDialogPopup.State>(
         dialogPopupVariants({ size }),
         className,
       )}
-      {...props}
+      {...popupProps}
+      data-slot={
+        typeof dataSlot === 'string' ? dataSlot : 'dialog-popup'
+      }
+      data-size={size}
     >
       {children}
       {/* Last in the DOM so opening focuses the first field, not the ✕. */}
@@ -178,8 +186,8 @@ const DialogContent = function DialogContent({
       <DialogViewport>
         <DialogPopup
           ref={ref}
-          data-slot="dialog-content"
           {...props}
+          data-slot="dialog-content"
         />
       </DialogViewport>
     </DialogPortal>

@@ -8,40 +8,53 @@ import {
   Children,
   type ComponentPropsWithoutRef,
   type ComponentRef,
-  type ReactElement,
+  Fragment,
+  type ReactNode,
   type Ref,
+  createContext,
   isValidElement,
+  useContext,
 } from 'react';
 
-export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'>;
+type BreadcrumbSize = 'sm' | 'lg';
+
+const BreadcrumbSizeContext = createContext<
+  BreadcrumbSize | undefined
+>(undefined);
+
+export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
+  /** Size of the whole trail. The list uses this same value. */
+  size?: BreadcrumbSize;
+};
 
 const Breadcrumb = function Breadcrumb({
   children,
   className,
   ref,
+  size,
   ...props
 }: Omit<BreadcrumbProps, 'ref'> & {
   ref?: Ref<ComponentRef<'nav'>>;
 }) {
-  // `size` is a BreadcrumbList prop; mirror it on the root so the root's
-  // `data-size` matches. Reading the direct child keeps this hook-free, so
-  // the root still renders in a server component.
-  const list = Children.toArray(children).find(
-    (child): child is ReactElement<BreadcrumbListProps> =>
-      isValidElement(child) && child.type === BreadcrumbList,
-  );
+  // The nav owns `data-size` (that is what CSS selects). A list that is a
+  // direct child, or nested only in fragments, can still supply the size.
+  // A list inside another component is invisible here, so the attribute is
+  // left unset instead of claiming the default.
+  const resolved = size ?? findBreadcrumbSize(children);
 
   return (
-    <nav
-      ref={ref}
-      aria-label="breadcrumb"
-      data-slot="breadcrumb"
-      data-size={list?.props.size ?? DEFAULT_SIZE}
-      className={className}
-      {...props}
-    >
-      {children}
-    </nav>
+    <BreadcrumbSizeContext.Provider value={resolved}>
+      <nav
+        ref={ref}
+        aria-label="breadcrumb"
+        data-slot="breadcrumb"
+        className={className}
+        {...props}
+        data-size={resolved}
+      >
+        {children}
+      </nav>
+    </BreadcrumbSizeContext.Provider>
   );
 };
 
@@ -71,22 +84,47 @@ export type BreadcrumbListProps = ComponentPropsWithoutRef<'ol'> &
 
 const BreadcrumbList = function BreadcrumbList({
   className,
-  size = DEFAULT_SIZE,
+  size,
   ref,
   ...props
 }: Omit<BreadcrumbListProps, 'ref'> & {
   ref?: Ref<ComponentRef<'ol'>>;
 }) {
+  const inherited = useContext(BreadcrumbSizeContext);
+  const resolved = inherited ?? size ?? DEFAULT_SIZE;
+
   return (
     <ol
       ref={ref}
       data-slot="breadcrumb-list"
-      data-size={size}
-      className={cn(breadcrumbListVariants({ size }), className)}
+      className={cn(
+        breadcrumbListVariants({ size: resolved }),
+        className,
+      )}
       {...props}
+      data-size={resolved}
     />
   );
 };
+
+function findBreadcrumbSize(
+  children: ReactNode,
+): BreadcrumbSize | undefined {
+  for (const child of Children.toArray(children)) {
+    if (!isValidElement(child)) continue;
+    if (child.type === BreadcrumbList) {
+      const { size } = child.props as { size?: BreadcrumbSize };
+      return size ?? DEFAULT_SIZE;
+    }
+    if (child.type === Fragment) {
+      const nested = findBreadcrumbSize(
+        (child.props as { children?: ReactNode }).children,
+      );
+      if (nested) return nested;
+    }
+  }
+  return undefined;
+}
 
 export type BreadcrumbItemProps = ComponentPropsWithoutRef<'li'>;
 
