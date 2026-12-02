@@ -154,6 +154,16 @@ const RULE_GROUPS: [string, (path: string) => boolean][] = [
   ['Tokens and copy', (path) => !path.includes('/')],
 ];
 
+const ungrouped = rulesIndex.files.filter(
+  ({ path }) => !RULE_GROUPS.some(([, matches]) => matches(path)),
+);
+if (ungrouped.length) {
+  console.error(
+    `build-llms: rule files not in a section: ${ungrouped.map(({ path }) => path).join(', ')}`,
+  );
+  process.exit(1);
+}
+
 const { setup, foundation, components } = support;
 const entries = (record: Record<string, string>) =>
   Object.entries(record).filter(([key]) => !key.startsWith('$'));
@@ -184,7 +194,7 @@ ${Object.entries(foundation.color)
 - Shadow: ${list(foundation.shadow)}
 - Font family: ${list(foundation.font)}
 ${entries(foundation.type)
-  .map(([role, value]) => `- Type, ${role}: ${value}`)
+  .map(([role, value]) => `- Type, ${role}: ${code(value)}`)
   .join('\n')}
 - Spacing: ${foundation.spacing}
 
@@ -209,7 +219,11 @@ How screens should look and behave (page patterns, which component to pick, layo
 
 The rules are written for the React registry. Read them for this contract like this:
 
-- A VD component a rule names is the contract component of the same name above (DropdownMenu is ${code('menu')}). Its props become ${code('data-*')} attributes: ${code('<Button variant="default" theme="primary">')} is ${code('data-theme="primary"')}.
+- A name in a rule is the contract component of the same name above. ${code('DropdownMenu')} is ${code('menu')}. Map each prop to the attribute in that section, and omit an attribute when the rule uses its default:
+  - ${code('variant="default"')} is the solid button: omit ${code('data-variant')}. The only ${code('data-variant')} values are ${code('ghost')} and ${code('text')}. ${code('data-variant="default"')} is not in the contract, and ${code('checkAttributes')} reports it.
+  - ${code('variant="ghost"')} or ${code('variant="text"')} is ${code('data-variant="ghost"')} or ${code('data-variant="text"')}.
+  - ${code('theme="primary"')} is ${code('data-theme="primary"')}, and the same for every other theme name.
+  - ${code('size="lg"')}, ${code('size="icon-md"')} or ${code('size="icon-lg"')} is that ${code('data-size')}. Omit ${code('data-size')} for ${code('md')}.
 - A Tailwind token class is the CSS variable of the same name under "Foundation tokens": ${code('text-h1')} is ${code('font-size: var(--text-h1); line-height: var(--text-h1--line-height)')}, ${code('bg-app-canvas')} is ${code('background: var(--app-canvas)')}, ${code('shadow-base')} is ${code('box-shadow: var(--shadow-base)')}.
 - Skip install steps, ${code('className')} workarounds and notes about React defaults; the contract's CSS already follows the decisions.
 - If a rule and the contract above disagree, follow the rule and report the difference.

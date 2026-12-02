@@ -31,7 +31,7 @@ The rest of this site documents the registry: React components built on Base UI,
 | Styling          | Tailwind CSS classes inside each component                           | Plain CSS on `data-slot` and `data-*`, in `@layer components`                                       |
 | Customizing      | Edit the copied source                                               | Override with Tailwind utilities or your own CSS                                                    |
 | Coverage         | Every component and block on this site                               | The components in [What's in the contract](#whats-in-the-contract)                                  |
-| For agents       | <a href="/llms.txt">`/llms.txt`</a> and a Markdown copy of each page | <a href="/vital-contract/v0/llms.txt">`/vital-contract/v0/llms.txt`</a>: the contract and the Figma rules |
+| For agents       | <a href="/llms.txt">`/llms.txt`</a> and a Markdown copy of each page | <a href="/vital-contract/v0/llms.txt">`/vital-contract/v0/llms.txt`</a>: the contract, with links to the design rules |
 
 Use one or the other in an app, not both: they use the same `data-slot` names, so the contract's stylesheet would restyle registry components.
 
@@ -83,16 +83,14 @@ Interactive components also read state attributes, such as `data-checked`, `data
 
 ## Give it to your agent
 
-These describe VD for agents. They're plain text, served from this site:
+Give your agent <a href="/vital-contract/v0/llms.txt">`llms.txt`</a>. It is generated from `support.yaml` and `rules.lock.yaml`, and this site serves it together with <a href="/vital-contract/v0/support.yaml">`support.yaml`</a>.
 
-- <a href="/vital-contract/v0/llms.txt">`llms.txt`</a> is the one to give
-  your agent. It's generated from the two below.
-- <a href="/vital-contract/v0/support.yaml">`support.yaml`</a> is the
-  contract: each component's slots, `data-*` values and rules, and the
-  tokens for everything else.
+- `support.yaml` is the contract: each component's slots, `data-*`
+  values and rules, and the tokens for everything else.
 - The design rules stay in vittal-design-rules, one Markdown file per
   pattern or component. `llms.txt` links to them at the pinned commit,
-  so an agent reads only the ones its task needs.
+  so an agent reads only the ones its task needs. The rule files
+  themselves are not copied onto this site.
 
 Add this to your project's `AGENTS.md` or agent instructions:
 
@@ -102,8 +100,8 @@ https://vittal.design/vital-contract/v0/llms.txt.
 Components it lists must follow their contract: the @ui-sdk
 module, the data-* values and the rules. Build anything else
 freely, styled only with the tokens under "Foundation tokens".
-Don't decide the items under "Not decided"; leave a TODO for
-design.
+In the linked design rules, items marked 待定, 待確認 or 草案 are not
+decided; leave a TODO for design.
 ```
 
 We test `llms.txt` by giving an agent nothing else and asking it to build a settings page in Svelte. What it gets wrong goes back into the file. Writing the same content as YAML or Markdown made little difference; what the file says is what matters.
@@ -125,7 +123,7 @@ const { checked, issues } = checkAttributes(document, components);
 
 ## Where the rules come from
 
-- **Figma first, then the registry components.** When neither defines something, the contract lists it under _Not decided_ instead of guessing.
+- **Figma first, then the registry components.** When neither defines something, the design rules mark it 待定, 待確認 or 草案. Leave a TODO for design.
 - **Components in the contract must follow it.** Anything else, such as a stats card or a page layout, may be built freely, styled only with VD tokens: colors, radii, shadows, the font and the 4px spacing scale.
 
 ## What's in the contract

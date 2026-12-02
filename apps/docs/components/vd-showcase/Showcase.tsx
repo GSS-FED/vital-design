@@ -167,7 +167,9 @@ export function Showcase() {
           {/* Two sources side by side in time: neither is derived from the other. */}
           <div className="grid min-w-0 gap-3">
             <div className="rounded-2xl bg-[#1e1e1e] p-4 text-[#ddd]">
-              <p className="mb-2 text-xs text-[#999]">來源 · Figma：元件外觀</p>
+              <p className="mb-2 text-xs text-[#999]">
+                來源 · Figma：元件外觀
+              </p>
               <div className="mb-3 rounded-md border border-dashed border-[#6b6b6b] py-5 text-center">
                 <span className="inline-flex h-8 items-center rounded-2xl bg-[image:var(--gradient-primary-button)] px-4 text-base font-medium text-white">
                   儲存
@@ -210,7 +212,7 @@ export function Showcase() {
             [1, '份 CSS，不綁 runtime'],
             [
               contractStats.notDecided,
-              '處規則標著待定或待確認：列出來，不用猜的',
+              '行標成還沒決定：列出來，不用猜的',
             ],
           ].map(([value, label]) => (
             <div key={label}>
@@ -333,8 +335,8 @@ export function Showcase() {
         >
           <b className="mb-1 block">Vital Design 設計系統（CSS）→</b>
           <span className="text-sm text-grayscale-opacity-700">
-            Tokens、data-slot contract、support.yaml、設計規則
-            與 llms.txt。不綁任何 runtime。
+            Tokens、data-slot contract、support.yaml、設計規則 與
+            llms.txt。不綁任何 runtime。
           </span>
         </Link>
         <Link
