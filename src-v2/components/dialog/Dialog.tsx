@@ -141,12 +141,6 @@ const DialogPopup = function DialogPopup({
   ref,
   ...props
 }: Omit<DialogPopupProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
-  const popupProps = { ...props } as typeof props &
-    Record<string, unknown>;
-  const dataSlot = popupProps['data-slot'];
-  delete popupProps['data-slot'];
-  delete popupProps['data-size'];
-
   return (
     <BaseDialog.Popup
       ref={ref}
@@ -154,10 +148,8 @@ const DialogPopup = function DialogPopup({
         dialogPopupVariants({ size }),
         className,
       )}
-      {...popupProps}
-      data-slot={
-        typeof dataSlot === 'string' ? dataSlot : 'dialog-popup'
-      }
+      data-slot="dialog-popup"
+      {...props}
       data-size={size}
     >
       {children}

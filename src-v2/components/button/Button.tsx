@@ -388,7 +388,6 @@ const LinkButton = function LinkButton({
   const variant = variantProp ?? 'default';
   const theme =
     themeProp ?? (variant === 'text' ? 'default' : 'primary');
-  const linkRest = omitResolvedData(linkProps);
 
   return useRender({
     ref,
@@ -411,17 +410,14 @@ const LinkButton = function LinkButton({
           </span>
         ),
       },
-      linkRest,
+      linkProps,
+      {
+        'data-variant': variant,
+        'data-size': size,
+        'data-theme': theme,
+      } as ComponentPropsWithoutRef<'a'>,
     ),
   });
 };
-
-function omitResolvedData<T extends object>(props: T): T {
-  const rest = { ...props } as T & Record<string, unknown>;
-  delete rest['data-variant'];
-  delete rest['data-size'];
-  delete rest['data-theme'];
-  return rest;
-}
 
 export { Button, LinkButton };
