@@ -200,6 +200,20 @@ describe('Select', () => {
     expect(screen.queryByRole('option')).not.toBeInTheDocument();
   });
 
+  it('marks a required SelectFieldLabel like FieldLabel', () => {
+    render(
+      <Select items={fruitItems}>
+        <SelectFieldLabel required>Fruit</SelectFieldLabel>
+        <SelectTrigger placeholder="Select a fruit" />
+      </Select>,
+    );
+
+    expect(screen.getByText('Fruit')).toHaveAttribute(
+      'data-required',
+      'true',
+    );
+  });
+
   it('supports the named export surface', () => {
     const onValueChange = createValueChangeMock();
 

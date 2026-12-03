@@ -65,7 +65,10 @@ const SelectValue = function SelectValue({
 
 export type SelectFieldLabelProps = ComponentPropsWithoutRef<
   typeof BaseSelect.Label
->;
+> & {
+  /** Shows the required dot, like `FieldLabel required`. */
+  required?: boolean;
+};
 
 /**
  * Visible label for the select. Names the trigger and focuses it on click
@@ -74,6 +77,7 @@ export type SelectFieldLabelProps = ComponentPropsWithoutRef<
  */
 const SelectFieldLabel = function SelectFieldLabel({
   className,
+  required,
   ref,
   ...props
 }: Omit<SelectFieldLabelProps, 'ref'> & {
@@ -83,8 +87,10 @@ const SelectFieldLabel = function SelectFieldLabel({
     <BaseSelect.Label
       ref={ref}
       data-slot="select-field-label"
+      data-required={required ? 'true' : undefined}
       className={cn(
         'relative flex w-fit items-center gap-2 font-sans text-sm leading-5 font-normal text-grayscale-opacity-800 select-none',
+        'data-[required=true]:before:absolute data-[required=true]:before:top-[3px] data-[required=true]:before:-left-2 data-[required=true]:before:size-1 data-[required=true]:before:rounded-full data-[required=true]:before:bg-destructive-500 data-[required=true]:before:content-[""]',
         'group-[[data-disabled]:not([data-disabled=false])]/field:opacity-50',
         className,
       )}

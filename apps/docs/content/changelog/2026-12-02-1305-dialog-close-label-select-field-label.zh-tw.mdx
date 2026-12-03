@@ -1,0 +1,8 @@
+---
+title: Dialog 關閉鈕標籤與必填的 Select 標籤
+---
+
+#### 元件
+
+- **Dialog：** `DialogPopup` 新增 `closeLabel`，設定 ✕ 的無障礙名稱，例如 `closeLabel="關閉"`。預設是 `"Close"`，和 `SheetContent` 一樣。
+- **Select：** `SelectFieldLabel` 可以傳 `required`，顯示和 `FieldLabel` 一樣的必填紅點。在 `horizontal` 或寬版 `responsive` 的 `Field` 裡，也和 `FieldLabel` 一樣佔 100px 的標籤欄。必填或水平排列的 Select 不用再改用 `FieldLabel htmlFor`（點它會打開清單）。
