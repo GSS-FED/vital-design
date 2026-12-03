@@ -67,56 +67,9 @@
   width: 148px;
 }
 
-/* The project table. */
+/* The project table: the contract styles it; the scene sets column widths. */
 .sc-projects-table {
-  width: 100%;
-  border-collapse: collapse;
   table-layout: fixed;
-
-  & th {
-    box-sizing: border-box;
-    height: 40px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--grayscale-opacity-200);
-    background-color: var(--grayscale-opacity-100);
-    text-align: left;
-    font-weight: 500;
-    color: var(--grayscale-opacity-600);
-    white-space: nowrap;
-
-    &:first-child {
-      border-top-left-radius: var(--radius-sm);
-    }
-
-    &:last-child {
-      border-top-right-radius: var(--radius-sm);
-    }
-  }
-
-  & td {
-    box-sizing: border-box;
-    height: 60px;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--grayscale-opacity-200);
-    vertical-align: middle;
-  }
-
-  & :is(th, td):first-child {
-    padding-right: 0;
-    padding-left: 16px;
-  }
-
-  & [data-slot='checkbox'] {
-    vertical-align: middle;
-  }
-}
-
-.sc-projects-row-selected td {
-  background-color: var(--primary-50);
-}
-
-.sc-projects-col-check {
-  width: 44px;
 }
 
 .sc-projects-col-category {
@@ -129,10 +82,6 @@
 
 .sc-projects-col-progress {
   width: 150px;
-}
-
-.sc-projects-col-actions {
-  width: 80px;
 }
 
 .sc-projects-name {
@@ -150,7 +99,7 @@
   color: var(--grayscale-opacity-600);
 }
 
-/* The badge's tooltip trigger and the row's ⋯ menu trigger. */
+/* The badge's tooltip trigger. */
 .sc-projects-unread {
   display: inline-flex;
   margin: 0;
@@ -167,56 +116,58 @@
   }
 }
 
-.sc-projects-more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Pagination at the end of the table card's footer. */
+.sc-projects-footer {
+  justify-content: flex-end;
+}
+
+/* Recent activity, loading: an avatar and three lines of skeletons. */
+.sc-projects-activity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sc-projects-activity-avatar {
   width: 32px;
   height: 32px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background-color: transparent;
-  color: var(--grayscale-opacity-600);
-  cursor: pointer;
-  outline: none;
-  transition: background-color 100ms ease-in;
-
-  &:hover {
-    background-color: var(--grayscale-opacity-100);
-  }
-
-  &:is([data-open], [aria-expanded='true']) {
-    background-color: var(--grayscale-opacity-200);
-    color: var(--grayscale-opacity-800);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-500);
-    outline-offset: -2px;
-  }
-
-  & > svg {
-    width: 20px;
-    height: 20px;
-  }
 }
 
-.sc-projects-actions {
-  text-align: right;
-}
-
-.sc-projects-footer {
+.sc-projects-activity-lines {
   display: flex;
-  justify-content: flex-end;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sc-projects-activity-title {
+  width: 40%;
+  height: 16px;
+}
+
+.sc-projects-activity-text {
+  width: 75%;
+  height: 12px;
+}
+
+.sc-projects-activity-time {
+  width: 20%;
+  height: 12px;
+}
+
+/* The scene is measured once it stops changing (test/showcase.test.tsx and
+   the landing page's live check), so hold the pulse still here. */
+.sc-projects [data-slot='skeleton'] {
+  animation: none;
 }
 
 /* plain.html only: the open Menu and Tooltip, placed where @ui-sdk's anchor
    positioning puts them (sideOffset 8). */
 .sc-projects-anchor {
   position: relative;
-  display: inline-flex;
+  /* Not a flex container, so the trigger inside keeps its own display. */
+  display: inline-block;
 }
 
 .sc-projects-open-menu {

@@ -1,0 +1,65 @@
+@import './icons.css';
+
+@layer components {
+  /* src-v2's spinner (src-v2/icons/_source/custom/spinner.svg): a half-circle
+     arc centered in its 20px frame. The styles draw it; the element stays
+     empty. Size and colors follow Figma (Button Loading, Info_word Loading). */
+  [data-slot='spinner'] {
+    box-sizing: border-box;
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    color: var(--grayscale-opacity-300);
+    background-color: currentColor;
+    mask: var(--vd-icon-spinner) center / contain no-repeat;
+    animation: vd-spinner 1s linear infinite;
+  }
+
+  /* A spinner that stops no longer says the work is going on, so it keeps
+     turning when the user prefers reduced motion, at half the speed. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot='spinner'] {
+      animation-duration: 2s;
+    }
+  }
+
+  /* In a button (sending): the button's text color, 18px in md and 20px in
+     lg, like the button's other icons. */
+  :where(:is([data-slot='button'], [data-slot='link-button']))
+    [data-slot='spinner'] {
+    width: 18px;
+    height: 18px;
+    color: currentColor;
+  }
+
+  :where(
+      :is([data-slot='button'], [data-slot='link-button']):is(
+          [data-size='lg'],
+          [data-size='icon-lg']
+        )
+    )
+    [data-slot='spinner'] {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Loading message (Figma Info_word Loading): 16px in the message's color,
+     4px before the 12/16 text. */
+  [data-slot='field-description']:has([data-slot='spinner']) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  :where([data-slot='field-description']) [data-slot='spinner'] {
+    color: currentColor;
+  }
+
+  @keyframes vd-spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -16,6 +16,13 @@ import {
   DialogContent,
   DialogTitle,
 } from '@ui-sdk/react/dialog';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+} from '@ui-sdk/react/drawer';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
 import {
@@ -244,6 +251,63 @@ export default function Scene() {
           </div>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* A side panel beside the list: non-modal, no backdrop. scene.css
+          places it at the right of the scene, under the 分享 popover. */}
+      <Drawer defaultOpen side="right" modal={false}>
+        <DrawerContent
+          initialFocus="none"
+          className="sc-dialogs-sheet"
+        >
+          <div data-slot="sheet-header">
+            <DrawerTitle>官網改版</DrawerTitle>{' '}
+            <DrawerDescription>
+              專案詳情・11 月 26 日更新
+            </DrawerDescription>
+          </div>{' '}
+          <div data-slot="sheet-body">
+            <dl className="sc-dialogs-fields">
+              <div>
+                <dt>負責人</dt>
+                <dd>林佳穎</dd>
+              </div>{' '}
+              <div>
+                <dt>狀態</dt>
+                <dd>
+                  <span
+                    data-slot="tag"
+                    data-variant="tint"
+                    data-color="blue"
+                  >
+                    進行中
+                  </span>
+                </dd>
+              </div>{' '}
+              <div>
+                <dt>預計上線</dt>
+                <dd>2027 年第一季</dd>
+              </div>{' '}
+              <div>
+                <dt>說明</dt>
+                <dd>含品牌視覺與產品頁改版。</dd>
+              </div>
+            </dl>
+          </div>{' '}
+          <div data-slot="sheet-footer">
+            <Button
+              type="button"
+              data-variant="text"
+              data-theme="alarm"
+            >
+              刪除專案
+            </Button>{' '}
+            <Button type="button" data-theme="default">
+              開啟完整頁面
+            </Button>
+          </div>
+          <DrawerClose aria-label="關閉" />
+        </DrawerContent>
+      </Drawer>
 
       <ToastRegion
         toaster={toast}

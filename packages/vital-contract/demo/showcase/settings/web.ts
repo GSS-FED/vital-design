@@ -65,6 +65,22 @@ document.addEventListener('click', (event) => {
     picker.month = addMonths(picker.month, 12);
 });
 
+// Nickname and status message allow 20 characters: keep the count in step
+// with the text, and past the limit turn it red and the field invalid.
+const LIMIT = 20;
+document.addEventListener('input', (event) => {
+  if (!(event.target instanceof HTMLInputElement)) return;
+  const field = event.target.closest<HTMLElement>(
+    '.sc-settings-counted',
+  );
+  const counter = field?.querySelector('[data-slot="input-count"]');
+  if (!field || !counter) return;
+  const length = event.target.value.length;
+  counter.textContent = `${length}/${LIMIT}`;
+  counter.toggleAttribute('data-invalid', length > LIMIT);
+  field.toggleAttribute('invalid', length > LIMIT);
+});
+
 // zh-TW writes a day as "1日", so the day template holds a <span data-day>
 // that shows just the number (React and Svelte render it as the child).
 const numberDays = () => {

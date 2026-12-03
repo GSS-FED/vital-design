@@ -1,0 +1,27 @@
+@import './icons.css';
+
+@layer components {
+  /* src-v2 Skeleton: a gray block that pulses; the consumer gives it a
+     width and a height. */
+  [data-slot='skeleton'] {
+    display: block;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--grayscale-opacity-200);
+    animation: vd-skeleton-pulse 2s ease-in-out infinite;
+
+    &[data-shape='circle'] {
+      border-radius: var(--radius-full);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes vd-skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

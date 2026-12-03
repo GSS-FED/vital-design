@@ -270,6 +270,76 @@
                 </div>
               </section>
             </div>
+            <section data-slot="card" class="sc-settings-account">
+              <div data-slot="card-header">
+                <h2 data-slot="card-title">帳號與聯絡</h2>
+              </div>
+              <div data-slot="card-content">
+                <div data-slot="field-group" class="sc-settings-account-fields">
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-email">公司信箱</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <span data-slot="input-group-addon">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path d="M4.65 4.65h10.7a1.5 1.5 0 0 1 1.5 1.5v7.7a1.5 1.5 0 0 1-1.5 1.5H4.65a1.5 1.5 0 0 1-1.5-1.5v-7.7a1.5 1.5 0 0 1 1.5-1.5ZM3.5 5.75 10 10.6l6.5-4.85" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      <input data-slot="input" id="sc-settings-email" name="email" type="email" value="jiaying.lin@vittal.design" aria-describedby="sc-settings-email-description" />
+                    </div>
+                    <!-- Loading message: the spinner takes the description's color. -->
+                    <p data-slot="field-description" id="sc-settings-email-description">
+                      <span data-slot="spinner" role="status" aria-label="檢查中"></span>
+                      正在檢查信箱是否可用…
+                    </p>
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-profile-url">個人頁面</label>
+                    <div data-slot="input-group" role="group" data-filled data-readonly>
+                      <input data-slot="input" id="sc-settings-profile-url" name="profileUrl" readonly value="vittal.design/u/jiaying" />
+                      <span data-slot="input-group-addon" data-align="inline-end">
+                        <button data-slot="button" type="button" data-variant="text" data-size="icon-md" aria-label="複製連結">
+                          <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start">
+                            <path d="M8.65 7.15h6.7a1.5 1.5 0 0 1 1.5 1.5v6.7a1.5 1.5 0 0 1-1.5 1.5h-6.7a1.5 1.5 0 0 1-1.5-1.5v-6.7a1.5 1.5 0 0 1 1.5-1.5ZM12.85 7.15v-2.5a1.5 1.5 0 0 0-1.5-1.5h-6.7a1.5 1.5 0 0 0-1.5 1.5v6.7a1.5 1.5 0 0 0 1.5 1.5h2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- With a description, the count shares its row on the right. -->
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-nickname">暱稱</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-nickname" name="nickname" value="林小穎" aria-describedby="sc-settings-nickname-description" />
+                    </div>
+                    <p data-slot="field-description" id="sc-settings-nickname-description">顯示在留言與提及中。</p>
+                    <div data-slot="input-count">3/20</div>
+                  </div>
+                  <!-- Over the limit: the field is invalid and the count red. -->
+                  <div data-slot="field" data-invalid>
+                    <label data-slot="field-label" for="sc-settings-status">狀態訊息</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-status" name="status" value="本週出差，訊息會晚點回覆，急事請直接撥我的手機" aria-invalid="true" data-invalid />
+                      <button data-slot="input-clear" type="button" aria-label="清除狀態訊息" data-filled></button>
+                    </div>
+                    <div data-slot="input-count" data-invalid>23/20</div>
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-allowance">每月交通補助</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-allowance" name="commuteAllowance" inputmode="numeric" value="2000" />
+                      <span data-slot="input-group-text">元</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Sending: disabled and busy, the spinner in front of the label. -->
+              <div data-slot="card-footer">
+                <button data-slot="button" type="button" data-theme="default" disabled aria-busy="true" data-disabled>
+                  <span data-slot="spinner" data-icon="inline-start" role="status" aria-label="寄送中"></span>
+                  寄送驗證信
+                </button>
+              </div>
+            </section>
           </div>
         </div>
       </div>

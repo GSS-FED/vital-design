@@ -85,3 +85,15 @@
 .sc-settings-font [data-slot='slider'] {
   width: 160px;
 }
+
+/* Account card: full width under the two columns, fields in two columns. */
+.sc-settings-account {
+  grid-column: 1 / -1;
+}
+
+.sc-settings-account-fields[data-slot='field-group'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px 24px;
+}

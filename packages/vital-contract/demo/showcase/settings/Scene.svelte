@@ -20,8 +20,13 @@
     DatePickerInput,
     DatePickerTrigger,
   } from '@ui-sdk/svelte/date-picker';
-  import { Field, FieldGroup, FieldLabel } from '@ui-sdk/svelte/field';
-  import { Input } from '@ui-sdk/svelte/input';
+  import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+  } from '@ui-sdk/svelte/field';
+  import { Input, InputClear, InputGroup } from '@ui-sdk/svelte/input';
   import {
     NumberInput,
     NumberInputControl,
@@ -75,6 +80,13 @@
   // focus or the window leaves, as happens between the landing page's frames.
   let open = $state(true);
   let month = $state('2026-11');
+
+  // Nickname and status message allow 20 characters; the count turns red and
+  // the field invalid past that.
+  const LIMIT = 20;
+  const count = (text: string) => text.length;
+  let nickname = $state('林小穎');
+  let status = $state('本週出差，訊息會晚點回覆，急事請直接撥我的手機');
 </script>
 
 <div class="sc-settings">
@@ -300,6 +312,90 @@
           </div>
         </section>
       </div>
+      <section data-slot="card" class="sc-settings-account">
+        <div data-slot="card-header">
+          <h2 data-slot="card-title">帳號與聯絡</h2>
+        </div>
+        <div data-slot="card-content">
+          <FieldGroup class="sc-settings-account-fields">
+            <Field name="email">
+              <FieldLabel>公司信箱</FieldLabel>
+              <InputGroup>
+                <span data-slot="input-group-addon">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M4.65 4.65h10.7a1.5 1.5 0 0 1 1.5 1.5v7.7a1.5 1.5 0 0 1-1.5 1.5H4.65a1.5 1.5 0 0 1-1.5-1.5v-7.7a1.5 1.5 0 0 1 1.5-1.5ZM3.5 5.75 10 10.6l6.5-4.85"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <Input type="email" defaultValue="jiaying.lin@vittal.design" />
+              </InputGroup>
+              <FieldDescription>
+                <span data-slot="spinner" role="status" aria-label="檢查中"></span>
+                正在檢查信箱是否可用…
+              </FieldDescription>
+            </Field>
+            <Field name="profileUrl">
+              <FieldLabel>個人頁面</FieldLabel>
+              <InputGroup>
+                <Input readOnly defaultValue="vittal.design/u/jiaying" />
+                <span data-slot="input-group-addon" data-align="inline-end">
+                  <Button type="button" data-variant="text" data-size="icon-md" aria-label="複製連結">
+                    <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start">
+                      <path
+                        d="M8.65 7.15h6.7a1.5 1.5 0 0 1 1.5 1.5v6.7a1.5 1.5 0 0 1-1.5 1.5h-6.7a1.5 1.5 0 0 1-1.5-1.5v-6.7a1.5 1.5 0 0 1 1.5-1.5ZM12.85 7.15v-2.5a1.5 1.5 0 0 0-1.5-1.5h-6.7a1.5 1.5 0 0 0-1.5 1.5v6.7a1.5 1.5 0 0 0 1.5 1.5h2.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </Button>
+                </span>
+              </InputGroup>
+            </Field>
+            <Field name="nickname" invalid={count(nickname) > LIMIT}>
+              <FieldLabel>暱稱</FieldLabel>
+              <InputGroup>
+                <Input bind:value={nickname} />
+              </InputGroup>
+              <FieldDescription>顯示在留言與提及中。</FieldDescription>
+              <div data-slot="input-count" data-invalid={count(nickname) > LIMIT ? '' : undefined}>
+                {count(nickname)}/{LIMIT}
+              </div>
+            </Field>
+            <Field name="status" invalid={count(status) > LIMIT}>
+              <FieldLabel>狀態訊息</FieldLabel>
+              <InputGroup>
+                <Input bind:value={status} />
+                <InputClear aria-label="清除狀態訊息" />
+              </InputGroup>
+              <div data-slot="input-count" data-invalid={count(status) > LIMIT ? '' : undefined}>
+                {count(status)}/{LIMIT}
+              </div>
+            </Field>
+            <Field name="commuteAllowance">
+              <FieldLabel>每月交通補助</FieldLabel>
+              <InputGroup>
+                <Input inputmode="numeric" defaultValue="2000" />
+                <span data-slot="input-group-text">元</span>
+              </InputGroup>
+            </Field>
+          </FieldGroup>
+        </div>
+        <div data-slot="card-footer">
+          <Button type="button" data-theme="default" disabled aria-busy="true">
+            <span data-slot="spinner" data-icon="inline-start" role="status" aria-label="寄送中"></span>
+            寄送驗證信
+          </Button>
+        </div>
+      </section>
     </TabsPanel>
   </Tabs>
 </div>

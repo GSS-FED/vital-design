@@ -1,6 +1,7 @@
 import '@ui-sdk/web/alert-dialog';
 import '@ui-sdk/web/button';
 import '@ui-sdk/web/dialog';
+import '@ui-sdk/web/drawer';
 import '@ui-sdk/web/field';
 import '@ui-sdk/web/input';
 import '@ui-sdk/web/popover';

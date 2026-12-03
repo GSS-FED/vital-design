@@ -67,20 +67,48 @@
   width: 320px;
 }
 
-/* Two modals at once: place them side by side instead of both centered.
-   Unlayered CSS overrides the contract's position in @layer components. */
+/* Two modals and a side panel at once: the dialogs stack on the left
+   instead of both centered, and the panel takes the right of the scene
+   below the popover instead of the full window height. Unlayered CSS
+   overrides the contract's position in @layer components. */
 .sc-dialogs-edit,
 .sc-dialogs-delete {
-  top: 232px;
+  left: 24px;
   transform: none;
 }
 
 .sc-dialogs-edit {
-  left: 56px;
+  top: 96px;
 }
 
 .sc-dialogs-delete {
-  left: 432px;
+  top: 422px;
+}
+
+/* 400px, the narrowest panel width, so it fits beside the 420px alert
+   dialog in the 860px scene; the contract's default is 448px. */
+.sc-dialogs-sheet {
+  position: fixed;
+  top: 200px;
+  bottom: 0;
+  left: 460px;
+  width: 400px;
+}
+
+.sc-dialogs-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+
+  & dt {
+    color: var(--grayscale-opacity-600);
+  }
+
+  & dd {
+    margin: 4px 0 0;
+    color: var(--grayscale-opacity-800);
+  }
 }
 
 .sc-dialogs-share-row {

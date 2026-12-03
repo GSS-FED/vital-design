@@ -64,10 +64,10 @@ foundation:
   icons:
     # VD has no icon package in the contract yet. Draw icons as inline SVG in the Font Awesome Regular style.
     color: fill or stroke currentColor, so the parent's color token applies
-    size: 18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags
+    size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, and the empty spinner.'
 components:
   button:
     uiSdk: button
@@ -149,6 +149,23 @@ components:
       export const SplitButtonAction = parts.Action;
       export const SplitButtonSeparator = parts.Separator;
       export const SplitButtonTrigger = parts.Trigger; // give it an aria-label
+  button-group:
+    uiSdk: null
+    figma: none
+    slots:
+      - button-group
+      - button-group-separator
+    attributes: {}
+    rules:
+      - 'Only for joined controls, such as previous / today / next. Separate buttons sit side by side 8px apart instead (vd-rules button.md separate-actions).'
+      - '<div role="group" aria-label="…" data-slot="button-group"> holding buttons with data-theme="default"; keep a primary action outside the group.'
+    styled:
+      - only the outer corners stay rounded and neighbors share one border
+      - a focused button is drawn above its neighbors
+    pending:
+      - 'Separator color, and whether outlined buttons need button-group-separator at all: the contract uses --border-overlap between unbordered buttons only.'
+      - Which button themes may go in a group; the contract assumes default only.
+      - A group text part, vertical groups and a ButtonGroup component in Figma.
   field:
     uiSdk: field
     figma: matched
@@ -354,6 +371,43 @@ components:
       - Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.
       - 'Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.'
       - Render AlertDialogClose as a Button for Cancel and the confirming action; the confirming action of a destructive question uses data-theme="dangerous".
+  sheet:
+    uiSdk: drawer
+    figma: none
+    slots:
+      - drawer-backdrop
+      - drawer-viewport
+      - drawer-content
+      - drawer-title
+      - drawer-description
+      - drawer-close
+      - sheet-header
+      - sheet-body
+      - sheet-footer
+    attributes:
+      data-side:
+        on: drawer-content
+        values:
+          - left
+        default: right
+        set: side option; @ui-sdk defaults to bottom, so always pass side="right" (or "left")
+    rules:
+      - 'A side panel shows or edits one record while the list behind it stays visible (vd-rules side-panel.md): Drawer side="right" modal={false}, no DrawerBackdrop; clicking outside does not close it.'
+      - 'Open it from the rows with one shared controller, each DrawerTrigger carrying its row as payload, so clicking another row switches the content.'
+      - 'Focus the title when it opens (initialFocus) and return focus to the current row when it closes (finalFocus).'
+      - 'Inside DrawerContent: <div data-slot="sheet-header"> with DrawerTitle (and DrawerDescription), <div data-slot="sheet-body">, an optional <div data-slot="sheet-footer">, then an empty DrawerClose with an aria-label last.'
+      - No primary button in the footer; a destructive action goes at the bottom as a red text button that asks for confirmation.
+      - 'Use side="left" only for the mobile navigation drawer, which is modal with a DrawerBackdrop.'
+      - 'Escape closes a non-modal panel only while focus is inside it.'
+      - 'Without @ui-sdk, wrap drawer-content in <div data-slot="drawer-viewport" data-side="right">; the styles place it from that.'
+    styled:
+      - full height against the window edge, 448px wide (set a width from 400 to 800 for wider content), Depth3 shadow
+      - the empty DrawerClose draws the ✕ in the top-right corner
+    pending:
+      - Corner radius (0 against the window edge; vd-rules tokens.md says 4 for floating panels).
+      - Title size (the contract uses 16/24/500 like dialog-title; src-v2 uses 18/24).
+      - 'Whether dragging to close is allowed on desktop: @ui-sdk drawers can be dragged; data-drawer-no-drag on DrawerContent turns it off.'
+      - A bottom sheet on mobile (vd-rules responsive.md).
   popover:
     uiSdk: popover
     figma: matched
@@ -522,6 +576,50 @@ components:
       - card-footer
     attributes: {}
     rules: []
+  table:
+    uiSdk: null
+    figma: partial
+    slots:
+      - table-container
+      - table
+      - table-header
+      - table-body
+      - table-row
+      - table-head
+      - table-cell
+    attributes:
+      data-selected:
+        on: table-row
+        values:
+          - ''
+        note: a checked row
+      data-align:
+        on: table-cell
+        values:
+          - end
+        default: start
+        note: numbers and amounts; put the same on the column's table-head
+      data-truncate:
+        on: table-cell
+        values:
+          - ''
+        note: one line with an ellipsis; give the column a width, and show the full text in a Tooltip
+    rules:
+      - 'Table is for reading and finding records (vd-rules table-grid.md). Editing in the list like a spreadsheet is Grid, which is not in the contract yet.'
+      - 'Put it in a card: <div data-slot="card"> > optional toolbar > <div data-slot="table-container"><table data-slot="table"> … </table></div> > pagination.'
+      - 'A checkbox column only when there are bulk actions: the first table-head / table-cell holding a Checkbox; check the header checkbox (indeterminate when some rows are checked).'
+      - 'Row actions: the last cell holds one Button data-variant="text" data-size="icon-lg" (empty: draws ⋯) as a MenuTrigger; destructive items go last in red. Leave that column''s table-head empty with an aria-label (e.g. 操作): the 44px column width depends on it.'
+    styled:
+      - zebra rows, hover row --grayscale-opacity-200, checked row --primary-50
+      - no row or column lines; the 34px header has its bottom line inside
+      - the ⋯ cell has no top and bottom padding, so a one-line row stays 44px
+      - first and last column paddings, including the checkbox column and the column after it
+    pending:
+      - 'Header height and cell padding: the contract follows the Vital Work table (34, 12px); vd-rules table-grid.md gives the Grid values (32, 8px) to both.'
+      - 'Padding of the ⋯ column: vd-rules (2026-11-26) says 12 on both sides; Vital Work and the VD Figma example still use 12 / 24.'
+      - 'Checked row: the contract uses --primary-50 only; the VD Figma example adds a --primary-100 bottom line.'
+      - Which columns truncate to one line.
+      - Sorting, pinned columns, column resizing, grouping and expandable rows.
   alert:
     uiSdk: null
     figma: none
@@ -632,6 +730,39 @@ components:
     styled:
       - angle-right separators and the ellipsis icon
       - ancestors gray, current page dark, hover primary
+  input-group:
+    uiSdk: input
+    figma: matched
+    slots:
+      - input-group
+      - input
+      - input-clear
+      - input-group-addon
+      - input-group-text
+      - input-count
+    attributes:
+      data-align:
+        on: input-group-addon
+        values:
+          - inline-end
+        default: inline-start
+      data-invalid:
+        on: input-count
+        values:
+          - ''
+        note: set it when the text is over the limit
+    rules:
+      - 'Build it from InputGroup + Input (@ui-sdk input). A prefix icon is <span data-slot="input-group-addon"><svg …/></span> before the Input: a hint, not clickable.'
+      - 'A suffix action is <span data-slot="input-group-addon" data-align="inline-end"> after the Input, holding a Button data-variant="text" data-size="icon-md" with an aria-label.'
+      - 'A currency or unit is <span data-slot="input-group-text">$</span> before or after the Input.'
+      - 'With a character limit, put <div data-slot="input-count">3/20</div> in the field right after the control and set data-invalid when over the limit, and mark the Field invalid so the group''s border turns red too. With a field-description too, put the description first and the count last; the styles show them on one row.'
+      - 'An empty InputClear shows a clear button while the field has text.'
+      - For a search field use search-bar (input-group with data-variant).
+    styled:
+      - 32px, outlined like Input; hover, focus and aria-invalid on the input change the group's border
+      - 20px icons, 8px from the edge and from the text; unit text 12px from the edge
+    pending:
+      - 'The borderless 200x32 search of a filter bar (vd-rules filter-bar.md): vd-rules form.md keeps appearance="ghost" to tables and toolbars, so whether a filter bar counts as a toolbar is undecided.'
   search-bar:
     uiSdk: input
     figma: matched
@@ -674,6 +805,38 @@ components:
       - 'Waiting to start or unknown progress: value={null}. It shows an empty track; write the message, e.g. "Waiting".'
     styled:
       - 4px bar, message 12/16 under it
+  skeleton:
+    uiSdk: null
+    figma: none
+    slots:
+      - skeleton
+    attributes:
+      data-shape:
+        on: skeleton
+        values:
+          - circle
+        default: bar
+    rules:
+      - 'Keep the page frame and replace only the loading content with skeletons (vd-rules states.md); in a table, 3-5 rows. Prefer skeletons to spinners.'
+      - Size each skeleton with width and height; mark the loading region aria-busy="true".
+    styled:
+      - gray, radius 8, a slow pulse that stops when the user prefers reduced motion
+  spinner:
+    uiSdk: null
+    figma: partial
+    slots:
+      - spinner
+    attributes: {}
+    rules:
+      - '<span data-slot="spinner" role="status" aria-label="載入中"></span>, empty; the styles draw it.'
+      - 'In a button that is sending: put the spinner in it with data-icon="inline-start", and make the button disabled with aria-busy="true". @ui-sdk Button sets data-pending and aria-busy itself while an async action runs.'
+      - 'Loading a block whose layout is unknown: center a spinner with one line of text. Otherwise use skeleton; never a page with only a spinner (vd-rules states.md).'
+    styled:
+      - 16px; 18px and 20px inside md and lg buttons
+      - gray by default; the button's text color inside a button (white in filled buttons); the message color inside field-description
+      - one turn per second, half speed when the user prefers reduced motion
+    pending:
+      - 'Contrast of the gray spinner (--grayscale-opacity-300, from Figma) is low; the contract requires text or an aria-label with it.'
   slider:
     uiSdk: slider
     figma: partial

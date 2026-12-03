@@ -25,5 +25,6 @@
     --vd-icon-arrow-right-long: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Cpath d='M4.16667 10H15.8333M12.5 6.66667L15.8333 10L12.5 13.3333' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/g%3E%3C/svg%3E");
     --vd-icon-angles-left: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Cpath d='M10 5L5 10L10 15M15 5L10 10L15 15' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/g%3E%3C/svg%3E");
     --vd-icon-angles-right: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Cpath d='M10 15L15 10L10 5M5 15L10 10L5 5' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/g%3E%3C/svg%3E");
+    --vd-icon-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='translate(0.2685 0.3097) scale(0.38538)'%3E%3Cpath fill='black' d='M43.935,25.145c0-10.318-8.364-18.683-18.683-18.683c-10.318,0-18.683,8.365-18.683,18.683h4.068c0-8.071,6.543-14.615,14.615-14.615c8.072,0,14.615,6.543,14.615,14.615H43.935z'/%3E%3C/g%3E%3C/svg%3E");
   }
 }

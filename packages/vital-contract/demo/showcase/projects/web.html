@@ -64,208 +64,232 @@
     </div>
   </div>
 
-  <table class="sc-projects-table">
-    <thead>
-      <tr>
-        <th class="sc-projects-col-check">
-          <ui-checkbox default-checked="indeterminate" aria-label="全選本頁"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
-        </th>
-        <th>專案名稱</th>
-        <th class="sc-projects-col-category">類別</th>
-        <th class="sc-projects-col-members">成員</th>
-        <th class="sc-projects-col-progress">進度</th>
-        <th class="sc-projects-col-actions"><span hidden>操作</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="sc-projects-row-selected">
-        <td>
-          <ui-checkbox default-checked aria-label="選取 官網改版 2027"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
-        </td>
-        <td>
-          <div class="sc-projects-name">官網改版 2027</div>
-          <div class="sc-projects-meta">PRJ-2041 · 截止 12/20</div>
-        </td>
-        <td>
-          <span data-slot="tag" data-variant="tint" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">產品設計</span></span></span>
-        </td>
-        <td>
-          <div data-slot="avatar-group" data-variant="overlapping" aria-label="18 位成員">
-            <ui-avatar data-color="blue"><ui-avatar-fallback>王</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="orange"><ui-avatar-fallback>林</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="green"><ui-avatar-fallback>陳</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="purple"><ui-avatar-fallback>張</ui-avatar-fallback></ui-avatar>
-            <span data-slot="avatar-group-count">+14</span>
-          </div>
-        </td>
-        <td>
-          <ui-progress value="68">
-            <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
-            <ui-progress-label>68%</ui-progress-label>
-          </ui-progress>
-        </td>
-        <td class="sc-projects-actions">
-          <ui-menu default-open modal="false" dismissible="false">
-            <ui-menu-trigger>
-              <button type="button" class="sc-projects-more" aria-label="官網改版 2027 的更多操作"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg></button>
-            </ui-menu-trigger>
-            <ui-menu-content side="bottom" align="end" side-offset="8">
-              <ui-menu-item value="edit">編輯</ui-menu-item>
-              <ui-menu-item value="copy-link">複製連結</ui-menu-item>
-              <ui-menu-item value="archive">封存</ui-menu-item>
-              <ui-menu-separator></ui-menu-separator>
-              <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
-            </ui-menu-content>
-          </ui-menu>
-        </td>
-      </tr>
-      <tr class="sc-projects-row-selected">
-        <td>
-          <ui-checkbox default-checked aria-label="選取 行動 App 2.0"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
-        </td>
-        <td>
-          <div class="sc-projects-name">
-            行動 App 2.0
-            <ui-tooltip default-open>
-              <ui-tooltip-trigger>
-                <button type="button" class="sc-projects-unread" aria-label="3 則未讀留言"><span data-slot="badge" data-size="md">3</span></button>
-              </ui-tooltip-trigger>
-              <ui-tooltip-content side="right" side-offset="8"><ui-tooltip-arrow></ui-tooltip-arrow>3 則未讀留言</ui-tooltip-content>
-            </ui-tooltip>
-          </div>
-          <div class="sc-projects-meta">PRJ-2057 · 截止 01/15</div>
-        </td>
-        <td>
-          <span data-slot="tag" data-variant="tint" data-color="blue"><span data-slot="tag-action"><span data-slot="tag-label">行動應用</span></span></span>
-        </td>
-        <td>
-          <div data-slot="avatar-group" data-variant="overlapping" aria-label="15 位成員">
-            <ui-avatar data-color="pink"><ui-avatar-fallback>李</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="tiffany"><ui-avatar-fallback>黃</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="sky"><ui-avatar-fallback>吳</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="salmon"><ui-avatar-fallback>劉</ui-avatar-fallback></ui-avatar>
-            <span data-slot="avatar-group-count">+11</span>
-          </div>
-        </td>
-        <td>
-          <ui-progress value="35" data-status="warning">
-            <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
-            <ui-progress-label>落後 3 天</ui-progress-label>
-          </ui-progress>
-        </td>
-        <td class="sc-projects-actions">
-          <ui-menu modal="false">
-            <ui-menu-trigger>
-              <button type="button" class="sc-projects-more" aria-label="行動 App 2.0 的更多操作"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg></button>
-            </ui-menu-trigger>
-            <ui-menu-content side="bottom" align="end" side-offset="8">
-              <ui-menu-item value="edit">編輯</ui-menu-item>
-              <ui-menu-item value="copy-link">複製連結</ui-menu-item>
-              <ui-menu-item value="archive">封存</ui-menu-item>
-              <ui-menu-separator></ui-menu-separator>
-              <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
-            </ui-menu-content>
-          </ui-menu>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <ui-checkbox aria-label="選取 會員資料平台"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
-        </td>
-        <td>
-          <div class="sc-projects-name">會員資料平台</div>
-          <div class="sc-projects-meta">PRJ-1988 · 截止 11/30</div>
-        </td>
-        <td>
-          <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">基礎建設</span></span></span>
-        </td>
-        <td>
-          <div data-slot="avatar-group" data-variant="overlapping" aria-label="23 位成員">
-            <ui-avatar data-color="lavender"><ui-avatar-fallback>蔡</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="light-gold"><ui-avatar-fallback>楊</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="ice"><ui-avatar-fallback>許</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="green"><ui-avatar-fallback>鄭</ui-avatar-fallback></ui-avatar>
-            <span data-slot="avatar-group-count">+19</span>
-          </div>
-        </td>
-        <td>
-          <ui-progress value="100" data-status="success">
-            <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
-            <ui-progress-label>已完成</ui-progress-label>
-          </ui-progress>
-        </td>
-        <td class="sc-projects-actions">
-          <ui-menu modal="false">
-            <ui-menu-trigger>
-              <button type="button" class="sc-projects-more" aria-label="會員資料平台 的更多操作"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg></button>
-            </ui-menu-trigger>
-            <ui-menu-content side="bottom" align="end" side-offset="8">
-              <ui-menu-item value="edit">編輯</ui-menu-item>
-              <ui-menu-item value="copy-link">複製連結</ui-menu-item>
-              <ui-menu-item value="archive">封存</ui-menu-item>
-              <ui-menu-separator></ui-menu-separator>
-              <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
-            </ui-menu-content>
-          </ui-menu>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <ui-checkbox aria-label="選取 春季行銷活動"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
-        </td>
-        <td>
-          <div class="sc-projects-name">春季行銷活動<span data-slot="badge" data-size="md">12</span></div>
-          <div class="sc-projects-meta">PRJ-2063 · 截止 03/01</div>
-        </td>
-        <td>
-          <span data-slot="tag" data-variant="tint" data-color="rose"><span data-slot="tag-action"><span data-slot="tag-label">行銷活動</span></span></span>
-        </td>
-        <td>
-          <div data-slot="avatar-group" data-variant="overlapping" aria-label="16 位成員">
-            <ui-avatar data-color="orange"><ui-avatar-fallback>周</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="blue"><ui-avatar-fallback>謝</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="pink"><ui-avatar-fallback>郭</ui-avatar-fallback></ui-avatar>
-            <ui-avatar data-color="purple"><ui-avatar-fallback>洪</ui-avatar-fallback></ui-avatar>
-            <span data-slot="avatar-group-count">+12</span>
-          </div>
-        </td>
-        <td>
-          <ui-progress>
-            <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
-            <ui-progress-label>等待開始</ui-progress-label>
-          </ui-progress>
-        </td>
-        <td class="sc-projects-actions">
-          <ui-menu modal="false">
-            <ui-menu-trigger>
-              <button type="button" class="sc-projects-more" aria-label="春季行銷活動 的更多操作"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg></button>
-            </ui-menu-trigger>
-            <ui-menu-content side="bottom" align="end" side-offset="8">
-              <ui-menu-item value="edit">編輯</ui-menu-item>
-              <ui-menu-item value="copy-link">複製連結</ui-menu-item>
-              <ui-menu-item value="archive">封存</ui-menu-item>
-              <ui-menu-separator></ui-menu-separator>
-              <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
-            </ui-menu-content>
-          </ui-menu>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <section data-slot="card">
+    <div data-slot="table-container">
+      <table data-slot="table" class="sc-projects-table">
+        <thead data-slot="table-header">
+          <tr data-slot="table-row">
+            <th data-slot="table-head">
+              <ui-checkbox default-checked="indeterminate" aria-label="全選本頁"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+            </th>
+            <th data-slot="table-head">專案名稱</th>
+            <th data-slot="table-head" class="sc-projects-col-category">類別</th>
+            <th data-slot="table-head" class="sc-projects-col-members">成員</th>
+            <th data-slot="table-head" class="sc-projects-col-progress">進度</th>
+            <th data-slot="table-head" aria-label="操作"></th>
+          </tr>
+        </thead>
+        <tbody data-slot="table-body">
+          <tr data-slot="table-row" data-selected>
+            <td data-slot="table-cell">
+              <ui-checkbox default-checked aria-label="選取 官網改版 2027"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+            </td>
+            <td data-slot="table-cell">
+              <div class="sc-projects-name">官網改版 2027</div>
+              <div class="sc-projects-meta">PRJ-2041 · 截止 12/20</div>
+            </td>
+            <td data-slot="table-cell">
+              <span data-slot="tag" data-variant="tint" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">產品設計</span></span></span>
+            </td>
+            <td data-slot="table-cell">
+              <div data-slot="avatar-group" data-variant="overlapping" aria-label="18 位成員">
+                <ui-avatar data-color="blue"><ui-avatar-fallback>王</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="orange"><ui-avatar-fallback>林</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="green"><ui-avatar-fallback>陳</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="purple"><ui-avatar-fallback>張</ui-avatar-fallback></ui-avatar>
+                <span data-slot="avatar-group-count">+14</span>
+              </div>
+            </td>
+            <td data-slot="table-cell">
+              <ui-progress value="68">
+                <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+                <ui-progress-label>68%</ui-progress-label>
+              </ui-progress>
+            </td>
+            <td data-slot="table-cell">
+              <ui-menu default-open modal="false" dismissible="false">
+                <ui-menu-trigger>
+                  <ui-button><button type="button" data-variant="text" data-size="icon-lg" aria-label="官網改版 2027 的更多操作"></button></ui-button>
+                </ui-menu-trigger>
+                <ui-menu-content side="bottom" align="end" side-offset="8">
+                  <ui-menu-item value="edit">編輯</ui-menu-item>
+                  <ui-menu-item value="copy-link">複製連結</ui-menu-item>
+                  <ui-menu-item value="archive">封存</ui-menu-item>
+                  <ui-menu-separator></ui-menu-separator>
+                  <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </td>
+          </tr>
+          <tr data-slot="table-row" data-selected>
+            <td data-slot="table-cell">
+              <ui-checkbox default-checked aria-label="選取 行動 App 2.0"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+            </td>
+            <td data-slot="table-cell">
+              <div class="sc-projects-name">
+                行動 App 2.0
+                <ui-tooltip default-open>
+                  <ui-tooltip-trigger>
+                    <button type="button" class="sc-projects-unread" aria-label="3 則未讀留言"><span data-slot="badge" data-size="md">3</span></button>
+                  </ui-tooltip-trigger>
+                  <ui-tooltip-content side="right" side-offset="8"><ui-tooltip-arrow></ui-tooltip-arrow>3 則未讀留言</ui-tooltip-content>
+                </ui-tooltip>
+              </div>
+              <div class="sc-projects-meta">PRJ-2057 · 截止 01/15</div>
+            </td>
+            <td data-slot="table-cell">
+              <span data-slot="tag" data-variant="tint" data-color="blue"><span data-slot="tag-action"><span data-slot="tag-label">行動應用</span></span></span>
+            </td>
+            <td data-slot="table-cell">
+              <div data-slot="avatar-group" data-variant="overlapping" aria-label="15 位成員">
+                <ui-avatar data-color="pink"><ui-avatar-fallback>李</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="tiffany"><ui-avatar-fallback>黃</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="sky"><ui-avatar-fallback>吳</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="salmon"><ui-avatar-fallback>劉</ui-avatar-fallback></ui-avatar>
+                <span data-slot="avatar-group-count">+11</span>
+              </div>
+            </td>
+            <td data-slot="table-cell">
+              <ui-progress value="35" data-status="warning">
+                <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+                <ui-progress-label>落後 3 天</ui-progress-label>
+              </ui-progress>
+            </td>
+            <td data-slot="table-cell">
+              <ui-menu modal="false">
+                <ui-menu-trigger>
+                  <ui-button><button type="button" data-variant="text" data-size="icon-lg" aria-label="行動 App 2.0 的更多操作"></button></ui-button>
+                </ui-menu-trigger>
+                <ui-menu-content side="bottom" align="end" side-offset="8">
+                  <ui-menu-item value="edit">編輯</ui-menu-item>
+                  <ui-menu-item value="copy-link">複製連結</ui-menu-item>
+                  <ui-menu-item value="archive">封存</ui-menu-item>
+                  <ui-menu-separator></ui-menu-separator>
+                  <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </td>
+          </tr>
+          <tr data-slot="table-row">
+            <td data-slot="table-cell">
+              <ui-checkbox aria-label="選取 會員資料平台"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+            </td>
+            <td data-slot="table-cell">
+              <div class="sc-projects-name">會員資料平台</div>
+              <div class="sc-projects-meta">PRJ-1988 · 截止 11/30</div>
+            </td>
+            <td data-slot="table-cell">
+              <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">基礎建設</span></span></span>
+            </td>
+            <td data-slot="table-cell">
+              <div data-slot="avatar-group" data-variant="overlapping" aria-label="23 位成員">
+                <ui-avatar data-color="lavender"><ui-avatar-fallback>蔡</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="light-gold"><ui-avatar-fallback>楊</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="ice"><ui-avatar-fallback>許</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="green"><ui-avatar-fallback>鄭</ui-avatar-fallback></ui-avatar>
+                <span data-slot="avatar-group-count">+19</span>
+              </div>
+            </td>
+            <td data-slot="table-cell">
+              <ui-progress value="100" data-status="success">
+                <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+                <ui-progress-label>已完成</ui-progress-label>
+              </ui-progress>
+            </td>
+            <td data-slot="table-cell">
+              <ui-menu modal="false">
+                <ui-menu-trigger>
+                  <ui-button><button type="button" data-variant="text" data-size="icon-lg" aria-label="會員資料平台 的更多操作"></button></ui-button>
+                </ui-menu-trigger>
+                <ui-menu-content side="bottom" align="end" side-offset="8">
+                  <ui-menu-item value="edit">編輯</ui-menu-item>
+                  <ui-menu-item value="copy-link">複製連結</ui-menu-item>
+                  <ui-menu-item value="archive">封存</ui-menu-item>
+                  <ui-menu-separator></ui-menu-separator>
+                  <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </td>
+          </tr>
+          <tr data-slot="table-row">
+            <td data-slot="table-cell">
+              <ui-checkbox aria-label="選取 春季行銷活動"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+            </td>
+            <td data-slot="table-cell">
+              <div class="sc-projects-name">春季行銷活動<span data-slot="badge" data-size="md">12</span></div>
+              <div class="sc-projects-meta">PRJ-2063 · 截止 03/01</div>
+            </td>
+            <td data-slot="table-cell">
+              <span data-slot="tag" data-variant="tint" data-color="rose"><span data-slot="tag-action"><span data-slot="tag-label">行銷活動</span></span></span>
+            </td>
+            <td data-slot="table-cell">
+              <div data-slot="avatar-group" data-variant="overlapping" aria-label="16 位成員">
+                <ui-avatar data-color="orange"><ui-avatar-fallback>周</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="blue"><ui-avatar-fallback>謝</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="pink"><ui-avatar-fallback>郭</ui-avatar-fallback></ui-avatar>
+                <ui-avatar data-color="purple"><ui-avatar-fallback>洪</ui-avatar-fallback></ui-avatar>
+                <span data-slot="avatar-group-count">+12</span>
+              </div>
+            </td>
+            <td data-slot="table-cell">
+              <ui-progress>
+                <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+                <ui-progress-label>等待開始</ui-progress-label>
+              </ui-progress>
+            </td>
+            <td data-slot="table-cell">
+              <ui-menu modal="false">
+                <ui-menu-trigger>
+                  <ui-button><button type="button" data-variant="text" data-size="icon-lg" aria-label="春季行銷活動 的更多操作"></button></ui-button>
+                </ui-menu-trigger>
+                <ui-menu-content side="bottom" align="end" side-offset="8">
+                  <ui-menu-item value="edit">編輯</ui-menu-item>
+                  <ui-menu-item value="copy-link">複製連結</ui-menu-item>
+                  <ui-menu-item value="archive">封存</ui-menu-item>
+                  <ui-menu-separator></ui-menu-separator>
+                  <ui-menu-item value="delete" destructive>刪除</ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-slot="card-footer" class="sc-projects-footer">
+      <ui-pagination page-count="32" default-page="1" aria-label="專案分頁">
+        <ui-pagination-list
+          ><ui-pagination-item><ui-pagination-previous><button type="button" aria-label="上一頁"></button></ui-pagination-previous></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-link page="1"><button type="button">1</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-link page="2"><button type="button">2</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-link page="3"><button type="button">3</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-link page="4"><button type="button">4</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-link page="5"><button type="button">5</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-next><button type="button" aria-label="下一頁"></button></ui-pagination-next></ui-pagination-item
+        ></ui-pagination-list>
+      </ui-pagination>
+    </div>
+  </section>
 
-  <footer class="sc-projects-footer">
-    <ui-pagination page-count="32" default-page="1" aria-label="專案分頁">
-      <ui-pagination-list
-        ><ui-pagination-item><ui-pagination-previous><button type="button" aria-label="上一頁"></button></ui-pagination-previous></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-link page="1"><button type="button">1</button></ui-pagination-link></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-link page="2"><button type="button">2</button></ui-pagination-link></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-link page="3"><button type="button">3</button></ui-pagination-link></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-link page="4"><button type="button">4</button></ui-pagination-link></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-link page="5"><button type="button">5</button></ui-pagination-link></ui-pagination-item
-        ><ui-pagination-item><ui-pagination-next><button type="button" aria-label="下一頁"></button></ui-pagination-next></ui-pagination-item
-      ></ui-pagination-list>
-    </ui-pagination>
-  </footer>
+  <section data-slot="card">
+    <div data-slot="card-header">
+      <h2 data-slot="card-title">近期活動</h2>
+      <div data-slot="card-action">
+        <div data-slot="button-group" role="group" aria-label="切換週次">
+          <ui-button><button type="button" data-theme="default">上一週</button></ui-button>
+          <ui-button><button type="button" data-theme="default">本週</button></ui-button>
+          <ui-button><button type="button" data-theme="default">下一週</button></ui-button>
+        </div>
+      </div>
+    </div>
+    <div data-slot="card-content" class="sc-projects-activity" aria-busy="true" aria-label="載入近期活動">
+      <div data-slot="skeleton" data-shape="circle" class="sc-projects-activity-avatar"></div>
+      <div class="sc-projects-activity-lines">
+        <div data-slot="skeleton" class="sc-projects-activity-title"></div>
+        <div data-slot="skeleton" class="sc-projects-activity-text"></div>
+        <div data-slot="skeleton" class="sc-projects-activity-time"></div>
+      </div>
+    </div>
+  </section>
 
   <ui-toolbar data-variant="batch" aria-label="批次操作">
     <ui-toolbar-group>

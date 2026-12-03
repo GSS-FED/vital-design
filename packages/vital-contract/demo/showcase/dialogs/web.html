@@ -183,6 +183,65 @@
     </ui-alert-dialog-content>
   </ui-alert-dialog>
 
+  <!-- A side panel beside the list: non-modal, no backdrop. scene.css places
+       it at the right of the scene, under the 分享 popover. -->
+  <ui-drawer default-open side="right" modal="false">
+    <ui-drawer-content initial-focus="none" class="sc-dialogs-sheet">
+      <div data-slot="sheet-header">
+        <ui-drawer-title>官網改版</ui-drawer-title>
+        <ui-drawer-description
+          >專案詳情・11 月 26 日更新</ui-drawer-description
+        >
+      </div>
+      <div data-slot="sheet-body">
+        <dl class="sc-dialogs-fields">
+          <div>
+            <dt>負責人</dt>
+            <dd>林佳穎</dd>
+          </div>
+          <div>
+            <dt>狀態</dt>
+            <dd>
+              <span
+                data-slot="tag"
+                data-variant="tint"
+                data-color="blue"
+                >進行中</span
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>預計上線</dt>
+            <dd>2027 年第一季</dd>
+          </div>
+          <div>
+            <dt>說明</dt>
+            <dd>含品牌視覺與產品頁改版。</dd>
+          </div>
+        </dl>
+      </div>
+      <div data-slot="sheet-footer">
+        <ui-button
+          ><button
+            type="button"
+            data-variant="text"
+            data-theme="alarm"
+          >
+            刪除專案
+          </button></ui-button
+        >
+        <ui-button
+          ><button type="button" data-theme="default">
+            開啟完整頁面
+          </button></ui-button
+        >
+      </div>
+      <ui-drawer-close
+        ><button type="button" aria-label="關閉"></button
+      ></ui-drawer-close>
+    </ui-drawer-content>
+  </ui-drawer>
+
   <sc-dialogs-toaster>
     <ui-toast-region side="top" align="center" aria-label="通知">
       <template>

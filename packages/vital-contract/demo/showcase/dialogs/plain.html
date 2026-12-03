@@ -253,6 +253,91 @@
           </div>
         </div>
 
+        <!-- A side panel beside the list: non-modal, no backdrop. scene.css
+             places it at the right of the scene, under the 分享 popover. The
+             runtimes show the viewport in the top layer; here z-index does. -->
+        <div
+          data-slot="drawer-viewport"
+          data-side="right"
+          data-open
+          style="z-index: 10000"
+        >
+          <div
+            role="dialog"
+            tabindex="-1"
+            aria-labelledby="sc-dialogs-sheet-title"
+            aria-describedby="sc-dialogs-sheet-description"
+            class="sc-dialogs-sheet"
+            data-slot="drawer-content"
+            data-open
+            data-side="right"
+            data-snap-point="content"
+            data-driver="pointer"
+            data-expanded
+          >
+            <div data-slot="sheet-header">
+              <h2 id="sc-dialogs-sheet-title" data-slot="drawer-title">
+                官網改版
+              </h2>
+              <p
+                id="sc-dialogs-sheet-description"
+                data-slot="drawer-description"
+              >
+                專案詳情・11 月 26 日更新
+              </p>
+            </div>
+            <div data-slot="sheet-body">
+              <dl class="sc-dialogs-fields">
+                <div>
+                  <dt>負責人</dt>
+                  <dd>林佳穎</dd>
+                </div>
+                <div>
+                  <dt>狀態</dt>
+                  <dd>
+                    <span
+                      data-slot="tag"
+                      data-variant="tint"
+                      data-color="blue"
+                      >進行中</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>預計上線</dt>
+                  <dd>2027 年第一季</dd>
+                </div>
+                <div>
+                  <dt>說明</dt>
+                  <dd>含品牌視覺與產品頁改版。</dd>
+                </div>
+              </dl>
+            </div>
+            <div data-slot="sheet-footer">
+              <button
+                type="button"
+                data-slot="button"
+                data-variant="text"
+                data-theme="alarm"
+              >
+                刪除專案
+              </button>
+              <button
+                type="button"
+                data-slot="button"
+                data-theme="default"
+              >
+                開啟完整頁面
+              </button>
+            </div>
+            <button
+              type="button"
+              data-slot="drawer-close"
+              aria-label="關閉"
+            ></button>
+          </div>
+        </div>
+
         <!-- The runtimes show the region in the top layer; here z-index does. -->
         <section
           data-slot="toast-region"

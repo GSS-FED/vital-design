@@ -1,0 +1,66 @@
+@import './icons.css';
+
+@layer components {
+  /* Joined buttons, horizontal only (src-v2 ButtonGroup). Each item is a
+     button, or @ui-sdk/web's <ui-button> (display: contents) around one. */
+  [data-slot='button-group'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: stretch;
+    width: fit-content;
+    font-family: var(--font-sans);
+
+    /* Nested groups sit 8px apart. */
+    &:has(> [data-slot='button-group']) {
+      gap: 8px;
+    }
+
+    /* Only the outer corners stay rounded; each button keeps its own radius
+       token there. */
+    & > [data-slot='button']:not(:first-child),
+    & > :not([data-slot]):not(:first-child) > [data-slot='button'] {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    & > [data-slot='button']:not(:last-child),
+    & > :not([data-slot]):not(:last-child) > [data-slot='button'] {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    /* Neighbors share one border: a button after another drops its left
+       border and keeps its own border token on the other sides (src-v2).
+       Only themed buttons have a border; [data-theme] also keeps this ahead
+       of Button's own border rule whatever order the files load in. */
+    &
+      > [data-slot='button'][data-theme]:not(:first-child):not(
+        [data-variant='ghost'],
+        [data-variant='text']
+      ),
+    &
+      > :not([data-slot]):not(:first-child)
+      > [data-slot='button'][data-theme]:not(
+        [data-variant='ghost'],
+        [data-variant='text']
+      ) {
+      border-left-width: 0;
+    }
+
+    /* A hovered or focused button, with its focus ring, draws above its
+       neighbors (Button is already position: relative). */
+    & [data-slot='button']:is(:hover, :focus-visible) {
+      z-index: 1;
+    }
+  }
+
+  /* Between unbordered buttons only: bordered neighbors already share a
+     line. */
+  [data-slot='button-group-separator'] {
+    display: block;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 1px;
+    background-color: var(--border-overlap);
+  }
+}

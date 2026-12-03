@@ -28,6 +28,8 @@ type Component = {
   styled?: string[];
   /** Example code for binding a Vital Design primitive. */
   binding?: string;
+  /** Design questions still open for this component. */
+  pending?: string[];
 };
 
 type Support = {
@@ -141,6 +143,13 @@ function componentSection(
       '',
       `Already handled by the styles (don't add it yourself): ${component.styled.join('; ')}.`,
     );
+  }
+  if (component.pending?.length) {
+    lines.push(
+      '',
+      'Not decided yet (follow the styles as they are; leave a TODO for design rather than inventing an answer):',
+    );
+    for (const item of component.pending) lines.push(`- ${item}`);
   }
   if (component.binding) {
     lines.push('', 'Binding:', '', '```ts', component.binding, '```');

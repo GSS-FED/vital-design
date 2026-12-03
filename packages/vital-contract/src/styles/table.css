@@ -1,0 +1,161 @@
+@import './icons.css';
+
+@layer components {
+  /* Vital Work tables (Figma): white header with one bottom line, zebra
+     rows, no row or column lines. Slot names follow src-v2 Table. */
+  [data-slot='table-container'] {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  [data-slot='table'] {
+    box-sizing: border-box;
+    width: 100%;
+    /* Separate with no spacing: no cell borders to merge, and the header
+       line below stays inside the header's 34px instead of half a pixel in
+       each row. */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+  }
+
+  /* Header cell: 34 high, 7px 12px, white, regular weight, with a 1px
+     line along the bottom of those 34 (Vital Work). */
+  [data-slot='table-head'] {
+    box-sizing: border-box;
+    height: 34px;
+    padding: 7px 12px;
+    box-shadow: inset 0 -1px 0 var(--grayscale-opacity-200);
+    background-color: var(--background);
+    text-align: start;
+    vertical-align: middle;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    white-space: nowrap;
+  }
+
+  /* Body cell: 12px all round, at least 44 high for one line. */
+  [data-slot='table-cell'] {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 12px;
+    vertical-align: middle;
+  }
+
+  /* Zebra on even body rows, always on; hover tints the whole row; a checked
+     row stays --primary-50 over both (Vital Work: no --primary-100 line). */
+  [data-slot='table-body'] > [data-slot='table-row'] {
+    &:nth-child(even) {
+      background-color: var(--grayscale-opacity-100);
+    }
+
+    &:hover {
+      background-color: var(--grayscale-opacity-200);
+    }
+
+    &[data-selected] {
+      background-color: var(--primary-50);
+    }
+  }
+
+  :is([data-slot='table-head'], [data-slot='table-cell']) {
+    /* Checkboxes and buttons sit on the middle of the line, not its baseline. */
+    & > [data-slot='checkbox'],
+    & [data-slot='button'] {
+      vertical-align: middle;
+    }
+
+    /* Edge columns, by structure. First column: 24 from the card edge. */
+    &:first-child {
+      padding-left: 24px;
+    }
+
+    /* Last column: 24 from the card edge. */
+    &:last-child {
+      padding-right: 24px;
+    }
+
+    /* A checkbox column: 40 wide, the box 16 from the edge and 8 from the
+       next column, which starts 8 after it. */
+    &:first-child:has(> [data-slot='checkbox']) {
+      width: 40px;
+      padding-right: 8px;
+      padding-left: 16px;
+
+      & + :is([data-slot='table-head'], [data-slot='table-cell']) {
+        padding-left: 8px;
+      }
+    }
+
+    /* The ⋯ column: one icon button with 12 on both sides (44 wide), per
+       vd-rules (2026-11-26). Its header cell is empty (label it with
+       aria-label). No block padding, so the 32px button keeps a one-line row
+       at 44. */
+    &:last-child:is(
+        :empty,
+        :has(
+          [data-slot='button']:is(
+              [data-size='icon-md'],
+              [data-size='icon-lg']
+            )
+        )
+      ) {
+      width: 44px;
+      padding-right: 12px;
+      padding-left: 12px;
+
+      &[data-slot='table-cell'] {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  :is(
+      [data-slot='table-head'],
+      [data-slot='table-cell']
+    )[data-align='end'] {
+    text-align: end;
+  }
+
+  /* One line with an ellipsis. A cell grows with its content, so max-width: 0
+     stops the text from widening the column: the column takes the width the
+     table gives it (a width on its table-head, or the space left over), and
+     the text is cut to that width. */
+  [data-slot='table-cell'][data-truncate] {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Row actions: an empty Button in the last cell (the MenuTrigger) draws ⋯,
+     18px or 20px like Button icons. */
+  [data-slot='table-cell']:last-child
+    [data-slot='button']:empty::after {
+    content: '';
+    position: relative;
+    z-index: 2;
+    display: block;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: var(--vd-icon-ellipsis) center / contain no-repeat;
+  }
+
+  [data-slot='table-cell']:last-child
+    [data-slot='button']:is(
+      [data-size='lg'],
+      [data-size='icon-lg']
+    ):empty::after {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -152,14 +152,6 @@ const PROJECTS: Project[] = [
 const OWNERS = ['王小明', '林佳穎', '陳志豪', '張雅婷'];
 const TAGS = ['設計系統', '行動版', '第四季'];
 
-function EllipsisIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
-    </svg>
-  );
-}
-
 function Unread({ project }: { project: Project }) {
   if (!project.unread) return null;
   const badge = (
@@ -188,11 +180,10 @@ function ProjectRow({ project }: { project: Project }) {
   const { members, progress } = project;
   return (
     <tr
-      className={
-        project.selected ? 'sc-projects-row-selected' : undefined
-      }
+      data-slot="table-row"
+      data-selected={project.selected || undefined}
     >
-      <td>
+      <td data-slot="table-cell">
         <Checkbox
           defaultChecked={project.selected}
           aria-label={`選取 ${project.name}`}
@@ -200,7 +191,7 @@ function ProjectRow({ project }: { project: Project }) {
           <CheckboxIndicator />
         </Checkbox>
       </td>
-      <td>
+      <td data-slot="table-cell">
         <div className="sc-projects-name">
           {project.name}
           <Unread project={project} />
@@ -209,7 +200,7 @@ function ProjectRow({ project }: { project: Project }) {
           {project.code} · 截止 {project.due}
         </div>
       </td>
-      <td>
+      <td data-slot="table-cell">
         <span
           data-slot="tag"
           data-variant="tint"
@@ -222,7 +213,7 @@ function ProjectRow({ project }: { project: Project }) {
           </span>
         </span>
       </td>
-      <td>
+      <td data-slot="table-cell">
         <div
           data-slot="avatar-group"
           data-variant="overlapping"
@@ -238,7 +229,7 @@ function ProjectRow({ project }: { project: Project }) {
           </span>
         </div>
       </td>
-      <td>
+      <td data-slot="table-cell">
         <Progress
           value={progress.value}
           data-status={progress.status}
@@ -249,18 +240,24 @@ function ProjectRow({ project }: { project: Project }) {
           <ProgressLabel>{progress.label}</ProgressLabel>
         </Progress>
       </td>
-      <td className="sc-projects-actions">
+      <td data-slot="table-cell">
         <Menu
           defaultOpen={project.menuOpen}
           modal={false}
           dismissible={!project.menuOpen}
         >
+          {/* Empty: the table styles draw the ⋯. */}
           <MenuTrigger
-            className="sc-projects-more"
+            render={
+              <button
+                type="button"
+                data-slot="button"
+                data-variant="text"
+                data-size="icon-lg"
+              />
+            }
             aria-label={`${project.name} 的更多操作`}
-          >
-            <EllipsisIcon />
-          </MenuTrigger>
+          />
           {/* Spaces between the items, like @ui-sdk/svelte's MenuItem renders,
               so the menu's text reads the same in every runtime. */}
           <MenuContent side="bottom" align="end" sideOffset={8}>
@@ -378,54 +375,113 @@ export default function Scene() {
         </div>
       </div>
 
-      <table className="sc-projects-table">
-        <thead>
-          <tr>
-            <th className="sc-projects-col-check">
-              <Checkbox
-                defaultChecked="indeterminate"
-                aria-label="全選本頁"
-              >
-                <CheckboxIndicator />
-              </Checkbox>
-            </th>
-            <th>專案名稱</th>
-            <th className="sc-projects-col-category">類別</th>
-            <th className="sc-projects-col-members">成員</th>
-            <th className="sc-projects-col-progress">進度</th>
-            <th className="sc-projects-col-actions">
-              <span hidden>操作</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {PROJECTS.map((project) => (
-            <ProjectRow key={project.code} project={project} />
-          ))}
-        </tbody>
-      </table>
-
-      <footer className="sc-projects-footer">
-        <Pagination
-          pageCount={32}
-          defaultPage={1}
-          aria-label="專案分頁"
-        >
-          <PaginationList>
-            <PaginationItem>
-              <PaginationPrevious aria-label="上一頁" />
-            </PaginationItem>
-            {[1, 2, 3, 4, 5].map((page) => (
-              <PaginationItem key={page}>
-                <PaginationLink page={page} />
+      <section data-slot="card">
+        <div data-slot="table-container">
+          <table data-slot="table" className="sc-projects-table">
+            <thead data-slot="table-header">
+              <tr data-slot="table-row">
+                <th data-slot="table-head">
+                  <Checkbox
+                    defaultChecked="indeterminate"
+                    aria-label="全選本頁"
+                  >
+                    <CheckboxIndicator />
+                  </Checkbox>
+                </th>
+                <th data-slot="table-head">專案名稱</th>
+                <th
+                  data-slot="table-head"
+                  className="sc-projects-col-category"
+                >
+                  類別
+                </th>
+                <th
+                  data-slot="table-head"
+                  className="sc-projects-col-members"
+                >
+                  成員
+                </th>
+                <th
+                  data-slot="table-head"
+                  className="sc-projects-col-progress"
+                >
+                  進度
+                </th>
+                <th data-slot="table-head" aria-label="操作" />
+              </tr>
+            </thead>
+            <tbody data-slot="table-body">
+              {PROJECTS.map((project) => (
+                <ProjectRow key={project.code} project={project} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div data-slot="card-footer" className="sc-projects-footer">
+          <Pagination
+            pageCount={32}
+            defaultPage={1}
+            aria-label="專案分頁"
+          >
+            <PaginationList>
+              <PaginationItem>
+                <PaginationPrevious aria-label="上一頁" />
               </PaginationItem>
-            ))}
-            <PaginationItem>
-              <PaginationNext aria-label="下一頁" />
-            </PaginationItem>
-          </PaginationList>
-        </Pagination>
-      </footer>
+              {[1, 2, 3, 4, 5].map((page) => (
+                <PaginationItem key={page}>
+                  <PaginationLink page={page} />
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext aria-label="下一頁" />
+              </PaginationItem>
+            </PaginationList>
+          </Pagination>
+        </div>
+      </section>
+
+      <section data-slot="card">
+        <div data-slot="card-header">
+          <h2 data-slot="card-title">近期活動</h2>
+          <div data-slot="card-action">
+            <div
+              data-slot="button-group"
+              role="group"
+              aria-label="切換週次"
+            >
+              <Button data-theme="default">上一週</Button>
+              <Button data-theme="default">本週</Button>
+              <Button data-theme="default">下一週</Button>
+            </div>
+          </div>
+        </div>
+        <div
+          data-slot="card-content"
+          className="sc-projects-activity"
+          aria-busy="true"
+          aria-label="載入近期活動"
+        >
+          <div
+            data-slot="skeleton"
+            data-shape="circle"
+            className="sc-projects-activity-avatar"
+          />
+          <div className="sc-projects-activity-lines">
+            <div
+              data-slot="skeleton"
+              className="sc-projects-activity-title"
+            />
+            <div
+              data-slot="skeleton"
+              className="sc-projects-activity-text"
+            />
+            <div
+              data-slot="skeleton"
+              className="sc-projects-activity-time"
+            />
+          </div>
+        </div>
+      </section>
 
       <Toolbar data-variant="batch" aria-label="批次操作">
         <ToolbarGroup>

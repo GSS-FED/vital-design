@@ -21,6 +21,10 @@ components:
     folders: [button/split-button]
     notes:
       - "src-v2 builds SplitButton from a `button-group` holding two plain `button`s (restyled with `!important`) and a `button-group-separator`; those slots are shared with Button and ButtonGroup, so they can't be aliased. The `split-button` root is `display: contents`."
+  button-group:
+    folders: [button/button-group]
+    notes:
+      - src-v2's ButtonGroup also has `button-group-text` and a vertical orientation, which the contract leaves out. src-v2 builds SplitButton from it; the contract's split-button stays separate.
   field:
     folders: [field]
   input:
@@ -62,6 +66,16 @@ components:
     notes:
       - AlertDialogContent has no size option.
       - src-v2 nests title and description in `alert-dialog-header` inside `alert-dialog-body`, followed by `alert-dialog-footer`; the contract reuses dialog-header / -body / -footer.
+  sheet:
+    folders: [sheet]
+    slots:
+      sheet-content: drawer-content
+      sheet-title: drawer-title
+      sheet-description: drawer-description
+      sheet-close: drawer-close
+      sheet-overlay: drawer-backdrop
+    notes:
+      - src-v2's Sheet is Base UI Dialog; the contract's is @ui-sdk's drawer. src-v2 is modal by default and has no viewport part; the contract's side panel is non-modal.
   popover:
     folders: [popover]
   tooltip:
@@ -90,6 +104,10 @@ components:
       - src-v2 has no chip group; its examples wrap chips in a plain `div role="group"`.
   card:
     folders: [card]
+  table:
+    folders: [table]
+    notes:
+      - src-v2 marks a checked row with data-state="selected"; the contract uses data-selected. src-v2 also has table-footer and table-caption, which the contract leaves out.
   alert:
     folders: [alert]
   avatar:
@@ -100,6 +118,12 @@ components:
       pagination-content: pagination-list
   breadcrumb:
     folders: [breadcrumb]
+  input-group:
+    folders: [input/input-group]
+    slots:
+      input-group-control: input
+    notes:
+      - src-v2 also has block-start / block-end addons and InputGroup around a Textarea; the contract leaves both out. src-v2 has no clear button or character counter part (`input-clear`, `input-count`).
   search-bar:
     folders: [search-bar]
     notes:
@@ -107,6 +131,12 @@ components:
       - SearchBar has one look and no clear button; the contract's search-primary / search-secondary variants have no src-v2 equivalent.
   progress:
     folders: [progress]
+  skeleton:
+    folders: [skeleton]
+  spinner:
+    folders: [spinner]
+    notes:
+      - Both draw src-v2's half-circle arc (icons/_source/custom/spinner.svg). src-v2 renders it as an <svg>; the contract's spinner is an empty element the styles draw.
   slider:
     folders: [slider]
   toast:

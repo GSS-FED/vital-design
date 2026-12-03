@@ -225,118 +225,153 @@
     </div>
   </div>
 
-  <table class="sc-projects-table">
-    <thead>
-      <tr>
-        <th class="sc-projects-col-check">
-          <Checkbox defaultChecked="indeterminate" aria-label="全選本頁">
-            <CheckboxIndicator />
-          </Checkbox>
-        </th>
-        <th>專案名稱</th>
-        <th class="sc-projects-col-category">類別</th>
-        <th class="sc-projects-col-members">成員</th>
-        <th class="sc-projects-col-progress">進度</th>
-        <th class="sc-projects-col-actions"><span hidden>操作</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each projects as project (project.code)}
-        <tr class={project.selected ? 'sc-projects-row-selected' : undefined}>
-          <td>
-            <Checkbox defaultChecked={project.selected} aria-label={`選取 ${project.name}`}>
-              <CheckboxIndicator />
-            </Checkbox>
-          </td>
-          <td>
-            <div class="sc-projects-name">
-              {project.name}
-              {#if project.unread && project.tooltipOpen}
-                <Tooltip defaultOpen>
-                  <TooltipTrigger class="sc-projects-unread" aria-label={`${project.unread} 則未讀留言`}>
+  <section data-slot="card">
+    <div data-slot="table-container">
+      <table data-slot="table" class="sc-projects-table">
+        <thead data-slot="table-header">
+          <tr data-slot="table-row">
+            <th data-slot="table-head">
+              <Checkbox defaultChecked="indeterminate" aria-label="全選本頁">
+                <CheckboxIndicator />
+              </Checkbox>
+            </th>
+            <th data-slot="table-head">專案名稱</th>
+            <th data-slot="table-head" class="sc-projects-col-category">類別</th>
+            <th data-slot="table-head" class="sc-projects-col-members">成員</th>
+            <th data-slot="table-head" class="sc-projects-col-progress">進度</th>
+            <th data-slot="table-head" aria-label="操作"></th>
+          </tr>
+        </thead>
+        <tbody data-slot="table-body">
+          {#each projects as project (project.code)}
+            <tr data-slot="table-row" data-selected={project.selected || undefined}>
+              <td data-slot="table-cell">
+                <Checkbox defaultChecked={project.selected} aria-label={`選取 ${project.name}`}>
+                  <CheckboxIndicator />
+                </Checkbox>
+              </td>
+              <td data-slot="table-cell">
+                <div class="sc-projects-name">
+                  {project.name}
+                  {#if project.unread && project.tooltipOpen}
+                    <Tooltip defaultOpen>
+                      <TooltipTrigger class="sc-projects-unread" aria-label={`${project.unread} 則未讀留言`}>
+                        <span data-slot="badge" data-size="md">{project.unread}</span>
+                      </TooltipTrigger>
+                      <TooltipContent side="right" sideOffset={8}>
+                        <TooltipArrow />{project.unread} 則未讀留言
+                      </TooltipContent>
+                    </Tooltip>
+                  {:else if project.unread}
                     <span data-slot="badge" data-size="md">{project.unread}</span>
-                  </TooltipTrigger>
-                  <TooltipContent side="right" sideOffset={8}>
-                    <TooltipArrow />{project.unread} 則未讀留言
-                  </TooltipContent>
-                </Tooltip>
-              {:else if project.unread}
-                <span data-slot="badge" data-size="md">{project.unread}</span>
-              {/if}
-            </div>
-            <div class="sc-projects-meta">{project.code} · 截止 {project.due}</div>
-          </td>
-          <td>
-            <span data-slot="tag" data-variant="tint" data-color={project.category.color}>
-              <span data-slot="tag-action">
-                <span data-slot="tag-label">{project.category.label}</span>
-              </span>
-            </span>
-          </td>
-          <td>
-            <div
-              data-slot="avatar-group"
-              data-variant="overlapping"
-              aria-label={`${project.members.total} 位成員`}
-            >
-              {#each project.members.people as [initial, color] (initial)}
-                <Avatar data-color={color}>
-                  <AvatarFallback>{initial}</AvatarFallback>
-                </Avatar>
-              {/each}
-              <span data-slot="avatar-group-count">
-                +{project.members.total - project.members.people.length}
-              </span>
-            </div>
-          </td>
-          <td>
-            <Progress value={project.progress.value} data-status={project.progress.status}>
-              <ProgressTrack>
-                <ProgressIndicator />
-              </ProgressTrack>
-              <ProgressLabel>{project.progress.label}</ProgressLabel>
-            </Progress>
-          </td>
-          <td class="sc-projects-actions">
-            <Menu defaultOpen={project.menuOpen} modal={false} dismissible={!project.menuOpen}>
-              <MenuTrigger class="sc-projects-more" aria-label={`${project.name} 的更多操作`}>
-                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M5.19 11.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.81 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"
-                  />
-                </svg>
-              </MenuTrigger>
-              <MenuContent side="bottom" align="end" sideOffset={8}>
-                <MenuItem value="edit">編輯</MenuItem>
-                <MenuItem value="copy-link">複製連結</MenuItem>
-                <MenuItem value="archive">封存</MenuItem>
-                <MenuSeparator />
-                <MenuItem value="delete" destructive>刪除</MenuItem>
-              </MenuContent>
-            </Menu>
-          </td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
-
-  <footer class="sc-projects-footer">
-    <Pagination pageCount={32} defaultPage={1} aria-label="專案分頁">
-      <PaginationList>
-        <PaginationItem>
-          <PaginationPrevious aria-label="上一頁" />
-        </PaginationItem>
-        {#each [1, 2, 3, 4, 5] as page (page)}
+                  {/if}
+                </div>
+                <div class="sc-projects-meta">{project.code} · 截止 {project.due}</div>
+              </td>
+              <td data-slot="table-cell">
+                <span data-slot="tag" data-variant="tint" data-color={project.category.color}>
+                  <span data-slot="tag-action">
+                    <span data-slot="tag-label">{project.category.label}</span>
+                  </span>
+                </span>
+              </td>
+              <td data-slot="table-cell">
+                <div
+                  data-slot="avatar-group"
+                  data-variant="overlapping"
+                  aria-label={`${project.members.total} 位成員`}
+                >
+                  {#each project.members.people as [initial, color] (initial)}
+                    <Avatar data-color={color}>
+                      <AvatarFallback>{initial}</AvatarFallback>
+                    </Avatar>
+                  {/each}
+                  <span data-slot="avatar-group-count">
+                    +{project.members.total - project.members.people.length}
+                  </span>
+                </div>
+              </td>
+              <td data-slot="table-cell">
+                <Progress value={project.progress.value} data-status={project.progress.status}>
+                  <ProgressTrack>
+                    <ProgressIndicator />
+                  </ProgressTrack>
+                  <ProgressLabel>{project.progress.label}</ProgressLabel>
+                </Progress>
+              </td>
+              <td data-slot="table-cell">
+                <Menu defaultOpen={project.menuOpen} modal={false} dismissible={!project.menuOpen}>
+                  <!-- Empty: the table styles draw the ⋯. -->
+                  <MenuTrigger>
+                    {#snippet render({ props })}
+                      <button
+                        {...props}
+                        type="button"
+                        data-slot="button"
+                        data-variant="text"
+                        data-size="icon-lg"
+                        aria-label={`${project.name} 的更多操作`}
+                      ></button>
+                    {/snippet}
+                  </MenuTrigger>
+                  <MenuContent side="bottom" align="end" sideOffset={8}>
+                    <MenuItem value="edit">編輯</MenuItem>
+                    <MenuItem value="copy-link">複製連結</MenuItem>
+                    <MenuItem value="archive">封存</MenuItem>
+                    <MenuSeparator />
+                    <MenuItem value="delete" destructive>刪除</MenuItem>
+                  </MenuContent>
+                </Menu>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+    <div data-slot="card-footer" class="sc-projects-footer">
+      <Pagination pageCount={32} defaultPage={1} aria-label="專案分頁">
+        <PaginationList>
           <PaginationItem>
-            <PaginationLink {page} />
+            <PaginationPrevious aria-label="上一頁" />
           </PaginationItem>
-        {/each}
-        <PaginationItem>
-          <PaginationNext aria-label="下一頁" />
-        </PaginationItem>
-      </PaginationList>
-    </Pagination>
-  </footer>
+          {#each [1, 2, 3, 4, 5] as page (page)}
+            <PaginationItem>
+              <PaginationLink {page} />
+            </PaginationItem>
+          {/each}
+          <PaginationItem>
+            <PaginationNext aria-label="下一頁" />
+          </PaginationItem>
+        </PaginationList>
+      </Pagination>
+    </div>
+  </section>
+
+  <section data-slot="card">
+    <div data-slot="card-header">
+      <h2 data-slot="card-title">近期活動</h2>
+      <div data-slot="card-action">
+        <div data-slot="button-group" role="group" aria-label="切換週次">
+          <Button data-theme="default">上一週</Button>
+          <Button data-theme="default">本週</Button>
+          <Button data-theme="default">下一週</Button>
+        </div>
+      </div>
+    </div>
+    <div
+      data-slot="card-content"
+      class="sc-projects-activity"
+      aria-busy="true"
+      aria-label="載入近期活動"
+    >
+      <div data-slot="skeleton" data-shape="circle" class="sc-projects-activity-avatar"></div>
+      <div class="sc-projects-activity-lines">
+        <div data-slot="skeleton" class="sc-projects-activity-title"></div>
+        <div data-slot="skeleton" class="sc-projects-activity-text"></div>
+        <div data-slot="skeleton" class="sc-projects-activity-time"></div>
+      </div>
+    </div>
+  </section>
 
   <Toolbar data-variant="batch" aria-label="批次操作">
     <ToolbarGroup>
