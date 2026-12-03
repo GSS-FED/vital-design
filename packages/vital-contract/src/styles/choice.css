@@ -17,12 +17,12 @@
     color: var(--grayscale-opacity-800);
     cursor: pointer;
 
-    & > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='radio-group-item']) {
+    & > :is([data-slot='checkbox'], [data-slot='radio']) {
       margin-block: 2px;
     }
 
     &:has(
-        > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='radio-group-item']):is(
+        > :is([data-slot='checkbox'], [data-slot='radio']):is(
             :disabled,
             [data-disabled]
           )

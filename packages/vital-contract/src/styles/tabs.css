@@ -64,7 +64,7 @@
     border: 0;
   }
 
-  :is([data-slot='tabs-tab'], [data-slot='tabs-trigger']) {
+  [data-slot='tabs-tab'] {
     position: relative;
     box-sizing: border-box;
     display: inline-flex;
@@ -156,12 +156,12 @@
   }
 
   [data-slot='tabs-list']:has([data-slot='tabs-indicator'])
-    :is([data-slot='tabs-tab'], [data-slot='tabs-trigger'])::after {
+    [data-slot='tabs-tab']::after {
     display: none;
   }
 
   [data-slot='tabs-list'][data-bordered]
-    :is([data-slot='tabs-tab'], [data-slot='tabs-trigger']) {
+    [data-slot='tabs-tab'] {
     font-weight: 400;
     line-height: 24px;
     color: var(--grayscale-opacity-700);
@@ -173,7 +173,7 @@
 
   /* Variant: pill */
   [data-slot='tabs'][data-variant='pill']
-    :is([data-slot='tabs-tab'], [data-slot='tabs-trigger']) {
+    [data-slot='tabs-tab'] {
     align-items: center;
     padding: 6px 8px;
     border-radius: var(--radius-sm);
@@ -227,7 +227,7 @@
     }
   }
 
-  :is([data-slot='tabs-panel'], [data-slot='tabs-content']) {
+  [data-slot='tabs-panel'] {
     margin-top: 16px;
     font-family: var(--font-sans);
     font-size: 14px;

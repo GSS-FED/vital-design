@@ -16,12 +16,8 @@
     backdrop-filter: blur(4px);
   }
 
-  /* Centered dialog panel: supports both @ui-sdk (dialog-content) and Base UI (dialog-popup) */
-  :is(
-      [data-slot='dialog-content'],
-      [data-slot='dialog-popup'],
-      [data-slot='alert-dialog-content']
-    ) {
+  /* Centered dialog panel. */
+  :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
     /* vd-rules dialog.md: at least 40px from the left, right and top edges
        and 60px from the bottom; centered in what's left. */
     position: fixed;
@@ -43,9 +39,11 @@
     color: var(--grayscale-opacity-800);
     box-shadow: var(--shadow-top-level);
     outline: none;
+  }
 
-    /* vd-rules dialog.md sizes: small 360, medium 600 (default), large 800,
-       max 1200. */
+  /* vd-rules dialog.md sizes: small 360, medium 600 (default), large 800,
+     max 1200. AlertDialog has one size. */
+  [data-slot='dialog-content'] {
     &[data-size='small'] {
       width: min(calc(100vw - 80px), 360px);
     }
@@ -64,10 +62,7 @@
     top: 16px;
     transform: translateX(-50%);
     max-height: calc(100dvh - 32px);
-
-    &:not([data-size]) {
-      width: min(calc(100vw - 32px), 420px);
-    }
+    width: min(calc(100vw - 32px), 420px);
   }
 
   [data-slot='dialog-header'] {
@@ -85,10 +80,10 @@
   /* The ✕ goes last in dialog-content, so opening focuses the first field
      (vd-rules dialog.md), and is drawn in the header's top-right corner.
      The header keeps room for it. */
-  :is([data-slot='dialog-content'], [data-slot='dialog-popup'])
+  [data-slot='dialog-content']
     > [data-slot='dialog-close'],
   /* @ui-sdk/web wraps the button in <ui-dialog-close>. */
-  :is([data-slot='dialog-content'], [data-slot='dialog-popup'])
+  [data-slot='dialog-content']
     > ui-dialog-close
     > [data-slot='dialog-close'] {
     position: absolute;
@@ -96,7 +91,7 @@
     right: 12px;
   }
 
-  :is([data-slot='dialog-content'], [data-slot='dialog-popup']):has(
+  [data-slot='dialog-content']:has(
       > [data-slot='dialog-close'],
       > ui-dialog-close > [data-slot='dialog-close']
     )

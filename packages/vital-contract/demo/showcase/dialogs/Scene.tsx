@@ -207,7 +207,6 @@ export default function Scene() {
         <AlertDialogContent
           inline
           initialFocus="none"
-          data-size="small"
           className="sc-dialogs-delete"
         >
           <div data-slot="dialog-header">

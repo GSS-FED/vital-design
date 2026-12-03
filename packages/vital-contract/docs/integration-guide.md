@@ -309,8 +309,8 @@ The primitive sets `data-theme` and `data-size` from its `theme` and `size` opti
 | Slider                      | `slider`                          | —                                                                                |
 | Toast                       | `toast`                           | `data-type` from `toast.success()` etc.; region `side="top" align="center"`      |
 | Segmented                   | `segmented-control`               | `data-fill` on `segmented-control` for equal items                               |
-| Combobox (Select + search)  | `combobox`                        | — (search goes in `combobox-search` inside the content)                          |
-| Autocomplete                | `autocomplete`                    | — (input and trigger in `autocomplete-group`)                                    |
+| Combobox (Select + search)  | `combobox`                        | — (search goes in `combobox-search-bar` inside the content)                          |
+| Autocomplete                | `autocomplete`                    | — (input and trigger in `autocomplete-input-group`)                                    |
 | Toolbar (batch actions)     | `toolbar`                         | `data-variant="batch"` on `toolbar`; `data-theme="primary"` for select-all      |
 | Date picker / Calendar      | `date-picker` (+ `time-input`)    | — (field, header, presets and time panel are `data-slot` wrappers; see `support.yaml`) |
 | Badge, Tag, Card, Alert     | markup only                       | Badge and Tag: `data-variant`, `data-size`, `data-color`…                        |

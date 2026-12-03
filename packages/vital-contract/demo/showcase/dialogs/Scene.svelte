@@ -131,7 +131,7 @@
   </Dialog>
 
   <AlertDialog defaultOpen>
-    <AlertDialogContent inline initialFocus="none" data-size="small" class="sc-dialogs-delete">
+    <AlertDialogContent inline initialFocus="none" class="sc-dialogs-delete">
       <div data-slot="dialog-header">
         <AlertDialogTitle>刪除「行動 App」？</AlertDialogTitle>
       </div>

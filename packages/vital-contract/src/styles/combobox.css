@@ -5,24 +5,24 @@
      (see select.css): the same 32px field, 120-400px panel 8px from it, and
      32px rows.
      - Search Field (>20 options): a ComboboxTrigger opens a panel whose top
-       holds the search, <div data-slot="combobox-search"><ComboboxInput /></div>:
+       holds the search, <div data-slot="combobox-search-bar"><ComboboxInput /></div>:
        30px, radius 15, magnifying glass in front. Only the list scrolls.
      - Autocomplete (huge data): type in the field itself. Wrap the input and
-       its trigger in <div data-slot="autocomplete-group"> (free text, from
-       @ui-sdk autocomplete) or <div data-slot="combobox-group"> (an existing
+       its trigger in <div data-slot="autocomplete-input-group"> (free text, from
+       @ui-sdk autocomplete) or <div data-slot="combobox-input-group"> (an existing
        option, from @ui-sdk combobox). No second search box. */
 
   /* The field: a button trigger, or a group around an editable input. */
   :is(
     [data-slot='combobox-trigger']:not(
         :where(
-            [data-slot='combobox-group'],
-            [data-slot='autocomplete-group']
+            [data-slot='combobox-input-group'],
+            [data-slot='autocomplete-input-group']
           )
           *
       ),
-    [data-slot='combobox-group'],
-    [data-slot='autocomplete-group']
+    [data-slot='combobox-input-group'],
+    [data-slot='autocomplete-input-group']
   ) {
     box-sizing: border-box;
     display: flex;
@@ -83,8 +83,8 @@
 
   [data-slot='combobox-trigger']:not(
       :where(
-          [data-slot='combobox-group'],
-          [data-slot='autocomplete-group']
+          [data-slot='combobox-input-group'],
+          [data-slot='autocomplete-input-group']
         )
         *
     ) {
@@ -92,7 +92,10 @@
   }
 
   /* The input inside a group carries no frame of its own. */
-  :is([data-slot='combobox-group'], [data-slot='autocomplete-group'])
+  :is(
+      [data-slot='combobox-input-group'],
+      [data-slot='autocomplete-input-group']
+    )
     :is(
       [data-slot='combobox-input'],
       [data-slot='autocomplete-input']
@@ -127,7 +130,10 @@
 
   /* Trailing angle: drawn on an empty trigger in a group, or after the text
      of a button trigger. Points up while open. */
-  :is([data-slot='combobox-group'], [data-slot='autocomplete-group'])
+  :is(
+      [data-slot='combobox-input-group'],
+      [data-slot='autocomplete-input-group']
+    )
     :is(
       [data-slot='combobox-trigger'],
       [data-slot='autocomplete-trigger']
@@ -153,8 +159,8 @@
 
   :is(
       :is(
-          [data-slot='combobox-group'],
-          [data-slot='autocomplete-group']
+          [data-slot='combobox-input-group'],
+          [data-slot='autocomplete-input-group']
         )
         :is(
           [data-slot='combobox-trigger'],
@@ -162,8 +168,8 @@
         ):empty,
       [data-slot='combobox-trigger']:not(
           :where(
-              [data-slot='combobox-group'],
-              [data-slot='autocomplete-group']
+              [data-slot='combobox-input-group'],
+              [data-slot='autocomplete-input-group']
             )
             *
         ):not(:has(> svg))
@@ -251,7 +257,7 @@
     color: var(--grayscale-opacity-800);
     outline: none;
 
-    &:not(:has([data-slot='combobox-search'])) {
+    &:not(:has([data-slot='combobox-search-bar'])) {
       padding-top: 8px;
     }
   }
@@ -263,7 +269,7 @@
     overscroll-behavior: contain;
   }
 
-  [data-slot='combobox-search'] {
+  [data-slot='combobox-search-bar'] {
     box-sizing: border-box;
     display: flex;
     flex: none;

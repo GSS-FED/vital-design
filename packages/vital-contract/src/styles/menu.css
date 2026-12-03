@@ -9,9 +9,7 @@
 
   :is(
       [data-slot='menu-content'],
-      [data-slot='menu-sub-content'],
-      [data-slot='dropdown-menu-content'],
-      [data-slot='dropdown-menu-sub-content']
+      [data-slot='menu-sub-content']
     ) {
     box-sizing: border-box;
     z-index: 9999;
@@ -35,9 +33,7 @@
 
   :is(
       [data-slot='menu-item'],
-      [data-slot='dropdown-menu-item'],
       [data-slot='menu-sub-trigger'],
-      [data-slot='dropdown-menu-sub-trigger'],
       :where([data-slot='menu-content']) [data-slot='menu-trigger']
     ) {
     position: relative;
@@ -71,7 +67,7 @@
     }
 
     /* Figma: only the label turns Alarm/500; icons stay neutral */
-    &:is([data-destructive], [data-variant='destructive']) {
+    &[data-destructive] {
       color: var(--destructive-500);
 
       & svg {
@@ -85,7 +81,6 @@
 
   :is(
       [data-slot='menu-sub-trigger'],
-      [data-slot='dropdown-menu-sub-trigger'],
       :where([data-slot='menu-content']) [data-slot='menu-trigger']
     ) {
     padding-right: 8px;
@@ -105,7 +100,7 @@
     }
   }
 
-  :is([data-slot='menu-group-label'], [data-slot='dropdown-menu-label']) {
+  [data-slot='menu-group-label'] {
     padding: 6px 16px;
     font-family: var(--font-sans);
     font-size: 12px;
@@ -114,7 +109,7 @@
     color: var(--grayscale-opacity-500);
   }
 
-  :is([data-slot='menu-separator'], [data-slot='dropdown-menu-separator']) {
+  [data-slot='menu-separator'] {
     pointer-events: none;
     height: 1px;
     margin: 8px 12px;

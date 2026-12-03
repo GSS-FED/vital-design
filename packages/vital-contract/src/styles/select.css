@@ -119,7 +119,7 @@
     width: 100%;
     padding: 6px 16px;
 
-    &:has([data-slot='select-item-indicator'], [data-slot='select-item-check']) {
+    &:has([data-slot='select-item-indicator']) {
       padding-right: 40px;
     }
     font-size: 14px;
@@ -143,11 +143,6 @@
       pointer-events: none;
       color: var(--grayscale-opacity-500);
     }
-
-    &[data-selected] [data-slot='select-item-checkbox'] {
-      border-color: var(--primary-500);
-      background-color: var(--primary-500);
-    }
   }
 
   [data-slot='select-item-text'] {
@@ -155,7 +150,7 @@
     flex: 1;
   }
 
-  :is([data-slot='select-item-indicator'], [data-slot='select-item-check']) {
+  [data-slot='select-item-indicator'] {
     position: absolute;
     right: 16px;
     display: grid;
@@ -174,21 +169,6 @@
     }
   }
 
-  [data-slot='select-item-checkbox'] {
-    box-sizing: border-box;
-    display: grid;
-    place-content: center;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--grayscale-opacity-300);
-    border-radius: 2px;
-    background-color: var(--background);
-    color: #ffffff;
-    transition:
-      border-color 200ms,
-      background-color 200ms;
-  }
 
   [data-slot='select-separator'] {
     pointer-events: none;

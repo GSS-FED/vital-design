@@ -334,7 +334,7 @@ export default function Scene() {
         <div className="sc-projects-fields">
           <div className="sc-projects-field">
             <Combobox>
-              <div data-slot="combobox-group">
+              <div data-slot="combobox-input-group">
                 <ComboboxInput
                   aria-label="負責人"
                   placeholder="負責人"
@@ -355,7 +355,7 @@ export default function Scene() {
           </div>
           <div className="sc-projects-field">
             <Autocomplete>
-              <div data-slot="autocomplete-group">
+              <div data-slot="autocomplete-input-group">
                 <AutocompleteInput
                   aria-label="標籤"
                   placeholder="標籤"

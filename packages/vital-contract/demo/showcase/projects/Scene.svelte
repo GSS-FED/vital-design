@@ -189,7 +189,7 @@
     <div class="sc-projects-fields">
       <div class="sc-projects-field">
         <Combobox>
-          <div data-slot="combobox-group">
+          <div data-slot="combobox-input-group">
             <ComboboxInput aria-label="負責人" placeholder="負責人" />
             <ComboboxTrigger aria-label="選擇負責人" />
           </div>
@@ -207,7 +207,7 @@
       </div>
       <div class="sc-projects-field">
         <Autocomplete>
-          <div data-slot="autocomplete-group">
+          <div data-slot="autocomplete-input-group">
             <AutocompleteInput aria-label="標籤" placeholder="標籤" />
             <AutocompleteTrigger aria-label="顯示標籤建議" />
           </div>

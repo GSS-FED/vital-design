@@ -214,7 +214,7 @@
   }
 
   /* The panel: white, radius 4, Depth3, no padding of its own. */
-  :is([data-slot='date-picker-content'], [data-slot='time-panel']) {
+  :is([data-slot='date-picker-content'], [data-slot='time-picker']) {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -562,18 +562,18 @@
     }
   }
 
-  /* Time panel (no @ui-sdk part): <div data-slot="time-panel"> with one
-     <div data-slot="time-panel-column" role="listbox"> per unit (Figma HMS:
-     00-23, 00-59, 00-59), each holding <button data-slot="time-panel-item">.
+  /* Time panel (no @ui-sdk part): <div data-slot="time-picker"> with one
+     <div data-slot="time-picker-column" role="listbox"> per unit (Figma HMS:
+     00-23, 00-59, 00-59), each holding <button data-slot="time-picker-item">.
      Mark the current value data-current: primary text, no fill. */
-  [data-slot='time-panel'] {
+  [data-slot='time-picker'] {
     display: inline-flex;
     gap: 1px;
     height: 300px;
     background-color: var(--grayscale-opacity-200);
   }
 
-  [data-slot='time-panel-column'] {
+  [data-slot='time-picker-column'] {
     display: flex;
     flex-direction: column;
     width: 56px;
@@ -583,7 +583,7 @@
     background-color: var(--background);
   }
 
-  [data-slot='time-panel-item'] {
+  [data-slot='time-picker-item'] {
     flex: none;
     box-sizing: border-box;
     height: 32px;

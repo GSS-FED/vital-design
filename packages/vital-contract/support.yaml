@@ -67,7 +67,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons and list rows, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot.'
 components:
   button:
     uiSdk: button
@@ -349,13 +349,7 @@ components:
       - alert-dialog-title
       - alert-dialog-description
       - alert-dialog-close
-    attributes:
-      data-size:
-        on: alert-dialog-content
-        values:
-          - small
-          - large
-        default: 420px
+    attributes: {}
     rules:
       - Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.
       - 'Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.'
@@ -405,7 +399,7 @@ components:
         values:
           - ''
         set: destructive prop
-        note: src-v2 (and shadcn) write data-variant="destructive" for the same thing; the styles accept both
+        note: src-v2 (and shadcn) write data-variant="destructive" for the same thing; src-v2.yaml records the mapping
     rules:
       - Do not use menu checkbox or radio items; choosing data belongs to Select.
       - Open 8px from the trigger (sideOffset={8}).
@@ -751,19 +745,19 @@ components:
       - combobox-trigger
       - combobox-value
       - combobox-content
-      - combobox-search
+      - combobox-search-bar
       - combobox-input
       - combobox-list
       - combobox-item
       - combobox-item-text
       - combobox-item-indicator
       - combobox-empty
-      - combobox-group
+      - combobox-input-group
       - combobox-clear
     attributes: {}
     rules:
-      - 'Select with search (over 20 options): ComboboxTrigger (with ComboboxValue) opens ComboboxContent sideOffset={8} anchored to it; its first child is <div data-slot="combobox-search"> holding ComboboxInput (placeholder "輸入關鍵字"), then ComboboxEmpty and ComboboxList. Clear the query when it opens.'
-      - 'Typing in the field, when the value must be an existing option (a customer, a person): <div data-slot="combobox-group"> holding ComboboxInput and an empty ComboboxTrigger. For free text, use Autocomplete instead.'
+      - 'Select with search (over 20 options): ComboboxTrigger (with ComboboxValue) opens ComboboxContent sideOffset={8} anchored to it; its first child is <div data-slot="combobox-search-bar"> holding ComboboxInput (placeholder "輸入關鍵字"), then ComboboxEmpty and ComboboxList. Clear the query when it opens.'
+      - 'Typing in the field, when the value must be an existing option (a customer, a person): <div data-slot="combobox-input-group"> holding ComboboxInput and an empty ComboboxTrigger. For free text, use Autocomplete instead.'
       - Leave ComboboxItemIndicator and ComboboxTrigger empty to get VD's icons.
     styled:
       - field and rows match Select; the search header stays fixed and only the list scrolls
@@ -772,7 +766,7 @@ components:
     uiSdk: autocomplete
     figma: partial
     slots:
-      - autocomplete-group
+      - autocomplete-input-group
       - autocomplete-input
       - autocomplete-trigger
       - autocomplete-clear
@@ -783,8 +777,8 @@ components:
       - autocomplete-empty
     attributes: {}
     rules:
-      - 'For huge data where the value is free text (a search query): <div data-slot="autocomplete-group"> holding AutocompleteInput and an empty AutocompleteTrigger; AutocompleteContent sideOffset={8} lists suggestions only. No second search box.'
-      - If the value must be one of the options, use Combobox with combobox-group.
+      - 'For huge data where the value is free text (a search query): <div data-slot="autocomplete-input-group"> holding AutocompleteInput and an empty AutocompleteTrigger; AutocompleteContent sideOffset={8} lists suggestions only. No second search box.'
+      - If the value must be one of the options, use Combobox with combobox-input-group.
     styled:
       - 32px field like Select, angle up while open
   toolbar:
@@ -839,12 +833,12 @@ components:
       - calendar-day
       - time-input
       - time-input-segment
-      - time-panel
-      - time-panel-column
-      - time-panel-item
+      - time-picker
+      - time-picker-column
+      - time-picker-item
     attributes:
       data-current:
-        on: time-panel-item
+        on: time-picker-item
         values:
           - ''
         note: the time's current value in each column
@@ -854,7 +848,7 @@ components:
       - Render each day as its number (<CalendarDay value={cell.date}>{day}</CalendarDay>) and set weekdayFormat="narrow"; zh-TW otherwise shows 1日 and 週日.
       - 'Range: mode="range" months={2} pageBy="page"; two DatePickerInputs (the second with end) with an empty <span data-slot="date-picker-separator" aria-hidden="true"> between, and two CalendarGrids (offset 0 and 1) inside <div data-slot="calendar-months">. It closes once both ends are picked.'
       - 'Quick options: <div data-slot="date-picker-presets"> above the calendar header, holding DatePickerPresets; your app computes the dates. Choosing one closes the panel.'
-      - 'Date+Time: one field with DatePickerInput then TimeInput (granularity="second", hourCycle={24}). The time panel is a separate Popover anchored to the TimeInput: <div data-slot="time-panel"> with three <div data-slot="time-panel-column" role="listbox"> (00–23, 00–59, 00–59) of <button data-slot="time-panel-item">. After a date is picked, move focus to the time. Never show both panels at once.'
+      - 'Date+Time: one field with DatePickerInput then TimeInput (granularity="second", hourCycle={24}). The time panel is a separate Popover anchored to the TimeInput: <div data-slot="time-picker"> with three <div data-slot="time-picker-column" role="listbox"> (00–23, 00–59, 00–59) of <button data-slot="time-picker-item">. After a date is picked, move focus to the time. Never show both panels at once.'
     styled:
       - 32px field, calendar icon swapped for clear, the focused range end underlined
       - 34px day circles with 4px gaps; hover ring, selected fill, today dot
