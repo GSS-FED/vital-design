@@ -7,9 +7,14 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react(), svelte(), tailwindcss()],
+  // Images the src-v2 docs examples load, such as /images/ray.jpg.
+  publicDir: resolve(__dirname, '../../src-v2/public'),
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: {
+      // src-v2 components, for comparing their slots with the contract
+      // (test/src-v2-slots.test.tsx); they import each other through @/.
+      '@': resolve(__dirname, '../../src-v2'),
       '@fed/vital-contract/tokens.css': resolve(
         __dirname,
         'dist/tokens.css',

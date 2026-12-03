@@ -116,6 +116,8 @@ pnpm --filter @fed/vital-contract test
 
 `test/showcase.test.tsx` checks the showcase scenes in `demo/showcase/` (the docs site's `/zh-tw/showcase` page): each scene is written as plain HTML with no JavaScript and with `@ui-sdk/react`, `@ui-sdk/svelte` and `@ui-sdk/web`, and every contract part must get the same computed styles in all four. Together the scenes use every component in the contract. `demo/showcase/agent/` is the page an agent built from `llms.txt` alone in the latest blind test, kept unchanged.
 
+`test/src-v2-slots.test.tsx` compares slot names with `src-v2`. `src-v2.yaml` (hand-written) maps each contract component to its `src-v2` folders and lists the parts `src-v2` names differently: only parts that are the same apart from the name (shadcn and @ui-sdk naming the same Base UI / @ui-sdk part differently); anything else is a note. The styles select only the contract's names, so this file is the only place the two are mapped. The test renders every docs example in those folders, opens their popups, and writes each part's contract slot and `src-v2` slot, with the `data-*` each side uses, to `test/__snapshots__/src-v2-slots.md`. It fails when `src-v2.yaml` points at a slot that no longer renders or no longer exists in the contract; update the table with `pnpm exec vitest run test/src-v2-slots.test.tsx -u`.
+
 `pnpm run build:demo` builds `demo/` into `apps/docs/public/vital-contract/demo/`.
 
 ## Checking a page
