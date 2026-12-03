@@ -220,7 +220,7 @@ How screens should look and behave (page patterns, which component to pick, layo
 The rules are written for the React registry. Read them for this contract like this:
 
 - A name in a rule is the contract component of the same name above. ${code('DropdownMenu')} is ${code('menu')}. Map each prop to the attribute in that section, and omit an attribute when the rule uses its default:
-  - ${code('variant="default"')} is the solid button: omit ${code('data-variant')}. The only ${code('data-variant')} values are ${code('ghost')} and ${code('text')}. ${code('data-variant="default"')} is not in the contract, and ${code('checkAttributes')} reports it.
+  - ${code('variant="default"')} is the solid button: omit ${code('data-variant')}. ${code('data-variant="default"')} means the same and is accepted too.
   - ${code('variant="ghost"')} or ${code('variant="text"')} is ${code('data-variant="ghost"')} or ${code('data-variant="text"')}.
   - ${code('theme="primary"')} is ${code('data-theme="primary"')}, and the same for every other theme name.
   - ${code('size="lg"')}, ${code('size="icon-md"')} or ${code('size="icon-lg"')} is that ${code('data-size')}. Omit ${code('data-size')} for ${code('md')}.

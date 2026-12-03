@@ -82,6 +82,28 @@
     color: var(--grayscale-opacity-800);
   }
 
+  /* The ✕ goes last in dialog-content, so opening focuses the first field
+     (vd-rules dialog.md), and is drawn in the header's top-right corner.
+     The header keeps room for it. */
+  :is([data-slot='dialog-content'], [data-slot='dialog-popup'])
+    > [data-slot='dialog-close'],
+  /* @ui-sdk/web wraps the button in <ui-dialog-close>. */
+  :is([data-slot='dialog-content'], [data-slot='dialog-popup'])
+    > ui-dialog-close
+    > [data-slot='dialog-close'] {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+  }
+
+  :is([data-slot='dialog-content'], [data-slot='dialog-popup']):has(
+      > [data-slot='dialog-close'],
+      > ui-dialog-close > [data-slot='dialog-close']
+    )
+    > [data-slot='dialog-header'] {
+    padding-right: 60px;
+  }
+
   :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
     margin: 0;
     font-family: var(--font-sans);

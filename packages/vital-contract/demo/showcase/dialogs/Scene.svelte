@@ -105,7 +105,6 @@
     <DialogContent inline initialFocus="none" data-size="small" class="sc-dialogs-edit">
       <div data-slot="dialog-header">
         <DialogTitle>編輯專案</DialogTitle>
-        <DialogClose aria-label="關閉" />
       </div>
       <div data-slot="dialog-body">
         <div data-slot="field-group">
@@ -127,6 +126,7 @@
         </DialogClose>
         <Button type="button" data-theme="primary">儲存</Button>
       </div>
+      <DialogClose aria-label="關閉" />
     </DialogContent>
   </Dialog>
 

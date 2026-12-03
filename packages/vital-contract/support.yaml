@@ -80,7 +80,7 @@ components:
         values:
           - ghost
           - text
-        default: solid
+        default: default
       data-theme:
         on: button
         values:
@@ -153,20 +153,50 @@ components:
     uiSdk: field
     figma: matched
     slots:
+      - field-set
+      - field-legend
       - field-group
       - field
       - field-label
+      - field-title
+      - field-content
       - field-description
       - field-error
     attributes:
+      data-variant:
+        on: field-legend
+        values:
+          - label
+        default: legend
+        note: legend is a 16px section title; label is 14px, for a legend that names one group of choices
       data-orientation:
         on: field
         values:
           - horizontal
         default: vertical
         note: horizontal puts a label that comes first in a fixed 100px column, 8px from the control; don't mix orientations in one form
+      data-invalid:
+        on: field
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it while the control is invalid'
+      data-disabled:
+        on: field
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it from the control''s disabled; the label dims with it'
+      data-required:
+        on: field-label
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it from the control''s required; draws the red dot'
     rules:
       - Stack the fields of a form in a field-group element (20px apart).
+      - Split a long form into sections with field-set, each titled by a field-legend.
+      - In a horizontal field, wrap the control with its description and error in field-content so they line up under the control.
       - The required dot appears from data-required, which @ui-sdk sets from the control's required.
   input:
     uiSdk: input
@@ -292,6 +322,7 @@ components:
       - dialog-content
       - dialog-header
       - dialog-title
+      - dialog-description
       - dialog-body
       - dialog-footer
       - dialog-close
@@ -306,7 +337,8 @@ components:
         note: 'small 360: a message or 1–2 fields; medium 600: a form; large 800: a long form or form + small table; max 1200: multi-step or two columns. At least 40px from the left, right and top edges and 60px from the bottom'
     rules:
       - dialog-header, dialog-body and dialog-footer are plain elements you add inside dialog-content.
-      - An empty DialogClose draws the corner ✕ (put it in dialog-header with an aria-label). For Cancel/OK buttons in dialog-footer, render DialogClose as a Button.
+      - dialog-description, under dialog-title in dialog-header, is optional.
+      - An empty DialogClose draws the ✕. Put it last in dialog-content, with an aria-label; it sits in the header's top-right corner, and opening focuses the first field instead of it. For Cancel/OK buttons in dialog-footer, render DialogClose as a Button.
       - For a confirmation that must be answered (delete, discard), use AlertDialog instead.
   alert-dialog:
     uiSdk: alert-dialog
@@ -373,6 +405,7 @@ components:
         values:
           - ''
         set: destructive prop
+        note: src-v2 (and shadcn) write data-variant="destructive" for the same thing; the styles accept both
     rules:
       - Do not use menu checkbox or radio items; choosing data belongs to Select.
       - Open 8px from the trigger (sideOffset={8}).
@@ -449,7 +482,7 @@ components:
           - red
           - purple
           - navy
-        default: neutral
+        default: default
       data-size:
         on: tag
         values:
@@ -541,7 +574,7 @@ components:
           - salmon
           - ice
           - lavender
-        default: neutral
+        default: default
       data-disabled:
         on: avatar
         values:

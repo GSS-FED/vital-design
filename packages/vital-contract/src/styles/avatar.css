@@ -2,7 +2,7 @@
 
 @layer components {
   /* Figma Avatar: 16-60px circles, 1px inside border. Text avatars use the
-     --avatar-<color>-* palette; without data-color the avatar is neutral (the
+     --avatar-<color>-* palette; without data-color the avatar is gray (the
      Img Not Found look). Text is 140% line height, 400. */
   [data-slot='avatar'] {
     --vd-avatar-size: 40px;
@@ -84,7 +84,8 @@
     }
   }
 
-  [data-slot='avatar'][data-color] {
+  /* data-color="default" (what src-v2 writes) is the same as no data-color. */
+  [data-slot='avatar'][data-color]:not([data-color='default']) {
     border-color: var(--vd-avatar-border);
     background-color: var(--vd-avatar-bg);
     color: var(--vd-avatar-fg);

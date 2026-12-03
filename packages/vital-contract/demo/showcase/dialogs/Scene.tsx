@@ -167,7 +167,6 @@ export default function Scene() {
         >
           <div data-slot="dialog-header">
             <DialogTitle>編輯專案</DialogTitle>
-            <DialogClose aria-label="關閉" />
           </div>{' '}
           <div data-slot="dialog-body">
             <div data-slot="field-group">
@@ -200,6 +199,7 @@ export default function Scene() {
               儲存
             </Button>
           </div>
+          <DialogClose aria-label="關閉" />
         </DialogContent>
       </Dialog>
 

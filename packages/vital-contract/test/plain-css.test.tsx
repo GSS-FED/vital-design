@@ -45,9 +45,34 @@ describe('@fed/vital-contract without Tailwind', () => {
     expect(btn.backgroundImage).toContain('linear-gradient');
 
     // Unlayered .consumer-wide-button beats layered compound selector
-    const overrideEl = screen.getByTestId('plain-btn-override').element();
+    const overrideEl = screen
+      .getByTestId('plain-btn-override')
+      .element();
     const override = getComputedStyle(overrideEl);
     expect(override.width).toBe('220px');
     expect(override.borderRadius).toBe('0px');
+  });
+
+  // src-v2 writes data-color="default"; it must look like no data-color.
+  test('treats a written default value like an omitted one', async () => {
+    await render(
+      <div>
+        <span data-slot="avatar" data-testid="avatar-none">
+          王
+        </span>
+        <span
+          data-slot="avatar"
+          data-color="default"
+          data-testid="avatar-default"
+        >
+          王
+        </span>
+      </div>,
+    );
+    const look = (id: string) => {
+      const s = getComputedStyle(screen.getByTestId(id).element());
+      return [s.backgroundColor, s.borderTopColor, s.color];
+    };
+    expect(look('avatar-default')).toEqual(look('avatar-none'));
   });
 });
