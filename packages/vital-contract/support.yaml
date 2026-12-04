@@ -72,6 +72,8 @@ components:
   button:
     uiSdk: button
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=35-821
     slots:
       - button
     attributes:
@@ -334,6 +336,11 @@ components:
   dialog:
     uiSdk: dialog
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=537-2141
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2160
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2185
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2204
     slots:
       - dialog-backdrop
       - dialog-content
@@ -579,6 +586,9 @@ components:
   table:
     uiSdk: null
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=207-9387
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=264-30874
     slots:
       - table-container
       - table
@@ -623,6 +633,8 @@ components:
   data-table:
     uiSdk: null
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=980-38647
     slots:
       - data-table-column-header
       - data-table-resize-handle
@@ -777,6 +789,8 @@ components:
   table-pagination:
     uiSdk: null
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-3019
     slots:
       - table-pagination
       - table-pagination-jump

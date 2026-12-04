@@ -31,13 +31,13 @@ import settingsWeb from '../demo/showcase/settings/web';
 import '../demo/showcase/showcase.css';
 import {
   type Contract,
-  type SlotStyles,
   checkAttributes,
   contractSlots,
   diffSlotStyles,
   slotStyles,
 } from '../src/verify';
 import supportYaml from '../support.yaml?raw';
+import { snapshotOf } from './style-snapshot';
 
 const contract = (parse(supportYaml) as { components: Contract })
   .components;
@@ -90,20 +90,6 @@ const host = () => {
   document.body.append(el);
   return el;
 };
-/**
- * One line per part. Width is left out: text widths depend on the fonts the
- * machine has, while heights, spacing and colors come from the contract.
- */
-const snapshotOf = (styles: SlotStyles) =>
-  Object.entries(styles)
-    .map(
-      ([part, props]) =>
-        `${part}\n  ${Object.entries(props)
-          .filter(([property]) => property !== 'width')
-          .map(([property, value]) => `${property}: ${value}`)
-          .join('; ')}`,
-    )
-    .join('\n') + '\n';
 
 const settle = () =>
   new Promise((resolve) => setTimeout(resolve, 300));

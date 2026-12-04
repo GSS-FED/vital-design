@@ -21,6 +21,8 @@ type Component = {
   uiSdk: string | null;
   primitive?: string;
   figma: 'matched' | 'partial' | 'none';
+  /** Figma nodes for people checking the styles; not written to llms.txt. */
+  figmaLinks?: string[];
   slots: string[];
   attributes: Record<string, Attribute>;
   rules: string[];

@@ -224,3 +224,30 @@ export function checkAttributes(
   }
   return { checked, issues };
 }
+
+/**
+ * The slots and data-* values of one component that `root` never shows:
+ * `slot` for a missing part, `slot[attribute="value"]` for a missing value.
+ * Defaults are left out: they are written by leaving the attribute off.
+ */
+export function uncovered(
+  root: ParentNode,
+  { slots, attributes = {} }: ContractComponent,
+): string[] {
+  const missing = slots.filter(
+    (slot) => !root.querySelector(`[data-slot="${slot}"]`),
+  );
+  for (const [attribute, rule] of Object.entries(attributes)) {
+    if (!attribute.startsWith('data-')) continue;
+    for (const value of rule.values) {
+      const part = `${rule.on}[${attribute}="${value}"]`;
+      if (
+        !root.querySelector(
+          `[data-slot="${rule.on}"][${attribute}="${CSS.escape(value)}"]`,
+        )
+      )
+        missing.push(part);
+    }
+  }
+  return missing;
+}

@@ -2,6 +2,7 @@
 // Run from the package: pnpm run build:demo.
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import react from '@vitejs/plugin-react';
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import base from '../vitest.config';
@@ -36,6 +37,15 @@ export default defineConfig({
             `showcase-${scene}-plain`,
             resolve(__dirname, `showcase/${scene}/plain.html`),
           ]),
+        ),
+        // The component pages: index.html and one page per component.
+        ...Object.fromEntries(
+          readdirSync(resolve(__dirname, 'components'))
+            .filter((file) => file.endsWith('.html'))
+            .map((file) => [
+              `components-${file.slice(0, -'.html'.length)}`,
+              resolve(__dirname, 'components', file),
+            ]),
         ),
       },
     },
