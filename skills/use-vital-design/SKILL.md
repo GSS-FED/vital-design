@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Edit, Bash
 
 # Use Vital Design
 
-Guide for assembling Vital Design in a **consumer** app (copied registry components, not the library source tree).
+Guide for assembling Vital Design in a **consumer** app (copied registry components, not the library source tree). To bring an app's existing VD files up to the current registry, use [upgrade-vital-design](../upgrade-vital-design/SKILL.md).
 
 ## Invariants
 
