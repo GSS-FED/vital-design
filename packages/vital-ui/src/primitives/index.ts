@@ -18,3 +18,16 @@ export {
   type SplitButtonState,
   type SplitButtonTheme,
 } from './split-button';
+export {
+  dataTable,
+  type DataTableApi,
+  type DataTableCheckedState,
+  type DataTableOptions,
+  type DataTablePrimitive,
+  type DataTableSelectedChangeReason,
+  type DataTableSort,
+  type DataTableSortChangeReason,
+  type DataTableSortDirection,
+  type DataTableState,
+  type DataTableWidthsChangeReason,
+} from './data-table';

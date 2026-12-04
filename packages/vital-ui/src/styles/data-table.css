@@ -168,7 +168,12 @@
       cursor: pointer;
     }
 
+    /* Fills the cell without its own size widening the column when editing
+       starts: width 0 adds nothing to the column's width, min-width 100%
+       stretches it to the cell. */
     & [data-slot='editable-input'] {
+      width: 0;
+      min-width: 100%;
       cursor: text;
     }
 
@@ -217,6 +222,15 @@
           ),
         > :focus-visible
       ) {
+      background-color: var(--background);
+      background-image: none;
+      box-shadow: inset 0 0 0 1px var(--primary-500);
+    }
+
+    /* The cell with keyboard focus (the dataTable primitive puts the grid's
+       focus on cells): the same box. Figma has no focused-cell state. */
+    & [data-slot='table-cell'][role='gridcell']:focus-visible {
+      outline: none;
       background-color: var(--background);
       background-image: none;
       box-shadow: inset 0 0 0 1px var(--primary-500);

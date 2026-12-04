@@ -693,6 +693,7 @@ components:
       - Whether Table also gets sorting, pinned columns, column resizing, grouping and expandable rows (Grid has them).
   data-table:
     uiSdk: null
+    primitive: '@fed/vital-ui/primitives#dataTable'
     figma: partial
     figmaLinks:
       - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=980-38647
@@ -746,7 +747,26 @@ components:
       - 'Grouping: a <tr data-slot="data-table-group-row" data-depth="0"> with one cell spanning all columns, holding one <div>: an optional Checkbox for the whole group (first), an empty Button data-variant="text" with aria-expanded (draws the caret), the group name, and <span>共 N 筆</span>. The group''s rows follow. Groups stay in one card.'
       - 'Adding: the last row of the table (or of each group) is <tr data-slot="data-table-add-row"> with one cell holding a Button data-variant="text" with a plus icon and 新增項目.'
       - Bulk actions use toolbar data-variant="batch", as for Table.
+      - 'With the dataTable primitive (behavior): one Tab stop for the body; arrow keys, Home / End and Page Up / Down move between cells; Enter, F2, typing or a double click edits an editable cell, Enter saves and moves down, Tab saves and moves right, Escape cancels; a column header press sorts ascending, descending, then not at all; Space or a press on a row checkbox selects the row; the resize handle drags, or Left / Right by 16px. Options: rowIds, cols, selectable, cellValue, onCellCommit, sort / onSortChange, selected / onSelectedChange, widths / onWidthsChange, minColumnWidth (80).'
+      - 'Its parts write the slots above: Root is the table, Head (value = column key) holds ColumnHeader and ResizeHandle (same value), Row (value = row id), Cell (row, col, editable) shows Display or, while editing, Editor; a cell whose content takes focus (the row checkbox, a popup trigger, the ⋯ Button) is a Cell with control holding Select (value = row id, row, col) or Control (row, col). SelectAll goes in the checkbox column''s Head; SelectIndicator and SelectAllIndicator go inside the checkboxes. Group rows and the add row stay plain markup outside the grid.'
+    binding: |-
+      import { dataTable } from '@fed/vital-ui/primitives';
+      import { createParts, usePart } from '@ui-sdk/react/primitive'; // Svelte: createParts, usePart, Part from @ui-sdk/svelte/primitive
+
+      const parts = createParts(dataTable, {
+        root: 'table', head: 'th', columnHeader: 'button', resizeHandle: 'span', row: 'tr',
+        display: 'span', editor: 'input', select: 'button', selectIndicator: 'span',
+        selectAll: 'button', selectAllIndicator: 'span',
+      });
+      export const DataTable = parts.Root; // rowIds, cols, selectable, cellValue, onCellCommit, sort, onSortChange…
+      export const DataTableHead = parts.Head; // value = column key
+      // …and the other parts the same way. Cells and controls are keyed by row and column:
+      export const DataTableCell = ({ row, col, editable, control, ...props }) =>
+        usePart(dataTable, 'cell', { value: `${row}:${col}`, row, col, editable, control }, props, 'td');
+      export const DataTableControl = ({ row, col, ...props }) =>
+        usePart(dataTable, 'control', { value: `${row}:${col}`, row, col }, props, 'button');
     styled:
+      - the focused cell (primitive) gets the editing box: white with a 1px --primary-500 box
       - column and row lines --border-overlap, none on the last column and the last row
       - row hover --grayscale-opacity-100, editable cell hover --grayscale-opacity-200, a 1px --primary-500 box while editing
       - checked row --primary-50 with --primary-200 lines
@@ -754,6 +774,8 @@ components:
       - a 4px --primary-500 line on the resize handle while dragging
       - a group checkbox over the checkbox column; the group label and the add button stay in view while the table scrolls sideways
     pending:
+      - 'The focused cell''s look: the contract reuses the editing box (white, 1px --primary-500); Figma has no focused-cell state.'
+      - 'Keyboard reach of group rows and the add row: they are outside the grid''s arrow-key navigation for now.'
       - 'One card with group header rows (the contract, as Vital Work and src-v2) or one card per group (vd-rules table-grid.md:117).'
       - 'What a group header shows: the contract has caret, an optional group checkbox, name and 共 N 筆; avatar or color bar not yet.'
       - Two-level grouping and tree rows (indent 24 with a rail, to be drawn by design).

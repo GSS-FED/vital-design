@@ -250,7 +250,7 @@ State attributes (`data-checked`, `data-disabled`, `data-invalid`, `data-open`, 
 
 ## 5. VD-only components
 
-SplitButton has no `@ui-sdk` equivalent. VD ships its behavior as a primitive; bind it with your framework's `createParts`:
+SplitButton and the Grid (data-table) have no `@ui-sdk` equivalent. VD ships their behavior as primitives; bind them with your framework's `createParts`. SplitButton:
 
 ```ts
 // split-button.ts
@@ -278,6 +278,35 @@ export const SplitButtonTrigger = parts.Trigger;
   <SplitButtonSeparator />
   <SplitButtonTrigger aria-label="More publish options" />
 </SplitButton>
+```
+
+The Grid's `dataTable` primitive writes the Table slots with `data-variant="grid"`, so its styles are the ones above. It gives the body one Tab stop with arrow keys, edits cells in place (Enter, F2, typing or a double click; Enter and Tab save, Escape cancels), sorts by a column header, selects rows and resizes columns. Bind its parts with `createParts`; cells and controls are keyed by row and column, so write them with `usePart` (`support.yaml` has the binding, and `test/bindings/data-table-react.ts` / `-svelte.ts` are complete ones):
+
+```tsx
+<DataTable rowIds={ids} cols={3} selectable cellValue={(row) => names[row]} onCellCommit={rename}>
+  <thead data-slot="table-header">
+    <tr data-slot="table-row">
+      <DataTableHead value="select"><DataTableSelectAll aria-label="Select all"><DataTableSelectAllIndicator /></DataTableSelectAll></DataTableHead>
+      <DataTableHead value="name"><DataTableColumnHeader value="name">Name</DataTableColumnHeader><DataTableResizeHandle value="name" aria-label="Resize Name" /></DataTableHead>
+      <DataTableHead value="actions" aria-label="Actions" />
+    </tr>
+  </thead>
+  <tbody data-slot="table-body">
+    {ids.map((id, row) => (
+      <DataTableRow key={id} value={id}>
+        <DataTableCell row={row} col={0} control>
+          <DataTableSelect value={id} row={row} col={0} aria-label={`Select ${names[row]}`}><DataTableSelectIndicator value={id} /></DataTableSelect>
+        </DataTableCell>
+        <DataTableCell row={row} col={1} editable>
+          {({ editing }) => (editing ? <DataTableEditor aria-label="Name" /> : <DataTableDisplay>{names[row]}</DataTableDisplay>)}
+        </DataTableCell>
+        <DataTableCell row={row} col={2} control>
+          <DataTableControl row={row} col={2} data-slot="button" data-variant="text" data-size="icon-lg" aria-label={`More for ${names[row]}`} />
+        </DataTableCell>
+      </DataTableRow>
+    ))}
+  </tbody>
+</DataTable>
 ```
 
 The primitive sets `data-theme` and `data-size` from its `theme` and `size` options. For Web Components, `test/bindings/split-button-web.ts` shows the `@ui-sdk/web` `createParts` version that registers `<vd-split-button>`.
