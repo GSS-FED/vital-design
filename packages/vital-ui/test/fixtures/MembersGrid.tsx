@@ -21,18 +21,34 @@ import {
   DataTableSelectIndicator,
 } from '../bindings/data-table-react';
 
-const ids = ['lin', 'wang', 'chen'];
-const joined = ['2024/03/18', '2025/01/06', '2025/06/23'];
+const people: Record<string, { name: string; joined: string }> = {
+  lin: { name: '林佳穎', joined: '2024/03/18' },
+  wang: { name: '王大明', joined: '2025/01/06' },
+  chen: { name: '陳怡君', joined: '2025/06/23' },
+};
 
 export function MembersGrid({
+  ids = Object.keys(people),
+  defaultSelected,
   onSortChange,
   onSelectedChange,
   onWidthsChange,
-}: Pick<
+}: {
+  /** The members on show, in order: a subset of lin, wang and chen. */
+  ids?: string[];
+} & Pick<
   DataTableOptions,
-  'onSortChange' | 'onSelectedChange' | 'onWidthsChange'
+  | 'defaultSelected'
+  | 'onSortChange'
+  | 'onSelectedChange'
+  | 'onWidthsChange'
 >) {
-  const [names, setNames] = useState(['林佳穎', '王大明', '陳怡君']);
+  const [names, setNames] = useState(
+    Object.fromEntries(
+      Object.entries(people).map(([id, { name }]) => [id, name]),
+    ),
+  );
+  const joined = (id: string) => people[id].joined;
   const [sort, setSort] = useState<DataTableSort>(null);
   return (
     <div data-slot="table-container">
@@ -40,6 +56,7 @@ export function MembersGrid({
         rowIds={ids}
         cols={4}
         selectable
+        defaultSelected={defaultSelected}
         sort={sort}
         onSortChange={(next, details) => {
           setSort(next);
@@ -47,12 +64,10 @@ export function MembersGrid({
         }}
         onSelectedChange={onSelectedChange}
         onWidthsChange={onWidthsChange}
-        cellValue={(row) => names[row]}
+        cellValue={(row) => names[ids[row]]}
         onCellCommit={(row, _col, text) => {
           if (!text.trim()) return false;
-          setNames((current) =>
-            current.map((name, i) => (i === row ? text : name)),
-          );
+          setNames((current) => ({ ...current, [ids[row]]: text }));
         }}
         aria-label="團隊成員"
       >
@@ -97,7 +112,7 @@ export function MembersGrid({
                   value={id}
                   row={row}
                   col={0}
-                  aria-label={`選取 ${names[row]}`}
+                  aria-label={`選取 ${names[id]}`}
                 >
                   <DataTableSelectIndicator value={id} />
                 </DataTableSelect>
@@ -107,12 +122,12 @@ export function MembersGrid({
                   editing ? (
                     <DataTableEditor aria-label="姓名" />
                   ) : (
-                    <DataTableDisplay>{names[row]}</DataTableDisplay>
+                    <DataTableDisplay>{names[id]}</DataTableDisplay>
                   )
                 }
               </DataTableCell>
               <DataTableCell row={row} col={2}>
-                {joined[row]}
+                {joined(id)}
               </DataTableCell>
               <DataTableCell
                 row={row}
@@ -127,7 +142,7 @@ export function MembersGrid({
                   data-slot="button"
                   data-variant="text"
                   data-size="icon-lg"
-                  aria-label={`${names[row]} 的更多操作`}
+                  aria-label={`${names[id]} 的更多操作`}
                 />
               </DataTableCell>
             </DataTableRow>

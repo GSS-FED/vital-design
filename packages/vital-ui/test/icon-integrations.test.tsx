@@ -21,6 +21,20 @@ const host = () => {
   return el;
 };
 
+/**
+ * How an icon is painted: its fill, stroke and stroke-width attributes in
+ * order, with every colour as `color` (a mask may use black for
+ * currentColor). Outline icons depend on fill="none" and the stroke width.
+ */
+const paint = (svg: string) =>
+  [
+    ...svg.matchAll(/ (fill|stroke|stroke-width)=["']([^"']+)["']/g),
+  ].map(([, attribute, value]) =>
+    attribute === 'stroke-width' || value === 'none'
+      ? `${attribute}=${value}`
+      : `${attribute}=color`,
+  );
+
 /** The shapes of an icon: its path data, in order. */
 const shapes = (svg: string) =>
   [...svg.matchAll(/ d=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -52,6 +66,7 @@ describe('Tailwind 4 with @iconify/tailwind4', () => {
       );
 
     expect(shapes(mask(inButton))).toEqual(shapes(bellSvg));
+    expect(paint(mask(inButton))).toEqual(paint(bellSvg));
     expect(shapes(mask(alone))).toEqual(shapes(magnifyingGlassSvg));
     expect(inButton.getBoundingClientRect().width).toBe(18);
     expect(alone.getBoundingClientRect().width).toBe(24);
@@ -82,6 +97,7 @@ describe('Vite with unplugin-icons', () => {
     const [inButton, alone] = [...root.querySelectorAll('svg')];
 
     expect(shapes(inButton.outerHTML)).toEqual(shapes(bellSvg));
+    expect(paint(inButton.outerHTML)).toEqual(paint(bellSvg));
     expect(shapes(alone.outerHTML)).toEqual(
       shapes(magnifyingGlassSvg),
     );

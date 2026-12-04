@@ -256,22 +256,34 @@ describe.each(Object.keys(runtimes))(
 
       const before = head.getBoundingClientRect().width;
       const x = handle.getBoundingClientRect().left;
-      handle.dispatchEvent(
-        new PointerEvent('pointerdown', {
-          bubbles: true,
-          button: 0,
-          clientX: x,
-        }),
-      );
+      // The handle captures the mouse (pointer 1), so the drag's events
+      // reach it wherever the pointer goes.
+      const pointer = (
+        type: string,
+        clientX: number,
+        pointerId = 1,
+      ) =>
+        handle.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            button: 0,
+            clientX,
+            pointerId,
+          }),
+        );
+      pointer('pointerdown', x);
       await vi.waitFor(() =>
         expect(handle).toHaveAttribute('data-resizing'),
       );
-      window.dispatchEvent(
-        new PointerEvent('pointermove', { clientX: x + 40 }),
+      // Another pointer moving doesn't resize the column.
+      pointer('pointermove', x + 200, 2);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(handle).toHaveAttribute(
+        'aria-valuenow',
+        String(Math.round(start + 16)),
       );
-      window.dispatchEvent(
-        new PointerEvent('pointerup', { clientX: x + 40 }),
-      );
+      pointer('pointermove', x + 40);
+      pointer('pointerup', x + 40);
       await vi.waitFor(() =>
         expect(handle).not.toHaveAttribute('data-resizing'),
       );
@@ -326,4 +338,88 @@ test('reports sort, selection and width changes with their reasons', async () =>
   const [widths, widthsDetails] = onWidthsChange.mock.lastCall!;
   expect(Object.keys(widths)).toEqual(['name']);
   expect(widthsDetails.reason).toBe('keyboard');
+});
+
+test('removing rows keeps one Tab stop and ends an edit on a row that is gone', async () => {
+  const root = host();
+  const view = await renderReact(<MembersGrid />, {
+    container: root,
+  });
+  await userEvent.click(cellAt(root, 2, 1));
+  await userEvent.keyboard('{Enter}');
+  expect(
+    cellAt(root, 2, 1).querySelector('[data-slot="editable-input"]'),
+  ).not.toBeNull();
+
+  // The focused last row goes, as when it's deleted from its ⋯ menu: the
+  // Tab stop moves to the row above, in the same column.
+  await view.rerender(<MembersGrid ids={['lin', 'wang']} />);
+  await vi.waitFor(() => {
+    const stops = root.querySelectorAll('tbody [tabindex="0"]');
+    expect(stops).toHaveLength(1);
+    expect(stops[0]).toBe(cellAt(root, 1, 1));
+  });
+
+  // The row comes back: its cell shows its value, not the old editor.
+  await view.rerender(<MembersGrid />);
+  await vi.waitFor(() =>
+    expect(displayAt(root, 2)).toHaveTextContent('陳怡君'),
+  );
+  expect(
+    root.querySelector('[data-slot="editable-input"]'),
+  ).toBeNull();
+});
+
+test('text that does not save is dropped when focus leaves, and other cells still edit', async () => {
+  const root = host();
+  await renderReact(<MembersGrid />, { container: root });
+  await userEvent.click(cellAt(root, 1, 1));
+  await userEvent.keyboard('{Enter}');
+  await userEvent.fill(
+    cellAt(root, 1, 1).querySelector('[data-slot="editable-input"]')!,
+    ' ',
+  );
+
+  // Empty text doesn't save (the fixture's onCellCommit returns false).
+  await userEvent.click(cellAt(root, 0, 1));
+  await vi.waitFor(() =>
+    expect(displayAt(root, 1)).toHaveTextContent('王大明'),
+  );
+  expect(cellAt(root, 0, 1)).toHaveFocus();
+
+  await userEvent.keyboard('{Enter}');
+  expect(
+    cellAt(root, 0, 1).querySelector('[data-slot="editable-input"]'),
+  ).toHaveValue('林佳穎');
+});
+
+test('the header checkbox leaves selections outside rowIds alone', async () => {
+  const onSelectedChange =
+    vi.fn<NonNullable<DataTableOptions['onSelectedChange']>>();
+  const root = host();
+  // One page of two members; chen is selected on another page.
+  await renderReact(
+    <MembersGrid
+      ids={['lin', 'wang']}
+      defaultSelected={['chen']}
+      onSelectedChange={onSelectedChange}
+    />,
+    { container: root },
+  );
+  const all = root.querySelector<HTMLElement>(
+    'thead [data-slot="checkbox"]',
+  )!;
+  expect(all).toHaveAttribute('aria-checked', 'false');
+
+  await userEvent.click(all);
+  expect(onSelectedChange.mock.lastCall![0]).toEqual([
+    'chen',
+    'lin',
+    'wang',
+  ]);
+  expect(all).toHaveAttribute('aria-checked', 'true');
+
+  await userEvent.click(all);
+  expect(onSelectedChange.mock.lastCall![0]).toEqual(['chen']);
+  expect(all).toHaveAttribute('aria-checked', 'false');
 });

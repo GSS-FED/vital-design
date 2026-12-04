@@ -227,6 +227,32 @@ export const dataTable = definePrimitive({
       },
     });
 
+    // When rows or columns go away (deleted, filtered, another page), the
+    // Tab stop moves to the nearest cell that's left, so the grid stays
+    // reachable, and an edit on a cell that's gone ends unsaved.
+    store.subscribe((_live, _delivered, changed) => {
+      if (!changed.includes('rowIds') && !changed.includes('cols')) {
+        return;
+      }
+      const { active, editing, rowIds, cols } = store.get();
+      const inGrid = ({ row, col }: GridCell) =>
+        row < rowIds.length && col < cols;
+      if (editing && !inGrid(cellOf(editing))) {
+        edit.cancel();
+      }
+      if (active && !inGrid(active)) {
+        store.set({
+          active:
+            rowIds.length && cols
+              ? {
+                  row: Math.min(active.row, rowIds.length - 1),
+                  col: Math.min(active.col, cols - 1),
+                }
+              : null,
+        });
+      }
+    });
+
     function setSort(
       sort: DataTableSort,
       {
@@ -315,11 +341,20 @@ export const dataTable = definePrimitive({
           details,
         );
       },
-      toggleAll: (details) =>
-        setSelected(
-          checkedState() === true ? [] : [...store.get().rowIds],
+      // Only the rows on show: selections outside rowIds, like on other
+      // pages, stay as they are.
+      toggleAll: (details) => {
+        const { rowIds, selected } = store.get();
+        return setSelected(
+          checkedState() === true
+            ? selected.filter((id) => !rowIds.includes(id))
+            : [
+                ...selected,
+                ...rowIds.filter((id) => !selected.includes(id)),
+              ],
           details,
-        ),
+        );
+      },
       checkedState,
       setColumnWidth,
     };
@@ -397,24 +432,34 @@ export const dataTable = definePrimitive({
             return;
           }
           event.preventDefault();
+          const { pointerId } = event;
           const startX = event.clientX;
           const startWidth = head.getBoundingClientRect().width;
           store.set({ resizing: props.value });
-          const move = (moveEvent: PointerEvent) =>
+          // The handle captures this pointer, so the drag follows it past
+          // the 8px handle, ignores other pointers and ends with it, also
+          // when the handle leaves the page mid-drag.
+          el.setPointerCapture(pointerId);
+          const move = (moveEvent: PointerEvent) => {
+            if (moveEvent.pointerId !== pointerId) return;
             api.setColumnWidth(
               props.value,
               startWidth + moveEvent.clientX - startX,
               { reason: 'drag', event: moveEvent },
             );
-          const end = () => {
-            store.set({ resizing: null });
-            window.removeEventListener('pointermove', move);
-            window.removeEventListener('pointerup', end);
-            window.removeEventListener('pointercancel', end);
           };
-          window.addEventListener('pointermove', move);
-          window.addEventListener('pointerup', end);
-          window.addEventListener('pointercancel', end);
+          const end = (endEvent: PointerEvent) => {
+            if (endEvent.pointerId !== pointerId) return;
+            store.set({ resizing: null });
+            el.removeEventListener('pointermove', move);
+            el.removeEventListener('pointerup', end);
+            el.removeEventListener('pointercancel', end);
+            el.removeEventListener('lostpointercapture', end);
+          };
+          el.addEventListener('pointermove', move);
+          el.addEventListener('pointerup', end);
+          el.addEventListener('pointercancel', end);
+          el.addEventListener('lostpointercapture', end);
         },
         keydown(event, { el, api, props, store }) {
           if (
@@ -541,9 +586,6 @@ export const dataTable = definePrimitive({
           // spreadsheet does; Shift goes the other way. At the edge, focus
           // stays on the cell.
           const step = event.shiftKey ? -1 : 1;
-          if (event.key === 'Tab') {
-            event.preventDefault();
-          }
           const next =
             event.key === 'Enter'
               ? { row: active.row + step, col: active.col }
@@ -554,8 +596,12 @@ export const dataTable = definePrimitive({
             api.grid.focus(active);
           }
         },
-        focusout: (event, { api }) =>
-          api.edit.end('focus-out', event),
+        // Leaving the cell saves; text that doesn't save (onCellCommit
+        // returns false) is dropped, so the grid isn't left with an editor
+        // nobody is in.
+        focusout: (event, { api }) => {
+          if (!api.edit.end('focus-out', event)) api.edit.cancel();
+        },
       },
       bind: (el, { api }) =>
         api.edit.bindInput(el as HTMLInputElement),
@@ -634,7 +680,9 @@ export const dataTable = definePrimitive({
     }),
   }),
   agent: {
-    actions: ['setSort', 'setSelected', 'setColumnWidth', 'editCell'],
+    // editCell isn't one: it opens an input in the user's focus that an
+    // agent can't fill in.
+    actions: ['setSort', 'setSelected', 'setColumnWidth'],
   },
 });
 

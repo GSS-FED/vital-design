@@ -54,6 +54,8 @@ variables:
   - src-v2/**/*
   - registry/**/*
   - tokens/**/*
+  # The docs site serves the experimental Vital UI pages and files.
+  - packages/vital-ui/**/*
   - .gitlab/.gitlab-ci.yml
 
 before_script:
@@ -84,6 +86,9 @@ vital-ui-test:
       changes:
         - packages/vital-ui/**/*
         - src-v2/icons/_source/**/*
+        # The build runs these: the icon paint rules and the token build.
+        - scripts/icon-paint.ts
+        - scripts/build-tokens.ts
         - tokens/**/*
         - pnpm-lock.yaml
         - .gitlab/.gitlab-ci.yml
