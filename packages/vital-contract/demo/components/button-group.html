@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>button-group：Vital Design contract</title>
+  </head>
+  <body data-component="button-group">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>相連按鈕</h2>
+        <p>只用在相連的控制，例如上一週／本週／下一週。按鈕都是 <code>data-theme="default"</code>：只有最外側的角是圓的，相鄰的按鈕共用一條框線。hover 或 focus 的按鈕會畫在鄰居上面，要用滑鼠或鍵盤看。</p>
+        <div class="cg-row">
+          <div data-slot="button-group" role="group" aria-label="切換週次"
+            ><button type="button" data-slot="button" data-theme="default">上一週</button
+            ><button type="button" data-slot="button" data-theme="default">本週</button
+            ><button type="button" data-slot="button" data-theme="default">下一週</button
+          ></div>
+          <div data-slot="button-group" role="group" aria-label="切換月份"
+            ><button type="button" data-slot="button" data-theme="default" data-size="icon-md" aria-label="上個月"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+            ><button type="button" data-slot="button" data-theme="default">今天</button
+            ><button type="button" data-slot="button" data-theme="default" data-size="icon-md" aria-label="下個月"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+          ></div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>沒有框線的按鈕加分隔線</h2>
+        <p>lg 的 default 按鈕沒有框線（改用陰影），相鄰按鈕之間放 <code>button-group-separator</code>。有框線的按鈕已經共用一條線，不放分隔線。</p>
+        <div class="cg-row">
+          <div data-slot="button-group" role="group" aria-label="切換週次"
+            ><button type="button" data-slot="button" data-theme="default" data-size="lg">上一週</button
+            ><div data-slot="button-group-separator" role="separator" aria-orientation="vertical"></div
+            ><button type="button" data-slot="button" data-theme="default" data-size="lg">本週</button
+            ><div data-slot="button-group-separator" role="separator" aria-orientation="vertical"></div
+            ><button type="button" data-slot="button" data-theme="default" data-size="lg">下一週</button
+          ></div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>巢狀群組與主要動作</h2>
+        <p>群組裡再放群組時，子群組相隔 8px。主要動作（primary）放在群組外面，和群組相隔 8px。</p>
+        <div class="cg-row" style="gap: 8px">
+          <div data-slot="button-group" role="toolbar" aria-label="檢視"
+            ><div data-slot="button-group" role="group" aria-label="切換月份"
+              ><button type="button" data-slot="button" data-theme="default" data-size="icon-md" aria-label="上個月"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+              ><button type="button" data-slot="button" data-theme="default" data-size="icon-md" aria-label="下個月"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+            ></div
+            ><div data-slot="button-group" role="group" aria-label="檢視範圍"
+              ><button type="button" data-slot="button" data-theme="default">日</button
+              ><button type="button" data-slot="button" data-theme="default">週</button
+              ><button type="button" data-slot="button" data-theme="default">月</button
+            ></div
+          ></div>
+          <button type="button" data-slot="button" data-theme="primary">新增行程</button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>停用</h2>
+        <p>群組裡的按鈕各自停用；框線和圓角不變。</p>
+        <div class="cg-row">
+          <div data-slot="button-group" role="group" aria-label="切換週次"
+            ><button type="button" data-slot="button" data-theme="default">上一週</button
+            ><button type="button" data-slot="button" data-theme="default">本週</button
+            ><button type="button" data-slot="button" data-theme="default" disabled>下一週</button
+          ></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

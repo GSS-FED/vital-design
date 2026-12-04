@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>checkbox：Vital Design contract</title>
+  </head>
+  <body data-component="checkbox">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>勾選狀態 × 可用狀態</h2>
+        <p>16×16。勾選時 @ui-sdk 在 checkbox 和 <code>checkbox-indicator</code> 加 <code>data-checked</code>，部分勾選是 <code>data-indeterminate</code>（<code>aria-checked="mixed"</code>）；indicator 留空，樣式畫出勾或橫線，沒勾時不放 indicator。錯誤用 <code>aria-invalid="true"</code>，只有紅框。滑過和聚焦出現 primary 光暈，要用滑鼠和鍵盤看。</p>
+        <div class="cg-matrix" style="--cg-cols: 3">
+          <span></span><span class="cg-label">沒勾</span><span class="cg-label">勾選</span><span class="cg-label">部分勾選</span>
+          <span class="cg-label">可用</span>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false"></button>
+            寄信
+          </label>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+              <span data-slot="checkbox-indicator" data-checked></span>
+            </button>
+            寄信
+          </label>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="mixed" data-indeterminate>
+              <span data-slot="checkbox-indicator" data-indeterminate></span>
+            </button>
+            全部專案
+          </label>
+          <span class="cg-label">停用</span>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false" disabled data-disabled></button>
+            寄信
+          </label>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked disabled data-disabled>
+              <span data-slot="checkbox-indicator" data-checked data-disabled></span>
+            </button>
+            寄信
+          </label>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="mixed" data-indeterminate disabled data-disabled>
+              <span data-slot="checkbox-indicator" data-indeterminate data-disabled></span>
+            </button>
+            全部專案
+          </label>
+          <span class="cg-label">錯誤</span>
+          <label data-slot="choice">
+            <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false" aria-invalid="true" data-invalid></button>
+            我同意服務條款
+          </label>
+          <span></span><span></span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>群組</h2>
+        <p>選多個項目用 <code>checkbox-group</code>，每個選項是 <code>&lt;label data-slot="choice"&gt;</code>、控制項在前，直接放在群組裡，選項相隔 16，不要自己包一層或加間距。群組的名稱用 field-label 或 field-legend。</p>
+        <div data-slot="field" style="width: 320px">
+          <span data-slot="field-label" id="cg-checkbox-channels">通知管道</span>
+          <div data-slot="checkbox-group" role="group" aria-labelledby="cg-checkbox-channels">
+            <label data-slot="choice">
+              <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+                <span data-slot="checkbox-indicator" data-checked></span>
+              </button>
+              電子郵件
+            </label>
+            <label data-slot="choice">
+              <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false"></button>
+              簡訊
+            </label>
+            <label data-slot="choice">
+              <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+                <span data-slot="checkbox-indicator" data-checked></span>
+              </button>
+              App 推播
+            </label>
+            <label data-slot="choice">
+              <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false" disabled data-disabled></button>
+              LINE（尚未綁定）
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>長標籤</h2>
+        <p>方框對齊標籤的第一行。</p>
+        <label data-slot="choice" style="max-width: 360px">
+          <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+            <span data-slot="checkbox-indicator" data-checked></span>
+          </button>
+          專案封存後仍保留所有檔案與留言，成員可以檢視但不能修改；需要時可以由管理員還原。
+        </label>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

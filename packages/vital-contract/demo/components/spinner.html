@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>spinner：Vital Design contract</title>
+  </head>
+  <body data-component="spinner">
+    <main class="cg-page">
+      <style>
+        .cg-loading {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: 360px;
+          height: 160px;
+          border: 1px dashed var(--grayscale-opacity-300);
+          border-radius: var(--radius-sm);
+          font-size: var(--text-caption-1);
+          line-height: var(--text-caption-1--line-height);
+          color: var(--grayscale-opacity-600);
+        }
+
+        .cg-field {
+          width: 320px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>單獨使用</h2>
+        <p><code>&lt;span data-slot="spinner" role="status" aria-label="…"&gt;</code> 留空，樣式畫出 16px 灰色的圓弧，每秒轉一圈。版面未知的區塊才用：置中並配一行文字，其他情況用 skeleton。</p>
+        <div class="cg-row">
+          <span data-slot="spinner" role="status" aria-label="載入中"></span>
+          <div class="cg-loading" aria-busy="true">
+            <span data-slot="spinner" role="status" aria-label="載入報表"></span>
+            <span>正在載入報表…</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>按鈕送出中</h2>
+        <p>spinner 放在最前面並標 <code>data-icon="inline-start"</code>，用按鈕的文字色（實心按鈕裡是白色）；md 裡 18px，lg 裡 20px。按鈕停用並加 <code>aria-busy="true"</code>。</p>
+        <div class="cg-row">
+          <button type="button" data-slot="button" data-theme="primary" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="儲存中"></span>儲存</button>
+          <button type="button" data-slot="button" data-theme="default" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="寄送中"></span>寄送驗證信</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="primary" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="匯出中"></span>匯出</button>
+          <button type="button" data-slot="button" data-theme="primary" data-size="lg" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="上傳中"></span>上傳</button>
+          <button type="button" data-slot="button" data-theme="default" data-size="icon-lg" disabled aria-busy="true" aria-label="重新整理中"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="重新整理中"></span></button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>欄位說明裡</h2>
+        <p>在 <code>field-description</code> 裡：16px、用說明文字的顏色，和文字相距 4px。</p>
+        <div class="cg-field">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-spinner-email">公司信箱</label>
+            <input data-slot="input" id="cg-spinner-email" type="email" data-filled value="jiaying.lin@vittal.design" aria-describedby="cg-spinner-email-description" />
+            <p data-slot="field-description" id="cg-spinner-email-description">
+              <span data-slot="spinner" role="status" aria-label="檢查中"></span>
+              正在檢查信箱是否可用…
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

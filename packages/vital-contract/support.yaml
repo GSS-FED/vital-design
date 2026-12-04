@@ -109,6 +109,8 @@ components:
     uiSdk: null
     primitive: '@fed/vital-contract/primitives#splitButton'
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=35-821
     slots:
       - split-button
       - split-button-action
@@ -171,6 +173,11 @@ components:
   field:
     uiSdk: field
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-466
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-467
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=8945-33165
     slots:
       - field-set
       - field-legend
@@ -220,6 +227,9 @@ components:
   input:
     uiSdk: input
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-463
     slots:
       - input
     attributes:
@@ -232,6 +242,9 @@ components:
   number-input:
     uiSdk: number-input
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6526-24937
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6526-24882
     slots:
       - number-input
       - number-input-group
@@ -249,6 +262,8 @@ components:
   textarea:
     uiSdk: textarea
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
     slots:
       - textarea
     attributes: {}
@@ -256,6 +271,10 @@ components:
   select:
     uiSdk: select
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5732-28194
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
     slots:
       - select-trigger
       - select-value
@@ -272,6 +291,8 @@ components:
   checkbox:
     uiSdk: checkbox
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2264
     slots:
       - checkbox
       - checkbox-indicator
@@ -288,6 +309,8 @@ components:
   radio:
     uiSdk: radio
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2307
     slots:
       - radio-group
       - radio
@@ -303,6 +326,8 @@ components:
   switch:
     uiSdk: switch
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2392
     slots:
       - switch
       - switch-thumb
@@ -313,6 +338,10 @@ components:
   tabs:
     uiSdk: tabs
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-46952
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-901
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2640-9424
     slots:
       - tabs
       - tabs-list
@@ -367,6 +396,9 @@ components:
   alert-dialog:
     uiSdk: alert-dialog
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=11322-14001
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=537-2141
     slots:
       - alert-dialog-backdrop
       - alert-dialog-content
@@ -418,6 +450,8 @@ components:
   popover:
     uiSdk: popover
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2842-10345
     slots:
       - popover-content
       - popover-arrow
@@ -434,6 +468,8 @@ components:
   tooltip:
     uiSdk: tooltip
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1634-3824
     slots:
       - tooltip-content
       - tooltip-arrow
@@ -447,6 +483,8 @@ components:
   menu:
     uiSdk: menu
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
     slots:
       - menu-content
       - menu-item
@@ -482,6 +520,8 @@ components:
   badge:
     uiSdk: null
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=11483-36837
     slots:
       - badge
     attributes:
@@ -511,6 +551,8 @@ components:
   tag:
     uiSdk: null
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1839-4796
     slots:
       - tag
       - tag-action
@@ -553,6 +595,8 @@ components:
   chips:
     uiSdk: toggle
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5405-28571
     slots:
       - toggle-group
       - toggle
@@ -714,6 +758,9 @@ components:
   avatar:
     uiSdk: avatar
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=4405-15073
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=4681-14920
     slots:
       - avatar
       - avatar-image
@@ -767,6 +814,10 @@ components:
   pagination:
     uiSdk: pagination
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2743
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2177
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2487
     slots:
       - pagination
       - pagination-list
@@ -812,6 +863,9 @@ components:
   breadcrumb:
     uiSdk: null
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2879-9560
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2465-8519
     slots:
       - breadcrumb
       - breadcrumb-list
@@ -836,6 +890,9 @@ components:
   input-group:
     uiSdk: input
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=8945-33165
     slots:
       - input-group
       - input
@@ -869,6 +926,8 @@ components:
   search-bar:
     uiSdk: input
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6534-24709
     slots:
       - input-group
       - input
@@ -890,6 +949,8 @@ components:
   progress:
     uiSdk: progress
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=15832-25045
     slots:
       - progress
       - progress-track
@@ -927,6 +988,8 @@ components:
   spinner:
     uiSdk: null
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-467
     slots:
       - spinner
     attributes: {}
@@ -943,6 +1006,9 @@ components:
   slider:
     uiSdk: slider
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1204-3224
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1204-3113
     slots:
       - slider
       - slider-control
@@ -959,6 +1025,8 @@ components:
   toast:
     uiSdk: toast
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1107-2993
     slots:
       - toast-region
       - toast-list
@@ -989,6 +1057,9 @@ components:
   segmented:
     uiSdk: segmented-control
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-47046
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2622-7518
     slots:
       - segmented-control
       - segmented-control-item
@@ -1007,6 +1078,9 @@ components:
   combobox:
     uiSdk: combobox
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
     slots:
       - combobox-trigger
       - combobox-value
@@ -1031,6 +1105,8 @@ components:
   autocomplete:
     uiSdk: autocomplete
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
     slots:
       - autocomplete-input-group
       - autocomplete-input
@@ -1050,6 +1126,8 @@ components:
   toolbar:
     uiSdk: toolbar
     figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=22425-10187
     slots:
       - toolbar
       - toolbar-group
@@ -1076,6 +1154,11 @@ components:
   date-picker:
     uiSdk: date-picker
     figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=3099-11640
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-47150
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=3098-29752
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=757-5661
     slots:
       - date-picker
       - date-picker-field

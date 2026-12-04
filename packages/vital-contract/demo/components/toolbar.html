@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>toolbar：Vital Design contract</title>
+  </head>
+  <body data-component="toolbar">
+    <main class="cg-page">
+      <!-- Page-local: the batch toolbar floats over the bottom of the window;
+           here each one sits in its case instead, and the open More menu
+           sits above its trigger. -->
+      <style>
+        .cg-toolbar-stage {
+          display: flex;
+          justify-content: center;
+          align-items: flex-end;
+          padding: 16px;
+          border-radius: var(--radius-sm);
+          background-color: var(--app-canvas);
+        }
+
+        .cg-toolbar-stage > [data-slot='toolbar'][data-variant='batch'] {
+          position: relative;
+          bottom: auto;
+          left: auto;
+          z-index: auto;
+          translate: none;
+        }
+
+        .cg-anchor {
+          position: relative;
+          display: inline-flex;
+        }
+
+        .cg-anchor > [data-slot='menu-content'] {
+          position: absolute;
+          bottom: 100%;
+          left: 50%;
+          width: max-content;
+          margin-bottom: 20px;
+          translate: -50% 0;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>批次操作列</h2>
+        <p>勾選表格列後出現：根加 <code>data-variant="batch"</code>（沒有它就沒有樣式）。實際浮在視窗底部 12px、置中，寬 280–800；這裡放在頁面裡。第一個 toolbar-group 是筆數，第二個是動作、toolbar-separator 和空的關閉按鈕（樣式畫 xmark）。hover 要用滑鼠看。</p>
+        <div class="cg-toolbar-stage">
+          <div data-slot="toolbar" data-variant="batch" role="toolbar" aria-label="批次操作">
+            <div data-slot="toolbar-group" role="group">
+              <span data-slot="toolbar-count">已選擇 <strong>2</strong> 筆</span>
+            </div>
+            <div data-slot="toolbar-group" role="group"
+              ><button type="button" data-slot="toolbar-button">封存</button
+              ><button type="button" data-slot="toolbar-button">移動</button
+              ><button type="button" data-slot="toolbar-button">刪除</button
+              ><div data-slot="toolbar-separator" role="separator" aria-orientation="vertical"></div
+              ><button type="button" data-slot="toolbar-button" aria-label="取消選取"></button
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>整頁都勾選：全選與更多</h2>
+        <p>整頁都勾選時，筆數旁放 <code>data-theme="primary"</code> 的「全選 N 筆」。動作太多時收進「更多」：ToolbarButton 當 MenuTrigger 用（data-slot 變成 menu-trigger），樣式畫向下箭頭。停用的動作是 disabled。</p>
+        <div class="cg-toolbar-stage">
+          <div data-slot="toolbar" data-variant="batch" role="toolbar" aria-label="批次操作">
+            <div data-slot="toolbar-group" role="group">
+              <span data-slot="toolbar-count">已選擇 <strong>10</strong> 筆</span>
+              <button type="button" data-slot="toolbar-button" data-theme="primary">全選 128 筆</button>
+            </div>
+            <div data-slot="toolbar-group" role="group"
+              ><button type="button" data-slot="toolbar-button">封存</button
+              ><button type="button" data-slot="toolbar-button" disabled>移動</button
+              ><button type="button" data-slot="menu-trigger" aria-haspopup="menu" aria-expanded="false">更多</button
+              ><div data-slot="toolbar-separator" role="separator" aria-orientation="vertical"></div
+              ><button type="button" data-slot="toolbar-button" aria-label="取消選取"></button
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>更多選單打開</h2>
+        <p>選單開在上方（MenuContent <code>side="top"</code>）。打開時 trigger 有 <code>data-open</code>，文字變暗、箭頭轉向上。</p>
+        <div class="cg-toolbar-stage" style="padding-top: 200px">
+          <div data-slot="toolbar" data-variant="batch" role="toolbar" aria-label="批次操作">
+            <div data-slot="toolbar-group" role="group">
+              <span data-slot="toolbar-count">已選擇 <strong>5</strong> 筆</span>
+            </div>
+            <div data-slot="toolbar-group" role="group"
+              ><button type="button" data-slot="toolbar-button">封存</button
+              ><button type="button" data-slot="toolbar-button">刪除</button
+              ><span class="cg-anchor"
+                ><button type="button" data-slot="menu-trigger" aria-haspopup="menu" aria-expanded="true" data-open>更多</button
+                ><div data-slot="menu-content" role="menu" data-open data-side="top" data-align="center">
+                  <div data-slot="menu-item" role="menuitem">移動到…</div>
+                  <div data-slot="menu-item" role="menuitem">加上標籤</div>
+                  <div data-slot="menu-item" role="menuitem">匯出 CSV</div>
+                </div></span
+              ><div data-slot="toolbar-separator" role="separator" aria-orientation="vertical"></div
+              ><button type="button" data-slot="toolbar-button" aria-label="取消選取"></button
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

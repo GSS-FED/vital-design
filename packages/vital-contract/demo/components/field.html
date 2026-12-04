@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>field：Vital Design contract</title>
+  </head>
+  <body data-component="field">
+    <main class="cg-page">
+      <style>
+        .cg-field-form {
+          width: 400px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>垂直欄位（預設）</h2>
+        <p>省略 <code>data-orientation</code>：label 在上，控制項、說明、錯誤依序往下，間距 4。一個表單的欄位放進 <code>field-group</code>，彼此相隔 20。必填由 <code>field-label</code> 的 <code>data-required</code> 畫出紅點（@ui-sdk 依控制項的 required 設定）。</p>
+        <div data-slot="field-group" class="cg-field-form">
+          <div data-slot="field" data-required>
+            <label data-slot="field-label" for="cg-field-name" data-required>專案名稱</label>
+            <input data-slot="input" id="cg-field-name" required data-filled value="官網改版 2027" />
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-field-code" data-required="true">專案代號</label>
+            <input data-slot="input" id="cg-field-code" required placeholder="例如 WEB-2027" aria-describedby="cg-field-code-description" />
+            <p data-slot="field-description" id="cg-field-code-description">英數字與連字號，建立後不能修改。</p>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-field-note">備註</label>
+            <textarea data-slot="textarea" id="cg-field-note" rows="3" placeholder="選填"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>水平欄位</h2>
+        <p><code>data-orientation="horizontal"</code>：放在前面的 label 固定 100px 寬，離控制項 8。控制項有說明或錯誤時，用 <code>field-content</code> 包起來，讓它們對齊控制項。同一個表單不要混用兩種方向。</p>
+        <div data-slot="field-group" class="cg-field-form">
+          <div data-slot="field" data-orientation="horizontal">
+            <label data-slot="field-label" for="cg-field-owner">負責人</label>
+            <input data-slot="input" id="cg-field-owner" data-filled value="林佳穎" />
+          </div>
+          <div data-slot="field" data-orientation="horizontal">
+            <label data-slot="field-label" for="cg-field-budget">預算</label>
+            <div data-slot="field-content">
+              <input data-slot="input" id="cg-field-budget" placeholder="0" aria-describedby="cg-field-budget-description" />
+              <p data-slot="field-description" id="cg-field-budget-description">單位為新台幣，不含稅。</p>
+            </div>
+          </div>
+          <div data-slot="field" data-orientation="horizontal">
+            <div data-slot="field-content">
+              <span data-slot="field-title">每週摘要</span>
+              <p data-slot="field-description">每週一早上寄出上週的專案進度。</p>
+            </div>
+            <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="每週摘要">
+              <span data-slot="switch-thumb" data-checked></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>錯誤與停用</h2>
+        <p>控制項無效時 @ui-sdk 在 <code>field</code> 設 <code>data-invalid</code>，控制項本身帶 <code>aria-invalid="true"</code>（紅框），<code>field-error</code> 寫在最後；label 和說明不變色。控制項停用時 <code>field</code> 設 <code>data-disabled</code>，label 跟著變淡。兩者也接受 <code>"true"</code>。</p>
+        <div class="cg-row" style="align-items: flex-start">
+          <div data-slot="field-group" class="cg-field-form">
+            <div data-slot="field" data-invalid>
+              <label data-slot="field-label" for="cg-field-email" data-required>聯絡信箱</label>
+              <input data-slot="input" id="cg-field-email" type="email" required aria-invalid="true" data-invalid data-filled value="jiaying.lin@" aria-describedby="cg-field-email-error" />
+              <p data-slot="field-error" id="cg-field-email-error">信箱格式不正確。</p>
+            </div>
+            <div data-slot="field" data-invalid="true">
+              <label data-slot="field-label" for="cg-field-due">截止日</label>
+              <input data-slot="input" id="cg-field-due" aria-invalid="true" data-invalid data-filled value="2026/02/30" aria-describedby="cg-field-due-description cg-field-due-error" />
+              <p data-slot="field-description" id="cg-field-due-description">格式 YYYY/MM/DD。</p>
+              <p data-slot="field-error" id="cg-field-due-error">沒有這一天。</p>
+            </div>
+          </div>
+          <div data-slot="field-group" class="cg-field-form">
+            <div data-slot="field" data-disabled>
+              <label data-slot="field-label" for="cg-field-id">專案編號</label>
+              <input data-slot="input" id="cg-field-id" disabled data-disabled data-filled value="PRJ-0042" />
+            </div>
+            <div data-slot="field" data-disabled="true">
+              <label data-slot="field-label" for="cg-field-created">建立者</label>
+              <input data-slot="input" id="cg-field-created" disabled data-disabled data-filled value="王大明" aria-describedby="cg-field-created-description" />
+              <p data-slot="field-description" id="cg-field-created-description">建立後不能修改。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>分段與選項群組</h2>
+        <p>長表單用 <code>field-set</code> 分段，標題是 <code>field-legend</code>（16px）。替一組選項命名的 legend 加 <code>data-variant="label"</code>（14px）。</p>
+        <fieldset data-slot="field-set" class="cg-field-form">
+          <legend data-slot="field-legend">通知</legend>
+          <div data-slot="field-group">
+            <div data-slot="field">
+              <label data-slot="field-label" for="cg-field-notify-email">通知信箱</label>
+              <input data-slot="input" id="cg-field-notify-email" type="email" data-filled value="pm-team@vittal.design" />
+            </div>
+            <fieldset data-slot="field-set">
+              <legend data-slot="field-legend" data-variant="label">摘要頻率</legend>
+              <div data-slot="radio-group" role="radiogroup">
+                <label data-slot="choice">
+                  <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                  每天
+                </label>
+                <label data-slot="choice">
+                  <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked>
+                    <span data-slot="radio-indicator" data-checked></span>
+                  </button>
+                  每週
+                </label>
+                <label data-slot="choice">
+                  <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                  每月
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

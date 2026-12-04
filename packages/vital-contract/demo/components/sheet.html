@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sheet：Vital Design contract</title>
+  </head>
+  <body data-component="sheet">
+    <!-- Open side panels, drawn in the page: each case has a box standing in
+         for the window, and the viewport and backdrop fill that box instead
+         of the window. -->
+    <main class="cg-page">
+      <style>
+        .cg-window {
+          position: relative;
+          height: 460px;
+          overflow: hidden;
+          border-radius: var(--radius-sm);
+          background-color: var(--app-canvas);
+
+          & > :is([data-slot='drawer-viewport'], [data-slot='drawer-backdrop']) {
+            position: absolute;
+          }
+        }
+
+        /* The list behind the panel. */
+        .cg-list {
+          display: flex;
+          flex-direction: column;
+          margin: 0;
+          padding: 24px;
+          list-style: none;
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+          color: var(--grayscale-opacity-800);
+
+          & li {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            background-color: var(--background);
+            margin-bottom: 8px;
+          }
+
+          & li[aria-current] {
+            box-shadow: inset 0 0 0 1px var(--primary-500);
+          }
+        }
+
+        .cg-fields {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          margin: 0;
+
+          & dt {
+            color: var(--grayscale-opacity-600);
+          }
+
+          & dd {
+            margin: 4px 0 0;
+            color: var(--grayscale-opacity-800);
+          }
+        }
+
+        .cg-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+
+          & a {
+            display: block;
+            padding: 8px 0;
+            color: var(--grayscale-opacity-800);
+            text-decoration: none;
+          }
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>右側面板（預設）</h2>
+        <p>
+          看或編輯一筆資料，後面的清單仍看得到：非 modal、沒有 <code>drawer-backdrop</code>，點外面不會關。<code>drawer-content</code> 寫 <code>data-side="right"</code>（@ui-sdk 預設是 bottom，所以一定要傳 side）；沒有 @ui-sdk 時外面包 <code>drawer-viewport</code>。裡面依序是 <code>sheet-header</code>（<code>drawer-title</code>、<code>drawer-description</code>）、<code>sheet-body</code>、<code>sheet-footer</code>，最後是空的 <code>drawer-close</code>（畫出 ✕）。footer 不放 primary；破壞性操作用紅色文字按鈕，先確認再執行。
+        </p>
+        <div class="cg-window">
+          <ul class="cg-list">
+            <li aria-current="true">官網改版</li>
+            <li>行動 App 2.0</li>
+            <li>年度報告</li>
+            <li>客服系統導入</li>
+          </ul>
+          <div data-slot="drawer-viewport" data-side="right" data-open>
+            <div role="dialog" tabindex="-1" aria-labelledby="cg-sheet-title-1" aria-describedby="cg-sheet-desc-1" data-slot="drawer-content" data-side="right" data-open>
+              <div data-slot="sheet-header">
+                <h2 id="cg-sheet-title-1" data-slot="drawer-title">官網改版</h2>
+                <p id="cg-sheet-desc-1" data-slot="drawer-description">專案詳情・11 月 26 日更新</p>
+              </div>
+              <div data-slot="sheet-body">
+                <dl class="cg-fields">
+                  <div><dt>負責人</dt><dd>林佳穎</dd></div>
+                  <div><dt>狀態</dt><dd><span data-slot="tag" data-variant="tint" data-color="blue">進行中</span></dd></div>
+                  <div><dt>預計上線</dt><dd>2027 年第一季</dd></div>
+                  <div><dt>說明</dt><dd>含品牌視覺與產品頁改版。</dd></div>
+                </dl>
+              </div>
+              <div data-slot="sheet-footer">
+                <button type="button" data-slot="button" data-variant="text" data-theme="alarm">刪除專案</button>
+                <button type="button" data-slot="button" data-theme="default">開啟完整頁面</button>
+              </div>
+              <button type="button" data-slot="drawer-close" aria-label="關閉"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>較寬、沒有 footer</h2>
+        <p>內容較寬時把寬度設在 400–800px 之間（這裡 600px）。<code>sheet-footer</code> 可以省略。</p>
+        <div class="cg-window" style="height: 300px">
+          <ul class="cg-list">
+            <li>官網改版</li>
+            <li aria-current="true">行動 App 2.0</li>
+            <li>年度報告</li>
+          </ul>
+          <div data-slot="drawer-viewport" data-side="right" data-open>
+            <div role="dialog" tabindex="-1" aria-labelledby="cg-sheet-title-2" data-slot="drawer-content" data-side="right" data-open style="width: 600px">
+              <div data-slot="sheet-header">
+                <h2 id="cg-sheet-title-2" data-slot="drawer-title">行動 App 2.0</h2>
+              </div>
+              <div data-slot="sheet-body">
+                iOS 與 Android 同步改版：新的首頁、推播設定與深色模式。第一階段 1 月 15 日截止，第二階段待排定。
+              </div>
+              <button type="button" data-slot="drawer-close" aria-label="關閉"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>左側（行動版導覽）</h2>
+        <p>
+          <code>data-side="left"</code> 只用在行動版的導覽抽屜：modal，加 <code>drawer-backdrop</code>，邊線改在右側。
+        </p>
+        <div class="cg-window" style="height: 360px">
+          <ul class="cg-list">
+            <li>官網改版</li>
+            <li>行動 App 2.0</li>
+            <li>年度報告</li>
+          </ul>
+          <div data-slot="drawer-backdrop" data-open></div>
+          <!-- Above its backdrop: @ui-sdk shows the viewport in the top
+               layer; in plain markup the page sets the order. -->
+          <div data-slot="drawer-viewport" data-side="left" data-open style="z-index: 9999">
+            <div role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="cg-sheet-title-3" data-slot="drawer-content" data-side="left" data-open>
+              <div data-slot="sheet-header">
+                <h2 id="cg-sheet-title-3" data-slot="drawer-title">選單</h2>
+              </div>
+              <div data-slot="sheet-body">
+                <ul class="cg-nav">
+                  <li><a href="#cg-nav" aria-current="page">專案</a></li>
+                  <li><a href="#cg-nav">文件</a></li>
+                  <li><a href="#cg-nav">成員</a></li>
+                  <li><a href="#cg-nav">設定</a></li>
+                </ul>
+              </div>
+              <button type="button" data-slot="drawer-close" aria-label="關閉"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

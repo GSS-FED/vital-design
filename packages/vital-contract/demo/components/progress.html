@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>progress：Vital Design contract</title>
+  </head>
+  <body data-component="progress">
+    <main class="cg-page">
+      <style>
+        .cg-progress-list {
+          display: grid;
+          grid-template-columns: repeat(3, 240px);
+          gap: 24px 40px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>進度</h2>
+        <p>先放 <code>progress-track</code>（裡面是 <code>progress-indicator</code>，寬度是進度），訊息放在後面，顯示在 4px 高的條下方。訊息可以是 <code>progress-value</code>（數值）或 <code>progress-label</code>（文字），兩個都放時並排。</p>
+        <div class="cg-progress-list">
+          <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="上傳進度">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 0%"></div></div>
+            <span data-slot="progress-value">0%</span>
+          </div>
+          <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-label="上傳進度">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 68%"></div></div>
+            <span data-slot="progress-value">68%</span>
+          </div>
+          <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="上傳進度">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 40%"></div></div>
+            <span data-slot="progress-label">上傳中</span>
+            <span data-slot="progress-value">40%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>狀態</h2>
+        <p><code>data-status</code> 放在 <code>progress</code> 上：填色和訊息換成狀態色，第一則訊息前面加狀態圖示（樣式畫的）。省略是一般的 primary。</p>
+        <div class="cg-progress-list">
+          <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-label="官網改版 2027">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 68%"></div></div>
+            <span data-slot="progress-label">68%</span>
+          </div>
+          <div data-slot="progress" data-status="warning" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="行動 App 2.0">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 35%"></div></div>
+            <span data-slot="progress-label">落後 3 天</span>
+          </div>
+          <div data-slot="progress" data-status="success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="會員資料平台">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 100%"></div></div>
+            <span data-slot="progress-label">已完成</span>
+          </div>
+          <div data-slot="progress" data-status="warning" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="資料匯入">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 35%"></div></div>
+            <span data-slot="progress-label">有 2 筆格式錯誤</span>
+            <span data-slot="progress-value">35%</span>
+          </div>
+          <div data-slot="progress" data-status="success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="資料匯入">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" style="width: 100%"></div></div>
+            <span data-slot="progress-value">100%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>等待開始</h2>
+        <p>還沒開始或不知道進度時沒有值（<code>value={null}</code>，<code>progress-indicator</code> 帶 <code>data-indeterminate</code>）：只畫空的軌道、不跑動畫，訊息寫出狀態。</p>
+        <div class="cg-progress-list">
+          <div data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="春季行銷活動">
+            <div data-slot="progress-track"><div data-slot="progress-indicator" data-indeterminate></div></div>
+            <span data-slot="progress-label">等待開始</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

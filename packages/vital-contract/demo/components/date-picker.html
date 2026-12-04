@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>date-picker：Vital Design contract</title>
+  </head>
+  <body data-component="date-picker">
+    <!-- Open panels, drawn in the page: each sits 8px under its field
+         (sideOffset 8), as @ui-sdk's anchor positioning puts it. Today is
+         2026/12/04 in every calendar. -->
+    <main class="cg-page">
+      <style>
+        .cg-fields {
+          display: grid;
+          grid-template-columns: repeat(4, 240px);
+          gap: 8px 24px;
+
+          & .cg-label {
+            font-size: var(--text-caption-2);
+            line-height: var(--text-caption-2--line-height);
+            color: var(--grayscale-opacity-600);
+          }
+        }
+
+        .cg-stage {
+          display: flex;
+          align-items: flex-start;
+        }
+
+        .cg-anchor {
+          position: relative;
+        }
+
+        .cg-popup {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          margin-top: 8px;
+        }
+
+        /* The time panel opens under the TimeInput, not the whole field. */
+        .cg-time-popup {
+          position: absolute;
+          position-anchor: --cg-time-input;
+          top: anchor(bottom);
+          left: anchor(left);
+          margin-top: 9px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>欄位</h2>
+        <p>
+          <code>date-picker</code> 裡的 <code>date-picker-field</code> 是一個 32px 的框，放 <code>date-picker-input</code>、空的 <code>date-picker-clear</code> 和空的 <code>date-picker-trigger</code>（畫出日曆圖示）。有值時清除鈕取代日曆圖示；沒有值時清除鈕標 <code>data-empty</code>（隱藏）。錯誤是 input 上的 <code>data-invalid</code>；停用保留日期、顯示日曆圖示、沒有清除鈕。
+        </p>
+        <div class="cg-fields">
+          <span class="cg-label">未填</span>
+          <span class="cg-label">已填（可清除）</span>
+          <span class="cg-label">錯誤</span>
+          <span class="cg-label">停用</span>
+          <div data-slot="date-picker">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="到職日" placeholder="YYYY/MM/DD" />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期" data-empty></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false"></button>
+            </div>
+          </div>
+          <div data-slot="date-picker">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="到職日" placeholder="YYYY/MM/DD" value="2026/11/02" />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false"></button>
+            </div>
+          </div>
+          <div data-slot="date-picker">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="到職日" placeholder="YYYY/MM/DD" value="2026/13/45" aria-invalid="true" data-invalid />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false"></button>
+            </div>
+          </div>
+          <div data-slot="date-picker">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="到職日" placeholder="YYYY/MM/DD" value="2026/11/02" disabled data-disabled />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期" disabled></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false" disabled></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>單日</h2>
+        <p>
+          <code>date-picker-content</code> 對齊欄位、離 8px。<code>calendar-header</code>：兩組 <code>calendar-nav</code>（<code>calendar-previous-year</code> + <code>calendar-previous</code>、<code>calendar-next</code> + <code>calendar-next-year</code>，單箭頭換月、雙箭頭換年）夾著 <code>calendar-heading</code>；下面是 <code>calendar-grid</code>，星期用 <code>calendar-weekday</code>（narrow）、每天是只有數字的 <code>calendar-day</code>。@ui-sdk 設定的狀態：<code>data-selected</code>（實心圓）、<code>data-today</code>（primary 字和小圓點）、<code>data-outside</code>（其他月份）、<code>data-disabled</code>（這裡最晚可選 12/18，之後的日子和換到下個月、下一年的按鈕停用）。滑鼠移上的外框要實際操作才看得到。
+        </p>
+        <div class="cg-stage" style="height: 370px">
+          <div data-slot="date-picker" data-open class="cg-anchor" style="width: 240px">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="到職日" placeholder="YYYY/MM/DD" value="2026/12/02" />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="true" data-open></button>
+            </div>
+            <div data-slot="date-picker-content" role="dialog" aria-label="選擇到職日" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="calendar-header">
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-previous-year" type="button" aria-label="上一年"></button>
+                  <button data-slot="calendar-previous" type="button" aria-label="上個月"></button>
+                </span>
+                <h2 data-slot="calendar-heading">2026年12月</h2>
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-next" type="button" aria-label="下個月" aria-disabled="true" data-disabled></button>
+                  <button data-slot="calendar-next-year" type="button" aria-label="下一年" aria-disabled="true" data-disabled></button>
+                </span>
+              </div>
+              <table data-slot="calendar-grid" role="grid" aria-label="2026年12月">
+                <thead>
+                  <tr>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                    <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月29日星期日" data-outside>29</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月30日星期一" data-outside>30</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月1日星期二" aria-selected="false">1</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月2日星期三" aria-selected="true" data-selected>2</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月3日星期四" aria-selected="false">3</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月4日星期五" aria-selected="false" aria-current="date" data-today>4</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月5日星期六" aria-selected="false">5</td>
+                  </tr>
+                  <tr>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月6日星期日" aria-selected="false">6</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月7日星期一" aria-selected="false">7</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月8日星期二" aria-selected="false">8</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月9日星期三" aria-selected="false">9</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月10日星期四" aria-selected="false">10</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月11日星期五" aria-selected="false">11</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月12日星期六" aria-selected="false">12</td>
+                  </tr>
+                  <tr>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月13日星期日" aria-selected="false">13</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月14日星期一" aria-selected="false">14</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月15日星期二" aria-selected="false">15</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月16日星期三" aria-selected="false">16</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月17日星期四" aria-selected="false">17</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月18日星期五" aria-selected="false">18</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月19日星期六" aria-selected="false" aria-disabled="true" data-disabled>19</td>
+                  </tr>
+                  <tr>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月20日星期日" aria-selected="false" aria-disabled="true" data-disabled>20</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月21日星期一" aria-selected="false" aria-disabled="true" data-disabled>21</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月22日星期二" aria-selected="false" aria-disabled="true" data-disabled>22</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月23日星期三" aria-selected="false" aria-disabled="true" data-disabled>23</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月24日星期四" aria-selected="false" aria-disabled="true" data-disabled>24</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月25日星期五" aria-selected="false" aria-disabled="true" data-disabled>25</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月26日星期六" aria-selected="false" aria-disabled="true" data-disabled>26</td>
+                  </tr>
+                  <tr>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月27日星期日" aria-selected="false" aria-disabled="true" data-disabled>27</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月28日星期一" aria-selected="false" aria-disabled="true" data-disabled>28</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月29日星期二" aria-selected="false" aria-disabled="true" data-disabled>29</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月30日星期三" aria-selected="false" aria-disabled="true" data-disabled>30</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月31日星期四" aria-selected="false" aria-disabled="true" data-disabled>31</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月1日星期五" aria-disabled="true" data-outside data-disabled>1</td>
+                    <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月2日星期六" aria-disabled="true" data-outside data-disabled>2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>範圍</h2>
+        <p>
+          兩個 <code>date-picker-input</code>（開始、結束），中間是空的 <code>date-picker-separator</code>（畫出長箭頭）；聚焦的那一端底下有 primary 線（要實際聚焦才看得到）。面板放兩個月：<code>calendar-months</code> 裡兩個 <code>calendar-grid</code>，另一個月的日子留空格。兩端是實心圓（<code>data-range-start</code>、<code>data-range-end</code>），中間（<code>data-range-middle</code>）是淡色的帶，在每列頭尾收成圓角。上方的 <code>date-picker-presets</code> 放快速選項 <code>date-picker-preset</code>，選了就關閉。
+        </p>
+        <div class="cg-stage" style="height: 440px">
+          <div data-slot="date-picker" data-open class="cg-anchor" style="width: 300px">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="開始日期" placeholder="開始日期" value="2026/11/24" />
+              <span data-slot="date-picker-separator" aria-hidden="true"></span>
+              <input data-slot="date-picker-input" aria-label="結束日期" placeholder="結束日期" value="2026/12/09" />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="true" data-open></button>
+            </div>
+            <div data-slot="date-picker-content" role="dialog" aria-label="選擇期間" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="date-picker-presets">
+                <button type="button" data-slot="date-picker-preset">最近 7 天</button>
+                <button type="button" data-slot="date-picker-preset">最近 30 天</button>
+                <button type="button" data-slot="date-picker-preset">本月</button>
+                <button type="button" data-slot="date-picker-preset">上個月</button>
+              </div>
+              <div data-slot="calendar-header">
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-previous-year" type="button" aria-label="上一年"></button>
+                  <button data-slot="calendar-previous" type="button" aria-label="上個月"></button>
+                </span>
+                <h2 data-slot="calendar-heading">2026/11至2026/12</h2>
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-next" type="button" aria-label="下個月"></button>
+                  <button data-slot="calendar-next-year" type="button" aria-label="下一年"></button>
+                </span>
+              </div>
+              <div data-slot="calendar-months">
+                <table data-slot="calendar-grid" role="grid" aria-label="2026年11月">
+                  <thead>
+                    <tr>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月1日星期日" aria-selected="false">1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月2日星期一" aria-selected="false">2</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月3日星期二" aria-selected="false">3</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月4日星期三" aria-selected="false">4</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月5日星期四" aria-selected="false">5</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月6日星期五" aria-selected="false">6</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月7日星期六" aria-selected="false">7</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月8日星期日" aria-selected="false">8</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月9日星期一" aria-selected="false">9</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月10日星期二" aria-selected="false">10</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月11日星期三" aria-selected="false">11</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月12日星期四" aria-selected="false">12</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月13日星期五" aria-selected="false">13</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月14日星期六" aria-selected="false">14</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月15日星期日" aria-selected="false">15</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月16日星期一" aria-selected="false">16</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月17日星期二" aria-selected="false">17</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月18日星期三" aria-selected="false">18</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月19日星期四" aria-selected="false">19</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月20日星期五" aria-selected="false">20</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月21日星期六" aria-selected="false">21</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月22日星期日" aria-selected="false">22</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月23日星期一" aria-selected="false">23</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月24日星期二" aria-selected="true" data-selected data-range-start>24</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月25日星期三" aria-selected="true" data-selected data-range-middle>25</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月26日星期四" aria-selected="true" data-selected data-range-middle>26</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月27日星期五" aria-selected="true" data-selected data-range-middle>27</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月28日星期六" aria-selected="true" data-selected data-range-middle>28</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月29日星期日" aria-selected="true" data-selected data-range-middle>29</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月30日星期一" aria-selected="true" data-selected data-range-middle>30</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <table data-slot="calendar-grid" role="grid" aria-label="2026年12月">
+                  <thead>
+                    <tr>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td></td>
+                      <td></td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月1日星期二" aria-selected="true" data-selected data-range-middle>1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月2日星期三" aria-selected="true" data-selected data-range-middle>2</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月3日星期四" aria-selected="true" data-selected data-range-middle>3</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月4日星期五" aria-selected="true" aria-current="date" data-selected data-today data-range-middle>4</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月5日星期六" aria-selected="true" data-selected data-range-middle>5</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月6日星期日" aria-selected="true" data-selected data-range-middle>6</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月7日星期一" aria-selected="true" data-selected data-range-middle>7</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月8日星期二" aria-selected="true" data-selected data-range-middle>8</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月9日星期三" aria-selected="true" data-selected data-range-end>9</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月10日星期四" aria-selected="false">10</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月11日星期五" aria-selected="false">11</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月12日星期六" aria-selected="false">12</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月13日星期日" aria-selected="false">13</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月14日星期一" aria-selected="false">14</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月15日星期二" aria-selected="false">15</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月16日星期三" aria-selected="false">16</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月17日星期四" aria-selected="false">17</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月18日星期五" aria-selected="false">18</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月19日星期六" aria-selected="false">19</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月20日星期日" aria-selected="false">20</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月21日星期一" aria-selected="false">21</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月22日星期二" aria-selected="false">22</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月23日星期三" aria-selected="false">23</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月24日星期四" aria-selected="false">24</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月25日星期五" aria-selected="false">25</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月26日星期六" aria-selected="false">26</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月27日星期日" aria-selected="false">27</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月28日星期一" aria-selected="false">28</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月29日星期二" aria-selected="false">29</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月30日星期三" aria-selected="false">30</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月31日星期四" aria-selected="false">31</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月1日星期五" data-outside>1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月2日星期六" data-outside>2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>範圍：選取中</h2>
+        <p>
+          選了開始日、還沒選結束日時，滑鼠移到的日子之間標 <code>data-preview</code>，帶子顏色較深（/100）。這裡開始日 11/26，滑鼠在 12/3。
+        </p>
+        <div class="cg-stage" style="height: 390px">
+          <div data-slot="date-picker" data-open class="cg-anchor" style="width: 300px">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="開始日期" placeholder="開始日期" value="2026/11/26" />
+              <span data-slot="date-picker-separator" aria-hidden="true"></span>
+              <input data-slot="date-picker-input" aria-label="結束日期" placeholder="結束日期" />
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="true" data-open></button>
+            </div>
+            <div data-slot="date-picker-content" role="dialog" aria-label="選擇期間" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="calendar-header">
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-previous-year" type="button" aria-label="上一年"></button>
+                  <button data-slot="calendar-previous" type="button" aria-label="上個月"></button>
+                </span>
+                <h2 data-slot="calendar-heading">2026/11至2026/12</h2>
+                <span data-slot="calendar-nav">
+                  <button data-slot="calendar-next" type="button" aria-label="下個月"></button>
+                  <button data-slot="calendar-next-year" type="button" aria-label="下一年"></button>
+                </span>
+              </div>
+              <div data-slot="calendar-months">
+                <table data-slot="calendar-grid" role="grid" aria-label="2026年11月">
+                  <thead>
+                    <tr>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月1日星期日" aria-selected="false">1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月2日星期一" aria-selected="false">2</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月3日星期二" aria-selected="false">3</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月4日星期三" aria-selected="false">4</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月5日星期四" aria-selected="false">5</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月6日星期五" aria-selected="false">6</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月7日星期六" aria-selected="false">7</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月8日星期日" aria-selected="false">8</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月9日星期一" aria-selected="false">9</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月10日星期二" aria-selected="false">10</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月11日星期三" aria-selected="false">11</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月12日星期四" aria-selected="false">12</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月13日星期五" aria-selected="false">13</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月14日星期六" aria-selected="false">14</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月15日星期日" aria-selected="false">15</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月16日星期一" aria-selected="false">16</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月17日星期二" aria-selected="false">17</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月18日星期三" aria-selected="false">18</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月19日星期四" aria-selected="false">19</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月20日星期五" aria-selected="false">20</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月21日星期六" aria-selected="false">21</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月22日星期日" aria-selected="false">22</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月23日星期一" aria-selected="false">23</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月24日星期二" aria-selected="false">24</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月25日星期三" aria-selected="false">25</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月26日星期四" aria-selected="true" data-selected data-range-start data-preview>26</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月27日星期五" aria-selected="true" data-selected data-range-middle data-preview>27</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月28日星期六" aria-selected="true" data-selected data-range-middle data-preview>28</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月29日星期日" aria-selected="true" data-selected data-range-middle data-preview>29</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月30日星期一" aria-selected="true" data-selected data-range-middle data-preview>30</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <table data-slot="calendar-grid" role="grid" aria-label="2026年12月">
+                  <thead>
+                    <tr>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                      <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td></td>
+                      <td></td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月1日星期二" aria-selected="true" data-selected data-range-middle data-preview>1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月2日星期三" aria-selected="true" data-selected data-range-middle data-preview>2</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月3日星期四" aria-selected="true" data-selected data-range-end data-preview>3</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月4日星期五" aria-selected="false" aria-current="date" data-today>4</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月5日星期六" aria-selected="false">5</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月6日星期日" aria-selected="false">6</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月7日星期一" aria-selected="false">7</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月8日星期二" aria-selected="false">8</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月9日星期三" aria-selected="false">9</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月10日星期四" aria-selected="false">10</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月11日星期五" aria-selected="false">11</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月12日星期六" aria-selected="false">12</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月13日星期日" aria-selected="false">13</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月14日星期一" aria-selected="false">14</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月15日星期二" aria-selected="false">15</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月16日星期三" aria-selected="false">16</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月17日星期四" aria-selected="false">17</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月18日星期五" aria-selected="false">18</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月19日星期六" aria-selected="false">19</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月20日星期日" aria-selected="false">20</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月21日星期一" aria-selected="false">21</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月22日星期二" aria-selected="false">22</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月23日星期三" aria-selected="false">23</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月24日星期四" aria-selected="false">24</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月25日星期五" aria-selected="false">25</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月26日星期六" aria-selected="false">26</td>
+                    </tr>
+                    <tr>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月27日星期日" aria-selected="false">27</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月28日星期一" aria-selected="false">28</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月29日星期二" aria-selected="false">29</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月30日星期三" aria-selected="false">30</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月31日星期四" aria-selected="false">31</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月1日星期五" data-outside>1</td>
+                      <td data-slot="calendar-day" role="gridcell" aria-label="2027年1月2日星期六" data-outside>2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>日期＋時間</h2>
+        <p>
+          同一個欄位裡先放 <code>date-picker-input</code>，再放 <code>time-input</code>（24 小時制到秒，每段是 <code>time-input-segment</code>）。時間面板是另一個 popover，對齊 time-input：<code>time-picker</code> 裡三欄 <code>time-picker-column</code>（時、分、秒），每格是 <code>time-picker-item</code>，目前的值標 <code>data-current</code>（primary 字）；不能選的時間停用（這裡 06 點以前）。選好日期後焦點移到時間；兩個面板不同時打開。
+        </p>
+        <div class="cg-stage" style="height: 350px">
+          <div data-slot="date-picker" data-open class="cg-anchor" style="width: 280px">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="開會日期" placeholder="YYYY/MM/DD" value="2026/12/04" />
+              <div data-slot="time-input" role="group" aria-label="開會時間" style="anchor-name: --cg-time-input">
+                <span data-slot="time-input-segment" data-type="hour" role="spinbutton" tabindex="0" aria-label="時" aria-valuemin="0" aria-valuemax="23" aria-valuenow="8">08</span>
+                <span data-slot="time-input-segment" data-type="literal" aria-hidden="true">:</span>
+                <span data-slot="time-input-segment" data-type="minute" role="spinbutton" tabindex="0" aria-label="分" aria-valuemin="0" aria-valuemax="59" aria-valuenow="5">05</span>
+                <span data-slot="time-input-segment" data-type="literal" aria-hidden="true">:</span>
+                <span data-slot="time-input-segment" data-type="second" role="spinbutton" tabindex="0" aria-label="秒" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0">00</span>
+              </div>
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false"></button>
+            </div>
+            <div data-slot="time-picker" role="dialog" aria-label="選擇時間" data-open class="cg-time-popup">
+              <div data-slot="time-picker-column" role="listbox" aria-label="時">
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>00</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>01</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>02</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>03</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>04</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false" disabled>05</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">06</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">07</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="true" data-current>08</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">09</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">10</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">11</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">12</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">13</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">14</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">15</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">16</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">17</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">18</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">19</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">20</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">21</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">22</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">23</button>
+              </div>
+              <div data-slot="time-picker-column" role="listbox" aria-label="分">
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">00</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">01</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">02</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">03</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">04</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="true" data-current>05</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">06</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">07</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">08</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">09</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">10</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">11</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">12</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">13</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">14</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">15</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">16</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">17</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">18</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">19</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">20</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">21</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">22</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">23</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">24</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">25</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">26</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">27</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">28</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">29</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">30</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">31</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">32</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">33</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">34</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">35</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">36</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">37</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">38</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">39</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">40</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">41</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">42</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">43</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">44</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">45</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">46</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">47</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">48</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">49</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">50</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">51</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">52</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">53</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">54</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">55</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">56</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">57</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">58</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">59</button>
+              </div>
+              <div data-slot="time-picker-column" role="listbox" aria-label="秒">
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="true" data-current>00</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">01</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">02</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">03</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">04</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">05</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">06</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">07</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">08</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">09</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">10</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">11</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">12</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">13</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">14</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">15</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">16</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">17</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">18</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">19</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">20</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">21</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">22</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">23</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">24</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">25</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">26</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">27</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">28</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">29</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">30</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">31</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">32</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">33</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">34</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">35</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">36</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">37</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">38</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">39</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">40</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">41</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">42</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">43</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">44</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">45</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">46</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">47</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">48</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">49</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">50</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">51</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">52</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">53</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">54</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">55</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">56</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">57</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">58</button>
+                <button type="button" data-slot="time-picker-item" role="option" aria-selected="false">59</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>還沒填的時間每段標 <code>data-empty</code>，顯示灰色的佔位字：</p>
+        <div style="width: 280px">
+          <div data-slot="date-picker">
+            <div data-slot="date-picker-field">
+              <input data-slot="date-picker-input" aria-label="開會日期" placeholder="YYYY/MM/DD" value="2026/12/04" />
+              <div data-slot="time-input" role="group" aria-label="開會時間">
+                <span data-slot="time-input-segment" data-type="hour" data-empty role="spinbutton" tabindex="0" aria-label="時" aria-valuemin="0" aria-valuemax="23">––</span>
+                <span data-slot="time-input-segment" data-type="literal" aria-hidden="true">:</span>
+                <span data-slot="time-input-segment" data-type="minute" data-empty role="spinbutton" tabindex="0" aria-label="分" aria-valuemin="0" aria-valuemax="59">––</span>
+                <span data-slot="time-input-segment" data-type="literal" aria-hidden="true">:</span>
+                <span data-slot="time-input-segment" data-type="second" data-empty role="spinbutton" tabindex="0" aria-label="秒" aria-valuemin="0" aria-valuemax="59">––</span>
+              </div>
+              <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+              <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="false"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

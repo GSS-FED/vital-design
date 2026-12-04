@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tag：Vital Design contract</title>
+  </head>
+  <body data-component="tag">
+    <main class="cg-page">
+      <style>
+        /* Grid cells stretch by default; keep each tag its own width. */
+        .cg-start {
+          justify-items: start;
+        }
+      </style>
+      <section class="cg-case">
+        <h2>顏色 × 種類</h2>
+        <p>列是 <code>data-variant</code>（省略即 solid），欄是 <code>data-color</code>（省略即 default 灰色）。同一組標籤用同一種 variant。</p>
+        <div class="cg-matrix cg-start" style="--cg-cols: 12">
+          <span></span><span class="cg-label">default</span><span class="cg-label">teal</span><span class="cg-label">olive</span><span class="cg-label">brown</span><span class="cg-label">rose</span><span class="cg-label">indigo</span><span class="cg-label">blue</span><span class="cg-label">green</span><span class="cg-label">gold</span><span class="cg-label">red</span><span class="cg-label">purple</span><span class="cg-label">navy</span>
+          <span class="cg-label">solid（省略 data-variant）</span>
+          <span data-slot="tag">已封存</span>
+          <span data-slot="tag" data-color="teal">基礎建設</span>
+          <span data-slot="tag" data-color="olive">研究</span>
+          <span data-slot="tag" data-color="brown">採購</span>
+          <span data-slot="tag" data-color="rose">行銷</span>
+          <span data-slot="tag" data-color="indigo">產品設計</span>
+          <span data-slot="tag" data-color="blue">進行中</span>
+          <span data-slot="tag" data-color="green">已完成</span>
+          <span data-slot="tag" data-color="gold">測試中</span>
+          <span data-slot="tag" data-color="red">逾期</span>
+          <span data-slot="tag" data-color="purple">客服</span>
+          <span data-slot="tag" data-color="navy">財務</span>
+          <span class="cg-label">tint</span>
+          <span data-slot="tag" data-variant="tint">已封存</span>
+          <span data-slot="tag" data-variant="tint" data-color="teal">基礎建設</span>
+          <span data-slot="tag" data-variant="tint" data-color="olive">研究</span>
+          <span data-slot="tag" data-variant="tint" data-color="brown">採購</span>
+          <span data-slot="tag" data-variant="tint" data-color="rose">行銷</span>
+          <span data-slot="tag" data-variant="tint" data-color="indigo">產品設計</span>
+          <span data-slot="tag" data-variant="tint" data-color="blue">進行中</span>
+          <span data-slot="tag" data-variant="tint" data-color="green">已完成</span>
+          <span data-slot="tag" data-variant="tint" data-color="gold">測試中</span>
+          <span data-slot="tag" data-variant="tint" data-color="red">逾期</span>
+          <span data-slot="tag" data-variant="tint" data-color="purple">客服</span>
+          <span data-slot="tag" data-variant="tint" data-color="navy">財務</span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>尺寸</h2>
+        <p><code>data-size</code>：省略是 sm（20 高，12/20），md 是 24 高（14/24）。</p>
+        <div class="cg-matrix cg-start" style="--cg-cols: 2">
+          <span></span><span class="cg-label">sm（省略 data-size）</span><span class="cg-label">md</span>
+          <span class="cg-label">solid</span>
+          <span data-slot="tag" data-color="blue">進行中</span>
+          <span data-slot="tag" data-color="blue" data-size="md">進行中</span>
+          <span class="cg-label">tint</span>
+          <span data-slot="tag" data-variant="tint" data-color="blue">進行中</span>
+          <span data-slot="tag" data-variant="tint" data-color="blue" data-size="md">進行中</span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>結構：圖示與移除</h2>
+        <p>只有文字時直接寫在 <code>tag</code> 裡；有圖示或移除鈕時，圖示和文字放在 <code>tag-action</code>（<code>tag-icon</code> + <code>tag-label</code>），<code>tag-remove</code> 放在它後面、留空，樣式會畫 xmark。圖示 16px。hover 要用滑鼠看。</p>
+        <div class="cg-matrix cg-start" style="--cg-cols: 4">
+          <span></span><span class="cg-label">文字</span><span class="cg-label">圖示</span><span class="cg-label">可移除</span><span class="cg-label">圖示 + 可移除</span>
+          <span class="cg-label">sm solid</span>
+          <span data-slot="tag" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">產品設計</span></span></span>
+          <span data-slot="tag" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">產品設計</span></span></span>
+          <span data-slot="tag" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">產品設計</span></span><button type="button" data-slot="tag-remove" aria-label="移除 產品設計"></button></span>
+          <span data-slot="tag" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">產品設計</span></span><button type="button" data-slot="tag-remove" aria-label="移除 產品設計"></button></span>
+          <span class="cg-label">md tint</span>
+          <span data-slot="tag" data-variant="tint" data-color="teal" data-size="md"><span data-slot="tag-action"><span data-slot="tag-label">基礎建設</span></span></span>
+          <span data-slot="tag" data-variant="tint" data-color="teal" data-size="md"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">基礎建設</span></span></span>
+          <span data-slot="tag" data-variant="tint" data-color="teal" data-size="md"><span data-slot="tag-action"><span data-slot="tag-label">基礎建設</span></span><button type="button" data-slot="tag-remove" aria-label="移除 基礎建設"></button></span>
+          <span data-slot="tag" data-variant="tint" data-color="teal" data-size="md"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">基礎建設</span></span><button type="button" data-slot="tag-remove" aria-label="移除 基礎建設"></button></span>
+          <span class="cg-label">sm tint 預設色</span>
+          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-label">已封存</span></span></span>
+          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">已封存</span></span></span>
+          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-label">已封存</span></span><button type="button" data-slot="tag-remove" aria-label="移除 已封存"></button></span>
+          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-icon"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.65 9.1V4.65a1 1 0 0 1 1-1h4.45l7.25 7.25-5.45 5.45Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /></svg></span><span data-slot="tag-label">已封存</span></span><button type="button" data-slot="tag-remove" aria-label="移除 已封存"></button></span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>可點選與選取</h2>
+        <p>可點的標籤把 <code>tag-action</code> 寫成 button（加 <code>aria-pressed</code>）；選取時 tag 加 <code>data-selected</code>，外圍出現 primary 外框。當篩選用的標籤沒有移除鈕。</p>
+        <div class="cg-row">
+          <span data-slot="tag" data-variant="tint" data-color="blue" data-selected><button type="button" data-slot="tag-action" aria-pressed="true"><span data-slot="tag-label">進行中</span></button></span>
+          <span data-slot="tag" data-variant="tint" data-color="gold"><button type="button" data-slot="tag-action" aria-pressed="false"><span data-slot="tag-label">測試中</span></button></span>
+          <span data-slot="tag" data-variant="tint" data-color="green" data-selected><button type="button" data-slot="tag-action" aria-pressed="true"><span data-slot="tag-label">已完成</span></button></span>
+          <span data-slot="tag" data-variant="tint"><button type="button" data-slot="tag-action" aria-pressed="false"><span data-slot="tag-label">已封存</span></button></span>
+        </div>
+        <div class="cg-row">
+          <span data-slot="tag" data-color="indigo" data-size="md" data-selected><button type="button" data-slot="tag-action" aria-pressed="true"><span data-slot="tag-label">產品設計</span></button></span>
+          <span data-slot="tag" data-color="teal" data-size="md"><button type="button" data-slot="tag-action" aria-pressed="false"><span data-slot="tag-label">基礎建設</span></button></span>
+          <span data-slot="tag" data-color="rose" data-size="md"><button type="button" data-slot="tag-action" aria-pressed="false"><span data-slot="tag-label">行銷</span></button></span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>
