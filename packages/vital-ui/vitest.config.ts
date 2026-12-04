@@ -23,6 +23,7 @@ export default defineConfig({
         __dirname,
         'src/styles/index.css',
       ),
+      '@fed/vital-ui/icons.css': resolve(__dirname, 'dist/icons.css'),
       '@fed/vital-ui/styles': resolve(__dirname, 'src/styles'),
       '@fed/vital-ui/primitives': resolve(
         __dirname,

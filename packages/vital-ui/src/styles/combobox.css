@@ -172,7 +172,7 @@
               [data-slot='autocomplete-input-group']
             )
             *
-        ):not(:has(> svg))
+        ):not(:has(> svg, > [data-slot='icon']))
     )::after {
     content: '';
     display: block;
@@ -385,7 +385,7 @@
     height: 16px;
     color: var(--primary-500);
 
-    &:not(:has(svg))::before {
+    &:not(:has(svg, [data-slot='icon']))::before {
       content: '';
       display: block;
       width: 16px;

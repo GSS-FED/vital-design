@@ -18,7 +18,7 @@ services:
       description: One URL per src-v2 story and docs example (?id=<story id>). Files in visual/fixtures/playground/ are listed first.
   vital-ui:
     command: >-
-      cd packages/vital-ui && pnpm run build:tokens &&
+      cd packages/vital-ui && pnpm run build:tokens && pnpm run build:icons &&
       pnpm exec vite --config demo/vite.config.ts --host 0.0.0.0 --port "$PORT" --strictPort
     health: /vital-ui/demo/components/index.html
     portal:

@@ -126,7 +126,7 @@
 
   /* The ellipsis draws VD's icon in place of the text "…". Figma opens a
      menu of the hidden pages from it: put it inside a MenuTrigger. */
-  [data-slot='pagination-ellipsis']:not(:has(svg)) {
+  [data-slot='pagination-ellipsis']:not(:has(svg, [data-slot='icon'])) {
     font-size: 0;
 
     &::after {

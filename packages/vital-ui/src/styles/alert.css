@@ -14,11 +14,12 @@
     font-family: var(--font-sans);
     color: var(--grayscale-opacity-800);
 
-    &:has(> svg) {
+    &:has(> svg, > [data-slot='icon']) {
       grid-template-columns: auto 1fr;
     }
 
-    & > svg {
+    & > svg,
+    & > [data-slot='icon'] {
       width: 24px;
       height: 24px;
     }
@@ -28,12 +29,13 @@
     &:has(> [data-slot='alert-title']):has(
         > [data-slot='alert-description']
       )
-      > svg {
+      > :is(svg, [data-slot='icon']) {
       grid-row: span 2;
     }
 
-    &:has(> svg) [data-slot='alert-title'],
-    &:has(> svg) [data-slot='alert-description'] {
+    &:has(> svg, > [data-slot='icon']) [data-slot='alert-title'],
+    &:has(> svg, > [data-slot='icon'])
+      [data-slot='alert-description'] {
       grid-column-start: 2;
     }
   }

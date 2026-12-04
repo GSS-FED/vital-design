@@ -56,7 +56,7 @@
       color: var(--grayscale-opacity-500);
     }
 
-    &:not(:has(> svg))::after {
+    &:not(:has(> svg, > [data-slot='icon']))::after {
       content: '';
       display: block;
       width: 20px;
@@ -67,7 +67,7 @@
       transition: transform 150ms;
     }
 
-    &:is([data-open], [data-popup-open]):not(:has(> svg))::after {
+    &:is([data-open], [data-popup-open]):not(:has(> svg, > [data-slot='icon']))::after {
       transform: rotate(180deg);
     }
   }
@@ -160,7 +160,7 @@
     height: 16px;
     color: var(--primary-500);
 
-    &:not(:has(svg))::before {
+    &:not(:has(svg, [data-slot='icon']))::before {
       content: '';
       display: block;
       width: 16px;

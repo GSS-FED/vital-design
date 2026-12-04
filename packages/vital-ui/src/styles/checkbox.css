@@ -87,7 +87,7 @@
     color: #ffffff;
     pointer-events: none;
 
-    &:not(:has(svg))::before {
+    &:not(:has(svg, [data-slot='icon']))::before {
       content: '';
       display: block;
       width: 16px;
@@ -96,7 +96,7 @@
       mask: var(--vd-icon-check-solid) center / contain no-repeat;
     }
 
-    &[data-indeterminate]:not(:has(svg))::before {
+    &[data-indeterminate]:not(:has(svg, [data-slot='icon']))::before {
       mask: var(--vd-icon-minus-solid) center / contain no-repeat;
     }
   }
@@ -107,7 +107,7 @@
   }
 
   [data-slot='checkbox']:is([data-indeterminate], [aria-checked='mixed'])
-    [data-slot='checkbox-indicator']:not(:has(svg))::before {
+    [data-slot='checkbox-indicator']:not(:has(svg, [data-slot='icon']))::before {
     mask: var(--vd-icon-minus-solid) center / contain no-repeat;
   }
 }

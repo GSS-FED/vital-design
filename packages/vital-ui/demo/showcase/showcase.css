@@ -2,6 +2,7 @@
    layout CSS (built from VD tokens only). Same file for every runtime. */
 @import '@fed/vital-ui/tokens.css';
 @import '@fed/vital-ui/styles.css';
+@import '@fed/vital-ui/icons.css';
 @import './settings/scene.css';
 @import './projects/scene.css';
 @import './dialogs/scene.css';

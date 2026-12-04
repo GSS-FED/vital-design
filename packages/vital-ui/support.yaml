@@ -62,12 +62,13 @@ foundation:
     caption-2: '--text-caption-2 (12/16), weight 400 or 500: labels, notes'
   spacing: 'Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.'
   icons:
-    # VD has no icon package in the contract yet. Draw icons as inline SVG in the Font Awesome Regular style.
+    # Vital Design's own icon set (Font Awesome Regular style, 20px grid). Use its names; don't draw icons yourself.
+    use: 'With icons.css loaded: <span data-slot="icon" data-name="bell" aria-hidden="true"></span>, any name from the icon component below. In a single HTML page that can''t load images from another host, inline <svg> from icons/<name>.svg instead. React registry projects use the src-v2 icon components (BellIcon); bundlers can use icons.json (IconifyJSON, prefix vd).'
     color: fill or stroke currentColor, so the parent's color token applies
     size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> or icon of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
 components:
   button:
     uiSdk: button
@@ -1042,6 +1043,97 @@ components:
       - one turn per second, half speed when the user prefers reduced motion
     pending:
       - 'Contrast of the gray spinner (--grayscale-opacity-300, from Figma) is low; the contract requires text or an aria-label with it.'
+  icon:
+    uiSdk: null
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=11894-15542
+    slots:
+      - icon
+    attributes:
+      data-name:
+        on: icon
+        values:
+          - angle-down
+          - angle-down-solid
+          - angle-left
+          - angle-left-solid
+          - angle-left-to-line
+          - angle-right
+          - angle-right-solid
+          - angle-right-to-line
+          - angle-up
+          - angle-up-solid
+          - angles-left
+          - angles-right
+          - arrow-right-long
+          - arrow-up-right-from-square
+          - arrow-up-right-from-square-solid
+          - ban
+          - bars
+          - bell
+          - bell-slash
+          - calendar-days
+          - caret-down-solid
+          - caret-left-solid
+          - caret-right-solid
+          - caret-up-solid
+          - check
+          - check-solid
+          - circle-check
+          - circle-check-solid
+          - circle-dashed
+          - circle-dot
+          - circle-exclamation-solid
+          - circle-info
+          - circle-info-solid
+          - circle-minus-solid
+          - circle-question
+          - circle-user
+          - circle-xmark
+          - circle-xmark-solid
+          - clear
+          - clock
+          - clock-solid
+          - ellipsis
+          - ellipsis-vertical
+          - exclamation-solid
+          - eye
+          - eye-slash
+          - file-arrow-up-solid
+          - file-lines
+          - flag
+          - gear
+          - grip-dots-vertical
+          - home
+          - inbox
+          - life-ring
+          - magnifying-glass
+          - minus
+          - minus-solid
+          - note
+          - panel-left
+          - placeholder
+          - placeholder-solid
+          - planet-ringed
+          - plus
+          - shield-check
+          - sidebar
+          - spinner
+          - square-arrow-out-up-right
+          - thumbtack
+          - thumbtack-solid
+          - user
+          - xmark
+        note: the icon set, kept in step with src-v2/icons/_source (Regular icons, and Solid ones ending in -solid)
+    rules:
+      - 'Opt-in: load icons.css (@fed/vital-ui/icons.css, or https://vittal.design/vital-ui/v0/icons.css) after styles.css. It draws each icon from icons/<name>.svg next to it, so a page downloads only the icons it shows.'
+      - '<span data-slot="icon" data-name="bell" aria-hidden="true"></span>; an icon that is the only content of a button gets its name from the button''s aria-label.'
+      - 'Inside Button (and the other components that size icons), add data-icon="inline-start" or "inline-end" as for an <svg>; elsewhere it is 1em, so set font-size to size it.'
+      - 'Where images from another host are blocked (some sandboxed pages), inline the <svg> from icons/<name>.svg instead; it uses currentColor too.'
+    styled:
+      - one colour, the text colour (currentColor), drawn as a CSS mask
+
   slider:
     uiSdk: slider
     figma: partial

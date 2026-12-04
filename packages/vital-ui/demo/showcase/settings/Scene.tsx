@@ -767,19 +767,12 @@ export default function Scene() {
                   <tr data-slot="data-table-add-row">
                     <td data-slot="table-cell" colSpan={6}>
                       <Button type="button" data-variant="text">
-                        <svg
-                          viewBox="0 0 20 20"
-                          aria-hidden="true"
+                        <span
+                          data-slot="icon"
+                          data-name="plus"
                           data-icon="inline-start"
-                        >
-                          <path
-                            d="M10 4.5v11M4.5 10h11"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.3"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                          aria-hidden="true"
+                        />
                         新增項目
                       </Button>
                     </td>

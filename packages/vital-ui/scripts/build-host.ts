@@ -5,10 +5,12 @@
 // - primitives.js and verify.js as ES modules. @ui-sdk/core is not bundled:
 //   it's imported from esm.sh at the version this package is tested with,
 //   the same copy esm.sh serves to @ui-sdk/web, react and svelte.
-// - llms.txt and support.yaml.
-// Run `pnpm run build` first (tokens.css and llms.txt).
+// - llms.txt and support.yaml;
+// - icons.css, icons.json and icons/<name>.svg (scripts/build-icons.ts).
+// Run `pnpm run build` first (tokens.css, icons and llms.txt).
 import {
   copyFileSync,
+  cpSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -98,3 +100,9 @@ for (const file of ['dist/llms.txt', 'support.yaml']) {
     join(outDir, file.replace('dist/', '')),
   );
 }
+
+for (const file of ['icons.css', 'icons.json'])
+  copyFileSync(join(pkgDir, 'dist', file), join(outDir, file));
+cpSync(join(pkgDir, 'dist/icons'), join(outDir, 'icons'), {
+  recursive: true,
+});

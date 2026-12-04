@@ -94,6 +94,7 @@
 
   /* Also beats the 18px of md buttons' [data-icon] (button.css). */
   [data-slot='input-group-addon'] > svg,
+  [data-slot='input-group-addon'] > [data-slot='icon'],
   [data-slot='input-group-addon'] [data-slot='button'] [data-icon] {
     flex: none;
     width: 20px;
@@ -117,7 +118,8 @@
         :has([data-slot='input']:disabled)
       )
   ) {
-    & [data-slot='input-group-addon'] svg {
+    & [data-slot='input-group-addon'] svg,
+    & [data-slot='input-group-addon'] [data-slot='icon'] {
       color: var(--grayscale-opacity-300);
     }
 

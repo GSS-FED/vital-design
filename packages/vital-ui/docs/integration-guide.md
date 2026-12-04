@@ -385,6 +385,8 @@ For anything not in the table, such as a stats card, an empty state or a page la
 
 If you find yourself building something from the table yourself, use the contract component instead.
 
+For icons, use Vital Design's own set instead of drawing paths: load `icons.css` and write `<span data-slot="icon" data-name="bell" aria-hidden="true"></span>` (the names are listed under Icon in `llms.txt`). With a bundler, use `icons.json` through unplugin-icons or the Iconify Tailwind plugin; in a page that can't load images from another host, inline the `<svg>` from `icons/<name>.svg`.
+
 ## 8. Checklist before you finish
 
 - [ ] `tokens.css` and `styles.css` are loaded once, tokens first.

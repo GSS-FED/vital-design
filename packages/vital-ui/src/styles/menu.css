@@ -63,7 +63,8 @@
     &[data-destructive] {
       color: var(--destructive-500);
 
-      & svg {
+      & svg,
+      & [data-slot='icon'] {
         color: var(--grayscale-opacity-800);
       }
     }
@@ -73,7 +74,8 @@
       pointer-events: none;
       color: var(--grayscale-opacity-500);
 
-      & svg {
+      & svg,
+      & [data-slot='icon'] {
         color: inherit;
       }
     }
@@ -89,7 +91,7 @@
       background-color: var(--grayscale-opacity-100);
     }
 
-    &:not(:has(> svg))::after {
+    &:not(:has(> svg, > [data-slot='icon']))::after {
       content: '';
       display: block;
       width: 16px;

@@ -3,6 +3,7 @@
    style snapshots only see the component markup. */
 @import '@fed/vital-ui/tokens.css';
 @import '@fed/vital-ui/styles.css';
+@import '@fed/vital-ui/icons.css';
 
 body {
   margin: 0;

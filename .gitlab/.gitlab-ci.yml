@@ -77,10 +77,13 @@ vital-ui-test:
   image: ${PLAYWRIGHT_IMAGE}
   script:
     - pnpm --filter @fed/vital-ui test
+    # The build regenerates the built-in icons from src-v2/icons/_source.
+    - git diff --exit-code -- packages/vital-ui/src/styles/icons.css
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes:
         - packages/vital-ui/**/*
+        - src-v2/icons/_source/**/*
         - tokens/**/*
         - pnpm-lock.yaml
         - .gitlab/.gitlab-ci.yml

@@ -262,7 +262,7 @@
   [data-slot='split-button-trigger'] {
     padding: 0 8px 0 4px;
 
-    &:not(:has(> svg))::after {
+    &:not(:has(> svg, > [data-slot='icon']))::after {
       content: '';
       position: relative;
       z-index: 2;
@@ -275,13 +275,13 @@
       transition: transform 150ms ease-in-out;
     }
 
-    &:is([data-open], [data-popup-open]):not(:has(> svg))::after {
+    &:is([data-open], [data-popup-open]):not(:has(> svg, > [data-slot='icon']))::after {
       transform: rotate(180deg);
     }
   }
 
   [data-slot='split-button'][data-size='lg']
-    [data-slot='split-button-trigger']:not(:has(> svg))::after {
+    [data-slot='split-button-trigger']:not(:has(> svg, > [data-slot='icon']))::after {
     width: 20px;
     height: 20px;
   }

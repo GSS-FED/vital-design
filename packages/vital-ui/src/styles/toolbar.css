@@ -75,7 +75,8 @@
       outline: none;
       transition: color 100ms ease-in;
 
-      & > svg {
+      & > svg,
+      & > [data-slot='icon'] {
         width: 18px;
         height: 18px;
       }
