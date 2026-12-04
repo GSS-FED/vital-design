@@ -353,7 +353,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  packages/vital-contract:
+  packages/vital-ui:
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.2

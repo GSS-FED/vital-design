@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-// The eight Figma comparisons on feat/vital-contract. Batches 1–4 compared
+// The eight Figma comparisons on feat/vital-ui. Batches 1–4 compared
 // the existing contract with Figma (mismatches found and fixed); batches 5–8
 // added components (Figma spec points written into new CSS).
 const BATCHES = [

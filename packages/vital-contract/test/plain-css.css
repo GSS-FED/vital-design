@@ -1,8 +1,0 @@
-@import '@fed/vital-contract/tokens.css';
-@import '@fed/vital-contract/styles.css';
-
-/* Unlayered consumer CSS should cleanly override @layer components */
-.consumer-wide-button {
-  width: 220px;
-  border-radius: 0;
-}

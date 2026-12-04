@@ -2,7 +2,7 @@
 
 // The live parts of the showcase page (/zh-tw/showcase). Every scene runs in
 // four runtimes inside same-origin iframes (built from
-// packages/vital-contract/demo/showcase). A hidden set of frames renders all
+// packages/vital-ui/demo/showcase). A hidden set of frames renders all
 // of them; the page reads each contract part's computed style from those
 // frames and compares every runtime with plain HTML, in the reader's browser.
 import {
@@ -26,7 +26,7 @@ import {
   contractSlots,
   diffSlotStyles,
   slotStyles,
-} from '../../../../packages/vital-contract/src/verify';
+} from '../../../../packages/vital-ui/src/verify';
 
 export const SCENES = [
   { id: 'settings', name: '帳號設定', kind: '表單' },
@@ -49,8 +49,8 @@ const FRAME_HEIGHT = 660;
 
 const frameUrl = (scene: Scene, runtime: Runtime) =>
   runtime === 'plain'
-    ? `/vital-contract/demo/showcase/${scene}/plain.html`
-    : `/vital-contract/demo/showcase/${runtime}.html#${scene}`;
+    ? `/vital-ui/demo/showcase/${scene}/plain.html`
+    : `/vital-ui/demo/showcase/${runtime}.html#${scene}`;
 
 const slots = contractSlots(contract);
 const componentName = Object.fromEntries(

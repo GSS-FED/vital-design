@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>toast：Vital UI</title>
+  </head>
+  <body data-component="toast">
+    <!-- Toasts, drawn in the page: each case has a box standing in for the
+         window, and its toast-region sits at the top center of that box
+         instead of the window's. -->
+    <main class="cg-page">
+      <style>
+        .cg-window {
+          position: relative;
+          height: 120px;
+          border-radius: var(--radius-sm);
+          background-color: var(--app-canvas);
+
+          & > [data-slot='toast-region'] {
+            position: absolute;
+          }
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>類型</h2>
+        <p>
+          <code>data-type</code>：success、error、warning 是狀態色，info 和省略（plain <code>toast()</code>）都是灰色。開頭放空的 <code>toast-icon</code> 會畫出對應的狀態圖示。多則時在視窗上方正中往下疊，間隔 8px。不要用 loading。
+        </p>
+        <div class="cg-window" style="height: 248px">
+          <section data-slot="toast-region" data-side="top" data-align="center" aria-label="通知">
+            <ol data-slot="toast-list">
+              <li data-slot="toast" data-front><div data-slot="toast-title">已複製連結</div></li>
+              <li data-slot="toast" data-type="info"><span data-slot="toast-icon"></span><div data-slot="toast-title">匯出完成後會寄信通知你</div></li>
+              <li data-slot="toast" data-type="success"><span data-slot="toast-icon"></span><div data-slot="toast-title">已封存「年度報告」</div></li>
+              <li data-slot="toast" data-type="warning"><span data-slot="toast-icon"></span><div data-slot="toast-title">儲存空間只剩 5%</div></li>
+              <li data-slot="toast" data-type="error"><span data-slot="toast-icon"></span><div data-slot="toast-title">儲存失敗，請稍後再試</div><button type="button" data-slot="toast-close" aria-label="關閉"></button></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>動作或關閉</h2>
+        <p>
+          標題後面放 <code>toast-action</code>（短的文字動作，有底線）或空的 <code>toast-close</code>（畫出 ✕），兩者擇一。一般 4 秒消失，有動作的 6 秒；error 要等使用者關閉。
+        </p>
+        <div class="cg-window" style="height: 96px">
+          <section data-slot="toast-region" data-side="top" data-align="center" aria-label="通知">
+            <ol data-slot="toast-list">
+              <li data-slot="toast" data-type="success" data-front><span data-slot="toast-icon"></span><div data-slot="toast-title">已刪除 3 個檔案</div><button type="button" data-slot="toast-action">復原</button></li>
+              <li data-slot="toast" data-type="error"><span data-slot="toast-icon"></span><div data-slot="toast-title">無法連線到伺服器</div><button type="button" data-slot="toast-close" aria-label="關閉"></button></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>說明文字（不建議）</h2>
+        <p>
+          <code>toast-description</code> 和標題同字級、同顏色，排在同一列。toast 保持一行，不要用它；要多說明時改用 alert 或 dialog。
+        </p>
+        <div class="cg-window" style="height: 64px">
+          <section data-slot="toast-region" data-side="top" data-align="center" aria-label="通知">
+            <ol data-slot="toast-list">
+              <li data-slot="toast" data-front><div data-slot="toast-title">已傳送邀請</div><div data-slot="toast-description">對方接受後會出現在成員清單</div></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

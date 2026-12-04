@@ -1,6 +1,6 @@
 ---
 title: Vital Design + ui-sdk
-description: Experimental. Use @ui-sdk as the runtime for the Vital Design contract in React, Svelte, Vue, Solid or Web Components.
+description: Experimental. Use @ui-sdk as the runtime for Vital UI in React, Svelte, Vue, Solid or Web Components.
 ---
 
 import {
@@ -9,7 +9,7 @@ import {
 } from '~/components/contract/ContractScreen';
 
 <Callout type="warn" title="Experimental">
-  `@fed/vital-contract` isn't published yet, and its API may change.
+  `@fed/vital-ui` isn't published yet, and its API may change.
   For React apps, the [registry](/docs/registry) is the supported way
   to use Vital Design.
 </Callout>
@@ -26,7 +26,7 @@ All three load the same stylesheet. The button row is layout you own, built from
 
 <ContractSource file="css" />
 
-The package tests render this screen with all three bindings and check that every styled part gets the same computed styles (`packages/vital-contract/test/cross-framework.test.tsx`).
+The package tests render this screen with all three bindings and check that every styled part gets the same computed styles (`packages/vital-ui/test/cross-framework.test.tsx`).
 
 ## Set up
 
@@ -53,8 +53,8 @@ Don't set state attributes such as `data-checked` yourself; set the component's 
 A single HTML file works too, which is handy for prototypes and agents: load VD's CSS from this site and each `@ui-sdk/web` element from a CDN. Use the `@ui-sdk` version VD is tested with.
 
 ```html
-<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
-<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-ui/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-ui/v0/styles.css" />
 <script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.23/button"></script>
 <script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.23/switch"></script>
 
@@ -62,14 +62,14 @@ A single HTML file works too, which is handy for prototypes and agents: load VD'
 <ui-switch aria-label="Weekly digest"><ui-switch-thumb></ui-switch-thumb></ui-switch>
 ```
 
-`https://vittal.design/vital-contract/v0/verify.js` checks the rendered page against the contract, and `primitives.js` next to it has the VD-only primitives.
+`https://vittal.design/vital-ui/v0/verify.js` checks the rendered page against the contract, and `primitives.js` next to it has the VD-only primitives.
 
 ## VD-only components
 
 SplitButton has no `@ui-sdk` equivalent. VD ships its behavior as a primitive built with `@ui-sdk/core`; bind it with your framework's `createParts`:
 
 ```ts
-import { splitButton } from '@fed/vital-contract/primitives';
+import { splitButton } from '@fed/vital-ui/primitives';
 import { createParts } from '@ui-sdk/react/primitive';
 
 // or @ui-sdk/svelte/primitive
@@ -87,7 +87,7 @@ export const SplitButtonSeparator = parts.Separator;
 export const SplitButtonTrigger = parts.Trigger; // give it an aria-label
 ```
 
-`@ui-sdk/core` is an optional peer dependency of `@fed/vital-contract`, needed only for primitives. Use the same version as your binding.
+`@ui-sdk/core` is an optional peer dependency of `@fed/vital-ui`, needed only for primitives. Use the same version as your binding.
 
 ## Svelte with Vite
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>search-bar：Vital UI</title>
+  </head>
+  <body data-component="search-bar">
+    <main class="cg-page">
+      <style>
+        .cg-search-grid {
+          display: grid;
+          grid-template-columns: max-content repeat(3, 320px);
+          gap: 16px 24px;
+          align-items: center;
+        }
+
+        .cg-search-grid > .cg-label {
+          font-size: var(--text-caption-2);
+          line-height: var(--text-caption-2--line-height);
+          color: var(--grayscale-opacity-600);
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>種類 × 狀態</h2>
+        <p>input-group 一定要有 <code>data-variant</code>：<code>search-primary</code> 36 高、灰底，是頁面的主要搜尋；<code>search-secondary</code> 30 高、外框，用在區塊裡。放大鏡由樣式畫出。空的 <code>input-clear</code> 在欄位有字（<code>data-filled</code>）時才出現。聚焦時外框和放大鏡變 primary，要用鍵盤或滑鼠看。停用時 placeholder 不顯示，清除鈕也不要出現。</p>
+        <div class="cg-search-grid">
+          <span></span><span class="cg-label">空白</span><span class="cg-label">有字</span><span class="cg-label">停用</span>
+          <span class="cg-label">search-primary</span>
+          <div data-slot="input-group" data-variant="search-primary">
+            <input data-slot="input" aria-label="搜尋專案" placeholder="搜尋專案名稱或代號" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+          </div>
+          <div data-slot="input-group" data-variant="search-primary" data-filled>
+            <input data-slot="input" aria-label="搜尋專案" placeholder="搜尋專案名稱或代號" value="官網" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋" data-filled></button>
+          </div>
+          <div data-slot="input-group" data-variant="search-primary" data-disabled>
+            <input data-slot="input" aria-label="搜尋專案" placeholder="搜尋專案名稱或代號" disabled data-disabled />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+          </div>
+          <span class="cg-label">search-secondary</span>
+          <div data-slot="input-group" data-variant="search-secondary">
+            <input data-slot="input" aria-label="搜尋成員" placeholder="搜尋成員" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+          </div>
+          <div data-slot="input-group" data-variant="search-secondary" data-filled>
+            <input data-slot="input" aria-label="搜尋成員" placeholder="搜尋成員" value="林" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋" data-filled></button>
+          </div>
+          <div data-slot="input-group" data-variant="search-secondary" data-disabled data-filled>
+            <input data-slot="input" aria-label="搜尋成員" placeholder="搜尋成員" disabled data-disabled value="林" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>進階搜尋</h2>
+        <p>進階搜尋放在 group 最後，是 <code>data-variant="text" data-theme="default"</code> 的按鈕；各部分相隔 8。</p>
+        <div class="cg-search-grid" style="grid-template-columns: max-content 480px">
+          <span class="cg-label">search-primary</span>
+          <div data-slot="input-group" data-variant="search-primary" data-filled>
+            <input data-slot="input" aria-label="搜尋專案" placeholder="搜尋專案名稱或代號" value="行銷" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋" data-filled></button>
+            <button type="button" data-slot="button" data-variant="text" data-theme="default">進階搜尋</button>
+          </div>
+          <span class="cg-label">search-secondary</span>
+          <div data-slot="input-group" data-variant="search-secondary">
+            <input data-slot="input" aria-label="搜尋成員" placeholder="搜尋成員" />
+            <button type="button" data-slot="input-clear" aria-label="清除搜尋"></button>
+            <button type="button" data-slot="button" data-variant="text" data-theme="default">進階搜尋</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

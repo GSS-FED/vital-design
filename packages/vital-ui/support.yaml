@@ -1,0 +1,1224 @@
+# Hand-written. The Vital UI contract: data-slot + data-* -> style. Components listed here must follow it; anything else may be generated freely but must be styled with Vital Design tokens. Keep in step with src/styles/*.css.
+version: 1
+uiSdk: ^0.1.0-beta.23
+setup:
+  # Served by the docs site from dist/host; nothing to install.
+  hosted: https://vittal.design/vital-ui/v0/
+  css:
+    - '@fed/vital-ui/tokens.css'
+    - '@fed/vital-ui/styles.css'
+  perComponentCss: '@fed/vital-ui/styles/<component>.css'
+  darkMode: Add class="dark" to an ancestor (usually <html>).
+  attributePlacement: Put data-* attributes on the element that carries data-slot. @ui-sdk/web wraps native controls (<ui-button><button>), so put them on the inner element there.
+foundation:
+  # For anything not in components: use these tokens instead of literal values.
+  color:
+    text:
+      - --grayscale-opacity-900
+      - --grayscale-opacity-800
+      - --grayscale-opacity-700
+      - --grayscale-opacity-600
+      - --grayscale-opacity-500
+    border:
+      - --grayscale-opacity-300
+      - --grayscale-opacity-200
+      - --border-overlap
+    surface:
+      - --background
+      - --app-canvas # the gray content area behind white cards; light only for now
+      - --grayscale-opacity-100
+      - --grayscale-opacity-200
+    brand:
+      - --primary-500
+      - --primary-400
+      - --primary-600
+      - --primary-50
+      - --primary-100
+    status:
+      - --success-500
+      - --info-500
+      - --warning-500
+      - --destructive-500
+  radius:
+    - --radius-sm
+    - --radius-md
+    - --radius-lg
+    - --radius-xl
+    - --radius-full
+  shadow:
+    - --shadow-accent
+    - --shadow-base
+    - --shadow-emphasis
+    - --shadow-top-level
+  font:
+    - --font-sans
+  type:
+    # Figma text styles: font-size var(--text-<role>), line-height var(--text-<role>--line-height).
+    h1: '--text-h1 (24/32), weight 700: page title'
+    h2: '--text-h2 (20/32), weight 500: section title'
+    h3: '--text-h3 (16/24), weight 500 or 400: card and dialog titles'
+    body: '--text-body (14/20), weight 400; 500 for emphasis'
+    caption-1: '--text-caption-1 (13/20), weight 400 or 500: helper text'
+    caption-2: '--text-caption-2 (12/16), weight 400 or 500: labels, notes'
+  spacing: 'Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.'
+  icons:
+    # VD has no icon package in the contract yet. Draw icons as inline SVG in the Font Awesome Regular style.
+    color: fill or stroke currentColor, so the parent's color token applies
+    size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
+    stroke: 1.3px for outline (Regular) icons
+    placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
+components:
+  button:
+    uiSdk: button
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=35-821
+    slots:
+      - button
+    attributes:
+      data-variant:
+        on: button
+        values:
+          - ghost
+          - text
+        default: default
+      data-theme:
+        on: button
+        values:
+          - primary
+          - default
+          - success
+          - info
+          - warning
+          - alarm
+          - dangerous
+        default: primary, or default when data-variant="text"
+      data-size:
+        on: button
+        values:
+          - lg
+          - icon-md
+          - icon-lg
+        default: md
+    rules:
+      - Do not combine data-variant="ghost" or "text" with data-theme="dangerous"; use "alarm".
+      - At most one primary button per button group.
+      - Mark icons with data-icon="inline-start" or "inline-end" (see foundation.icons).
+  split-button:
+    uiSdk: null
+    primitive: '@fed/vital-ui/primitives#splitButton'
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=35-821
+    slots:
+      - split-button
+      - split-button-action
+      - split-button-separator
+      - split-button-trigger
+    attributes:
+      data-theme:
+        on: split-button
+        values:
+          - primary
+          - default
+        discouraged:
+          - success
+          - info
+          - warning
+          - alarm
+          - dangerous
+        default: default
+        set: theme option of the primitive
+      data-size:
+        on: split-button
+        values:
+          - lg
+        default: md
+        set: size option of the primitive
+    rules:
+      - 'The trigger segment opens a second-level menu of more actions: render SplitButtonTrigger as the trigger of a Menu.'
+    binding: |-
+      import { splitButton } from '@fed/vital-ui/primitives';
+      import { createParts } from '@ui-sdk/svelte/primitive'; // or @ui-sdk/react/primitive
+
+      const parts = createParts(splitButton, {
+        root: 'div',
+        action: 'button',
+        separator: 'span',
+        trigger: 'button',
+      });
+
+      export const SplitButton = parts.Root; // props: theme, size, disabled, onAction, onOpenChange
+      export const SplitButtonAction = parts.Action;
+      export const SplitButtonSeparator = parts.Separator;
+      export const SplitButtonTrigger = parts.Trigger; // give it an aria-label
+  button-group:
+    uiSdk: null
+    figma: none
+    slots:
+      - button-group
+      - button-group-separator
+    attributes: {}
+    rules:
+      - 'Only for joined controls, such as previous / today / next. Separate buttons sit side by side 8px apart instead (vd-rules button.md separate-actions).'
+      - '<div role="group" aria-label="…" data-slot="button-group"> holding buttons with data-theme="default"; keep a primary action outside the group.'
+    styled:
+      - only the outer corners stay rounded and neighbors share one border
+      - a focused button is drawn above its neighbors
+    pending:
+      - 'Separator color, and whether outlined buttons need button-group-separator at all: the contract uses --border-overlap between unbordered buttons only.'
+      - Which button themes may go in a group; the contract assumes default only.
+      - A group text part, vertical groups and a ButtonGroup component in Figma.
+  field:
+    uiSdk: field
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-466
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-467
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=8945-33165
+    slots:
+      - field-set
+      - field-legend
+      - field-group
+      - field
+      - field-label
+      - field-title
+      - field-content
+      - field-description
+      - field-error
+    attributes:
+      data-variant:
+        on: field-legend
+        values:
+          - label
+        default: legend
+        note: legend is a 16px section title; label is 14px, for a legend that names one group of choices
+      data-orientation:
+        on: field
+        values:
+          - horizontal
+        default: vertical
+        note: horizontal puts a label that comes first in a fixed 100px column, 8px from the control; don't mix orientations in one form
+      data-invalid:
+        on: field
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it while the control is invalid'
+      data-disabled:
+        on: field
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it from the control''s disabled; the label dims with it'
+      data-required:
+        on: field-label
+        values:
+          - ''
+          - 'true'
+        set: '@ui-sdk sets it from the control''s required; draws the red dot'
+    rules:
+      - Stack the fields of a form in a field-group element (20px apart).
+      - Split a long form into sections with field-set, each titled by a field-legend.
+      - In a horizontal field, wrap the control with its description and error in field-content so they line up under the control.
+      - The required dot appears from data-required, which @ui-sdk sets from the control's required.
+  input:
+    uiSdk: input
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-463
+    slots:
+      - input
+    attributes:
+      data-appearance:
+        on: input
+        values:
+          - ghost
+    rules:
+      - Do not put important instructions only in the placeholder.
+  number-input:
+    uiSdk: number-input
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6526-24937
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6526-24882
+    slots:
+      - number-input
+      - number-input-group
+      - number-input-control
+      - number-input-increment
+      - number-input-decrement
+    attributes: {}
+    rules:
+      - Put NumberInputIncrement then NumberInputDecrement after NumberInputControl inside NumberInputGroup; leave them empty to get VD's caret icons.
+      - Numbers are right-aligned; never left-align them.
+      - Don't add a character counter. Set the width to fit the value being read.
+    styled:
+      - 32px high, stepper column on the right, increase on top
+      - hover, focus, error (aria-invalid on the control) and disabled borders
+  textarea:
+    uiSdk: textarea
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+    slots:
+      - textarea
+    attributes: {}
+    rules: []
+  select:
+    uiSdk: select
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5732-28194
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
+    slots:
+      - select-trigger
+      - select-value
+      - select-content
+      - select-item
+      - select-item-text
+      - select-item-indicator
+      - select-label
+      - select-list
+      - select-separator
+    attributes: {}
+    rules:
+      - 'Open 8px from the trigger: sideOffset={8} on SelectContent.'
+    styled:
+      - panel width follows the trigger, kept between 120 and 400px
+      - panel max height 300px
+  checkbox:
+    uiSdk: checkbox
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2264
+    slots:
+      - checkbox
+      - checkbox-indicator
+      - checkbox-group
+      - choice
+    attributes: {}
+    rules:
+      - Use for choosing several items.
+      - Wrap each checkbox and its label in <label data-slot="choice">, control first. Put the choices directly inside checkbox-group; don't add your own wrapper or spacing.
+      - Use CheckboxGroup (data-slot="checkbox-group") for a list; a single checkbox needs no group.
+    styled:
+      - 16px between choices in a group
+      - the box lines up with the first line of its label
+    pending:
+      - 'Invalid: an invalid checkbox shows the red glow only on hover or focus (the CSS follows Figma, which draws only the border), while an invalid radio always shows it. Pick one for both.'
+  radio:
+    uiSdk: radio
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2307
+    slots:
+      - radio-group
+      - radio
+      - radio-indicator
+      - choice
+    attributes: {}
+    rules:
+      - Use for choosing one item; with more than 5 options, use Select.
+      - Wrap each radio and its label in <label data-slot="choice">, control first. Put the choices directly inside radio-group; don't add your own wrapper or spacing.
+    styled:
+      - 16px between choices in a group
+      - the circle lines up with the first line of its label
+    pending:
+      - 'Invalid: an invalid radio always shows the red glow, while an invalid checkbox shows it only on hover or focus. Pick one for both.'
+  switch:
+    uiSdk: switch
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=37-2392
+    slots:
+      - switch
+      - switch-thumb
+    attributes: {}
+    rules:
+      - A switch's change applies at once; never make it wait for a Save button. Other fields on the same page may still have Save.
+      - Its label does not change with the state.
+  tabs:
+    uiSdk: tabs
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-46952
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-901
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2640-9424
+    slots:
+      - tabs
+      - tabs-list
+      - tabs-tab
+      - tabs-panel
+      - tabs-indicator
+    attributes:
+      data-variant:
+        on: tabs
+        values:
+          - pill
+        default: underline
+        note: pill = Figma secondary tabs
+      data-bordered:
+        on: tabs-list
+        values:
+          - ''
+        note: Figma Card style
+    rules:
+      - Vertical tabs use Card style (data-bordered); Figma has no vertical Basic.
+    pending:
+      - 'A badge in data-bordered tabs aligns to the top of the tab (align-items: flex-start), about 8px above the 24px-line text; underline tabs line up, vertical tabs center it.'
+  dialog:
+    uiSdk: dialog
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=537-2141
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2160
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2185
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=540-2204
+    slots:
+      - dialog-backdrop
+      - dialog-content
+      - dialog-header
+      - dialog-title
+      - dialog-description
+      - dialog-body
+      - dialog-footer
+      - dialog-close
+    attributes:
+      data-size:
+        on: dialog-content
+        values:
+          - small
+          - large
+          - max
+        default: medium (600px)
+        note: 'small 360: a message or 1–2 fields; medium 600: a form; large 800: a long form or form + small table; max 1200: multi-step or two columns. At least 40px from the left, right and top edges and 60px from the bottom'
+    rules:
+      - dialog-header, dialog-body and dialog-footer are plain elements you add inside dialog-content.
+      - dialog-description, under dialog-title in dialog-header, is optional.
+      - An empty DialogClose draws the ✕. Put it last in dialog-content, with an aria-label; it sits in the header's top-right corner, and opening focuses the first field instead of it. For Cancel/OK buttons in dialog-footer, render DialogClose as a Button.
+      - For a confirmation that must be answered (delete, discard), use AlertDialog instead.
+  alert-dialog:
+    uiSdk: alert-dialog
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=11322-14001
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=537-2141
+    slots:
+      - alert-dialog-backdrop
+      - alert-dialog-content
+      - alert-dialog-title
+      - alert-dialog-description
+      - alert-dialog-close
+    attributes: {}
+    rules:
+      - Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.
+      - 'Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.'
+      - Render AlertDialogClose as a Button for Cancel and the confirming action; the confirming action of a destructive question uses data-theme="dangerous".
+      - 'No ✕: it must be answered with Cancel or the confirming action (vd-rules feedback.md), so an empty AlertDialogClose draws nothing.'
+  sheet:
+    uiSdk: drawer
+    figma: none
+    slots:
+      - drawer-backdrop
+      - drawer-viewport
+      - drawer-content
+      - drawer-title
+      - drawer-description
+      - drawer-close
+      - sheet-header
+      - sheet-body
+      - sheet-footer
+    attributes:
+      data-side:
+        on: drawer-content
+        values:
+          - left
+        default: right
+        set: side option; @ui-sdk defaults to bottom, so always pass side="right" (or "left")
+    rules:
+      - 'A side panel shows or edits one record while the list behind it stays visible (vd-rules side-panel.md): Drawer side="right" modal={false}, no DrawerBackdrop; clicking outside does not close it.'
+      - 'Open it from the rows with one shared controller, each DrawerTrigger carrying its row as payload, so clicking another row switches the content.'
+      - 'Focus the title when it opens (initialFocus) and return focus to the current row when it closes (finalFocus).'
+      - 'Inside DrawerContent: <div data-slot="sheet-header"> with DrawerTitle (and DrawerDescription), <div data-slot="sheet-body">, an optional <div data-slot="sheet-footer">, then an empty DrawerClose with an aria-label last.'
+      - No primary button in the footer; a destructive action goes at the bottom as a red text button that asks for confirmation.
+      - 'Use side="left" only for the mobile navigation drawer, which is modal with a DrawerBackdrop.'
+      - 'Escape closes a non-modal panel only while focus is inside it.'
+      - 'Without @ui-sdk, wrap drawer-content in <div data-slot="drawer-viewport" data-side="right">; the styles place it from that.'
+    styled:
+      - full height against the window edge, 448px wide (set a width from 400 to 800 for wider content), Depth3 shadow
+      - the empty DrawerClose draws the ✕ in the top-right corner
+    pending:
+      - Corner radius (0 against the window edge; vd-rules tokens.md says 4 for floating panels).
+      - Title size (the contract uses 16/24/500 like dialog-title; src-v2 uses 18/24).
+      - 'Whether dragging to close is allowed on desktop: @ui-sdk drawers can be dragged; data-drawer-no-drag on DrawerContent turns it off.'
+      - A bottom sheet on mobile (vd-rules responsive.md).
+  popover:
+    uiSdk: popover
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2842-10345
+    slots:
+      - popover-content
+      - popover-arrow
+      - popover-title
+      - popover-description
+      - popover-close
+    attributes: {}
+    rules:
+      - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
+      - For longer or interactive content; use Tooltip for short text.
+      - 'An empty PopoverClose draws the ✕: put it last in popover-content with an aria-label; it sits in the top-right corner, level with popover-title.'
+    styled:
+      - max width 400px
+      - arrow shape and shadow
+  tooltip:
+    uiSdk: tooltip
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1634-3824
+    slots:
+      - tooltip-content
+      - tooltip-arrow
+      - tooltip-shortcut
+    attributes: {}
+    rules:
+      - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
+      - No interactive content.
+      - 'A keyboard shortcut for the trigger''s action: the shortcut option; @ui-sdk renders it as tooltip-shortcut after the text, formatted for the platform.'
+    styled:
+      - max width 400px
+      - arrow shape and shadow
+  menu:
+    uiSdk: menu
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
+    slots:
+      - menu-content
+      - menu-item
+      - menu-group-label
+      - menu-separator
+      - menu-shortcut
+    attributes:
+      data-destructive:
+        on: menu-item
+        values:
+          - ''
+        set: destructive prop
+        note: src-v2 (and shadcn) write data-variant="destructive" for the same thing; src-v2.yaml records the mapping
+    rules:
+      - Do not use menu checkbox or radio items; choosing data belongs to Select.
+      - Open 8px from the trigger (sideOffset={8}).
+      - 'A submenu: a MenuTrigger inside menu-content opens another menu (@ui-sdk renders it as menu-trigger, and the styles draw its angle-right); the submenu is a second menu-content.'
+    styled:
+      - panel width 120-400px
+      - 'destructive items: red label, neutral icon'
+  separator:
+    uiSdk: separator
+    figma: none
+    slots:
+      - separator
+    attributes:
+      data-orientation:
+        on: separator
+        values:
+          - vertical
+        default: horizontal
+    rules: []
+  badge:
+    uiSdk: null
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=11483-36837
+    slots:
+      - badge
+    attributes:
+      data-variant:
+        on: badge
+        values:
+          - warning
+        discouraged:
+          - success
+          - info
+          - destructive
+        default: Figma Default, the primary blue
+        note: warning is Figma Highlight
+      data-size:
+        on: badge
+        values:
+          - md
+          - sm
+        default: lg
+        note: sm is a 6px dot with no text
+      data-type:
+        on: badge
+        values:
+          - text
+        default: number
+    rules: []
+  tag:
+    uiSdk: null
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1839-4796
+    slots:
+      - tag
+      - tag-action
+      - tag-icon
+      - tag-label
+      - tag-remove
+    attributes:
+      data-variant:
+        on: tag
+        values:
+          - tint
+        default: solid
+      data-color:
+        on: tag
+        values:
+          - teal
+          - olive
+          - brown
+          - rose
+          - indigo
+          - blue
+          - green
+          - gold
+          - red
+          - purple
+          - navy
+        default: default
+      data-size:
+        on: tag
+        values:
+          - md
+        default: sm
+      data-selected:
+        on: tag
+        values:
+          - ''
+    rules:
+      - Tags in one group use the same variant.
+      - Tags used as filters have no remove button.
+    pending:
+      - 'tag-remove padding: the contract has 0 4px 0 0, so the ✕ sits close to the right edge; src-v2 has 4px left and 8px right. Check against Figma.'
+  chips:
+    uiSdk: toggle
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5405-28571
+    slots:
+      - toggle-group
+      - toggle
+      - toggle-icon
+    attributes:
+      data-variant:
+        on: toggle-group
+        values:
+          - chips
+        note: filter chips; use ToggleGroup with multiple
+    rules:
+      - Use chips to filter by data attributes; selected chips combine as OR. Never show a single chip.
+      - Each chip has a text label; an optional icon goes before it in ToggleIcon.
+      - To mark an object's status or attribute, use Tag, not chips.
+    styled:
+      - 8px apart, the group wraps, a chip never wraps
+      - selected = pressed
+    pending:
+      - 'A disabled chip that is pressed: gray text on the pressed --primary-100 ground. Not in Figma.'
+  card:
+    uiSdk: null
+    figma: none
+    slots:
+      - card
+      - card-header
+      - card-title
+      - card-description
+      - card-action
+      - card-content
+      - card-footer
+    attributes: {}
+    rules: []
+  table:
+    uiSdk: null
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=207-9387
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=264-30874
+    slots:
+      - table-container
+      - table
+      - table-header
+      - table-body
+      - table-row
+      - table-head
+      - table-cell
+    attributes:
+      data-selected:
+        on: table-row
+        values:
+          - ''
+        note: a checked row
+      data-align:
+        on: table-cell
+        values:
+          - end
+        default: start
+        note: numbers and amounts; put the same on the column's table-head
+      data-truncate:
+        on: table-cell
+        values:
+          - ''
+        note: one line with an ellipsis; give the column a width, and show the full text in a Tooltip
+    rules:
+      - 'Table is for reading and finding records (vd-rules table-grid.md). Editing in the list like a spreadsheet is Grid (data-table).'
+      - 'Put it in a card: <div data-slot="card"> > optional toolbar > <div data-slot="table-container"><table data-slot="table"> … </table></div> > pagination.'
+      - 'A checkbox column only when there are bulk actions: the first table-head / table-cell holding a Checkbox; check the header checkbox (indeterminate when some rows are checked).'
+      - 'Row actions: the last cell holds one Button data-variant="text" data-size="icon-lg" (empty: draws ⋯) as a MenuTrigger; destructive items go last in red. Leave that column''s table-head empty with an aria-label (e.g. 操作): the 44px column width depends on it.'
+    styled:
+      - zebra rows, hover row --grayscale-opacity-200, checked row --primary-50
+      - no row or column lines; the 34px header has its bottom line inside
+      - the ⋯ cell has no top and bottom padding, so a one-line row stays 44px
+      - first and last column paddings, including the checkbox column and the column after it
+    pending:
+      - 'Header height and cell padding: the contract follows the Vital Work table (34, 12px); vd-rules table-grid.md gives the Grid values (32, 8px) to both.'
+      - 'Padding of the ⋯ column: vd-rules (2026-11-26) says 12 on both sides; Vital Work and the VD Figma example still use 12 / 24.'
+      - 'Checked row: the contract uses --primary-50 only; the VD Figma example adds a --primary-100 bottom line.'
+      - Which columns truncate to one line.
+      - Whether Table also gets sorting, pinned columns, column resizing, grouping and expandable rows (Grid has them).
+  data-table:
+    uiSdk: null
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/Uh6wS6dP1iMAgqxyxKXdmC/?node-id=980-38647
+    slots:
+      - data-table-column-header
+      - data-table-resize-handle
+      - data-table-group-row
+      - data-table-add-row
+      - editable-display
+      - editable-input
+      - popover-edit-trigger
+    attributes:
+      data-variant:
+        on: table
+        values:
+          - grid
+        note: 'the Grid look on a table: column lines, 32px header, 8/12 cells, no zebra'
+      data-editable:
+        on: table-cell
+        values:
+          - ''
+        note: a cell the user edits in place
+      data-pinned:
+        on: table-cell
+        values:
+          - left
+          - right
+        note: put the same on the column's table-head; the cell sticks to that side while the table scrolls sideways
+      data-sort:
+        on: data-table-column-header
+        values:
+          - asc
+          - desc
+        note: the column the table is sorted by; set aria-sort on its table-head too
+      data-resizing:
+        on: data-table-resize-handle
+        values:
+          - ''
+        note: while the column is being dragged
+      data-depth:
+        on: data-table-group-row
+        values:
+          - '0'
+        default: '0'
+    rules:
+      - 'Grid is for organizing records in the list like a spreadsheet: cells are edited in place (vd-rules table-grid.md). For reading and finding records use Table. It reuses the table slots: <table data-slot="table" data-variant="grid">.'
+      - 'A sortable column: put <button data-slot="data-table-column-header"> in its table-head, holding the label; the styles draw the sort arrow, shown on hover and while the column is sorted (data-sort).'
+      - 'A resizable column: put an empty <span data-slot="data-table-resize-handle"> last in its table-head; set data-resizing while dragging.'
+      - 'An editable cell: table-cell data-editable holding an editable-display (text) or a popover-edit-trigger (a value picked in a popup); while editing, editable-input replaces editable-display.'
+      - 'Pin the checkbox column with data-pinned="left" and the ⋯ column with data-pinned="right"; the ⋯ column is always pinned.'
+      - 'Grouping: a <tr data-slot="data-table-group-row" data-depth="0"> with one cell spanning all columns, holding one <div>: an optional Checkbox for the whole group (first), an empty Button data-variant="text" with aria-expanded (draws the caret), the group name, and <span>共 N 筆</span>. The group''s rows follow. Groups stay in one card.'
+      - 'Adding: the last row of the table (or of each group) is <tr data-slot="data-table-add-row"> with one cell holding a Button data-variant="text" with a plus icon and 新增項目.'
+      - Bulk actions use toolbar data-variant="batch", as for Table.
+    styled:
+      - column and row lines --border-overlap, none on the last column and the last row
+      - row hover --grayscale-opacity-100, editable cell hover --grayscale-opacity-200, a 1px --primary-500 box while editing
+      - checked row --primary-50 with --primary-200 lines
+      - sort arrow --grayscale-opacity-400, --primary-500 on the sorted column
+      - a 4px --primary-500 line on the resize handle while dragging
+      - a group checkbox over the checkbox column; the group label and the add button stay in view while the table scrolls sideways
+    pending:
+      - 'One card with group header rows (the contract, as Vital Work and src-v2) or one card per group (vd-rules table-grid.md:117).'
+      - 'What a group header shows: the contract has caret, an optional group checkbox, name and 共 N 筆; avatar or color bar not yet.'
+      - Two-level grouping and tree rows (indent 24 with a rail, to be drawn by design).
+      - 'Checkbox and edge column paddings: the contract uses vd-rules (16/8, last column 24) as for Table; the Vital Work Grid centers the checkbox.'
+      - 'Pinned column separator: the contract keeps the column line; a shadow while content scrolls under it is not done yet.'
+      - The toolbar inside the card (30px borderless search, filters, grouping, column settings) and adding a column.
+      - The open-detail button at the end of an editable text cell.
+  alert:
+    uiSdk: null
+    figma: none
+    slots:
+      - alert
+      - alert-title
+      - alert-description
+      - alert-action
+    attributes: {}
+    rules:
+      - Inline alert inside the page. For a modal confirmation, use AlertDialog.
+  avatar:
+    uiSdk: avatar
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=4405-15073
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=4681-14920
+    slots:
+      - avatar
+      - avatar-image
+      - avatar-fallback
+      - avatar-group
+      - avatar-group-count
+    attributes:
+      data-size:
+        on: avatar
+        values:
+          - xl
+          - lg
+          - sm
+          - xs
+          - 2xs
+          - 3xs
+        default: md (40px)
+        note: 60, 48, 32, 24, 20, 16px
+      data-color:
+        on: avatar
+        values:
+          - tiffany
+          - green
+          - orange
+          - pink
+          - blue
+          - sky
+          - purple
+          - light-gold
+          - salmon
+          - ice
+          - lavender
+        default: default
+      data-disabled:
+        on: avatar
+        values:
+          - ''
+      data-variant:
+        on: avatar-group
+        values:
+          - overlapping
+        default: separate
+    rules:
+      - An avatar shows a photo or text standing for a person or thing. Leave AvatarFallback empty to show the user icon when there is no text.
+      - 'Avatar group is markup only (no @ui-sdk module): avatars then avatar-group-count, all 32px.'
+      - 'Fewer than 15 people: separate, show 3 then the count. 15 or more: overlapping, show 4 then the count.'
+      - Make the group a button when it opens the full list.
+    styled:
+      - group avatars are sized to 32px
+      - disabled draws the veil and ban icon
+  pagination:
+    uiSdk: pagination
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2743
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2177
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-2487
+    slots:
+      - pagination
+      - pagination-list
+      - pagination-item
+      - pagination-link
+      - pagination-first
+      - pagination-previous
+      - pagination-next
+      - pagination-last
+      - pagination-ellipsis
+    attributes: {}
+    rules:
+      - Leave PaginationFirst, Previous, Next and Last empty to get VD's icons.
+      - Show page numbers in groups of 5.
+      - 'The ellipsis opens a menu of the hidden pages: put PaginationEllipsis inside a MenuTrigger in the PaginationItem, and list the pages as MenuItems.'
+      - In a table card, use table-pagination around it.
+    styled:
+      - 30px round items, current page filled
+      - the ellipsis inside a MenuTrigger looks like a page item
+  table-pagination:
+    uiSdk: null
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=617-3019
+    slots:
+      - table-pagination
+      - table-pagination-jump
+      - table-pagination-page-size
+      - table-pagination-summary
+    attributes: {}
+    rules:
+      - 'The footer of a table card, as its last child: <div data-slot="table-pagination"> holding a pagination (with first, previous, next and last), an optional go-to-page, the page size and the summary, in that order.'
+      - 'Go-to-page: <form data-slot="table-pagination-jump"><label>前往第</label><Input inputmode="numeric" /><span>頁 / 共 10 頁</span></form>; leave it out when there are only a few pages.'
+      - 'Page size: <div data-slot="table-pagination-page-size"><Select …>10 / 20 / 50</Select><span>筆資料 / 頁</span></div>; default 10, and changing it goes back to page 1.'
+      - '<span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 45 筆</span>.'
+      - 'Don''t render it when the table is empty. With one page, show it with page 1 and every arrow disabled. A Grid that loads on scroll has no pagination; put 共 N 筆 in the card title instead.'
+    styled:
+      - 48px, gray, a top line and the card's bottom corners
+      - page links and go-to-page on the left, page size and summary on the right, 24px apart
+      - go-to-page hides when the footer's content is under 900px wide, page size under 600px
+    pending:
+      - The translucent blurred background of the Figma footer, for a footer that stays fixed while the table scrolls.
+  breadcrumb:
+    uiSdk: null
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2879-9560
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2465-8519
+    slots:
+      - breadcrumb
+      - breadcrumb-list
+      - breadcrumb-item
+      - breadcrumb-link
+      - breadcrumb-page
+      - breadcrumb-separator
+      - breadcrumb-ellipsis
+    attributes:
+      data-size:
+        on: breadcrumb
+        values:
+          - lg
+        default: sm (14/20)
+        note: lg (20/32, 500) is for page titles; sm for pages and inner blocks
+    rules:
+      - 'Markup: <nav data-slot="breadcrumb" aria-label="Breadcrumb"><ol data-slot="breadcrumb-list"> with <li data-slot="breadcrumb-item"> holding <a data-slot="breadcrumb-link"> or, for the current page, <span data-slot="breadcrumb-page" aria-current="page">. Put an empty <li data-slot="breadcrumb-separator" aria-hidden="true"> between items.'
+      - 'Collapsed levels: put an empty <span data-slot="breadcrumb-ellipsis"> inside a MenuTrigger (with an aria-label) in a breadcrumb-item, and list the hidden levels as MenuItems linking to them.'
+    styled:
+      - angle-right separators and the ellipsis icon
+      - ancestors gray, current page dark, hover primary
+  input-group:
+    uiSdk: input
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-464
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=8945-33165
+    slots:
+      - input-group
+      - input
+      - input-clear
+      - input-group-addon
+      - input-group-text
+      - input-count
+    attributes:
+      data-align:
+        on: input-group-addon
+        values:
+          - inline-end
+        default: inline-start
+      data-invalid:
+        on: input-count
+        values:
+          - ''
+        note: set it when the text is over the limit
+    rules:
+      - 'Build it from InputGroup + Input (@ui-sdk input). A prefix icon is <span data-slot="input-group-addon"><svg …/></span> before the Input: a hint, not clickable.'
+      - 'A suffix action is <span data-slot="input-group-addon" data-align="inline-end"> after the Input, holding a Button data-variant="text" data-size="icon-md" with an aria-label.'
+      - 'A currency or unit is <span data-slot="input-group-text">$</span> before or after the Input.'
+      - 'With a character limit, put <div data-slot="input-count">3/20</div> in the field right after the control and set data-invalid when over the limit, and mark the Field invalid so the group''s border turns red too. With a field-description too, put the description first and the count last; the styles show them on one row.'
+      - 'An empty InputClear shows a clear button while the field has text.'
+      - For a search field use search-bar (input-group with data-variant).
+    styled:
+      - 32px, outlined like Input; hover, focus and aria-invalid on the input change the group's border
+      - 20px icons, 8px from the edge and from the text; unit text 12px from the edge
+    pending:
+      - 'The borderless 200x32 search of a filter bar (vd-rules filter-bar.md): vd-rules form.md keeps appearance="ghost" to tables and toolbars, so whether a filter bar counts as a toolbar is undecided.'
+  search-bar:
+    uiSdk: input
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=6534-24709
+    slots:
+      - input-group
+      - input
+      - input-clear
+    attributes:
+      data-variant:
+        on: input-group
+        values:
+          - search-primary
+          - search-secondary
+        note: 'required; search-primary: 36px filled, the main search of a page; search-secondary: 30px outlined, inside blocks'
+    rules:
+      - 'Build it from InputGroup + Input + InputClear: <InputGroup data-variant="search-primary"><Input aria-label="Search" /><InputClear aria-label="Clear" /></InputGroup>. Leave InputClear empty.'
+      - An advanced-search action goes last in the group as a Button with data-variant="text" data-theme="default".
+    styled:
+      - the magnifying glass in front, turning primary on focus
+      - InputClear shows only while the field has text
+      - parts 8px apart
+  progress:
+    uiSdk: progress
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=15832-25045
+    slots:
+      - progress
+      - progress-track
+      - progress-indicator
+      - progress-label
+      - progress-value
+    attributes:
+      data-status:
+        on: progress
+        values:
+          - warning
+          - success
+        note: colors the fill and the message, and adds the status icon
+    rules:
+      - Put ProgressTrack (with ProgressIndicator) first and the message (ProgressLabel or ProgressValue) after it; the message sits under the bar.
+      - 'Waiting to start or unknown progress: value={null}. It shows an empty track; write the message, e.g. "Waiting".'
+    styled:
+      - 4px bar, message 12/16 under it
+  skeleton:
+    uiSdk: null
+    figma: none
+    slots:
+      - skeleton
+    attributes:
+      data-shape:
+        on: skeleton
+        values:
+          - circle
+        default: bar
+    rules:
+      - 'Keep the page frame and replace only the loading content with skeletons (vd-rules states.md); in a table, 3-5 rows. Prefer skeletons to spinners.'
+      - Size each skeleton with width and height; mark the loading region aria-busy="true".
+    styled:
+      - gray, radius 8, a slow pulse that stops when the user prefers reduced motion
+  spinner:
+    uiSdk: null
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=52-467
+    slots:
+      - spinner
+    attributes: {}
+    rules:
+      - '<span data-slot="spinner" role="status" aria-label="載入中"></span>, empty; the styles draw it.'
+      - 'In a button that is sending: put the spinner in it with data-icon="inline-start", and make the button disabled with aria-busy="true". @ui-sdk Button sets data-pending and aria-busy itself while an async action runs.'
+      - 'Loading a block whose layout is unknown: center a spinner with one line of text. Otherwise use skeleton; never a page with only a spinner (vd-rules states.md).'
+    styled:
+      - 16px; 18px and 20px inside md and lg buttons
+      - gray by default; the button's text color inside a button (white in filled buttons); the message color inside field-description
+      - one turn per second, half speed when the user prefers reduced motion
+    pending:
+      - 'Contrast of the gray spinner (--grayscale-opacity-300, from Figma) is low; the contract requires text or an aria-label with it.'
+  slider:
+    uiSdk: slider
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1204-3224
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1204-3113
+    slots:
+      - slider
+      - slider-control
+      - slider-track
+      - slider-indicator
+      - slider-thumb
+      - slider-value
+    attributes: {}
+    rules:
+      - 'Compose Slider > SliderControl > SliderTrack > SliderIndicator + SliderThumb. Horizontal only; range, vertical and tick marks are not designed yet.'
+      - To show the number while dragging, use a Tooltip on the thumb.
+    styled:
+      - 4px track, 16px thumb ring, hover and press halos, disabled gray
+  toast:
+    uiSdk: toast
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=1107-2993
+    slots:
+      - toast-region
+      - toast-list
+      - toast
+      - toast-icon
+      - toast-title
+      - toast-description
+      - toast-action
+      - toast-close
+    attributes:
+      data-type:
+        on: toast
+        values:
+          - success
+          - error
+          - info
+          - warning
+        discouraged:
+          - loading
+        set: toast.success() / .error() / .info() / .warning()
+        note: plain toast() and info are gray
+    rules:
+      - 'Use for short result feedback. Place ToastRegion once with side="top" align="center". Duration: 4s (createToaster({ duration: 4000 })), 6s for a toast with an action, and an error stays until closed (duration: Infinity).'
+      - 'Each toast: an optional empty <span data-slot="toast-icon"> first (it draws the status icon), then ToastTitle, then either ToastAction (a short text action) or an empty ToastClose, not both.'
+      - Keep it to one line; don't use ToastDescription.
+    styled:
+      - 32px, white text on the status color, top center, stacked 8px apart
+  segmented:
+    uiSdk: segmented-control
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-47046
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=2622-7518
+    slots:
+      - segmented-control
+      - segmented-control-item
+    attributes:
+      data-fill:
+        on: segmented-control
+        values:
+          - ''
+        default: items as wide as their text (Figma Hug)
+        note: full width with equal items (Figma Fill)
+    rules:
+      - Pick one of a few functions or views. To filter by data attributes, use Chips or secondary Tabs; to switch content areas, use Tabs.
+      - SegmentedControlIndicator is optional; the styles hide it and frame the checked item instead.
+    styled:
+      - 32px items sharing one border line, checked item framed in primary
+    pending:
+      - 'A checked item that is disabled: gray text, but the primary border stays. Not in Figma.'
+  combobox:
+    uiSdk: combobox
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=531-2237
+    slots:
+      - combobox-trigger
+      - combobox-value
+      - combobox-content
+      - combobox-search-bar
+      - combobox-input
+      - combobox-list
+      - combobox-item
+      - combobox-item-text
+      - combobox-item-indicator
+      - combobox-empty
+      - combobox-input-group
+      - combobox-clear
+    attributes: {}
+    rules:
+      - 'Select with search (over 20 options): ComboboxTrigger (with ComboboxValue) opens ComboboxContent sideOffset={8} anchored to it; its first child is <div data-slot="combobox-search-bar"> holding ComboboxInput (placeholder "輸入關鍵字"), then ComboboxEmpty and ComboboxList. Clear the query when it opens.'
+      - 'Typing in the field, when the value must be an existing option (a customer, a person): <div data-slot="combobox-input-group"> holding ComboboxInput and an empty ComboboxTrigger. For free text, use Autocomplete instead.'
+      - Leave ComboboxItemIndicator and ComboboxTrigger empty to get VD's icons.
+    styled:
+      - field and rows match Select; the search header stays fixed and only the list scrolls
+      - matched text in items turns primary
+  autocomplete:
+    uiSdk: autocomplete
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5743-28456
+    slots:
+      - autocomplete-input-group
+      - autocomplete-input
+      - autocomplete-trigger
+      - autocomplete-clear
+      - autocomplete-content
+      - autocomplete-list
+      - autocomplete-item
+      - autocomplete-item-text
+      - autocomplete-empty
+    attributes: {}
+    rules:
+      - 'For huge data where the value is free text (a search query): <div data-slot="autocomplete-input-group"> holding AutocompleteInput and an empty AutocompleteTrigger; AutocompleteContent sideOffset={8} lists suggestions only. No second search box.'
+      - If the value must be one of the options, use Combobox with combobox-input-group.
+    styled:
+      - 32px field like Select, angle up while open
+  toolbar:
+    uiSdk: toolbar
+    figma: matched
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=22425-10187
+    slots:
+      - toolbar
+      - toolbar-group
+      - toolbar-count
+      - toolbar-button
+      - toolbar-separator
+    attributes:
+      data-variant:
+        on: toolbar
+        values:
+          - batch
+        note: 'required for the batch-actions bar; without it the toolbar is unstyled'
+      data-theme:
+        on: toolbar-button
+        values:
+          - primary
+        note: the select-all button
+    rules:
+      - 'Batch bar for checked rows: <Toolbar data-variant="batch"> with two ToolbarGroups. First: <span data-slot="toolbar-count">已選擇 <strong>5</strong> 筆</span> and, when the whole page is checked, ToolbarButton data-theme="primary" 全選 N 筆. Second: the actions, a More menu if needed, ToolbarSeparator, and an empty ToolbarButton with aria-label for close.'
+      - 'More: <ToolbarButton render={<MenuTrigger />}>更多</ToolbarButton> inside a Menu, with MenuContent side="top".'
+    styled:
+      - floats 12px from the bottom, centered, 280–800px, dark surface
+      - the close xmark and the More angle
+  date-picker:
+    uiSdk: date-picker
+    figma: partial
+    figmaLinks:
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=3099-11640
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=5769-47150
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=3098-29752
+      - https://www.figma.com/design/JYP7VpkGoqPdDqBeNPjK71/Vittal-Design?node-id=757-5661
+    slots:
+      - date-picker
+      - date-picker-field
+      - date-picker-input
+      - date-picker-separator
+      - date-picker-trigger
+      - date-picker-clear
+      - date-picker-content
+      - date-picker-presets
+      - date-picker-preset
+      - calendar-header
+      - calendar-nav
+      - calendar-heading
+      - calendar-previous
+      - calendar-next
+      - calendar-previous-year
+      - calendar-next-year
+      - calendar-months
+      - calendar-grid
+      - calendar-weekday
+      - calendar-day
+      - time-input
+      - time-input-segment
+      - time-picker
+      - time-picker-column
+      - time-picker-item
+    attributes:
+      data-current:
+        on: time-picker-item
+        values:
+          - ''
+        note: the time's current value in each column
+    rules:
+      - 'Field: <div data-slot="date-picker-field"> holding DatePickerInput, an empty DatePickerClear and an empty DatePickerTrigger (both with aria-label). The clear button replaces the calendar icon once there is a value, so also open the popup when the input is clicked: control open/onOpenChange and set it open on input click.'
+      - 'Content: DatePickerContent sideOffset={8}, anchored to the field. Inside: <div data-slot="calendar-header"> with two <span data-slot="calendar-nav"> groups (a year button data-slot="calendar-previous-year" + CalendarPrevious; CalendarNext + data-slot="calendar-next-year") around CalendarHeading, then CalendarGrid. The year buttons are plain buttons that move the controlled month by 12.'
+      - Render each day as its number (<CalendarDay value={cell.date}>{day}</CalendarDay>) and set weekdayFormat="narrow"; zh-TW otherwise shows 1日 and 週日.
+      - 'Range: mode="range" months={2} pageBy="page"; two DatePickerInputs (the second with end) with an empty <span data-slot="date-picker-separator" aria-hidden="true"> between, and two CalendarGrids (offset 0 and 1) inside <div data-slot="calendar-months">. It closes once both ends are picked.'
+      - 'Quick options: <div data-slot="date-picker-presets"> above the calendar header, holding DatePickerPresets; your app computes the dates. Choosing one closes the panel.'
+      - 'Date+Time: one field with DatePickerInput then TimeInput (granularity="second", hourCycle={24}). The time panel is a separate Popover anchored to the TimeInput: <div data-slot="time-picker"> with three <div data-slot="time-picker-column" role="listbox"> (00–23, 00–59, 00–59) of <button data-slot="time-picker-item">. After a date is picked, move focus to the time. Never show both panels at once.'
+    styled:
+      - 32px field, calendar icon swapped for clear, the focused range end underlined
+      - 34px day circles with 4px gaps; hover ring, selected fill, today dot
+      - range bands (chosen /50, preview /100) rounded at row ends
+      - time panel 56px columns, current value in primary text

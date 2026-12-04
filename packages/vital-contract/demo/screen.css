@@ -1,9 +1,0 @@
-@import '@fed/vital-contract/tokens.css';
-@import '@fed/vital-contract/styles.css';
-
-/* Layout you own, built from VD's 4px spacing scale. */
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}

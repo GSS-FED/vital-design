@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>table-pagination：Vital UI</title>
+  </head>
+  <body data-component="table-pagination">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>多頁</h2>
+        <p>表格卡片的最後一個子元素：頁碼、前往第 N 頁、每頁筆數、筆數摘要。左邊是頁碼和跳頁，右邊是每頁筆數和摘要。</p>
+        <div data-slot="card">
+          <div data-slot="table-container">
+            <table data-slot="table">
+              <thead data-slot="table-header">
+                <tr data-slot="table-row"><th data-slot="table-head">專案名稱</th><th data-slot="table-head">截止日</th></tr>
+              </thead>
+              <tbody data-slot="table-body">
+                <tr data-slot="table-row"><td data-slot="table-cell">官網改版 2027</td><td data-slot="table-cell">2026/12/20</td></tr>
+                <tr data-slot="table-row"><td data-slot="table-cell">春季行銷活動</td><td data-slot="table-cell">2027/03/01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-slot="table-pagination">
+            <nav data-slot="pagination" aria-label="專案分頁">
+              <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li><li data-slot="pagination-item"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+            </nav>
+            <form data-slot="table-pagination-jump">
+              <label for="cg-jump-1">前往第</label>
+              <input data-slot="input" id="cg-jump-1" name="page" inputmode="numeric" />
+              <span>頁 / 共 13 頁</span>
+            </form>
+            <div data-slot="table-pagination-page-size">
+              <button data-slot="select-trigger" type="button" role="combobox" aria-label="每頁筆數" aria-haspopup="listbox" aria-expanded="false"><span data-slot="select-value">10</span></button>
+              <span>筆資料 / 頁</span>
+            </div>
+            <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 128 筆</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>只有一頁</h2>
+        <p>頁數少時不放跳頁；只有一頁時仍顯示，第 1 頁和所有箭頭停用。表格是空的就不放 table-pagination。</p>
+        <div data-slot="card">
+          <div data-slot="table-container">
+            <table data-slot="table">
+              <thead data-slot="table-header">
+                <tr data-slot="table-row"><th data-slot="table-head">專案名稱</th><th data-slot="table-head">截止日</th></tr>
+              </thead>
+              <tbody data-slot="table-body">
+                <tr data-slot="table-row"><td data-slot="table-cell">官網改版 2027</td><td data-slot="table-cell">2026/12/20</td></tr>
+                <tr data-slot="table-row"><td data-slot="table-cell">春季行銷活動</td><td data-slot="table-cell">2027/03/01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-slot="table-pagination">
+            <nav data-slot="pagination" aria-label="成員分頁">
+              <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁" aria-disabled="true" data-disabled></button></li></ul>
+            </nav>
+            <div data-slot="table-pagination-page-size">
+              <button data-slot="select-trigger" type="button" role="combobox" aria-label="每頁筆數" aria-haspopup="listbox" aria-expanded="false"><span data-slot="select-value">10</span></button>
+              <span>筆資料 / 頁</span>
+            </div>
+            <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 8 筆，共 8 筆</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>容器變窄</h2>
+        <p>依 table-pagination 自己的寬度：內容寬不到 900 先藏跳頁，不到 600 再藏每頁筆數。上面 card 寬 860，下面 560。</p>
+        <div data-slot="card" style="width: 860px">
+          <div data-slot="table-container">
+            <table data-slot="table">
+              <thead data-slot="table-header">
+                <tr data-slot="table-row"><th data-slot="table-head">專案名稱</th><th data-slot="table-head">截止日</th></tr>
+              </thead>
+              <tbody data-slot="table-body">
+                <tr data-slot="table-row"><td data-slot="table-cell">官網改版 2027</td><td data-slot="table-cell">2026/12/20</td></tr>
+                <tr data-slot="table-row"><td data-slot="table-cell">春季行銷活動</td><td data-slot="table-cell">2027/03/01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-slot="table-pagination">
+            <nav data-slot="pagination" aria-label="專案分頁">
+              <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li><li data-slot="pagination-item"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+            </nav>
+            <form data-slot="table-pagination-jump">
+              <label for="cg-jump-3">前往第</label>
+              <input data-slot="input" id="cg-jump-3" name="page" inputmode="numeric" />
+              <span>頁 / 共 13 頁</span>
+            </form>
+            <div data-slot="table-pagination-page-size">
+              <button data-slot="select-trigger" type="button" role="combobox" aria-label="每頁筆數" aria-haspopup="listbox" aria-expanded="false"><span data-slot="select-value">10</span></button>
+              <span>筆資料 / 頁</span>
+            </div>
+            <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 128 筆</span>
+          </div>
+        </div>
+        <div data-slot="card" style="width: 560px">
+          <div data-slot="table-container">
+            <table data-slot="table">
+              <thead data-slot="table-header">
+                <tr data-slot="table-row"><th data-slot="table-head">專案名稱</th><th data-slot="table-head">截止日</th></tr>
+              </thead>
+              <tbody data-slot="table-body">
+                <tr data-slot="table-row"><td data-slot="table-cell">官網改版 2027</td><td data-slot="table-cell">2026/12/20</td></tr>
+                <tr data-slot="table-row"><td data-slot="table-cell">春季行銷活動</td><td data-slot="table-cell">2027/03/01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-slot="table-pagination">
+            <nav data-slot="pagination" aria-label="專案分頁">
+              <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li><li data-slot="pagination-item"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+            </nav>
+            <form data-slot="table-pagination-jump">
+              <label for="cg-jump-4">前往第</label>
+              <input data-slot="input" id="cg-jump-4" name="page" inputmode="numeric" />
+              <span>頁 / 共 13 頁</span>
+            </form>
+            <div data-slot="table-pagination-page-size">
+              <button data-slot="select-trigger" type="button" role="combobox" aria-label="每頁筆數" aria-haspopup="listbox" aria-expanded="false"><span data-slot="select-value">10</span></button>
+              <span>筆資料 / 頁</span>
+            </div>
+            <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 128 筆</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

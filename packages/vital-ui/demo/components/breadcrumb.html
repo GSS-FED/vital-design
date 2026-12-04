@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>breadcrumb：Vital UI</title>
+  </head>
+  <body data-component="breadcrumb">
+    <main class="cg-page">
+      <!-- Page-local: the open menu of collapsed levels sits under its ellipsis. -->
+      <style>
+        .cg-anchor {
+          position: relative;
+        }
+
+        .cg-anchor > [data-slot='menu-content'] {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: max-content;
+          margin-top: 8px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>小（預設）</h2>
+        <p>省略 <code>data-size</code>：14/20，用在頁面內和區塊裡。上層是 breadcrumb-link（灰），目前頁是 <code>aria-current="page"</code> 的 breadcrumb-page（深色）。項目之間放空的 breadcrumb-separator，樣式畫向右箭頭。hover 連結變 primary，要用滑鼠看。</p>
+        <nav data-slot="breadcrumb" aria-label="Breadcrumb">
+          <ol data-slot="breadcrumb-list"
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#workspace">工作區</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#projects">專案</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">全部專案</span></li
+          ></ol>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>大</h2>
+        <p><code>data-size="lg"</code>：20/32、500，當頁面標題用；箭頭 24px。</p>
+        <nav data-slot="breadcrumb" aria-label="Breadcrumb" data-size="lg">
+          <ol data-slot="breadcrumb-list"
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#projects">專案</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">官網改版 2027</span></li
+          ></ol>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>收合層級</h2>
+        <p>層級太多時，中間收成省略號：空的 breadcrumb-ellipsis 放在有 aria-label 的 MenuTrigger 裡，樣式畫圖示，trigger 和連結一樣是灰色。</p>
+        <nav data-slot="breadcrumb" aria-label="Breadcrumb">
+          <ol data-slot="breadcrumb-list"
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#workspace">工作區</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><button type="button" data-slot="menu-trigger" aria-label="顯示其他層級" aria-haspopup="menu" aria-expanded="false"><span data-slot="breadcrumb-ellipsis"></span></button></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#web">官網改版 2027</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">首頁設計</span></li
+          ></ol>
+        </nav>
+        <nav data-slot="breadcrumb" aria-label="Breadcrumb" data-size="lg">
+          <ol data-slot="breadcrumb-list"
+            ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#workspace">工作區</a></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><button type="button" data-slot="menu-trigger" aria-label="顯示其他層級" aria-haspopup="menu" aria-expanded="false"><span data-slot="breadcrumb-ellipsis"></span></button></li
+            ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+            ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">首頁設計</span></li
+          ></ol>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>收合層級的選單打開</h2>
+        <p>選單列出收合的層級，每項連到該層。打開時 MenuTrigger 有 <code>data-open</code>、<code>aria-expanded="true"</code>，變 primary。</p>
+        <div style="min-height: 200px">
+          <nav data-slot="breadcrumb" aria-label="Breadcrumb">
+            <ol data-slot="breadcrumb-list"
+              ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#workspace">工作區</a></li
+              ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+              ><li data-slot="breadcrumb-item" class="cg-anchor"><button type="button" data-slot="menu-trigger" aria-label="顯示其他層級" aria-haspopup="menu" aria-expanded="true" data-open><span data-slot="breadcrumb-ellipsis"></span></button><div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start"><div data-slot="menu-item" role="menuitem">專案</div><div data-slot="menu-item" role="menuitem">設計組</div></div></li
+              ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+              ><li data-slot="breadcrumb-item"><a data-slot="breadcrumb-link" href="#web">官網改版 2027</a></li
+              ><li data-slot="breadcrumb-separator" aria-hidden="true"></li
+              ><li data-slot="breadcrumb-item"><span data-slot="breadcrumb-page" aria-current="page">首頁設計</span></li
+            ></ol>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

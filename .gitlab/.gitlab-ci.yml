@@ -68,19 +68,19 @@ test-job:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
 
-# Experimental @fed/vital-contract: browser tests that render the same screens
+# Experimental @fed/vital-ui: browser tests that render the same screens
 # with plain HTML and each @ui-sdk runtime, compare their computed styles, and
 # check them against the committed snapshots (test/__snapshots__). A @ui-sdk
 # upgrade that shifts a style fails here with a readable diff.
-vital-contract-test:
+vital-ui-test:
   stage: test
   image: ${PLAYWRIGHT_IMAGE}
   script:
-    - pnpm --filter @fed/vital-contract test
+    - pnpm --filter @fed/vital-ui test
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes:
-        - packages/vital-contract/**/*
+        - packages/vital-ui/**/*
         - tokens/**/*
         - pnpm-lock.yaml
         - .gitlab/.gitlab-ci.yml

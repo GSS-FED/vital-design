@@ -21,7 +21,7 @@ const codeClass =
 
 /**
  * The same screen in each framework: a live demo next to its source. The
- * demos are separate pages built by packages/vital-contract (build:demo) and
+ * demos are separate pages built by packages/vital-ui (build:demo) and
  * embedded in an iframe, because the contract's styles target the same
  * data-slot names as the docs site's own components. Each demo follows the
  * site's dark mode itself (demo/frame.ts).
@@ -59,7 +59,7 @@ export function ContractScreen() {
         </div>
         <iframe
           key={framework}
-          src={`/vital-contract/demo/${framework}.html`}
+          src={`/vital-ui/demo/${framework}.html`}
           title={`Notification settings rendered with ${binding}`}
           className="block h-[22rem] w-full border-0 border-b border-grayscale-opacity-200"
         />

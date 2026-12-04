@@ -1,6 +1,6 @@
 // The agent blind tests: an agent got only llms.txt and built a settings
 // page in Svelte. The latest one's source is
-// packages/vital-contract/demo/showcase/agent/, unchanged.
+// packages/vital-ui/demo/showcase/agent/, unchanged.
 export const agentRound = {
   round: 4,
   history: [

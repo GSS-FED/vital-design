@@ -1,6 +1,6 @@
 ---
 title: Vital Design + ui-sdk
-description: 實驗性。用 @ui-sdk 當 Vital Design contract 的 runtime，支援 React、Svelte、Vue、Solid 與 Web Components。
+description: 實驗性。用 @ui-sdk 當 Vital UI 的 runtime，支援 React、Svelte、Vue、Solid 與 Web Components。
 ---
 
 import {
@@ -9,7 +9,7 @@ import {
 } from '~/components/contract/ContractScreen';
 
 <Callout type="warn" title="實驗性">
-  `@fed/vital-contract` 還沒發佈，API 也可能變動。React 專案請用
+  `@fed/vital-ui` 還沒發佈，API 也可能變動。React 專案請用
   [registry](/zh-tw/docs/registry)，那是目前正式支援的用法。
 </Callout>
 
@@ -25,7 +25,7 @@ import {
 
 <ContractSource file="css" />
 
-套件測試會用三種 binding 渲染這個畫面，檢查每個有樣式的部件 computed style 都相同（`packages/vital-contract/test/cross-framework.test.tsx`）。
+套件測試會用三種 binding 渲染這個畫面，檢查每個有樣式的部件 computed style 都相同（`packages/vital-ui/test/cross-framework.test.tsx`）。
 
 ## 設定
 
@@ -52,8 +52,8 @@ import {
 單一 HTML 檔也能用，適合做原型或給 agent 試：VD 的 CSS 從本站載入，每個 `@ui-sdk/web` 元素從 CDN 載入。`@ui-sdk` 請用 VD 測試過的版本。
 
 ```html
-<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/tokens.css" />
-<link rel="stylesheet" href="https://vittal.design/vital-contract/v0/styles.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-ui/v0/tokens.css" />
+<link rel="stylesheet" href="https://vittal.design/vital-ui/v0/styles.css" />
 <script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.23/button"></script>
 <script type="module" src="https://esm.sh/@ui-sdk/web@0.1.0-beta.23/switch"></script>
 
@@ -61,14 +61,14 @@ import {
 <ui-switch aria-label="每週摘要"><ui-switch-thumb></ui-switch-thumb></ui-switch>
 ```
 
-`https://vittal.design/vital-contract/v0/verify.js` 可以拿 contract 檢查畫出來的頁面，同一個目錄的 `primitives.js` 是 VD 獨有的 primitive。
+`https://vittal.design/vital-ui/v0/verify.js` 可以拿 contract 檢查畫出來的頁面，同一個目錄的 `primitives.js` 是 VD 獨有的 primitive。
 
 ## VD 獨有的元件
 
 SplitButton 沒有對應的 `@ui-sdk` 元件。VD 用 `@ui-sdk/core` 把它的行為做成 primitive，用你的框架的 `createParts` 綁定：
 
 ```ts
-import { splitButton } from '@fed/vital-contract/primitives';
+import { splitButton } from '@fed/vital-ui/primitives';
 import { createParts } from '@ui-sdk/react/primitive';
 
 // 或 @ui-sdk/svelte/primitive
@@ -86,7 +86,7 @@ export const SplitButtonSeparator = parts.Separator;
 export const SplitButtonTrigger = parts.Trigger; // 記得給 aria-label
 ```
 
-`@ui-sdk/core` 是 `@fed/vital-contract` 的選用 peer dependency，只有用 primitive 時需要，版本請和你的 binding 一致。
+`@ui-sdk/core` 是 `@fed/vital-ui` 的選用 peer dependency，只有用 primitive 時需要，版本請和你的 binding 一致。
 
 ## Svelte 搭配 Vite
 

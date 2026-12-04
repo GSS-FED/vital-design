@@ -1,0 +1,4 @@
+@import '@fed/vital-ui/tokens.css';
+@import '@fed/vital-ui/styles/button.css';
+@import '@fed/vital-ui/styles/select.css';
+@import 'tailwindcss';

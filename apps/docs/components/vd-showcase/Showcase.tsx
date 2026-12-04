@@ -268,7 +268,7 @@ export function Showcase() {
                     第 {agentRound.round} 輪
                   </span>
                 </div>
-                <AgentCheck src="/vital-contract/demo/showcase/agent.html" />
+                <AgentCheck src="/vital-ui/demo/showcase/agent.html" />
                 <p className="mt-1 text-sm">
                   {agentHexColors === 0 ? (
                     <span className="text-success-500">
