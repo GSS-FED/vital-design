@@ -10,15 +10,15 @@ import {
 const parts = createParts(dataTable, {
   root: 'table',
   head: 'th',
-  columnHeader: 'button',
-  resizeHandle: 'span',
+  'column-header': 'button',
+  'resize-handle': 'span',
   row: 'tr',
   display: 'span',
   editor: 'input',
-  selectAll: 'button',
-  selectAllIndicator: 'span',
+  'select-all': 'button',
+  'select-all-indicator': 'span',
   select: 'button',
-  selectIndicator: 'span',
+  'select-indicator': 'span',
 });
 
 export const DataTable = parts.Root;

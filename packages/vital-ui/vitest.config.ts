@@ -116,6 +116,8 @@ export default defineConfig({
   },
   test: {
     include: ['test/**/*.test.{ts,tsx}'],
+    // Checks that need a server-like environment run in vitest.node.config.ts.
+    exclude: ['test/**/*.node.test.ts'],
     browser: {
       enabled: true,
       headless: true,

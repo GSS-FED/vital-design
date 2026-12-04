@@ -423,3 +423,70 @@ test('the header checkbox leaves selections outside rowIds alone', async () => {
   expect(onSelectedChange.mock.lastCall![0]).toEqual(['chen']);
   expect(all).toHaveAttribute('aria-checked', 'false');
 });
+
+test('when rows reorder, the Tab stop and an edit follow their record', async () => {
+  const root = host();
+  const view = await renderReact(<MembersGrid />, {
+    container: root,
+  });
+  // lin, wang, chen → chen, lin, wang: lin moves from row 0 to row 1.
+  const reordered = ['chen', 'lin', 'wang'];
+
+  await userEvent.click(cellAt(root, 0, 1));
+  await view.rerender(<MembersGrid ids={reordered} />);
+  await vi.waitFor(() => {
+    const stops = root.querySelectorAll('tbody [tabindex="0"]');
+    expect(stops).toHaveLength(1);
+    expect(stops[0]).toBe(cellAt(root, 1, 1));
+  });
+  expect(cellAt(root, 1, 1)).toHaveFocus();
+  // The arrows go on from where focus is.
+  await userEvent.keyboard('{ArrowDown}');
+  expect(cellAt(root, 2, 1)).toHaveFocus();
+  expect(displayAt(root, 2)).toHaveTextContent('王大明');
+
+  // An edit in progress moves with its row and saves to the right record.
+  await userEvent.keyboard('{Enter}');
+  await view.rerender(<MembersGrid />);
+  const input = await vi.waitFor(() => {
+    const el = cellAt(root, 1, 1).querySelector<HTMLInputElement>(
+      '[data-slot="editable-input"]',
+    );
+    expect(el).toHaveValue('王大明');
+    return el!;
+  });
+  await userEvent.fill(input, '王小明');
+  await userEvent.keyboard('{Enter}');
+  await vi.waitFor(() =>
+    expect(displayAt(root, 1)).toHaveTextContent('王小明'),
+  );
+  expect(displayAt(root, 0)).toHaveTextContent('林佳穎');
+});
+
+test('Tab saves and moves right; Shift+Enter saves and moves up', async () => {
+  const root = host();
+  await renderReact(<MembersGrid />, { container: root });
+  await userEvent.click(cellAt(root, 1, 1));
+
+  await userEvent.keyboard('{Enter}');
+  await userEvent.fill(
+    cellAt(root, 1, 1).querySelector('[data-slot="editable-input"]')!,
+    '王小明',
+  );
+  await userEvent.keyboard('{Tab}');
+  await vi.waitFor(() =>
+    expect(displayAt(root, 1)).toHaveTextContent('王小明'),
+  );
+  expect(cellAt(root, 1, 2)).toHaveFocus();
+
+  await userEvent.keyboard('{ArrowLeft}{Enter}');
+  await userEvent.fill(
+    cellAt(root, 1, 1).querySelector('[data-slot="editable-input"]')!,
+    '王大明',
+  );
+  await userEvent.keyboard('{Shift>}{Enter}{/Shift}');
+  await vi.waitFor(() =>
+    expect(displayAt(root, 1)).toHaveTextContent('王大明'),
+  );
+  expect(cellAt(root, 0, 1)).toHaveFocus();
+});

@@ -227,29 +227,51 @@ export const dataTable = definePrimitive({
       },
     });
 
-    // When rows or columns go away (deleted, filtered, another page), the
-    // Tab stop moves to the nearest cell that's left, so the grid stays
-    // reachable, and an edit on a cell that's gone ends unsaved.
+    // The active cell and an edit in progress belong to a record, not a
+    // position: when rowIds change (sorted, filtered, deleted, another
+    // page), they follow their row id to its new index, so the Tab stop
+    // stays on the cell that has focus. When the record is gone, the Tab
+    // stop moves to the nearest cell that's left, so the grid stays
+    // reachable, and the edit ends unsaved.
+    let shownIds = store.get().rowIds;
     store.subscribe((_live, _delivered, changed) => {
       if (!changed.includes('rowIds') && !changed.includes('cols')) {
         return;
       }
+      const before = shownIds;
       const { active, editing, rowIds, cols } = store.get();
-      const inGrid = ({ row, col }: GridCell) =>
-        row < rowIds.length && col < cols;
-      if (editing && !inGrid(cellOf(editing))) {
-        edit.cancel();
+      shownIds = rowIds;
+      /** Where a cell's record is now, or null when it's gone. */
+      const moved = ({ row, col }: GridCell): GridCell | null => {
+        const index = rowIds.indexOf(before[row]);
+        return index === -1 || col >= cols
+          ? null
+          : { row: index, col };
+      };
+      const patch: Partial<DataTableState> = {};
+      if (editing) {
+        const cell = moved(cellOf(editing));
+        if (!cell) {
+          edit.cancel();
+        } else if (cellId(cell.row, cell.col) !== editing) {
+          patch.editing = cellId(cell.row, cell.col);
+        }
       }
-      if (active && !inGrid(active)) {
-        store.set({
-          active:
-            rowIds.length && cols
-              ? {
-                  row: Math.min(active.row, rowIds.length - 1),
-                  col: Math.min(active.col, cols - 1),
-                }
-              : null,
-        });
+      if (active) {
+        const cell =
+          moved(active) ??
+          (rowIds.length && cols
+            ? {
+                row: Math.min(active.row, rowIds.length - 1),
+                col: Math.min(active.col, cols - 1),
+              }
+            : null);
+        if (cell?.row !== active.row || cell?.col !== active.col) {
+          patch.active = cell;
+        }
+      }
+      if (Object.keys(patch).length) {
+        store.set(patch);
       }
     });
 
@@ -390,10 +412,9 @@ export const dataTable = definePrimitive({
       },
     }),
     /** The sort button inside a header; the styles draw its arrow. */
-    columnHeader: slot<{ value: string }>({
+    'column-header': slot<{ value: string }>({
       props: { value: 'string' },
       attrs: (state, { props }) => ({
-        'data-slot': 'data-table-column-header',
         type: 'button',
         'data-sort':
           state.sort && state.sort.column === props.value
@@ -407,10 +428,9 @@ export const dataTable = definePrimitive({
         }),
     }),
     /** Drag, or focus and press Left / Right, to resize a column. */
-    resizeHandle: slot<{ value: string }>({
+    'resize-handle': slot<{ value: string }>({
       props: { value: 'string' },
       attrs: (state, { props }) => ({
-        'data-slot': 'data-table-resize-handle',
         role: 'separator',
         tabindex: '0',
         'aria-orientation': 'vertical',
@@ -646,7 +666,7 @@ export const dataTable = definePrimitive({
       bind: (el, { api, props }) => api.grid.bind(el, props),
     }),
     /** The header checkbox: selects every row, or none. */
-    selectAll: slot({
+    'select-all': slot({
       attrs: (_state, { api }) => ({
         'data-slot': 'checkbox',
         type: 'button',
@@ -657,7 +677,7 @@ export const dataTable = definePrimitive({
         api.toggleAll({ reason: 'item-press', event }),
     }),
     /** The check inside `select` (same `value`); present only while the row is selected. */
-    selectIndicator: slot<{ value: string }>({
+    'select-indicator': slot<{ value: string }>({
       props: { value: 'string' },
       present: (state, { props }) =>
         state.selected.includes(props.value),
@@ -666,8 +686,8 @@ export const dataTable = definePrimitive({
         'data-checked': '',
       }),
     }),
-    /** The check or dash inside `selectAll`. */
-    selectAllIndicator: slot({
+    /** The check or dash inside `select-all`. */
+    'select-all-indicator': slot({
       present: (_state, { api }) => api.checkedState() !== false,
       attrs: (_state, { api }) => {
         const checked = api.checkedState();

@@ -15,5 +15,12 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "scripts", "test", "demo", "vitest.config.ts"]
+  "include": [
+    "src",
+    "scripts",
+    "test",
+    "demo",
+    "vitest.config.ts",
+    "vitest.node.config.ts"
+  ]
 }

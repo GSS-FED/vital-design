@@ -52,6 +52,6 @@
     "build": "pnpm run build:tokens && pnpm run build:icons && pnpm run build:llms && pnpm run build:host",
     "build:demo": "vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm run build && vitest run"
+    "test": "pnpm run build && vitest run && vitest run -c vitest.node.config.ts"
   }
 }

@@ -755,9 +755,9 @@ components:
       import { createParts, usePart } from '@ui-sdk/react/primitive'; // Svelte: createParts, usePart, Part from @ui-sdk/svelte/primitive
 
       const parts = createParts(dataTable, {
-        root: 'table', head: 'th', columnHeader: 'button', resizeHandle: 'span', row: 'tr',
-        display: 'span', editor: 'input', select: 'button', selectIndicator: 'span',
-        selectAll: 'button', selectAllIndicator: 'span',
+        root: 'table', head: 'th', 'column-header': 'button', 'resize-handle': 'span', row: 'tr',
+        display: 'span', editor: 'input', select: 'button', 'select-indicator': 'span',
+        'select-all': 'button', 'select-all-indicator': 'span',
       });
       export const DataTable = parts.Root; // rowIds, cols, selectable, cellValue, onCellCommit, sort, onSortChange…
       export const DataTableHead = parts.Head; // value = column key
