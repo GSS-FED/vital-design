@@ -19,9 +19,17 @@
     }
 
     & > svg {
-      grid-row: span 2;
       width: 24px;
       height: 24px;
+    }
+
+    /* Beside both the title and the description. With only one of them, a
+       second row would be empty and its row-gap would pad the bottom. */
+    &:has(> [data-slot='alert-title']):has(
+        > [data-slot='alert-description']
+      )
+      > svg {
+      grid-row: span 2;
     }
 
     &:has(> svg) [data-slot='alert-title'],

@@ -87,9 +87,10 @@
 
   [data-slot='select-content'] {
     box-sizing: border-box;
-    width: var(--anchor-width);
-    /* Figma: dropdowns are 120-400px wide */
-    min-width: max(120px, var(--anchor-width));
+    /* The trigger's width from the runtime; plain markup without it fits
+       the content. Figma: dropdowns are 120-400px wide */
+    width: var(--anchor-width, fit-content);
+    min-width: max(120px, var(--anchor-width, 120px));
     max-width: 400px;
     max-height: min(300px, var(--available-height, 300px));
     margin: 0;

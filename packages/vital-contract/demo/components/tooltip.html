@@ -98,7 +98,7 @@
 
       <section class="cg-case">
         <h2>只有圖示的按鈕</h2>
-        <p>常見用法：說明只有圖示的按鈕（按鈕本身仍要有 <code>aria-label</code>）。滑鼠移上或鍵盤聚焦時出現，這裡直接畫出打開的樣子。</p>
+        <p>常見用法：說明只有圖示的按鈕（按鈕本身仍要有 <code>aria-label</code>）。滑鼠移上或鍵盤聚焦時出現，這裡直接畫出打開的樣子。有快捷鍵時，@ui-sdk 在文字後面加 <code>tooltip-shortcut</code>（依平台顯示，例如 ⌘C）。</p>
         <div class="cg-stage" style="justify-content: flex-start; padding: 56px 24px 16px">
           <span class="cg-anchor">
             <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="下載報表" aria-describedby="cg-tip-download"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 3.5v9M6 8.75l4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -106,7 +106,7 @@
           </span>
           <span class="cg-anchor" style="margin-left: 96px">
             <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="複製連結" aria-describedby="cg-tip-copy"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><rect x="6.5" y="6.5" width="9" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M13.5 6.5v-1A1.5 1.5 0 0 0 12 4H6A1.5 1.5 0 0 0 4.5 5.5V13A1.5 1.5 0 0 0 6 14.5h.5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
-            <div id="cg-tip-copy" data-slot="tooltip-content" role="tooltip" data-open data-side="top" class="cg-popup"><div data-slot="tooltip-arrow" data-side="top" aria-hidden="true"></div>複製連結</div>
+            <div id="cg-tip-copy" data-slot="tooltip-content" role="tooltip" data-open data-side="top" class="cg-popup"><div data-slot="tooltip-arrow" data-side="top" aria-hidden="true"></div>複製連結<span data-slot="tooltip-shortcut">⌘C</span></div>
           </span>
         </div>
       </section>

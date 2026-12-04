@@ -112,6 +112,28 @@
           </div>
         </div>
       </section>
+      <section class="cg-case">
+        <h2>標籤、清單與分隔線</h2>
+        <p>不在 field 裡時，<code>select-label</code> 放在 trigger 上面（點它會聚焦 trigger，不會打開）。清單外面有 <code>select-list</code> 時，<code>role="listbox"</code> 在它身上；<code>select-separator</code> 是一條 1px 的分隔線，左右各縮 16。</p>
+        <div class="cg-select-open">
+          <span data-slot="select-label" id="cg-select-label-3">排序方式</span>
+          <button data-slot="select-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="cg-select-list-3" aria-labelledby="cg-select-label-3" data-open>
+            <span data-slot="select-value">最近更新</span>
+          </button>
+          <div data-slot="select-content" data-open>
+            <div data-slot="select-list" id="cg-select-list-3" role="listbox" aria-labelledby="cg-select-label-3" tabindex="-1">
+              <div data-slot="select-item" role="option" aria-selected="true" data-selected>
+                <span data-slot="select-item-text">最近更新</span>
+                <span data-slot="select-item-indicator"></span>
+              </div>
+              <div data-slot="select-item" role="option" aria-selected="false"><span data-slot="select-item-text">建立時間</span></div>
+              <div data-slot="select-separator" role="none" aria-hidden="true"></div>
+              <div data-slot="select-item" role="option" aria-selected="false"><span data-slot="select-item-text">名稱 A → Z</span></div>
+              <div data-slot="select-item" role="option" aria-selected="false"><span data-slot="select-item-text">名稱 Z → A</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <script type="module" src="./gallery.ts"></script>
   </body>

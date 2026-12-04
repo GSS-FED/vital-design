@@ -54,11 +54,10 @@
       <section class="cg-case">
         <h2>alert-dialog-close</h2>
         <p>
-          footer 的「取消」和確認按鈕是 AlertDialogClose 用 Button 畫出來的（render 成 <code>data-slot="button"</code>，如上）。沒有 render 時它自己是 <code>alert-dialog-close</code>：透明、24px 高的文字按鈕，空的時候畫出 ✕。contract 沒有把空的 alert-dialog-close 放到右上角（dialog-close 才有），所以 alert dialog 用 footer 的按鈕回答。
+          footer 的「取消」和確認按鈕是 AlertDialogClose 用 Button 畫出來的（render 成 <code>data-slot="button"</code>，如上）。沒有 render 時它自己是 <code>alert-dialog-close</code>：透明、24px 高的文字按鈕。Alert dialog 一定要回答，所以沒有 ✕，只有［取消］和確認按鈕（vd-rules feedback.md）。
         </p>
         <div class="cg-row">
           <button type="button" data-slot="alert-dialog-close">取消</button>
-          <button type="button" data-slot="alert-dialog-close" aria-label="關閉"></button>
           <button type="button" data-slot="alert-dialog-close" disabled>取消（停用）</button>
         </div>
       </section>

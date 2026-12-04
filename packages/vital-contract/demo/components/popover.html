@@ -76,12 +76,6 @@
           margin-top: 12px;
         }
 
-        .cg-popover-head {
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 16px;
-        }
       </style>
 
       <section class="cg-case">
@@ -108,18 +102,16 @@
       <section class="cg-case">
         <h2>關閉按鈕</h2>
         <p>
-          空的 <code>popover-close</code>（加 <code>aria-label</code>）畫出 ✕。contract 沒有固定它的位置；這裡把標題和 ✕ 放在同一列（頁面自己的 flex 列）。點外面或按 Esc 也會關閉。
+          空的 <code>popover-close</code>（加 <code>aria-label</code>）畫出 ✕：放在 <code>popover-content</code> 最後，固定在右上角、和標題同一行。點外面或按 Esc 也會關閉。
         </p>
         <div class="cg-stage" style="height: 170px">
           <span class="cg-anchor">
             <button type="button" data-slot="button" data-variant="text" data-theme="primary" aria-haspopup="dialog" aria-expanded="true" data-open>計費方式說明</button>
             <div role="dialog" aria-labelledby="cg-popover-billing" data-slot="popover-content" data-open data-side="bottom" data-align="start" class="cg-popup" style="left: 0; translate: none; width: 300px">
               <div data-slot="popover-arrow" data-side="bottom" style="left: 24px"></div>
-              <div class="cg-popover-head">
-                <h2 id="cg-popover-billing" data-slot="popover-title">計費方式</h2>
-                <button type="button" data-slot="popover-close" aria-label="關閉"></button>
-              </div>
+              <h2 id="cg-popover-billing" data-slot="popover-title">計費方式</h2>
               <p data-slot="popover-description">每月 1 日依前一個月的使用人數計費，月中加入的成員按天數比例計算。</p>
+              <button type="button" data-slot="popover-close" aria-label="關閉"></button>
             </div>
           </span>
         </div>

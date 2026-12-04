@@ -7,10 +7,8 @@
     display: contents;
   }
 
-  :is(
-      [data-slot='menu-content'],
-      [data-slot='menu-sub-content']
-    ) {
+  /* A submenu is another menu-content (@ui-sdk has no sub-content part). */
+  [data-slot='menu-content'] {
     box-sizing: border-box;
     z-index: 9999;
     min-width: 120px;
@@ -31,9 +29,9 @@
     }
   }
 
+  /* A submenu's trigger is @ui-sdk's menu-trigger inside menu-content. */
   :is(
       [data-slot='menu-item'],
-      [data-slot='menu-sub-trigger'],
       :where([data-slot='menu-content']) [data-slot='menu-trigger']
     ) {
     position: relative;
@@ -61,11 +59,6 @@
       background-color: var(--grayscale-opacity-200);
     }
 
-    &[data-disabled] {
-      pointer-events: none;
-      color: var(--grayscale-opacity-500);
-    }
-
     /* Figma: only the label turns Alarm/500; icons stay neutral */
     &[data-destructive] {
       color: var(--destructive-500);
@@ -74,15 +67,22 @@
         color: var(--grayscale-opacity-800);
       }
     }
+
+    /* Last, so a disabled destructive item turns gray too. */
+    &[data-disabled] {
+      pointer-events: none;
+      color: var(--grayscale-opacity-500);
+
+      & svg {
+        color: inherit;
+      }
+    }
   }
 
   /* Action menus have no checkbox or radio items: choosing data belongs to
      Select. See the batch-4 contract reference. */
 
-  :is(
-      [data-slot='menu-sub-trigger'],
-      :where([data-slot='menu-content']) [data-slot='menu-trigger']
-    ) {
+  :where([data-slot='menu-content']) [data-slot='menu-trigger'] {
     padding-right: 8px;
 
     &:is([data-open], [data-popup-open]) {

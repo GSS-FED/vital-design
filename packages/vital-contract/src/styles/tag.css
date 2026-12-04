@@ -203,6 +203,12 @@
   [data-slot='tag-icon'] {
     display: flex;
     align-items: center;
+
+    /* foundation.icons: 16px inside tags. */
+    & > svg {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   [data-slot='tag-label'] {

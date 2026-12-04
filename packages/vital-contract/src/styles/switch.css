@@ -29,11 +29,6 @@
       box-shadow: var(--shadow-focus-ring-primary);
     }
 
-    &:is([aria-invalid='true'], [data-invalid]) {
-      border-color: var(--destructive-500);
-      box-shadow: var(--shadow-focus-ring-destructive);
-    }
-
     &:is(:disabled, [data-disabled]) {
       cursor: not-allowed;
       opacity: 0.4;
@@ -42,6 +37,13 @@
     &:is([data-checked], [aria-checked='true']) {
       border-color: transparent;
       background-color: var(--primary-500);
+    }
+
+    /* After the checked rule, so an invalid switch that is on keeps its
+       red border. */
+    &:is([aria-invalid='true'], [data-invalid]) {
+      border-color: var(--destructive-500);
+      box-shadow: var(--shadow-focus-ring-destructive);
     }
 
     &:not(:disabled):not([data-disabled]):hover [data-slot='switch-thumb'] {

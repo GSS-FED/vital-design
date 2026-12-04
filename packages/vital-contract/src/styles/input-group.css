@@ -142,7 +142,15 @@
     cursor: pointer;
     outline: none;
 
-    &:not([data-filled]) {
+    /* Hidden while the field is empty or disabled. */
+    &:not([data-filled]),
+    :where(
+        [data-slot='input-group']:is(
+            [data-disabled],
+            :has(input:disabled)
+          )
+      )
+      & {
       display: none;
     }
 

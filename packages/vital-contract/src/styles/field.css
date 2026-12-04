@@ -42,10 +42,6 @@
     width: 100%;
     font-family: var(--font-sans);
 
-    &:is([data-invalid], [data-invalid='true']) {
-      color: var(--destructive-500);
-    }
-
     &[data-orientation='horizontal'] {
       flex-direction: row;
       align-items: center;

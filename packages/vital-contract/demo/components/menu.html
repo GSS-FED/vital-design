@@ -78,6 +78,7 @@
               <div data-slot="menu-item" role="menuitem" aria-disabled="true" data-disabled><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5V15a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4.5M10 13V3.5M6.5 7 10 3.5 13.5 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>發布（沒有權限）</div>
               <div data-slot="menu-separator" role="separator"></div>
               <div data-slot="menu-item" role="menuitem" data-destructive><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.75 9.5h7.5L14.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>刪除</div>
+              <div data-slot="menu-item" role="menuitem" aria-disabled="true" data-disabled data-destructive><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.75 9.5h7.5L14.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>封存（沒有權限）</div>
             </div>
           </span>
           <span class="cg-anchor">
@@ -119,15 +120,15 @@
       <section class="cg-case">
         <h2>子選單</h2>
         <p>
-          <code>menu-sub-trigger</code> 是上層選單裡的一項，右邊畫出箭頭（angle-right）；打開時標 <code>data-open</code>（底色和 highlighted 相同），子選單的 <code>menu-content</code> 開在它旁邊。
+          子選單的觸發是放在 <code>menu-content</code> 裡的 <code>menu-trigger</code>（@ui-sdk 的寫法），是上層選單裡的一項，右邊畫出箭頭（angle-right）；打開時標 <code>data-open</code>（底色和 highlighted 相同），子選單的 <code>menu-content</code> 開在它旁邊。
         </p>
         <div class="cg-stage" style="height: 220px">
           <span class="cg-anchor">
             <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>新增<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
             <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup" style="width: 180px">
               <div data-slot="menu-item" role="menuitem">專案</div>
-              <div data-slot="menu-sub-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="true" data-open>從範本建立</div>
-              <div data-slot="menu-sub-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">匯入</div>
+              <div data-slot="menu-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="true" data-open>從範本建立</div>
+              <div data-slot="menu-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">匯入</div>
             </div>
             <!-- The submenu: beside its trigger (its row, 8px gap + 40px row down). -->
             <div data-slot="menu-content" role="menu" aria-label="從範本建立" data-open data-side="right" data-align="start" class="cg-submenu" style="top: calc(100% + 48px); left: 180px">

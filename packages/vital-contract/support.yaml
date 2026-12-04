@@ -67,7 +67,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
 components:
   button:
     uiSdk: button
@@ -282,6 +282,9 @@ components:
       - select-item
       - select-item-text
       - select-item-indicator
+      - select-label
+      - select-list
+      - select-separator
     attributes: {}
     rules:
       - 'Open 8px from the trigger: sideOffset={8} on SelectContent.'
@@ -306,6 +309,8 @@ components:
     styled:
       - 16px between choices in a group
       - the box lines up with the first line of its label
+    pending:
+      - 'Invalid: an invalid checkbox shows the red glow only on hover or focus (the CSS follows Figma, which draws only the border), while an invalid radio always shows it. Pick one for both.'
   radio:
     uiSdk: radio
     figma: matched
@@ -323,6 +328,8 @@ components:
     styled:
       - 16px between choices in a group
       - the circle lines up with the first line of its label
+    pending:
+      - 'Invalid: an invalid radio always shows the red glow, while an invalid checkbox shows it only on hover or focus. Pick one for both.'
   switch:
     uiSdk: switch
     figma: matched
@@ -362,6 +369,8 @@ components:
         note: Figma Card style
     rules:
       - Vertical tabs use Card style (data-bordered); Figma has no vertical Basic.
+    pending:
+      - 'A badge in data-bordered tabs aligns to the top of the tab (align-items: flex-start), about 8px above the 24px-line text; underline tabs line up, vertical tabs center it.'
   dialog:
     uiSdk: dialog
     figma: partial
@@ -410,6 +419,7 @@ components:
       - Use for confirmations that must be answered, such as deleting something. Screen readers announce it as an alert dialog.
       - 'Same layout as Dialog: add dialog-header, dialog-body and dialog-footer inside alert-dialog-content.'
       - Render AlertDialogClose as a Button for Cancel and the confirming action; the confirming action of a destructive question uses data-theme="dangerous".
+      - 'No ✕: it must be answered with Cancel or the confirming action (vd-rules feedback.md), so an empty AlertDialogClose draws nothing.'
   sheet:
     uiSdk: drawer
     figma: none
@@ -462,6 +472,7 @@ components:
     rules:
       - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
       - For longer or interactive content; use Tooltip for short text.
+      - 'An empty PopoverClose draws the ✕: put it last in popover-content with an aria-label; it sits in the top-right corner, level with popover-title.'
     styled:
       - max width 400px
       - arrow shape and shadow
@@ -473,10 +484,12 @@ components:
     slots:
       - tooltip-content
       - tooltip-arrow
+      - tooltip-shortcut
     attributes: {}
     rules:
       - 'Open 8px from the trigger and keep 16px from the viewport edge: sideOffset={8} collisionPadding={16}.'
       - No interactive content.
+      - 'A keyboard shortcut for the trigger''s action: the shortcut option; @ui-sdk renders it as tooltip-shortcut after the text, formatted for the platform.'
     styled:
       - max width 400px
       - arrow shape and shadow
@@ -491,7 +504,6 @@ components:
       - menu-group-label
       - menu-separator
       - menu-shortcut
-      - menu-sub-trigger
     attributes:
       data-destructive:
         on: menu-item
@@ -502,6 +514,7 @@ components:
     rules:
       - Do not use menu checkbox or radio items; choosing data belongs to Select.
       - Open 8px from the trigger (sideOffset={8}).
+      - 'A submenu: a MenuTrigger inside menu-content opens another menu (@ui-sdk renders it as menu-trigger, and the styles draw its angle-right); the submenu is a second menu-content.'
     styled:
       - panel width 120-400px
       - 'destructive items: red label, neutral icon'
@@ -592,6 +605,8 @@ components:
     rules:
       - Tags in one group use the same variant.
       - Tags used as filters have no remove button.
+    pending:
+      - 'tag-remove padding: the contract has 0 4px 0 0, so the ✕ sits close to the right edge; src-v2 has 4px left and 8px right. Check against Figma.'
   chips:
     uiSdk: toggle
     figma: matched
@@ -614,6 +629,8 @@ components:
     styled:
       - 8px apart, the group wraps, a chip never wraps
       - selected = pressed
+    pending:
+      - 'A disabled chip that is pressed: gray text on the pressed --primary-100 ground. Not in Figma.'
   card:
     uiSdk: null
     figma: none
@@ -1075,6 +1092,8 @@ components:
       - SegmentedControlIndicator is optional; the styles hide it and frame the checked item instead.
     styled:
       - 32px items sharing one border line, checked item framed in primary
+    pending:
+      - 'A checked item that is disabled: gray text, but the primary border stays. Not in Figma.'
   combobox:
     uiSdk: combobox
     figma: partial

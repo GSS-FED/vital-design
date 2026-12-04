@@ -47,6 +47,20 @@
     color: var(--grayscale-opacity-800);
   }
 
+  /* An empty PopoverClose goes last in popover-content and sits in the
+     top-right corner, level with the title (the runtime positions the
+     popover, so it is the containing block). The title keeps room for it. */
+  [data-slot='popover-content'] > [data-slot='popover-close']:empty {
+    position: absolute;
+    top: 17px;
+    right: 12px;
+  }
+
+  [data-slot='popover-content']:has(> [data-slot='popover-close']:empty)
+    > [data-slot='popover-title'] {
+    padding-right: 24px;
+  }
+
   [data-slot='popover-close'] {
     box-sizing: border-box;
     display: inline-flex;

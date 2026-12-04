@@ -9,20 +9,22 @@
     display: contents;
   }
 
-  /* Only modal drawers (the mobile navigation drawer) have one; same as
-     Dialog's. The drawer writes its opacity while it moves. */
+  /* Only modal drawers (the mobile navigation drawer) have one; same look
+     as Dialog's. Under the drawer's viewport (9997), so it doesn't cover its
+     own panel. The drawer writes its opacity while it moves. */
   [data-slot='drawer-backdrop'] {
     position: fixed;
     inset: 0;
-    z-index: 9998;
+    z-index: 9996;
     background-color: var(--grayscale-opacity-400);
     backdrop-filter: blur(4px);
   }
 
   /* The full-screen row the sheet sits in. @ui-sdk writes the same layout
      inline and shows it in the top layer; this makes plain markup work. A
-     non-modal sheet sits below modal dialogs. */
-  [data-slot='drawer-viewport']:is([data-side='right'], [data-side='left']) {
+     non-modal sheet sits below modal dialogs. Right unless data-side says
+     left: plain markup may leave the side off (top and bottom are pending). */
+  [data-slot='drawer-viewport']:not([data-side='top'], [data-side='bottom']) {
     position: fixed;
     inset: 0;
     z-index: 9997;
@@ -38,7 +40,7 @@
 
   /* Full height against the window edge. Set a width from 400px to 800px
      for wider content. @ui-sdk moves it with `translate`; leave that alone. */
-  [data-slot='drawer-content']:is([data-side='right'], [data-side='left']) {
+  [data-slot='drawer-content']:not([data-side='top'], [data-side='bottom']) {
     position: relative;
     box-sizing: border-box;
     display: flex;
