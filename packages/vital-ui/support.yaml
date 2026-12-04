@@ -505,6 +505,7 @@ components:
       - menu-group-label
       - menu-separator
       - menu-shortcut
+      - menu-trigger
     attributes:
       data-destructive:
         on: menu-item

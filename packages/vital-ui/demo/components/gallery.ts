@@ -6,6 +6,7 @@
 // index.html has no component; there it lists every component instead.
 import { parse } from 'yaml';
 import {
+  type AttributeIssue,
   type ContractComponent,
   checkAttributes,
   uncovered,
@@ -32,6 +33,14 @@ const pages = new Set(
     .map((path) => path.slice(2, -'.html'.length))
     .filter((name) => name !== 'index'),
 );
+
+const REASONS: Record<AttributeIssue['reason'], string> = {
+  'not-in-contract': '不在 contract 裡',
+  discouraged: '不建議',
+  'unknown-slot': '沒有元件宣告這個 slot（打錯字？）',
+  'unknown-attribute':
+    'contract 和 @ui-sdk 都沒有這個屬性（打錯字？）',
+};
 
 const FIGMA = {
   matched: 'Figma 有原件，已比對',
@@ -72,7 +81,9 @@ function componentPage(main: HTMLElement, name: string) {
 
   // Values: every component on the page (a table holds checkboxes and
   // tags too). Coverage: this component's slots and values.
-  const attributes = checkAttributes(main, components);
+  const attributes = checkAttributes(main, components, {
+    strict: true,
+  });
   const missing = uncovered(main, entry);
   const failed = attributes.issues.length > 0 || missing.length > 0;
   const checks = el(
@@ -88,7 +99,7 @@ function componentPage(main: HTMLElement, name: string) {
       ? list(
           attributes.issues.map(
             (issue) =>
-              `${issue.slot} ${issue.attribute}="${issue.value}"：${issue.reason === 'discouraged' ? '不建議' : '不在 contract 裡'}`,
+              `${issue.slot} ${issue.attribute}="${issue.value}"：${REASONS[issue.reason]}`,
           ),
         )
       : '',

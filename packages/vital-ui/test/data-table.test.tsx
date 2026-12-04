@@ -99,7 +99,9 @@ describe.each(Object.keys(runtimes))(
       );
       // The part keys don't become element ids.
       expect(root.querySelectorAll('[id]')).toHaveLength(0);
-      expect(checkAttributes(root, contract).issues).toEqual([]);
+      expect(
+        checkAttributes(root, contract, { strict: true }).issues,
+      ).toEqual([]);
 
       const stops = root.querySelectorAll('tbody [tabindex="0"]');
       expect(stops).toHaveLength(1);

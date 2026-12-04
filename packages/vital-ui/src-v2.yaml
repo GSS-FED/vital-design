@@ -87,8 +87,10 @@ components:
       dropdown-menu-item: menu-item
       dropdown-menu-label: menu-group-label
       dropdown-menu-separator: menu-separator
+      dropdown-menu-trigger: menu-trigger
+      # A submenu's trigger: @ui-sdk's menu-trigger placed inside menu-content.
+      dropdown-menu-sub-trigger: menu-trigger
     notes:
-      - src-v2's `dropdown-menu-sub-trigger` is @ui-sdk's `menu-trigger` placed inside `menu-content`; the contract styles that, and has no slot of its own for it.
       - src-v2 marks a destructive item with data-variant="destructive"; the contract uses data-destructive (what @ui-sdk writes from its destructive prop).
       - The checkbox and radio items were removed from the contract on purpose (an action menu has no checked state); src-v2 still has them.
   separator:

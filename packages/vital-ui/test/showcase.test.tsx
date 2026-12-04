@@ -102,7 +102,9 @@ describe('showcase scenes', () => {
       plainHost.innerHTML = bodyOf(scene.plain);
       await settle();
       const plain = slotStyles(document, slots);
-      const plainCheck = checkAttributes(document, contract);
+      const plainCheck = checkAttributes(document, contract, {
+        strict: true,
+      });
       plainHost.remove();
 
       const reactHost = host();

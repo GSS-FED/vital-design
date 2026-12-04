@@ -62,8 +62,156 @@ export type AttributeIssue = {
   slot: string;
   attribute: string;
   value: string;
-  reason: 'not-in-contract' | 'discouraged';
+  /**
+   * not-in-contract / discouraged: a value support.yaml doesn't allow.
+   * unknown-slot / unknown-attribute (strict only): a data-slot value no
+   * component lists, or a data-* name that is neither in the contract nor
+   * one @ui-sdk writes; usually a typo.
+   */
+  reason:
+    | 'not-in-contract'
+    | 'discouraged'
+    | 'unknown-slot'
+    | 'unknown-attribute';
 };
+
+/**
+ * The data-* attributes @ui-sdk/core writes on its parts (state such as
+ * data-open, data-checked). Strict checks allow them on any part. Taken from
+ * @ui-sdk/core's dist; test/verify.node.test.ts fails when an upgrade
+ * changes them.
+ */
+export const UI_SDK_ATTRIBUTES: readonly string[] = [
+  'data-activation-direction',
+  'data-active',
+  'data-agent-confirm',
+  'data-agent-hidden',
+  'data-agent-secret',
+  'data-align',
+  'data-area-thumb',
+  'data-arrow-clamped',
+  'data-at-bound',
+  'data-at-end',
+  'data-at-start',
+  'data-at-x-end',
+  'data-at-x-start',
+  'data-at-y-end',
+  'data-at-y-start',
+  'data-branch',
+  'data-busy',
+  'data-capslock',
+  'data-channel',
+  'data-checked',
+  'data-closed',
+  'data-collapsed',
+  'data-color-scheme',
+  'data-complete',
+  'data-current',
+  'data-destructive',
+  'data-direction',
+  'data-disabled',
+  'data-drag-accept',
+  'data-drag-count',
+  'data-drag-preview',
+  'data-drag-reject',
+  'data-dragging',
+  'data-drawing',
+  'data-driver',
+  'data-empty',
+  'data-ending-style',
+  'data-error',
+  'data-expanded',
+  'data-failed',
+  'data-fake-caret',
+  'data-filled',
+  'data-findable-layer',
+  'data-first',
+  'data-focused',
+  'data-front',
+  'data-full',
+  'data-has-icon',
+  'data-has-icons',
+  'data-held',
+  'data-highlighted',
+  'data-holding',
+  'data-hovering',
+  'data-in-view',
+  'data-indeterminate',
+  'data-index',
+  'data-instant',
+  'data-interactive',
+  'data-invalid',
+  'data-keyboard',
+  'data-last',
+  'data-level',
+  'data-loading',
+  'data-loading-status',
+  'data-matched',
+  'data-mirror',
+  'data-modality',
+  'data-mode',
+  'data-motion',
+  'data-moving',
+  'data-nested',
+  'data-nested-open',
+  'data-open',
+  'data-orientation',
+  'data-out-of-gamut',
+  'data-outside',
+  'data-overflow-x',
+  'data-overflow-y',
+  'data-partial',
+  'data-paused',
+  'data-pending',
+  'data-placeholder',
+  'data-playing',
+  'data-position',
+  'data-presentation',
+  'data-pressed',
+  'data-preview',
+  'data-progressing',
+  'data-range-edge',
+  'data-range-end',
+  'data-range-middle',
+  'data-range-start',
+  'data-readonly',
+  'data-required',
+  'data-resize-handle',
+  'data-resizing',
+  'data-review-loc',
+  'data-scroll-guard',
+  'data-scrolling',
+  'data-scrubbing',
+  'data-selected',
+  'data-shape',
+  'data-side',
+  'data-snap-point',
+  'data-span-edge',
+  'data-span-id',
+  'data-starting-style',
+  'data-sticking',
+  'data-swipe',
+  'data-swipe-direction',
+  'data-swiping',
+  'data-today',
+  'data-token-id',
+  'data-token-index',
+  'data-token-type',
+  'data-trigger',
+  'data-type',
+  'data-ui-sdk-announcer',
+  'data-ui-sdk-testing',
+  'data-ui-sentinel',
+  'data-unavailable',
+  'data-unchecked',
+  'data-unresolved',
+  'data-unsupported',
+  'data-upcoming',
+  'data-valid',
+  'data-value',
+  'data-viewport-origin',
+  'data-visible',
+];
 
 /**
  * Every slot name the contract styles, mapped to the components that list
@@ -187,13 +335,21 @@ export function diffSlotStyles(
  * Checks the VD data-* attributes on every contract part: their values must
  * be listed in support.yaml (or be the default) and not discouraged. State
  * attributes such as data-checked come from the runtime and aren't checked.
+ *
+ * `strict`, for markup written by hand (plain HTML, an agent's page): also
+ * reports data-slot values no component lists and data-* names that are
+ * neither in the contract nor written by @ui-sdk, such as `data-varient`.
+ * Leave it off for pages rendered by @ui-sdk, whose own parts (like a
+ * popup's viewport) aren't in the contract.
  */
 export function checkAttributes(
   root: ParentNode,
   contract: Contract,
+  { strict = false }: { strict?: boolean } = {},
 ): { checked: number; issues: AttributeIssue[] } {
   let checked = 0;
   const issues: AttributeIssue[] = [];
+  if (strict) issues.push(...unknownNames(root, contract));
   for (const [component, { attributes = {} }] of Object.entries(
     contract,
   )) {
@@ -223,6 +379,46 @@ export function checkAttributes(
     }
   }
   return { checked, issues };
+}
+
+/** Strict checks: data-slot values and data-* names nobody declares. */
+function unknownNames(
+  root: ParentNode,
+  contract: Contract,
+): AttributeIssue[] {
+  const slots = contractSlots(contract);
+  const known = new Set([
+    'data-slot',
+    // foundation.icons: how an icon sits in a Button and the like.
+    'data-icon',
+    ...UI_SDK_ATTRIBUTES,
+    ...Object.values(contract).flatMap(({ attributes = {} }) =>
+      Object.keys(attributes),
+    ),
+  ]);
+  const issues: AttributeIssue[] = [];
+  for (const el of root.querySelectorAll('[data-slot]')) {
+    const slot = el.getAttribute('data-slot')!;
+    const component = slots.get(slot)?.[0] ?? '';
+    if (!slots.has(slot))
+      issues.push({
+        component,
+        slot,
+        attribute: 'data-slot',
+        value: slot,
+        reason: 'unknown-slot',
+      });
+    for (const { name, value } of el.attributes)
+      if (name.startsWith('data-') && !known.has(name))
+        issues.push({
+          component,
+          slot,
+          attribute: name,
+          value,
+          reason: 'unknown-attribute',
+        });
+  }
+  return issues;
 }
 
 /**

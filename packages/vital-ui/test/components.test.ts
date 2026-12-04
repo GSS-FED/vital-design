@@ -9,7 +9,7 @@
  * reviewable diff. After an intended change, update them with
  * `pnpm exec vitest run test/components.test.ts -u`.
  */
-import { describe, expect, test } from 'vitest';
+import { describe, expect, onTestFinished, test } from 'vitest';
 import { parse } from 'yaml';
 import '../demo/components/gallery.css';
 import {
@@ -78,14 +78,17 @@ describe('component pages', () => {
       // No hover styles from wherever an earlier test left the pointer.
       host.style.pointerEvents = 'none';
       document.body.append(host);
+      // Even when the test fails, or the page shifts every later page.
+      onTestFinished(() => host.remove());
       await settle();
 
-      expect(checkAttributes(host, contract).issues).toEqual([]);
+      expect(
+        checkAttributes(host, contract, { strict: true }).issues,
+      ).toEqual([]);
       expect(uncovered(host, contract[name])).toEqual([]);
       await expect(
         snapshotOf(slotStyles(host, slots)),
       ).toMatchFileSnapshot(`./__snapshots__/components/${name}.txt`);
-      host.remove();
     });
   }
 });
