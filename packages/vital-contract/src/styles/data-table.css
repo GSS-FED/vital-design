@@ -1,0 +1,391 @@
+@import './table.css';
+
+@layer components {
+  /* Grid (Vital Work Figma Uh6wS6dP1iMAgqxyxKXdmC, Grid page, base 980:38647;
+     vd-rules table-grid.md): Table with column and row lines, a 32px header,
+     8/12 cells and no zebra. Edge column paddings stay Table's (table.css).
+
+     Lines are inset box-shadows inside each cell (right and bottom; the
+     header also top), so the 32 and 44 heights stay exact and no line is
+     drawn twice. Their colors come from these variables, set on the table
+     and changed per row (checked) or per cell (last column, pinned):
+       --vd-grid-line   column lines of the row
+       --vd-grid-under  the row's bottom line
+       --vd-grid-fill   the row's background (hover, checked) */
+  [data-slot='table'][data-variant='grid'] {
+    --vd-grid-line: var(--border-overlap);
+    --vd-grid-under: var(--border-overlap);
+    --vd-grid-fill: transparent;
+
+    & :is([data-slot='table-head'], [data-slot='table-cell']) {
+      --vd-grid-over: transparent;
+      --vd-grid-end: var(--vd-grid-line);
+      --vd-grid-start: transparent;
+      box-shadow:
+        inset 0 1px 0 var(--vd-grid-over),
+        inset -1px 0 0 var(--vd-grid-end),
+        inset 0 -1px 0 var(--vd-grid-under),
+        inset 1px 0 0 var(--vd-grid-start);
+
+      /* No line after the last column; the column before a right-pinned
+         one leaves its line to that column, which draws it on its left so
+         it stays while the table scrolls under it. */
+      &:last-child,
+      &:has(+ [data-pinned='right']) {
+        --vd-grid-end: transparent;
+      }
+
+      &[data-pinned='right'] {
+        --vd-grid-start: var(--vd-grid-line);
+      }
+    }
+
+    /* Header cell: 32 high, 6px 12px, white, lines on top, bottom and right.
+       Position for the resize handle. */
+    & [data-slot='table-head'] {
+      --vd-grid-over: var(--border-overlap);
+      position: relative;
+      height: 32px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    /* A checkbox on the text's middle line makes a 20.2px line box and a
+       32.2 header; as a block the cell centers it and keeps 32. */
+    &
+      :is([data-slot='table-head'], [data-slot='table-cell'])
+      > [data-slot='checkbox'] {
+      display: flex;
+    }
+
+    /* Body cell: 8px 12px, at least 44 high. */
+    & [data-slot='table-cell'] {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    /* No zebra; hover tints the row --grayscale-opacity-100 and a checked
+       row is --primary-50 with --primary-200 lines (selected 987:41194),
+       including the bottom line of the row above it. */
+    & [data-slot='table-body'] > [data-slot='table-row'] {
+      background-color: var(--vd-grid-fill);
+
+      &:hover {
+        --vd-grid-fill: var(--grayscale-opacity-100);
+      }
+
+      &[data-selected] {
+        --vd-grid-line: var(--primary-200);
+        --vd-grid-under: var(--primary-200);
+        --vd-grid-fill: var(--primary-50);
+      }
+    }
+
+    & [data-slot='table-body'] > :has(+ [data-selected]) {
+      --vd-grid-under: var(--primary-200);
+    }
+
+    /* No line under the last row: the card edge follows. */
+    & [data-slot='table-body'] > [data-slot]:last-child {
+      --vd-grid-under: transparent;
+    }
+
+    /* Pinned columns stick to their side while the table scrolls sideways,
+       above the other cells. A body cell paints the row's color over white
+       so the content scrolling under it doesn't show through. */
+    & [data-pinned] {
+      position: sticky;
+      z-index: 1;
+    }
+
+    & [data-pinned='left'] {
+      left: 0;
+    }
+
+    & [data-pinned='right'] {
+      right: 0;
+    }
+
+    & [data-slot='table-cell'][data-pinned] {
+      background-color: var(--background);
+      background-image: linear-gradient(
+        var(--vd-grid-fill),
+        var(--vd-grid-fill)
+      );
+    }
+
+    /* Editable cell (hover 212:17404): --grayscale-opacity-200 on white, or
+       on the checked row's --primary-50. */
+    & [data-slot='table-cell'][data-editable]:hover {
+      background-color: var(--background);
+      background-image: linear-gradient(
+        var(--grayscale-opacity-200),
+        var(--grayscale-opacity-200)
+      );
+    }
+
+    &
+      :where([data-slot='table-row'][data-selected])
+      > [data-slot='table-cell'][data-editable]:hover {
+      background-color: var(--primary-50);
+    }
+
+    /* The editor fills the cell and takes the cell's padding, so the whole
+       cell is the hit area. */
+    &
+      [data-slot='table-cell'][data-editable]:has(
+        > :is(
+            [data-slot='editable-display'],
+            [data-slot='editable-input'],
+            [data-slot='popover-edit-trigger']
+          )
+      ) {
+      padding: 0;
+    }
+
+    &
+      :is(
+        [data-slot='editable-display'],
+        [data-slot='editable-input'],
+        [data-slot='popover-edit-trigger']
+      ) {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      text-align: start;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    & [data-slot='editable-input'] {
+      cursor: text;
+    }
+
+    /* The editor's padding follows Table's edge columns. */
+    &
+      [data-slot='table-cell']:first-child
+      > :is(
+        [data-slot='editable-display'],
+        [data-slot='editable-input'],
+        [data-slot='popover-edit-trigger']
+      ) {
+      padding-left: 24px;
+    }
+
+    &
+      [data-slot='table-cell']:last-child
+      > :is(
+        [data-slot='editable-display'],
+        [data-slot='editable-input'],
+        [data-slot='popover-edit-trigger']
+      ) {
+      padding-right: 24px;
+    }
+
+    &
+      [data-slot='table-cell']:first-child:has(
+        > [data-slot='checkbox']
+      )
+      + [data-slot='table-cell']
+      > :is(
+        [data-slot='editable-display'],
+        [data-slot='editable-input'],
+        [data-slot='popover-edit-trigger']
+      ) {
+      padding-left: 8px;
+    }
+
+    /* Editing (223:7383): white with a 1px --primary-500 box, while the input
+       is shown, a popup editor is open, or the editor has keyboard focus. */
+    &
+      [data-slot='table-cell'][data-editable]:has(
+        > [data-slot='editable-input'],
+        > [data-slot='popover-edit-trigger']:is(
+            [data-popup-open],
+            [aria-expanded='true']
+          ),
+        > :focus-visible
+      ) {
+      background-color: var(--background);
+      background-image: none;
+      box-shadow: inset 0 0 0 1px var(--primary-500);
+    }
+
+    /* Sortable column: the button holds the label and draws the sort arrow
+       after it, 18px, as two 12px carets. Shown on header hover or focus,
+       always on the sorted column with its direction --primary-500. */
+    & [data-slot='data-table-column-header'] {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-sm);
+      outline: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      text-align: start;
+      white-space: nowrap;
+      appearance: none;
+      cursor: pointer;
+
+      &:focus-visible {
+        box-shadow: var(--shadow-focus-primary);
+      }
+
+      &::before,
+      &::after {
+        content: '';
+        order: 1;
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        background-color: var(--grayscale-opacity-400);
+        opacity: 0;
+      }
+
+      &::before {
+        mask: var(--vd-icon-caret-up-solid) center top / 12px 12px
+          no-repeat;
+      }
+
+      /* Over the up caret, in the same 18px box. */
+      &::after {
+        margin-left: -20px;
+        mask: var(--vd-icon-caret-down-solid) center bottom / 12px
+          12px no-repeat;
+      }
+
+      &:focus-visible::before,
+      &:focus-visible::after,
+      &[data-sort]::before,
+      &[data-sort]::after {
+        opacity: 1;
+      }
+
+      &[data-sort='asc']::before,
+      &[data-sort='desc']::after {
+        background-color: var(--primary-500);
+      }
+    }
+
+    &
+      [data-slot='table-head']:hover
+      > [data-slot='data-table-column-header']::before,
+    &
+      [data-slot='table-head']:hover
+      > [data-slot='data-table-column-header']::after {
+      opacity: 1;
+    }
+
+    /* Resize handle (676:21928): 8px at the header cell's right edge, only
+       the cursor on hover; a 4px --primary-500 bar while dragging. */
+    & [data-slot='data-table-resize-handle'] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      width: 8px;
+      cursor: col-resize;
+      touch-action: none;
+      user-select: none;
+
+      &[data-resizing] {
+        background: linear-gradient(
+            var(--primary-500),
+            var(--primary-500)
+          )
+          right / 4px 100% no-repeat;
+      }
+    }
+
+    /* Group row (1010:30636): one cell across the table, 36 high, 8px 16px,
+       --grayscale-opacity-100; no hover. Its content is one flex wrapper:
+       the caret Button, an optional Checkbox, the name and 共 N 筆. The line
+       above it is the bottom line of the row before. */
+    &
+      [data-slot='table-body']
+      > [data-slot='data-table-group-row']
+      > [data-slot='table-cell'] {
+      width: auto;
+      height: 36px;
+      padding: 8px 16px;
+      background-color: var(--grayscale-opacity-100);
+      font-weight: 500;
+      color: var(--grayscale-opacity-800);
+      white-space: nowrap;
+
+      /* Stays in view while the table scrolls sideways. */
+      & > div {
+        position: sticky;
+        left: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+      }
+
+      /* The count: 共 N 筆. */
+      & > div > span {
+        font-weight: 400;
+        color: var(--grayscale-opacity-600);
+      }
+
+      /* A group checkbox goes first, over the checkbox column's (16 from the
+         edge); what follows starts with the next column's text (48). */
+      & > div > [data-slot='checkbox'] {
+        margin-right: 8px;
+      }
+
+      /* The caret: angle-down while open, angle-right while closed. */
+      & [data-slot='button']:empty {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+
+        &::after {
+          width: 20px;
+          height: 20px;
+          mask-image: var(--vd-icon-angle-down);
+        }
+
+        &[aria-expanded='false']::after {
+          mask-image: var(--vd-icon-angle-right);
+        }
+      }
+    }
+
+    /* Add row (1001:28458): one cell across the table, 8px 12px, at least
+       44 high, holding a text Button with a plus icon and 新增項目; no hover.
+       The line above it is the bottom line of the row before. */
+    &
+      [data-slot='table-body']
+      > [data-slot='data-table-add-row']
+      > [data-slot='table-cell'] {
+      width: auto;
+      height: 44px;
+      padding: 8px 12px;
+
+      & > [data-slot='button'] {
+        position: sticky;
+        left: 12px;
+      }
+    }
+  }
+}

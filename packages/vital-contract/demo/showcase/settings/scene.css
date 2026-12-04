@@ -97,3 +97,24 @@
   align-items: start;
   gap: 20px 24px;
 }
+
+/* Team members: a Grid across the full width; the scene sets column widths. */
+.sc-settings-members {
+  grid-column: 1 / -1;
+}
+
+.sc-settings-members-table {
+  table-layout: fixed;
+}
+
+.sc-settings-col-role {
+  width: 140px;
+}
+
+.sc-settings-col-date {
+  width: 140px;
+}
+
+.sc-settings-col-access {
+  width: 100px;
+}

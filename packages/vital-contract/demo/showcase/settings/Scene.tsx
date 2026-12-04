@@ -66,7 +66,7 @@ import {
   TabsTab,
 } from '@ui-sdk/react/tabs';
 import { Textarea } from '@ui-sdk/react/textarea';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   SplitButton,
   SplitButtonAction,
@@ -89,6 +89,136 @@ const DATE_FIELD = ".sc-settings [data-slot='date-picker-field']";
 // the field invalid past that.
 const LIMIT = 20;
 const count = (text: string) => text.length;
+
+// Team members, grouped by role. One row is checked and one name is being
+// edited, so the Grid shows those states.
+type Member = {
+  name: string;
+  role: { label: string; color?: string };
+  joined: string;
+  access: boolean;
+  selected?: boolean;
+  editing?: boolean;
+};
+
+const MEMBER_GROUPS: {
+  name: string;
+  checked: boolean | 'indeterminate';
+  members: Member[];
+}[] = [
+  {
+    name: '管理員',
+    checked: false,
+    members: [
+      {
+        name: '林佳穎',
+        role: { label: '擁有者', color: 'indigo' },
+        joined: '2024/03/18',
+        access: true,
+        editing: true,
+      },
+      {
+        name: '王大明',
+        role: { label: '管理員', color: 'blue' },
+        joined: '2025/01/06',
+        access: true,
+      },
+    ],
+  },
+  {
+    name: '一般成員',
+    checked: 'indeterminate',
+    members: [
+      {
+        name: '陳怡君',
+        role: { label: '編輯者', color: 'teal' },
+        joined: '2025/06/23',
+        access: false,
+        selected: true,
+      },
+      {
+        name: '張志豪',
+        role: { label: '檢視者' },
+        joined: '2025/09/01',
+        access: false,
+      },
+      {
+        name: '李美玲',
+        role: { label: '編輯者', color: 'teal' },
+        joined: '2026/02/14',
+        access: false,
+      },
+    ],
+  },
+];
+
+function MemberRow({ member }: { member: Member }) {
+  return (
+    <tr
+      data-slot="table-row"
+      data-selected={member.selected || undefined}
+    >
+      <td data-slot="table-cell" data-pinned="left">
+        <Checkbox
+          defaultChecked={member.selected}
+          aria-label={`選取 ${member.name}`}
+        >
+          <CheckboxIndicator />
+        </Checkbox>
+      </td>
+      <td data-slot="table-cell" data-editable="">
+        {member.editing ? (
+          <input
+            data-slot="editable-input"
+            aria-label="姓名"
+            defaultValue={member.name}
+          />
+        ) : (
+          <button type="button" data-slot="editable-display">
+            {member.name}
+          </button>
+        )}
+      </td>
+      <td data-slot="table-cell" data-editable="">
+        <button
+          type="button"
+          data-slot="popover-edit-trigger"
+          aria-label={`角色 ${member.role.label}`}
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          <span
+            data-slot="tag"
+            data-variant="tint"
+            data-color={member.role.color}
+          >
+            <span data-slot="tag-action">
+              <span data-slot="tag-label">{member.role.label}</span>
+            </span>
+          </span>
+        </button>
+      </td>
+      <td data-slot="table-cell">{member.joined}</td>
+      <td data-slot="table-cell">
+        <Switch
+          defaultChecked={member.access}
+          aria-label={`${member.name} 的管理權限`}
+        >
+          <SwitchThumb />
+        </Switch>
+      </td>
+      <td data-slot="table-cell" data-pinned="right">
+        {/* Empty: the table styles draw the ⋯. */}
+        <Button
+          type="button"
+          data-variant="text"
+          data-size="icon-lg"
+          aria-label={`${member.name} 的更多操作`}
+        />
+      </td>
+    </tr>
+  );
+}
 
 export default function Scene() {
   // The calendar starts open (so the showcase shows it) and stays open when
@@ -533,6 +663,129 @@ export default function Scene() {
                 />
                 寄送驗證信
               </Button>
+            </div>
+          </section>
+          <section data-slot="card" className="sc-settings-members">
+            <div data-slot="card-header">
+              <h2 data-slot="card-title">團隊成員</h2>
+            </div>
+            <div data-slot="table-container">
+              <table
+                data-slot="table"
+                data-variant="grid"
+                className="sc-settings-members-table"
+              >
+                <thead data-slot="table-header">
+                  <tr data-slot="table-row">
+                    <th data-slot="table-head" data-pinned="left">
+                      <Checkbox
+                        defaultChecked="indeterminate"
+                        aria-label="全選成員"
+                      >
+                        <CheckboxIndicator />
+                      </Checkbox>
+                    </th>
+                    <th data-slot="table-head" aria-sort="ascending">
+                      <button
+                        type="button"
+                        data-slot="data-table-column-header"
+                        data-sort="asc"
+                      >
+                        姓名
+                      </button>
+                      <span
+                        data-slot="data-table-resize-handle"
+                        role="separator"
+                        aria-orientation="vertical"
+                        aria-label="調整姓名欄寬"
+                      />
+                    </th>
+                    <th
+                      data-slot="table-head"
+                      className="sc-settings-col-role"
+                    >
+                      角色
+                    </th>
+                    <th
+                      data-slot="table-head"
+                      className="sc-settings-col-date"
+                    >
+                      <button
+                        type="button"
+                        data-slot="data-table-column-header"
+                      >
+                        加入日期
+                      </button>
+                    </th>
+                    <th
+                      data-slot="table-head"
+                      className="sc-settings-col-access"
+                    >
+                      管理權限
+                    </th>
+                    <th
+                      data-slot="table-head"
+                      data-pinned="right"
+                      aria-label="操作"
+                    />
+                  </tr>
+                </thead>
+                <tbody data-slot="table-body">
+                  {MEMBER_GROUPS.map((group) => (
+                    <Fragment key={group.name}>
+                      <tr
+                        data-slot="data-table-group-row"
+                        data-depth="0"
+                      >
+                        <td data-slot="table-cell" colSpan={6}>
+                          <div>
+                            <Checkbox
+                              defaultChecked={group.checked}
+                              aria-label={`選取 ${group.name}`}
+                            >
+                              <CheckboxIndicator />
+                            </Checkbox>
+                            <Button
+                              type="button"
+                              data-variant="text"
+                              aria-expanded="true"
+                              aria-label={`收合 ${group.name}`}
+                            />
+                            {group.name}
+                            <span>共 {group.members.length} 筆</span>
+                          </div>
+                        </td>
+                      </tr>
+                      {group.members.map((member) => (
+                        <MemberRow
+                          key={member.name}
+                          member={member}
+                        />
+                      ))}
+                    </Fragment>
+                  ))}
+                  <tr data-slot="data-table-add-row">
+                    <td data-slot="table-cell" colSpan={6}>
+                      <Button type="button" data-variant="text">
+                        <svg
+                          viewBox="0 0 20 20"
+                          aria-hidden="true"
+                          data-icon="inline-start"
+                        >
+                          <path
+                            d="M10 4.5v11M4.5 10h11"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.3"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                        新增項目
+                      </Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
         </TabsPanel>

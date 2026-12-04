@@ -30,11 +30,15 @@ import {
 } from '@ui-sdk/react/menu';
 import {
   Pagination,
+  PaginationEllipsis,
+  PaginationFirst,
   PaginationItem,
+  PaginationLast,
   PaginationLink,
   PaginationList,
   PaginationNext,
   PaginationPrevious,
+  createPaginationController,
 } from '@ui-sdk/react/pagination';
 import {
   Progress,
@@ -42,6 +46,14 @@ import {
   ProgressLabel,
   ProgressTrack,
 } from '@ui-sdk/react/progress';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemText,
+  SelectTrigger,
+  SelectValue,
+} from '@ui-sdk/react/select';
 import { Toggle, ToggleGroup } from '@ui-sdk/react/toggle';
 import {
   Toolbar,
@@ -55,6 +67,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@ui-sdk/react/tooltip';
+import { type FormEvent, useState } from 'react';
 
 type Project = {
   code: string;
@@ -151,6 +164,7 @@ const PROJECTS: Project[] = [
 
 const OWNERS = ['王小明', '林佳穎', '陳志豪', '張雅婷'];
 const TAGS = ['設計系統', '行動版', '第四季'];
+const PAGE_SIZES = ['10', '20', '50'];
 
 function Unread({ project }: { project: Project }) {
   if (!project.unread) return null;
@@ -276,6 +290,16 @@ function ProjectRow({ project }: { project: Project }) {
 }
 
 export default function Scene() {
+  // Go-to-page moves the pagination through its controller.
+  const [pages] = useState(createPaginationController);
+  const jumpToPage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const page = Number(
+      new FormData(event.currentTarget).get('page'),
+    );
+    if (page) pages.setPage(page);
+  };
+
   return (
     <div className="sc-projects">
       <header className="sc-projects-head">
@@ -417,13 +441,18 @@ export default function Scene() {
             </tbody>
           </table>
         </div>
-        <div data-slot="card-footer" className="sc-projects-footer">
+        {/* 128 projects, 10 a page: 13 pages. */}
+        <div data-slot="table-pagination">
           <Pagination
-            pageCount={32}
+            pageCount={13}
             defaultPage={1}
+            controller={pages}
             aria-label="專案分頁"
           >
             <PaginationList>
+              <PaginationItem>
+                <PaginationFirst aria-label="第一頁" />
+              </PaginationItem>
               <PaginationItem>
                 <PaginationPrevious aria-label="上一頁" />
               </PaginationItem>
@@ -433,10 +462,49 @@ export default function Scene() {
                 </PaginationItem>
               ))}
               <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+              <PaginationItem>
                 <PaginationNext aria-label="下一頁" />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLast aria-label="最後一頁" />
               </PaginationItem>
             </PaginationList>
           </Pagination>
+          <form
+            data-slot="table-pagination-jump"
+            onSubmit={jumpToPage}
+          >
+            <label htmlFor="sc-projects-jump">前往第</label>
+            <Input
+              id="sc-projects-jump"
+              name="page"
+              inputMode="numeric"
+            />
+            <span>頁 / 共 13 頁</span>
+          </form>
+          <div data-slot="table-pagination-page-size">
+            <Select defaultValue="10">
+              <SelectTrigger aria-label="每頁筆數">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent sideOffset={8}>
+                {PAGE_SIZES.map((size) => (
+                  <SelectItem key={size} value={size}>
+                    <SelectItemText>{size}</SelectItemText>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <span>筆資料 / 頁</span>
+          </div>
+          <span
+            data-slot="table-pagination-summary"
+            aria-live="polite"
+          >
+            第 1 - 10 筆，共 128 筆
+          </span>
         </div>
       </section>
 

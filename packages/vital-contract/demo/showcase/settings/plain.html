@@ -340,6 +340,182 @@
                 </button>
               </div>
             </section>
+            <!-- Grid: column lines, grouped rows, a checked row, one cell being edited. -->
+            <section data-slot="card" class="sc-settings-members">
+              <div data-slot="card-header">
+                <h2 data-slot="card-title">團隊成員</h2>
+              </div>
+              <div data-slot="table-container">
+                <table data-slot="table" data-variant="grid" class="sc-settings-members-table">
+                  <thead data-slot="table-header">
+                    <tr data-slot="table-row">
+                      <th data-slot="table-head" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="mixed" data-indeterminate aria-label="全選成員">
+                          <span data-slot="checkbox-indicator" data-indeterminate></span>
+                        </button>
+                      </th>
+                      <th data-slot="table-head" aria-sort="ascending">
+                        <button type="button" data-slot="data-table-column-header" data-sort="asc">姓名</button>
+                        <span data-slot="data-table-resize-handle" role="separator" aria-orientation="vertical" aria-label="調整姓名欄寬"></span>
+                      </th>
+                      <th data-slot="table-head" class="sc-settings-col-role">角色</th>
+                      <th data-slot="table-head" class="sc-settings-col-date">
+                        <button type="button" data-slot="data-table-column-header">加入日期</button>
+                      </th>
+                      <th data-slot="table-head" class="sc-settings-col-access">管理權限</th>
+                      <th data-slot="table-head" data-pinned="right" aria-label="操作"></th>
+                    </tr>
+                  </thead>
+                  <tbody data-slot="table-body">
+                    <tr data-slot="data-table-group-row" data-depth="0">
+                      <td data-slot="table-cell" colspan="6">
+                        <div>
+                          <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 管理員"></button>
+                          <button type="button" data-slot="button" data-variant="text" aria-expanded="true" aria-label="收合 管理員"></button>
+                          管理員
+                          <span>共 2 筆</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 林佳穎"></button>
+                      </td>
+                      <!-- Being edited: the input replaces the display. -->
+                      <td data-slot="table-cell" data-editable>
+                        <input data-slot="editable-input" aria-label="姓名" value="林佳穎" />
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 擁有者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">擁有者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2024/03/18</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="林佳穎 的管理權限">
+                          <span data-slot="switch-thumb" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="林佳穎 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 王大明"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">王大明</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 管理員" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="blue"><span data-slot="tag-action"><span data-slot="tag-label">管理員</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/01/06</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="王大明 的管理權限">
+                          <span data-slot="switch-thumb" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="王大明 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="data-table-group-row" data-depth="0">
+                      <td data-slot="table-cell" colspan="6">
+                        <div>
+                          <button type="button" data-slot="checkbox" role="checkbox" aria-checked="mixed" data-indeterminate aria-label="選取 一般成員">
+                            <span data-slot="checkbox-indicator" data-indeterminate></span>
+                          </button>
+                          <button type="button" data-slot="button" data-variant="text" aria-expanded="true" aria-label="收合 一般成員"></button>
+                          一般成員
+                          <span>共 3 筆</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row" data-selected>
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="true" data-checked aria-label="選取 陳怡君">
+                          <span data-slot="checkbox-indicator" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">陳怡君</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 編輯者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">編輯者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/06/23</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="陳怡君 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="陳怡君 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 張志豪"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">張志豪</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 檢視者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-label">檢視者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/09/01</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="張志豪 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="張志豪 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 李美玲"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">李美玲</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 編輯者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">編輯者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2026/02/14</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="李美玲 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="李美玲 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="data-table-add-row">
+                      <td data-slot="table-cell" colspan="6">
+                        <button type="button" data-slot="button" data-variant="text">
+                          <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start">
+                            <path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                          </svg>
+                          新增項目
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
           </div>
         </div>
       </div>

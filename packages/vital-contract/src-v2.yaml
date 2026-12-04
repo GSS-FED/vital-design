@@ -108,6 +108,10 @@ components:
     folders: [table]
     notes:
       - src-v2 marks a checked row with data-state="selected"; the contract uses data-selected. src-v2 also has table-footer and table-caption, which the contract leaves out.
+  data-table:
+    folders: []
+    notes:
+      - src-v2's Grid is the data-table block (src-v2/blocks/data-table), outside the components this test renders. It uses the table-* slots plus data-table-* parts; it marks a checked row data-state="selected" (contract data-selected) and keeps editability in column meta, so the contract's data-editable is not in its DOM yet.
   alert:
     folders: [alert]
   avatar:
@@ -116,6 +120,10 @@ components:
     folders: [pagination]
     slots:
       pagination-content: pagination-list
+  table-pagination:
+    folders: []
+    notes:
+      - src-v2's table-pagination is a block (src-v2/blocks/table-pagination) with only the root slot; its summary prop covers both page size and the total, which the contract splits into table-pagination-page-size and table-pagination-summary.
   breadcrumb:
     folders: [breadcrumb]
   input-group:

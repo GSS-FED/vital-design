@@ -255,18 +255,41 @@
         </tbody>
       </table>
     </div>
-    <div data-slot="card-footer" class="sc-projects-footer">
-      <ui-pagination page-count="32" default-page="1" aria-label="專案分頁">
+    <!-- 128 projects, 10 a page: 13 pages. -->
+    <div data-slot="table-pagination">
+      <ui-pagination page-count="13" default-page="1" aria-label="專案分頁">
         <ui-pagination-list
+          ><ui-pagination-item><ui-pagination-first><button type="button" aria-label="第一頁"></button></ui-pagination-first></ui-pagination-item
           ><ui-pagination-item><ui-pagination-previous><button type="button" aria-label="上一頁"></button></ui-pagination-previous></ui-pagination-item
           ><ui-pagination-item><ui-pagination-link page="1"><button type="button">1</button></ui-pagination-link></ui-pagination-item
           ><ui-pagination-item><ui-pagination-link page="2"><button type="button">2</button></ui-pagination-link></ui-pagination-item
           ><ui-pagination-item><ui-pagination-link page="3"><button type="button">3</button></ui-pagination-link></ui-pagination-item
           ><ui-pagination-item><ui-pagination-link page="4"><button type="button">4</button></ui-pagination-link></ui-pagination-item
           ><ui-pagination-item><ui-pagination-link page="5"><button type="button">5</button></ui-pagination-link></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-ellipsis>…</ui-pagination-ellipsis></ui-pagination-item
           ><ui-pagination-item><ui-pagination-next><button type="button" aria-label="下一頁"></button></ui-pagination-next></ui-pagination-item
+          ><ui-pagination-item><ui-pagination-last><button type="button" aria-label="最後一頁"></button></ui-pagination-last></ui-pagination-item
         ></ui-pagination-list>
       </ui-pagination>
+      <form data-slot="table-pagination-jump">
+        <label for="sc-projects-jump">前往第</label>
+        <ui-input><input id="sc-projects-jump" name="page" inputmode="numeric" /></ui-input>
+        <span>頁 / 共 13 頁</span>
+      </form>
+      <div data-slot="table-pagination-page-size">
+        <ui-select default-value="10">
+          <ui-select-trigger>
+            <button type="button" aria-label="每頁筆數"><ui-select-value></ui-select-value></button>
+          </ui-select-trigger>
+          <ui-select-content side-offset="8">
+            <ui-select-item value="10"><ui-select-item-text>10</ui-select-item-text></ui-select-item>
+            <ui-select-item value="20"><ui-select-item-text>20</ui-select-item-text></ui-select-item>
+            <ui-select-item value="50"><ui-select-item-text>50</ui-select-item-text></ui-select-item>
+          </ui-select-content>
+        </ui-select>
+        <span>筆資料 / 頁</span>
+      </div>
+      <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 128 筆</span>
     </div>
   </section>
 

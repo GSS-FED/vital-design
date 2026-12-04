@@ -31,11 +31,15 @@
   } from '@ui-sdk/svelte/menu';
   import {
     Pagination,
+    PaginationEllipsis,
+    PaginationFirst,
     PaginationItem,
+    PaginationLast,
     PaginationLink,
     PaginationList,
     PaginationNext,
     PaginationPrevious,
+    createPaginationController,
   } from '@ui-sdk/svelte/pagination';
   import {
     Progress,
@@ -43,6 +47,14 @@
     ProgressLabel,
     ProgressTrack,
   } from '@ui-sdk/svelte/progress';
+  import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectItemText,
+    SelectTrigger,
+    SelectValue,
+  } from '@ui-sdk/svelte/select';
   import { Toggle, ToggleGroup } from '@ui-sdk/svelte/toggle';
   import {
     Toolbar,
@@ -149,6 +161,16 @@
 
   const owners = ['王小明', '林佳穎', '陳志豪', '張雅婷'];
   const tags = ['設計系統', '行動版', '第四季'];
+  const pageSizes = ['10', '20', '50'];
+
+  // Go-to-page moves the pagination through its controller.
+  const pages = createPaginationController();
+  const jumpToPage = (event: SubmitEvent) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const page = Number(new FormData(form).get('page'));
+    if (page) pages.setPage(page);
+  };
 </script>
 
 <div class="sc-projects">
@@ -328,9 +350,18 @@
         </tbody>
       </table>
     </div>
-    <div data-slot="card-footer" class="sc-projects-footer">
-      <Pagination pageCount={32} defaultPage={1} aria-label="專案分頁">
+    <!-- 128 projects, 10 a page: 13 pages. -->
+    <div data-slot="table-pagination">
+      <Pagination
+        pageCount={13}
+        defaultPage={1}
+        controller={pages}
+        aria-label="專案分頁"
+      >
         <PaginationList>
+          <PaginationItem>
+            <PaginationFirst aria-label="第一頁" />
+          </PaginationItem>
           <PaginationItem>
             <PaginationPrevious aria-label="上一頁" />
           </PaginationItem>
@@ -340,10 +371,39 @@
             </PaginationItem>
           {/each}
           <PaginationItem>
+            <PaginationEllipsis />
+          </PaginationItem>
+          <PaginationItem>
             <PaginationNext aria-label="下一頁" />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLast aria-label="最後一頁" />
           </PaginationItem>
         </PaginationList>
       </Pagination>
+      <form data-slot="table-pagination-jump" onsubmit={jumpToPage}>
+        <label for="sc-projects-jump">前往第</label>
+        <Input id="sc-projects-jump" name="page" inputmode="numeric" />
+        <span>頁 / 共 13 頁</span>
+      </form>
+      <div data-slot="table-pagination-page-size">
+        <Select defaultValue="10">
+          <SelectTrigger aria-label="每頁筆數">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent sideOffset={8}>
+            {#each pageSizes as size (size)}
+              <SelectItem value={size}>
+                <SelectItemText>{size}</SelectItemText>
+              </SelectItem>
+            {/each}
+          </SelectContent>
+        </Select>
+        <span>筆資料 / 頁</span>
+      </div>
+      <span data-slot="table-pagination-summary" aria-live="polite"
+        >第 1 - 10 筆，共 128 筆</span
+      >
     </div>
   </section>
 

@@ -67,7 +67,7 @@ foundation:
     size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
     stroke: 1.3px for outline (Regular) icons
     placement: Inside Button, mark the icon data-icon="inline-start" or "inline-end"; icon-only buttons need aria-label
-    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, and the empty spinner.'
+    drawn: 'The styles already draw these icons when the slot has no <svg> of its own, so leave them out: select-trigger (angle-down), select-item-indicator (check), checkbox-indicator (check, minus), split-button-trigger (angle-down), menu-trigger inside menu-content (angle-right), empty dialog-close / alert-dialog-close / popover-close (xmark), tag-remove (xmark), number-input-increment / -decrement (carets), empty pagination-first / -previous / -next / -last and pagination-ellipsis, empty avatar-fallback (user), empty breadcrumb-separator / breadcrumb-ellipsis, the search-bar magnifying glass and empty input-clear, empty toast-icon / toast-close, progress status icons. Empty combobox-trigger / autocomplete-trigger in a group (angle), combobox-item-indicator (check), empty combobox-clear / autocomplete-clear, combobox-search-bar (magnifying glass), the empty close button and the More angle in a batch toolbar. Empty date-picker-trigger (calendar) and date-picker-clear, date-picker-separator (long arrow), calendar-previous / -next / -previous-year / -next-year (angles). Radio draws its own dot. The ellipsis (⋯) of an empty Button in the last table-cell, the sort arrow of data-table-column-header, the caret (angle-down, angle-right when aria-expanded="false") of the empty Button in a data-table-group-row, and the empty spinner.'
 components:
   button:
     uiSdk: button
@@ -605,7 +605,7 @@ components:
           - ''
         note: one line with an ellipsis; give the column a width, and show the full text in a Tooltip
     rules:
-      - 'Table is for reading and finding records (vd-rules table-grid.md). Editing in the list like a spreadsheet is Grid, which is not in the contract yet.'
+      - 'Table is for reading and finding records (vd-rules table-grid.md). Editing in the list like a spreadsheet is Grid (data-table).'
       - 'Put it in a card: <div data-slot="card"> > optional toolbar > <div data-slot="table-container"><table data-slot="table"> … </table></div> > pagination.'
       - 'A checkbox column only when there are bulk actions: the first table-head / table-cell holding a Checkbox; check the header checkbox (indeterminate when some rows are checked).'
       - 'Row actions: the last cell holds one Button data-variant="text" data-size="icon-lg" (empty: draws ⋯) as a MenuTrigger; destructive items go last in red. Leave that column''s table-head empty with an aria-label (e.g. 操作): the 44px column width depends on it.'
@@ -619,7 +619,75 @@ components:
       - 'Padding of the ⋯ column: vd-rules (2026-11-26) says 12 on both sides; Vital Work and the VD Figma example still use 12 / 24.'
       - 'Checked row: the contract uses --primary-50 only; the VD Figma example adds a --primary-100 bottom line.'
       - Which columns truncate to one line.
-      - Sorting, pinned columns, column resizing, grouping and expandable rows.
+      - Whether Table also gets sorting, pinned columns, column resizing, grouping and expandable rows (Grid has them).
+  data-table:
+    uiSdk: null
+    figma: partial
+    slots:
+      - data-table-column-header
+      - data-table-resize-handle
+      - data-table-group-row
+      - data-table-add-row
+      - editable-display
+      - editable-input
+      - popover-edit-trigger
+    attributes:
+      data-variant:
+        on: table
+        values:
+          - grid
+        note: 'the Grid look on a table: column lines, 32px header, 8/12 cells, no zebra'
+      data-editable:
+        on: table-cell
+        values:
+          - ''
+        note: a cell the user edits in place
+      data-pinned:
+        on: table-cell
+        values:
+          - left
+          - right
+        note: put the same on the column's table-head; the cell sticks to that side while the table scrolls sideways
+      data-sort:
+        on: data-table-column-header
+        values:
+          - asc
+          - desc
+        note: the column the table is sorted by; set aria-sort on its table-head too
+      data-resizing:
+        on: data-table-resize-handle
+        values:
+          - ''
+        note: while the column is being dragged
+      data-depth:
+        on: data-table-group-row
+        values:
+          - '0'
+        default: '0'
+    rules:
+      - 'Grid is for organizing records in the list like a spreadsheet: cells are edited in place (vd-rules table-grid.md). For reading and finding records use Table. It reuses the table slots: <table data-slot="table" data-variant="grid">.'
+      - 'A sortable column: put <button data-slot="data-table-column-header"> in its table-head, holding the label; the styles draw the sort arrow, shown on hover and while the column is sorted (data-sort).'
+      - 'A resizable column: put an empty <span data-slot="data-table-resize-handle"> last in its table-head; set data-resizing while dragging.'
+      - 'An editable cell: table-cell data-editable holding an editable-display (text) or a popover-edit-trigger (a value picked in a popup); while editing, editable-input replaces editable-display.'
+      - 'Pin the checkbox column with data-pinned="left" and the ⋯ column with data-pinned="right"; the ⋯ column is always pinned.'
+      - 'Grouping: a <tr data-slot="data-table-group-row" data-depth="0"> with one cell spanning all columns, holding one <div>: an optional Checkbox for the whole group (first), an empty Button data-variant="text" with aria-expanded (draws the caret), the group name, and <span>共 N 筆</span>. The group''s rows follow. Groups stay in one card.'
+      - 'Adding: the last row of the table (or of each group) is <tr data-slot="data-table-add-row"> with one cell holding a Button data-variant="text" with a plus icon and 新增項目.'
+      - Bulk actions use toolbar data-variant="batch", as for Table.
+    styled:
+      - column and row lines --border-overlap, none on the last column and the last row
+      - row hover --grayscale-opacity-100, editable cell hover --grayscale-opacity-200, a 1px --primary-500 box while editing
+      - checked row --primary-50 with --primary-200 lines
+      - sort arrow --grayscale-opacity-400, --primary-500 on the sorted column
+      - a 4px --primary-500 line on the resize handle while dragging
+      - a group checkbox over the checkbox column; the group label and the add button stay in view while the table scrolls sideways
+    pending:
+      - 'One card with group header rows (the contract, as Vital Work and src-v2) or one card per group (vd-rules table-grid.md:117).'
+      - 'What a group header shows: the contract has caret, an optional group checkbox, name and 共 N 筆; avatar or color bar not yet.'
+      - Two-level grouping and tree rows (indent 24 with a rail, to be drawn by design).
+      - 'Checkbox and edge column paddings: the contract uses vd-rules (16/8, last column 24) as for Table; the Vital Work Grid centers the checkbox.'
+      - 'Pinned column separator: the contract keeps the column line; a shadow while content scrolls under it is not done yet.'
+      - The toolbar inside the card (30px borderless search, filters, grouping, column settings) and adding a column.
+      - The open-detail button at the end of an editable text cell.
   alert:
     uiSdk: null
     figma: none
@@ -702,10 +770,31 @@ components:
       - Leave PaginationFirst, Previous, Next and Last empty to get VD's icons.
       - Show page numbers in groups of 5.
       - 'The ellipsis opens a menu of the hidden pages: put PaginationEllipsis inside a MenuTrigger in the PaginationItem, and list the pages as MenuItems.'
-      - In a table footer, hide go-to-page and page size first when space runs out.
+      - In a table card, use table-pagination around it.
     styled:
       - 30px round items, current page filled
       - the ellipsis inside a MenuTrigger looks like a page item
+  table-pagination:
+    uiSdk: null
+    figma: matched
+    slots:
+      - table-pagination
+      - table-pagination-jump
+      - table-pagination-page-size
+      - table-pagination-summary
+    attributes: {}
+    rules:
+      - 'The footer of a table card, as its last child: <div data-slot="table-pagination"> holding a pagination (with first, previous, next and last), an optional go-to-page, the page size and the summary, in that order.'
+      - 'Go-to-page: <form data-slot="table-pagination-jump"><label>前往第</label><Input inputmode="numeric" /><span>頁 / 共 10 頁</span></form>; leave it out when there are only a few pages.'
+      - 'Page size: <div data-slot="table-pagination-page-size"><Select …>10 / 20 / 50</Select><span>筆資料 / 頁</span></div>; default 10, and changing it goes back to page 1.'
+      - '<span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 45 筆</span>.'
+      - 'Don''t render it when the table is empty. With one page, show it with page 1 and every arrow disabled. A Grid that loads on scroll has no pagination; put 共 N 筆 in the card title instead.'
+    styled:
+      - 48px, gray, a top line and the card's bottom corners
+      - page links and go-to-page on the left, page size and summary on the right, 24px apart
+      - go-to-page hides when the footer's content is under 900px wide, page size under 600px
+    pending:
+      - The translucent blurred background of the Figma footer, for a footer that stays fixed while the table scrolls.
   breadcrumb:
     uiSdk: null
     figma: matched

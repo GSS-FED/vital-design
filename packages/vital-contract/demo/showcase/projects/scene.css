@@ -116,11 +116,6 @@
   }
 }
 
-/* Pagination at the end of the table card's footer. */
-.sc-projects-footer {
-  justify-content: flex-end;
-}
-
 /* Recent activity, loading: an avatar and three lines of skeletons. */
 .sc-projects-activity {
   display: flex;

@@ -225,18 +225,41 @@
               </tbody>
             </table>
           </div>
-          <div data-slot="card-footer" class="sc-projects-footer">
+          <!-- 128 projects, 10 a page: 13 pages. -->
+          <div data-slot="table-pagination">
             <nav data-slot="pagination" aria-label="專案分頁">
               <ul data-slot="pagination-list"
+                ><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li
+                ><li data-slot="pagination-item"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></li
                 ><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li
+                ><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li
               ></ul>
             </nav>
+            <form data-slot="table-pagination-jump">
+              <label for="sc-projects-jump">前往第</label>
+              <input data-slot="input" id="sc-projects-jump" name="page" inputmode="numeric" />
+              <span>頁 / 共 13 頁</span>
+            </form>
+            <div data-slot="table-pagination-page-size">
+              <button
+                data-slot="select-trigger"
+                type="button"
+                role="combobox"
+                aria-label="每頁筆數"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span data-slot="select-value">10</span>
+              </button>
+              <span>筆資料 / 頁</span>
+            </div>
+            <span data-slot="table-pagination-summary" aria-live="polite">第 1 - 10 筆，共 128 筆</span>
           </div>
         </section>
 
