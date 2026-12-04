@@ -1,0 +1,11 @@
+/* A Tailwind 4 project using Vital Design icons through Iconify's plugin
+   (test/icon-integrations.test.tsx). In a project the path is
+   ./node_modules/@fed/vital-ui/icons.json; it's relative to where Tailwind
+   runs, the project root. */
+@import 'tailwindcss';
+@import '@fed/vital-ui/tokens.css';
+@import '@fed/vital-ui/styles.css';
+
+@plugin "@iconify/tailwind4" {
+  icon-sets: from-json(vd, './dist/icons.json');
+}

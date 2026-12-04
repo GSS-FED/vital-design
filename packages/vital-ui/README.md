@@ -21,12 +21,19 @@ The package ships the theme and the styles, plus primitives for behavior that on
 
 ## Icons
 
-The icons come from the same SVGs as the src-v2 React icons (`src-v2/icons/_source`, exported from Figma); `pnpm run build:icons` regenerates everything below from them.
+The icons come from the same SVGs as the src-v2 React icons (`src-v2/icons/_source`, exported from Figma); `pnpm run build:icons` regenerates everything below from them. `test/icon-integrations.test.tsx` runs the Vite and Tailwind recipes for real.
 
 - The icons a component draws itself (the Select caret, the Checkbox check) are part of its styles: `src/styles/icons.css`, generated and committed, holds only those, as data URIs.
 - Every other icon is opt-in, so a page pays only for what it shows:
-  - **Vite**: `unplugin-icons` with a custom collection from `@fed/vital-ui/icons.json` (`import BellIcon from '~icons/vd/bell'`). Don't import `icons.css` through Vite: it inlines small `url()` assets, which puts the whole set back into your CSS.
-  - **Tailwind 4**: `@plugin "@iconify/tailwind4" { icon-sets: from-json(vd, "./node_modules/@fed/vital-ui/icons.json"); }`, then `class="icon-[vd--bell]"`.
+  - **Vite**: `unplugin-icons` with the set as a custom collection, then `import BellIcon from '~icons/vd/bell'`. Its loader names the collection after the package, so map it to `vd`:
+    ```ts
+    import Icons from 'unplugin-icons/vite';
+    import { ExternalPackageIconLoader } from 'unplugin-icons/loaders';
+
+    Icons({ compiler: 'jsx', jsx: 'react', customCollections: { vd: ExternalPackageIconLoader('@fed/vital-ui')['vital-ui'] } });
+    ```
+    Don't import `icons.css` through Vite: it inlines small `url()` assets, which puts the whole set back into your CSS.
+  - **Tailwind 4**: `@plugin "@iconify/tailwind4" { icon-sets: from-json(vd, "./node_modules/@fed/vital-ui/icons.json"); }` (the path is relative to the project root), then `class="icon-[vd--bell]"`. These classes are 1em in Tailwind's `utilities` layer, which wins over component styles; Button sizes its `data-icon` icons through `font-size` too, so they still come out 18 / 20px there. Elsewhere, size them with utilities (`size-4`).
   - **No build step**: load `icons.css` from the hosted files and write `<span data-slot="icon" data-name="bell" aria-hidden="true"></span>`; the browser downloads only the SVGs on the page.
   - **Sandboxed pages that block images from other hosts** (Claude artifacts): inline the `<svg>` from `icons/<name>.svg`.
 

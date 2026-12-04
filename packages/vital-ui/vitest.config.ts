@@ -3,10 +3,27 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { resolve } from 'node:path';
+import { ExternalPackageIconLoader } from 'unplugin-icons/loaders';
+import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [react(), svelte(), tailwindcss()],
+  plugins: [
+    react(),
+    svelte(),
+    tailwindcss(),
+    // Vital Design icons as React components (test/icon-integrations.test.tsx),
+    // the way a Vite project would load them from @fed/vital-ui/icons.json.
+    // The loader names the collection after the package; `vd` keeps the
+    // prefix the Tailwind plugin uses: import BellIcon from '~icons/vd/bell'.
+    Icons({
+      compiler: 'jsx',
+      jsx: 'react',
+      customCollections: {
+        vd: ExternalPackageIconLoader('@fed/vital-ui')['vital-ui'],
+      },
+    }),
+  ],
   // Images the src-v2 docs examples load, such as /images/ray.jpg.
   publicDir: resolve(__dirname, '../../src-v2/public'),
   resolve: {

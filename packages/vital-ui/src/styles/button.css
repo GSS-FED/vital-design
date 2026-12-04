@@ -44,11 +44,15 @@
       z-index: 2;
       pointer-events: none;
       flex-shrink: 0;
+      /* Also as font-size: an icon sized 1em by a later layer, such as an
+         Iconify class in Tailwind's utilities, still gets the button's size. */
+      font-size: 18px;
       width: 18px;
       height: 18px;
     }
 
     &:is([data-size='lg'], [data-size='icon-lg']) [data-icon] {
+      font-size: 20px;
       width: 20px;
       height: 20px;
     }
@@ -404,7 +408,10 @@
     }
   }
 
-  :is([data-slot='button-content'], [data-slot='link-button-content']) {
+  :is(
+    [data-slot='button-content'],
+    [data-slot='link-button-content']
+  ) {
     position: relative;
     z-index: 2;
     display: inline-flex;

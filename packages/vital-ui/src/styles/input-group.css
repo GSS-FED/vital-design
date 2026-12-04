@@ -97,6 +97,7 @@
   [data-slot='input-group-addon'] > [data-slot='icon'],
   [data-slot='input-group-addon'] [data-slot='button'] [data-icon] {
     flex: none;
+    font-size: 20px; /* for 1em icons, as in button.css */
     width: 20px;
     height: 20px;
   }
