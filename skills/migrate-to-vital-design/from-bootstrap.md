@@ -1,6 +1,6 @@
 # Migrating from Bootstrap
 
-Branch of the `use-vital-design` workflow for apps currently styled with Bootstrap.
+Reference for [migrate-to-vital-design](./SKILL.md) when the app is currently styled with Bootstrap. Component APIs are in [use-vital-design](../use-vital-design/SKILL.md).
 
 ## Forms
 
@@ -20,7 +20,7 @@ Formik `<Field type="checkbox">` binds to a native input. Vital controls do not.
   />
   ```
 
-- `Checkbox` uses `checked` (`boolean`) and `onCheckedChange`. Mixed state is `indeterminate`, not `checked="'indeterminate'"`. See the Checkbox example in `SKILL.md`.
+- `Checkbox` uses `checked` (`boolean`) and `onCheckedChange`. Mixed state is `indeterminate`, not `checked="'indeterminate'"`. See the Checkbox example in [use-vital-design](../use-vital-design/SKILL.md).
 
 ## Test contracts
 

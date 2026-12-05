@@ -1,12 +1,26 @@
 ---
 name: use-vital-design
-description: "Installs and composes React UI from the Vital Design (Vittal Design) v2 registry (@vital-design on vittal.design). Use when adding @vital-design components or blocks, building screens or forms with Vital Design primitives, or migrating an existing React or Bootstrap app to Vital Design. Do not use when authoring components inside the @fed/vital-design source repository."
+description: 'Starts React projects on and composes UI from the Vital Design (Vittal Design) v2 registry (@vital-design on vittal.design). Use when creating a new Vital Design project, adding @vital-design components or blocks, or building screens or forms with Vital Design primitives. Do not use for moving an app from another UI library (use migrate-to-vital-design), upgrading an existing install (use upgrade-vital-design), or authoring components inside the @fed/vital-design source repository.'
 allowed-tools: Read, Write, Edit, Bash
 ---
 
 # Use Vital Design
 
-Guide for assembling Vital Design in a **consumer** app (copied registry components, not the library source tree). To bring an app's existing VD files up to the current registry, use [upgrade-vital-design](../upgrade-vital-design/SKILL.md).
+Guide for assembling Vital Design in a **consumer** app (copied registry components, not the library source tree). This is the main skill; pick the workflow first:
+
+| The task                                                                                                                                      | Use                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| New project, new screen, or adding components                                                                                                 | This skill                                                                                                              |
+| The user asks to upgrade or sync the app's existing VD files                                                                                  | [upgrade-vital-design](../upgrade-vital-design/SKILL.md). Do not reinstall VD files on your own while doing other work. |
+| The app is built on Bootstrap, another UI library, the legacy `@fed/vital-design` package, or its own components, and the user wants it on VD | `migrate-to-vital-design`, which is not installed by default                                                            |
+
+When you find the last case, stop and ask the user whether to install the migration skill. Do not convert the app's existing screens with this skill. If they agree, install it with the runner from the Host table and load it:
+
+```bash
+npx shadcn@latest add @vital-design/migrate-to-vital-design
+```
+
+**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
 
 ## Invariants
 
@@ -32,9 +46,36 @@ Guide for assembling Vital Design in a **consumer** app (copied registry compone
 
 ## Workflow
 
+### 0. New project
+
+Starting from nothing, create the project with the preset instead of building the host by hand. It sets up `components.json`, the theme, `cn`, icons, the Roboto and Noto Sans TC fonts, the design lint (`vital-design.lint.json` and `.oxlintrc.json`), and these skills:
+
+```bash
+npx shadcn@latest init --template vite --name my-app \
+  --preset https://vittal.design/r/vital-design-base.json
+rm my-app/src/components/ui/button.tsx
+```
+
+The `rm` removes the template's own `button.tsx`, which differs from VD's `Button.tsx` only in case and fails `tsc`. This preset does not install VD's Button, so the file is only the template's.
+
+For a product app that already follows the rules layouts, use the `vital-design-app` preset instead (`vital-design-base` plus `starter-react`): shell, list, detail, form, settings, and error pages, plus `PageHeader`, `StatusTag`, `EmptyState`, and similar product components in `src/components/`. Those are the app's own code; edit them.
+
+```bash
+npx shadcn@latest init --template vite --name my-app \
+  --preset https://vittal.design/r/vital-design-app.json
+cd my-app/src/components/ui
+if ls | grep -qx Button.tsx; then rm button.tsx
+else mv button.tsx button.tmp.tsx && mv button.tmp.tsx Button.tsx; fi
+cd -
+```
+
+This preset installs VD's `Button.tsx`. Do not `rm button.tsx` here: on a case-insensitive file system (macOS, Windows) the two names are one file, which has VD's content but keeps the name `button.tsx`, and `rm` deletes VD's Button. The lines above delete the template's file only when there really are two files, and otherwise rename the one file in two steps.
+
+Then add `npx oxlint` to the `lint` script and CI, and skip to Recipe.
+
 ### 1. Host
 
-The app must be a shadcn consumer of this registry:
+For an existing app, it must be a shadcn consumer of this registry:
 
 - `components.json` has `"@vital-design": "https://vittal.design/r/{name}.json"`
 - The global CSS file the app loads starts with `@import 'tailwindcss';` and `@import 'tw-animate-css';`
@@ -53,12 +94,12 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
    Vite (`vite.config.ts`):
 
-   | Lockfile                  | Install                                                            |
-   | ------------------------- | ------------------------------------------------------------------ |
-   | `bun.lock` or `bun.lockb` | `bun add -D tailwindcss @tailwindcss/vite tw-animate-css`          |
-   | `pnpm-lock.yaml`          | `pnpm add -D tailwindcss @tailwindcss/vite tw-animate-css`         |
-   | `yarn.lock`               | `yarn add -D tailwindcss @tailwindcss/vite tw-animate-css`         |
-   | `package-lock.json`       | `npm install -D tailwindcss @tailwindcss/vite tw-animate-css`      |
+   | Lockfile                  | Install                                                       |
+   | ------------------------- | ------------------------------------------------------------- |
+   | `bun.lock` or `bun.lockb` | `bun add -D tailwindcss @tailwindcss/vite tw-animate-css`     |
+   | `pnpm-lock.yaml`          | `pnpm add -D tailwindcss @tailwindcss/vite tw-animate-css`    |
+   | `yarn.lock`               | `yarn add -D tailwindcss @tailwindcss/vite tw-animate-css`    |
+   | `package-lock.json`       | `npm install -D tailwindcss @tailwindcss/vite tw-animate-css` |
 
    Add the plugin and an OS-independent `@/` alias (`fileURLToPath` avoids POSIX path assumptions in Node and Bun ESM configs):
 
@@ -72,12 +113,12 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
    PostCSS (Next.js and other PostCSS apps) — do not install `@tailwindcss/vite`:
 
-   | Lockfile                  | Install                                                               |
-   | ------------------------- | --------------------------------------------------------------------- |
-   | `bun.lock` or `bun.lockb` | `bun add -D tailwindcss @tailwindcss/postcss tw-animate-css`          |
-   | `pnpm-lock.yaml`          | `pnpm add -D tailwindcss @tailwindcss/postcss tw-animate-css`         |
-   | `yarn.lock`               | `yarn add -D tailwindcss @tailwindcss/postcss tw-animate-css`         |
-   | `package-lock.json`       | `npm install -D tailwindcss @tailwindcss/postcss tw-animate-css`      |
+   | Lockfile                  | Install                                                          |
+   | ------------------------- | ---------------------------------------------------------------- |
+   | `bun.lock` or `bun.lockb` | `bun add -D tailwindcss @tailwindcss/postcss tw-animate-css`     |
+   | `pnpm-lock.yaml`          | `pnpm add -D tailwindcss @tailwindcss/postcss tw-animate-css`    |
+   | `yarn.lock`               | `yarn add -D tailwindcss @tailwindcss/postcss tw-animate-css`    |
+   | `package-lock.json`       | `npm install -D tailwindcss @tailwindcss/postcss tw-animate-css` |
 
    ```js
    // postcss.config.js (or .cjs / .mjs, matching the project)
@@ -147,6 +188,23 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
 ### 2. Recipe
 
+**Pick the layout first.** For a new screen, load the vittal-design-rules skill and follow it to choose the page pattern, containers, and primary action. If the project does not have it, say so in your report and suggest installing it; do not invent layout rules. Then map the rules' concepts to components:
+
+| Rules concept                  | Component                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| App shell, sidebar             | `sidebar-cloud-*` block, or `src/components/layout/` from `starter-react`        |
+| Page header, "‹ list name"     | `PageHeader` from `starter-react`                                                |
+| Status tag (color from data)   | `StatusTag` from `starter-react` (wraps `Tag`)                                   |
+| Empty state                    | `EmptyState` from `starter-react`                                                |
+| Confirmation                   | `AlertDialog` (`ConfirmAlert` in `starter-react`)                                |
+| Unsaved-changes guard          | `UnsavedDialog` + `useUnsavedGuard` from `starter-react`                         |
+| List table                     | `data-table` block, or `ListDataTable` from `starter-react` for external filters |
+| Table footer                   | `table-pagination` block                                                         |
+| Dialog 360 / 600 / 800 / 1200  | `DialogContent size="small" / "medium" / "large" / "max"`                        |
+| Short feedback / inline notice | `Toast` / `Alert`                                                                |
+
+Components marked `starter-react` are not separate registry items yet. Without `starter-react`, build them from the listed primitives and note it in your report.
+
 Match the request to [composition-guide.md](./composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
 
 The icon set is small (a few dozen glyphs), so list what is published before mapping any icon, instead of guessing names from another icon library:
@@ -156,8 +214,6 @@ curl -s https://vittal.design/r/registry.json | python3 -c "import json,sys; pri
 ```
 
 Map each old glyph to a listed name (dismiss is `icon-xmark`, reveal is `icon-eye` / `icon-eye-slash`). A glyph with no match becomes a text label or CSS shape inside the Vital component.
-
-When restyling an app built on Bootstrap, also read [migrating-from-bootstrap.md](./migrating-from-bootstrap.md).
 
 **Done when**: recipe is named and every required primitive and icon is listed.
 
@@ -230,11 +286,13 @@ A registry add can append Vital's `@theme inline` token definitions after existi
 ```
 
 **Selection vs. action menus**:
+
 - **`Select`** takes `items` (`{ label, value }[]`) so the closed trigger shows the selected label rather than the raw value.
 - **`Combobox`** is a searchable input picker for single or multi-select values; **`Autocomplete`** is a free-form text input with filtered suggestions.
 - **`DropdownMenuItem`** closes on pick (use for commands). `DropdownMenuRadioItem` / `CheckboxItem` stay open; for bound form values use `Select` or `Combobox`.
 
 **Form & control callbacks**:
+
 - **`Input` and `Textarea`** forward the DOM change event to `onChange`.
 - **`PasswordInput` and `SearchBar`** call `onChange` with `(value: string)` (not a DOM event); `SearchBar` also fires `onSearch?: (value: string) => void` on Enter or icon click.
 - **`NumberInput`** uses `value` (`number | null`) and `onValueChange` (`(value: number | null, eventDetails) => void`).
@@ -248,18 +306,29 @@ A registry add can append Vital's `@theme inline` token definitions after existi
 />
 ```
 
+**Compiles but renders wrong** (check these when you touch the component):
+
+- **Dialog ✕**: `DialogPopup` / `DialogContent` draws its own ✕. Set `closeLabel` in the app's language (`closeLabel="關閉"`); do not add another `<DialogClose />` in `DialogHeader`. The footer cancel is `<DialogClose render={<Button variant="default" theme="default">取消</Button>} />`.
+- **Dialog in a scaled container**: a parent with `transform: scale()` misplaces it; pass `container` to `DialogPortal` or move it out.
+- **`DropdownMenuLabel`** must sit inside `DropdownMenuGroup`, or Base UI throws `MenuGroupContext is missing`.
+- **`Toast`** does not render on its own: put `ToastProvider` (it renders the toaster) at the app root and push with `toastManager.add(...)`.
+- **Sidebar account button**: in a copied `sidebar-cloud` block, a wrapper `<span>` around the avatar needs `data-slot="avatar"`, or collapsing the sidebar hides it.
+- **A button that switches between `type="button"` and `type="submit"`** in the same spot: give each its own `key`. Otherwise React reuses the DOM node and the click that swaps it submits the form.
+- **Disabled button with a tooltip**: a disabled `<button>` gets no pointer or focus events. Wrap it in a focusable `<span>` as the `TooltipTrigger` (`DisabledTooltip` in `starter-react`).
+- **Old `cn`**: a `utils.ts` without `createCn` drops `text-h1`…`text-caption-2` when a text color follows. Reinstall `@vital-design/utils`.
+
 **Done when**: a fully typed component file is in the project directory and compiles.
 
 ### 5. Verify
 
-Re-read every file this run created or edited against Invariants 1–3. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
+Re-read every file this run created or edited against Invariants 1–3. Run `npx oxlint` (design lint) and fix every error. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
 
 **Done when**: each invariant holds, the production build succeeds, and the test suite passes.
 
 ## Pointers
 
 - Recipes and registry ids: [composition-guide.md](./composition-guide.md)
-- Bootstrap migration: [migrating-from-bootstrap.md](./migrating-from-bootstrap.md)
+- Starter app: `https://vittal.design/docs/getting-started/starter-react`
 - Catalog: `https://vittal.design/llms.txt`
 - Registry manifest: `https://vittal.design/r/registry.json`
 - Item source/API: `https://vittal.design/r/{name}.json`

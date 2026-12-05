@@ -1,0 +1,8 @@
+---
+title: Vital Design skills for agents
+---
+
+#### Installation
+
+- **`@vital-design/vital-design-skills`:** two agent skills installed into `.agents/skills/`: `use-vital-design` (start a project, install and compose components) and `upgrade-vital-design` (bring installed VD files up to the registry). The `vital-design-base` and `vital-design-app` presets install them; existing projects can `shadcn add` them on their own.
+- **`@vital-design/migrate-to-vital-design`:** a skill that moves an existing app (Bootstrap, another UI library, the legacy `@fed/vital-design` package, or its own components) onto VD in L1, L2, and L3 steps. New projects do not need it, so the preset does not install it; `use-vital-design` asks before installing it when it finds such an app. Design rules such as layouts, button hierarchy, and copy are not here; they come from the vittal-design-rules skill.

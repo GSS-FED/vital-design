@@ -383,6 +383,7 @@ export const vitalDesignBase = {
     '@vital-design/vital-design-lint',
     '@vital-design/font-roboto',
     '@vital-design/font-noto-sans-tc',
+    '@vital-design/vital-design-skills',
   ],
 } satisfies VitalRegistryItem;
 
@@ -422,6 +423,36 @@ export const base = [
     },
   },
   vitalDesignBase,
+  {
+    name: 'vital-design-skills',
+    type: 'registry:file',
+    title: 'Vital Design Skills',
+    description:
+      'Agent skills for apps on Vital Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.',
+    files: [
+      'use-vital-design/SKILL.md',
+      'use-vital-design/composition-guide.md',
+      'upgrade-vital-design/SKILL.md',
+    ].map((file) => ({
+      path: `skills/${file}`,
+      target: `~/.agents/skills/${file}`,
+      type: 'registry:file' as const,
+    })),
+  },
+  // Not in the preset: a new project has nothing to migrate. use-vital-design
+  // asks the user before installing it.
+  {
+    name: 'migrate-to-vital-design',
+    type: 'registry:file',
+    title: 'Migrate to Vital Design (skill)',
+    description:
+      'Agent skill that moves an existing app onto Vital Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.',
+    files: ['SKILL.md', 'from-bootstrap.md'].map((file) => ({
+      path: `skills/migrate-to-vital-design/${file}`,
+      target: `~/.agents/skills/migrate-to-vital-design/${file}`,
+      type: 'registry:file' as const,
+    })),
+  },
   // Variable fonts for the --font-sans stack. Both set the same family as
   // the token, so installing either one leaves --font-sans unchanged.
   ...(

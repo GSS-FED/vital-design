@@ -299,7 +299,12 @@ describe('Registry Validation', () => {
         let usesCn = false;
         for (const file of item.files) {
           const filePath = path.join(ROOT_DIR, file.path);
-          if (!fs.existsSync(filePath)) continue;
+          // Docs such as skills mention cn() without running it.
+          if (
+            !/\.[jt]sx?$/.test(file.path) ||
+            !fs.existsSync(filePath)
+          )
+            continue;
 
           const content = fs.readFileSync(filePath, 'utf-8');
           if (
