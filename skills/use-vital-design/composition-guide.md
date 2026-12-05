@@ -74,7 +74,7 @@ The registry has no pagination item: build pagination from `ButtonGroup` + `Butt
 | `tree-select`         | `registry:block` | Searchable hierarchical path picker with a page stack (`Command` in `Popover`)                    |
 | `use-debounce-value`  | `registry:hook`  | `useDebounceValue` hook (`@/hooks/useDebounceValue`)                                              |
 | `use-is-mobile`       | `registry:hook`  | `useIsMobile` 768px viewport hook (`@/hooks/useIsMobile`)                                         |
-| `vital-design-base`   | `registry:base`  | One-command install of `vital-theme`, `utils`, and `vital-icons`                                  |
+| `vital-design-base`   | `registry:base`  | `shadcn init` preset: theme, `utils`, icons, fonts, and `vital-design-lint` + `.oxlintrc.json`  |
 | `vital-design-lint`   | `registry:file`  | `vital-design.lint.json` for Oxlint + `@shadcn/lint` token checks                                 |
 
 ---

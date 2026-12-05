@@ -66,19 +66,33 @@ export default {
 Vittal Design 使用這個字型堆疊（定義在 `--font-sans`）：
 
 ```
-'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif
+'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif
 ```
 
-要載入 Roboto，把它加到 HTML，或透過字型提供者引入。Next.js：
+依專案的建法選一種：
 
-```tsx
-import { Roboto } from 'next/font/google';
+**Vite，用 preset 開的新專案**：不用做什麼。[安裝](/zh-tw/docs/getting-started/installation)的 `shadcn init --preset` 已經裝好 `@fontsource-variable/roboto` 與 `@fontsource-variable/noto-sans-tc`，並在全域 CSS 引入。
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-});
+**Vite，既有專案（沒用模板）**：裝兩個字型項目，CLI 會裝套件並在全域 CSS 加上 `@import`：
+
+```bash
+npx shadcn@latest add @vital-design/font-roboto @vital-design/font-noto-sans-tc
 ```
+
+**Next.js**：不要用 `next/font/google`。它產生的字型名稱是雜湊過的（例如 `__Roboto_a1b2c3`），對不上 `--font-sans` 裡的 `'Roboto Variable'`，Noto Sans TC 也會跟著掉。改裝同一套 fontsource 套件，在全域 CSS 引入：
+
+```bash
+npm install @fontsource-variable/roboto @fontsource-variable/noto-sans-tc
+```
+
+```css title="app/globals.css"
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/noto-sans-tc';
+```
+
+沒載入任何字型時，`--font-sans` 會退到 PingFang TC、Microsoft JhengHei 等系統字，畫面能看但和設計稿不同。
 
 ## 用 data-slot 隔離樣式
 

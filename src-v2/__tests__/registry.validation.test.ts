@@ -451,6 +451,9 @@ describe('Registry Validation', () => {
           if (!item.cssVars) {
             missing.push('cssVars');
           }
+          // registry:font describes the font in `font` instead of files
+        } else if (item.type === 'registry:font') {
+          if (!('font' in item) || !item.font) missing.push('font');
           // registry:base is an aggregator with only registryDependencies
         } else if (
           item.type !== 'registry:base' &&

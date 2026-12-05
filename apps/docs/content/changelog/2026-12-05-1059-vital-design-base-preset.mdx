@@ -1,0 +1,12 @@
+---
+title: Start a new project with vital-design-base
+---
+
+#### Installation
+
+- **New projects:** `vital-design-base` works as a `shadcn init` preset, so one command creates a Vite project with Vittal Design set up: `npx shadcn@latest init --template vite --name my-app --preset https://vittal.design/r/vital-design-base.json`. It declares the `@vital-design` registry in `components.json` for you. See [Installation](/docs/getting-started/installation).
+- **What `vital-design-base` adds:** the design lint policy `vital-design.lint.json` (with `@shadcn/lint` and `oxlint`) and an `.oxlintrc.json` that turns it on; the Roboto and Noto Sans TC variable fonts (new `@vital-design/font-roboto` and `@vital-design/font-noto-sans-tc`, which you can also install on their own); `@base-ui/react`, `class-variance-authority`, and `@import "tw-animate-css"` in the global CSS. It does not add shadcn's default theme, lucide, or `shadcn/tailwind.css`.
+
+#### Tokens
+
+- **`--font-sans`:** now starts with `'Roboto Variable'` and `'Noto Sans TC Variable'`, keeping `Roboto` and `'Noto Sans TC'` as fallbacks. Projects that already load the static Roboto look the same; reinstall `@vital-design/vital-theme` to get the new stack.

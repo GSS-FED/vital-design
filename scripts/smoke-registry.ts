@@ -39,22 +39,32 @@ const server = createServer((req, res) => {
   const file = path.join(
     ROOT_DIR,
     'public/r',
-    path.basename(req.url ?? ''),
+    // init adds a query string to the preset URL.
+    path.basename(new URL(req.url ?? '', 'http://x').pathname),
   );
   if (!fs.existsSync(file)) {
     res.writeHead(404).end();
     return;
   }
   res.setHeader('Content-Type', 'application/json');
-  res.end(fs.readFileSync(file));
+  // The preset names the production registry; point it at this server.
+  res.end(
+    fs
+      .readFileSync(file, 'utf-8')
+      .replace(/https:\/\/vittal\.design\/r\//g, `${origin}/`),
+  );
 });
 await new Promise<void>((resolve) => {
   server.listen(0, '127.0.0.1', resolve);
 });
 const { port } = server.address() as AddressInfo;
+const origin = `http://127.0.0.1:${port}`;
 
 const dir = fs.mkdtempSync(
   path.join(os.tmpdir(), 'vital-registry-smoke-'),
+);
+const presetDir = fs.mkdtempSync(
+  path.join(os.tmpdir(), 'vital-preset-smoke-'),
 );
 
 const files: Record<string, unknown> = {
@@ -106,7 +116,7 @@ const files: Record<string, unknown> = {
       hooks: '@/hooks',
     },
     registries: {
-      '@vital-design': `http://127.0.0.1:${port}/{name}.json`,
+      '@vital-design': `${origin}/{name}.json`,
     },
   },
   'vite.config.ts': `import tailwindcss from '@tailwindcss/vite';
@@ -142,10 +152,11 @@ async function run(
   label: string,
   command: string,
   args: string[],
+  cwd = dir,
 ): Promise<boolean> {
   try {
     await promisify(execFile)(command, args, {
-      cwd: dir,
+      cwd,
       env: { ...env, CI: '1' },
       maxBuffer: 64 * 1024 * 1024,
     });
@@ -204,9 +215,43 @@ try {
     ]);
     passed = types && build;
   }
+  // A new project from the preset, the way Getting Started tells
+  // consumers to start: the Vite template plus vital-design-base.
+  passed =
+    (await run(
+      'shadcn init -p vital-design-base',
+      path.join(ROOT_DIR, 'node_modules/.bin/shadcn'),
+      [
+        'init',
+        '--template',
+        'vite',
+        '--name',
+        'app',
+        '--preset',
+        `${origin}/vital-design-base.json`,
+        '--yes',
+      ],
+      presetDir,
+    )) &&
+    (await run(
+      'preset project build',
+      'npm',
+      ['run', 'build'],
+      path.join(presetDir, 'app'),
+    )) &&
+    // The preset's .oxlintrc.json and lint policy load, and the new
+    // project passes them.
+    (await run(
+      'preset project oxlint',
+      'npx',
+      ['oxlint', '--max-warnings', '0'],
+      path.join(presetDir, 'app'),
+    )) &&
+    passed;
 } finally {
   server.close();
   fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(presetDir, { recursive: true, force: true });
 }
 
 console.log(

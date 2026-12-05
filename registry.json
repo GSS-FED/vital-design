@@ -37,7 +37,7 @@
           "radius-lg": "15px",
           "radius-xl": "16px",
           "radius-full": "9999px",
-          "font-sans": "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+          "font-sans": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
           "text-h1": "1.5rem",
           "text-h1--line-height": "2rem",
           "text-h2": "1.25rem",
@@ -358,12 +358,68 @@
       "name": "vital-design-base",
       "type": "registry:base",
       "title": "Vittal Design Base",
-      "description": "One-command setup for Vittal Design: installs theme, utils, and icons",
+      "description": "One-command setup for Vittal Design: installs theme, utils, icons, and the design lint policy. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json",
+      "extends": "none",
+      "config": {
+        "style": "base-nova",
+        "registries": {
+          "@vital-design": "https://vittal.design/r/{name}.json"
+        }
+      },
+      "css": {
+        "@import \"tw-animate-css\"": {}
+      },
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/oxlintrc.json",
+          "target": "~/.oxlintrc.json",
+          "type": "registry:file"
+        }
+      ],
       "registryDependencies": [
         "@vital-design/vital-theme",
         "@vital-design/utils",
-        "@vital-design/vital-icons"
+        "@vital-design/vital-icons",
+        "@vital-design/vital-design-lint",
+        "@vital-design/font-roboto",
+        "@vital-design/font-noto-sans-tc"
       ]
+    },
+    {
+      "name": "font-roboto",
+      "type": "registry:font",
+      "title": "Roboto (variable)",
+      "description": "Loads Roboto as a variable font for --font-sans",
+      "font": {
+        "family": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+        "provider": "google",
+        "import": "Roboto",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/roboto"
+      }
+    },
+    {
+      "name": "font-noto-sans-tc",
+      "type": "registry:font",
+      "title": "Noto Sans TC (variable)",
+      "description": "Loads Noto Sans TC as a variable font for --font-sans",
+      "font": {
+        "family": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_TC",
+        "variable": "--font-sans",
+        "subsets": [
+          "chinese-traditional"
+        ],
+        "dependency": "@fontsource-variable/noto-sans-tc"
+      }
     },
     {
       "name": "vital-design-lint",
