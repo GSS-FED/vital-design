@@ -215,29 +215,38 @@ try {
     ]);
     passed = types && build;
   }
-  // A new project from the preset, the way Getting Started tells
-  // consumers to start: the Vite template plus vital-design-base.
+  // A new project the way Getting Started tells consumers to start: the
+  // Vite template and the vital-design-app preset (base plus starter-react).
+  const app = path.join(presetDir, 'app');
+  const created = await run(
+    'shadcn init -p vital-design-app',
+    path.join(ROOT_DIR, 'node_modules/.bin/shadcn'),
+    [
+      'init',
+      '--template',
+      'vite',
+      '--name',
+      'app',
+      '--preset',
+      `${origin}/vital-design-app.json`,
+      '--yes',
+    ],
+    presetDir,
+  );
+  if (created) {
+    // The template always adds its own button.tsx, which collides with
+    // Button.tsx; the docs say to delete it.
+    fs.rmSync(path.join(app, 'src/components/ui/button.tsx'), {
+      force: true,
+    });
+  }
   passed =
-    (await run(
-      'shadcn init -p vital-design-base',
-      path.join(ROOT_DIR, 'node_modules/.bin/shadcn'),
-      [
-        'init',
-        '--template',
-        'vite',
-        '--name',
-        'app',
-        '--preset',
-        `${origin}/vital-design-base.json`,
-        '--yes',
-      ],
-      presetDir,
-    )) &&
+    created &&
     (await run(
       'preset project build',
       'npm',
       ['run', 'build'],
-      path.join(presetDir, 'app'),
+      app,
     )) &&
     // The preset's .oxlintrc.json and lint policy load, and the new
     // project passes them.
@@ -245,7 +254,7 @@ try {
       'preset project oxlint',
       'npx',
       ['oxlint', '--max-warnings', '0'],
-      path.join(presetDir, 'app'),
+      app,
     )) &&
     passed;
 } finally {

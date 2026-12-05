@@ -21,6 +21,6 @@
     "noUnusedParameters": true,
     "paths": { "src/*": ["./src/*"], "@/*": ["./src-v2/*"] }
   },
-  "include": ["src", "src-v2", "src-v2/vite-env.d.ts"],
+  "include": ["src", "src-v2", "starters", "src-v2/vite-env.d.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

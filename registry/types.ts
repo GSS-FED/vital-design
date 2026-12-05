@@ -5,6 +5,7 @@ export type RegistryItemName =
   | 'vital-theme'
   | 'vital-design-base'
   | 'vital-design-lint'
+  | 'starter-react'
   | 'font-roboto'
   | 'font-noto-sans-tc'
   | 'vital-icons'

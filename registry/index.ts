@@ -1,6 +1,7 @@
 import { base } from './base';
 import { blocks } from './blocks';
 import { hooks } from './hooks';
+import { starters } from './starters';
 import { ui } from './ui';
 
 export const registry = {
@@ -8,5 +9,5 @@ export const registry = {
   $registry: 'https://vittal.design/r',
   name: 'vital-design',
   homepage: 'https://github.com/gss-fed/vital-design',
-  items: [...base, ...hooks, ...ui, ...blocks],
+  items: [...base, ...hooks, ...ui, ...blocks, ...starters],
 };

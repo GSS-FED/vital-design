@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "starter-react",
     "migration-guide",
     "tailwind-setup",
     "design-lint",

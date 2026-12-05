@@ -3304,6 +3304,242 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "starter-react",
+      "type": "registry:item",
+      "title": "React Starter",
+      "description": "Starting point for a product app, following the vittal-design-rules layouts: cloud sidebar shell with a mobile top bar, list, detail, create-form, settings (master-detail) and error pages on sample repair-request data, plus product components the rules use (PageHeader, StatusTag, EmptyState, MoreMenu, ConfirmAlert, UnsavedDialog, Stepper, DisabledTooltip, FilterSelect, ListDataTable, BulkSelectionBar) and a hash router. Replaces src/App.tsx and src/main.tsx. Start a project with the vital-design-app preset, which installs it; replace the pages and data with your own.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@vital-design/utils",
+        "@vital-design/use-is-mobile",
+        "@vital-design/alert",
+        "@vital-design/alert-dialog",
+        "@vital-design/avatar",
+        "@vital-design/badge",
+        "@vital-design/button",
+        "@vital-design/card",
+        "@vital-design/checkbox",
+        "@vital-design/dialog",
+        "@vital-design/dropdown-menu",
+        "@vital-design/editable",
+        "@vital-design/field",
+        "@vital-design/input",
+        "@vital-design/radio-group",
+        "@vital-design/search-bar",
+        "@vital-design/select",
+        "@vital-design/sidebar",
+        "@vital-design/table",
+        "@vital-design/tabs",
+        "@vital-design/tag",
+        "@vital-design/textarea",
+        "@vital-design/toast",
+        "@vital-design/tooltip",
+        "@vital-design/data-table",
+        "@vital-design/table-pagination",
+        "@vital-design/icon-angle-down",
+        "@vital-design/icon-angle-left-solid",
+        "@vital-design/icon-ban",
+        "@vital-design/icon-check",
+        "@vital-design/icon-circle-exclamation-solid",
+        "@vital-design/icon-ellipsis",
+        "@vital-design/icon-file-arrow-up-solid",
+        "@vital-design/icon-file-lines",
+        "@vital-design/icon-gear",
+        "@vital-design/icon-home",
+        "@vital-design/icon-inbox",
+        "@vital-design/icon-panel-left",
+        "@vital-design/icon-plus",
+        "@vital-design/icon-user",
+        "@vital-design/icon-xmark"
+      ],
+      "files": [
+        {
+          "path": "starters/react/src/App.tsx",
+          "target": "~/src/App.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/main.tsx",
+          "target": "~/src/main.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/ConfirmAlert.tsx",
+          "target": "~/src/components/ConfirmAlert.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/DisabledTooltip.tsx",
+          "target": "~/src/components/DisabledTooltip.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/EmptyState.tsx",
+          "target": "~/src/components/EmptyState.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/FilterSelect.tsx",
+          "target": "~/src/components/FilterSelect.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/MoreMenu.tsx",
+          "target": "~/src/components/MoreMenu.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/PageHeader.tsx",
+          "target": "~/src/components/PageHeader.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/StatusTag.tsx",
+          "target": "~/src/components/StatusTag.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/Stepper.tsx",
+          "target": "~/src/components/Stepper.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/UnsavedDialog.tsx",
+          "target": "~/src/components/UnsavedDialog.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/data-grid/BulkSelectionBar.tsx",
+          "target": "~/src/components/data-grid/BulkSelectionBar.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/data-grid/ListDataTable.tsx",
+          "target": "~/src/components/data-grid/ListDataTable.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/layout/AppShell.tsx",
+          "target": "~/src/components/layout/AppShell.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/layout/AppSidebar.tsx",
+          "target": "~/src/components/layout/AppSidebar.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/layout/MobileTopBar.tsx",
+          "target": "~/src/components/layout/MobileTopBar.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/components/layout/mobileShell.ts",
+          "target": "~/src/components/layout/mobileShell.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/data/repairs.ts",
+          "target": "~/src/data/repairs.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/lib/router.ts",
+          "target": "~/src/lib/router.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/lib/useUnsavedGuard.ts",
+          "target": "~/src/lib/useUnsavedGuard.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/ErrorPage.tsx",
+          "target": "~/src/pages/ErrorPage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/PlaceholderPage.tsx",
+          "target": "~/src/pages/PlaceholderPage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/RepairCreatePage.tsx",
+          "target": "~/src/pages/RepairCreatePage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/RepairDetailPage.tsx",
+          "target": "~/src/pages/RepairDetailPage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/RepairListPage.tsx",
+          "target": "~/src/pages/RepairListPage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/src/pages/SettingsPage.tsx",
+          "target": "~/src/pages/SettingsPage.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "src-v2/lib/cloud-image.ts",
+          "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "starters/react/public/images/vital-logo.svg",
+          "target": "~/public/images/vital-logo.svg",
+          "type": "registry:file"
+        },
+        {
+          "path": "starters/react/public/images/vital-logo-text-h.svg",
+          "target": "~/public/images/vital-logo-text-h.svg",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "vital-design-app",
+      "type": "registry:base",
+      "title": "Vittal Design App",
+      "description": "vital-design-base plus starter-react: a new project with the sample app. Use as a preset: shadcn init -t vite -p https://vittal.design/r/vital-design-app.json",
+      "extends": "none",
+      "config": {
+        "style": "base-nova",
+        "registries": {
+          "@vital-design": "https://vittal.design/r/{name}.json"
+        }
+      },
+      "css": {
+        "@import \"tw-animate-css\"": {}
+      },
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/oxlintrc.json",
+          "target": "~/.oxlintrc.json",
+          "type": "registry:file"
+        }
+      ],
+      "registryDependencies": [
+        "@vital-design/vital-theme",
+        "@vital-design/utils",
+        "@vital-design/vital-icons",
+        "@vital-design/vital-design-lint",
+        "@vital-design/font-roboto",
+        "@vital-design/font-noto-sans-tc",
+        "@vital-design/starter-react"
+      ]
     }
   ]
 }
