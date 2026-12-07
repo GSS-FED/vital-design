@@ -35,7 +35,6 @@ function FieldLegend({
   return (
     <legend
       data-slot="field-legend"
-      data-variant={variant}
       className={cn(
         'mb-1.5 font-sans font-medium text-grayscale-opacity-800',
         'data-[variant=label]:text-sm',
@@ -43,6 +42,7 @@ function FieldLegend({
         className,
       )}
       {...props}
+      data-variant={variant}
     />
   );
 }
@@ -127,9 +127,9 @@ function Field({
     <div
       role="group"
       data-slot="field"
-      data-orientation={orientation}
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
+      data-orientation={orientation}
     />
   );
 }
@@ -218,7 +218,6 @@ function FieldSeparator({
 }: FieldSeparatorProps) {
   return (
     <div
-      data-content={!!children}
       data-slot="field-separator"
       className={cn(
         'relative -my-2 h-5 text-sm',
@@ -226,6 +225,7 @@ function FieldSeparator({
         className,
       )}
       {...props}
+      data-content={!!children}
     >
       <Separator className="absolute inset-0 top-1/2" />
       {children ? (

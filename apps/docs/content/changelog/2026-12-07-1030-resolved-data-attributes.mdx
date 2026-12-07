@@ -1,0 +1,7 @@
+---
+title: Resolved data attributes keep the prop value
+---
+
+#### Components
+
+- A `data-*` attribute that mirrors a prop (`data-variant`, `data-size`, `data-orientation`, `data-side`, and the same kind of attribute on Tabs, Field, Toolbar, Input, Sheet, Toast, Calendar, and the other parts that write one) now keeps the value resolved from that prop. Passing the attribute as well no longer replaces it. Set `variant` or `size` to change it. A passed `data-slot` still wins, so a trigger can mark a button with its own slot.

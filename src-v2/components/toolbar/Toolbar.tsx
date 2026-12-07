@@ -50,9 +50,9 @@ const Toolbar = function Toolbar({
       role={role}
       aria-orientation={ariaOrientation}
       data-slot="toolbar"
-      data-variant={variant}
       className={cn(toolbarVariants({ size, variant }), className)}
       {...props}
+      data-variant={variant}
     />
   );
 };

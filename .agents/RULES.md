@@ -134,6 +134,7 @@ import { CheckIcon, XmarkIcon } from '@/icons';
 ### 樣式撰寫
 
 - 元件內部 targeting 子元素用 `[&_[data-slot=part-name]]`，不用 `[role=…]` 或 tag selector 鎖定可變 markup
+- 由 prop 算出的 `data-*`（值是運算式，例如 `data-size={size}`、`data-variant={variant}`）寫在 `{...props}` **後面**，傳入的同名屬性不能蓋掉 class 所用的解析值。字面 `data-slot="…"` 留在展開前面，組合時傳入的 slot 才蓋得過預設值。`src-v2/__tests__/data-attr-order.test.ts` 會擋下寫反的順序
 
 ### 參考
 
@@ -152,16 +153,16 @@ import { CheckIcon, XmarkIcon } from '@/icons';
 
 ### 元件類型
 
-| 類型                 | 用途                                               | 檔案位置                               |
-| -------------------- | -------------------------------------------------- | -------------------------------------- |
-| `registry:ui`        | UI 元件與 icon 元件                                | `src-v2/components/`、`src-v2/icons/`  |
-| `registry:lib`       | 工具函數與共用型別                                 | `src-v2/lib/`                          |
-| `registry:hook`      | React Hooks                                        | `src-v2/hooks/`                        |
-| `registry:theme`     | CSS variables 主題（`vital-theme`）                | `registry/base.ts`                     |
-| `registry:block`     | 複合區塊                                           | `src-v2/blocks/`                       |
-| `registry:component` | block 組成檔案（block 的 files 陣列使用）          | —                                      |
-| `registry:file`      | 靜態設定或資產檔（如 `vital-design.lint.json`）    | 根目錄或 `src-v2/public/`              |
-| `registry:base`      | 一鍵安裝的 meta 套件（`vital-design-base`）        | `registry/base.ts`（唯一，勿新增）     |
+| 類型                 | 用途                                            | 檔案位置                              |
+| -------------------- | ----------------------------------------------- | ------------------------------------- |
+| `registry:ui`        | UI 元件與 icon 元件                             | `src-v2/components/`、`src-v2/icons/` |
+| `registry:lib`       | 工具函數與共用型別                              | `src-v2/lib/`                         |
+| `registry:hook`      | React Hooks                                     | `src-v2/hooks/`                       |
+| `registry:theme`     | CSS variables 主題（`vital-theme`）             | `registry/base.ts`                    |
+| `registry:block`     | 複合區塊                                        | `src-v2/blocks/`                      |
+| `registry:component` | block 組成檔案（block 的 files 陣列使用）       | —                                     |
+| `registry:file`      | 靜態設定或資產檔（如 `vital-design.lint.json`） | 根目錄或 `src-v2/public/`             |
+| `registry:base`      | 一鍵安裝的 meta 套件（`vital-design-base`）     | `registry/base.ts`（唯一，勿新增）    |
 
 ## 測試規範
 

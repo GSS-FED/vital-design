@@ -87,7 +87,6 @@ const SelectFieldLabel = function SelectFieldLabel({
     <BaseSelect.Label
       ref={ref}
       data-slot="select-field-label"
-      data-required={required ? 'true' : undefined}
       className={cn(
         'relative flex w-fit items-center gap-2 font-sans text-sm leading-5 font-normal text-grayscale-opacity-800 select-none',
         'data-[required=true]:before:absolute data-[required=true]:before:top-[3px] data-[required=true]:before:-left-2 data-[required=true]:before:size-1 data-[required=true]:before:rounded-full data-[required=true]:before:bg-destructive-500 data-[required=true]:before:content-[""]',
@@ -95,6 +94,7 @@ const SelectFieldLabel = function SelectFieldLabel({
         className,
       )}
       {...props}
+      data-required={required ? 'true' : undefined}
     />
   );
 };
@@ -221,12 +221,12 @@ const SelectContent = function SelectContent({
         <BaseSelect.Popup
           ref={ref}
           data-slot="select-content"
-          data-align-trigger={alignItemWithTrigger}
           className={cn(
             'box-border max-h-75 w-[var(--anchor-width)] origin-(--transform-origin) overflow-hidden rounded bg-background py-2 font-sans shadow-emphasis duration-100 ease-out data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-75 data-closed:ease-in',
             className,
           )}
           {...props}
+          data-align-trigger={alignItemWithTrigger}
         >
           {showScrollButtons ? <SelectScrollUpButton /> : null}
           {listWrapper?.(

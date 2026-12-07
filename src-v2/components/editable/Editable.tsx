@@ -154,11 +154,11 @@ const Editable = function Editable({
       <div
         ref={ref}
         data-slot="editable"
+        className={cn('relative inline-flex w-full', className)}
+        {...divProps}
         data-editing={isEditing || undefined}
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
-        className={cn('relative inline-flex w-full', className)}
-        {...divProps}
       >
         {children}
       </div>
@@ -194,7 +194,6 @@ const EditableDisplay = function EditableDisplay({
       ref={ref}
       type="button"
       data-slot="editable-display"
-      data-empty={isEmpty || undefined}
       disabled={disabled || readOnly}
       onClick={enterEdit}
       className={cn(
@@ -205,6 +204,7 @@ const EditableDisplay = function EditableDisplay({
         className,
       )}
       {...props}
+      data-empty={isEmpty || undefined}
     >
       {children ?? (
         <span className="min-w-0 truncate">

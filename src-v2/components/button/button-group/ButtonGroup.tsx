@@ -66,13 +66,13 @@ const ButtonGroup = function ButtonGroup({
       <div
         ref={ref}
         role={role}
-        data-orientation={orientation}
         data-slot="button-group"
         className={cn(
           buttonGroupVariants({ orientation }),
           className,
         )}
         {...groupProps}
+        data-orientation={orientation}
       />
     </ButtonGroupContext.Provider>
   );

@@ -135,7 +135,6 @@ const SheetContent = function SheetContent({
       <BaseDialog.Popup
         ref={ref}
         data-slot="sheet-content"
-        data-side={side}
         className={cn(
           'fixed z-[9999] box-border flex flex-col gap-4 bg-background p-6 font-sans text-grayscale-opacity-800 shadow-emphasis outline-none transition-transform duration-300 ease-in-out',
           'data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[80dvh] data-[side=top]:border-b data-[side=top]:border-grayscale-opacity-200 data-[side=top]:data-starting-style:-translate-y-full data-[side=top]:data-ending-style:-translate-y-full',
@@ -145,6 +144,7 @@ const SheetContent = function SheetContent({
           className,
         )}
         {...props}
+        data-side={side}
       >
         {children}
         {showCloseButton ? (

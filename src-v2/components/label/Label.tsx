@@ -19,7 +19,6 @@ const Label = function Label({
     <label
       ref={ref}
       data-slot="label"
-      data-required={required ? 'true' : undefined}
       className={cn(
         'relative flex items-center gap-2 font-sans text-sm leading-none font-medium text-grayscale-opacity-800 select-none',
         'data-[required=true]:before:absolute data-[required=true]:before:top-[3px] data-[required=true]:before:-left-2 data-[required=true]:before:size-1 data-[required=true]:before:rounded-full data-[required=true]:before:bg-destructive-500 data-[required=true]:before:content-[""]',
@@ -28,6 +27,7 @@ const Label = function Label({
         className,
       )}
       {...props}
+      data-required={required ? 'true' : undefined}
     />
   );
 };
