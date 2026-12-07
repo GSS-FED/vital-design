@@ -455,19 +455,6 @@ function CalendarDayButton({
       ref={ref}
       type="button"
       data-slot="calendar-day-button"
-      data-day={day.date.toLocaleDateString()}
-      data-selected-single={
-        modifiers.selected &&
-        !modifiers.range_start &&
-        !modifiers.range_end &&
-        !modifiers.range_middle
-      }
-      data-range-start={modifiers.range_start}
-      data-range-end={modifiers.range_end}
-      data-range-middle={modifiers.range_middle}
-      data-today={
-        modifiers.today && !modifiers.selected ? true : undefined
-      }
       className={cn(
         'relative flex aspect-square size-auto w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-full text-sm leading-none font-normal cursor-pointer text-grayscale-opacity-800 outline-none transition-colors duration-200',
         'hover:ring-1 hover:ring-inset hover:ring-primary-500',
@@ -484,6 +471,19 @@ function CalendarDayButton({
         className,
       )}
       {...props}
+      data-day={day.date.toLocaleDateString()}
+      data-selected-single={
+        modifiers.selected &&
+        !modifiers.range_start &&
+        !modifiers.range_end &&
+        !modifiers.range_middle
+      }
+      data-range-start={modifiers.range_start}
+      data-range-end={modifiers.range_end}
+      data-range-middle={modifiers.range_middle}
+      data-today={
+        modifiers.today && !modifiers.selected ? true : undefined
+      }
     >
       {children}
       {modifiers.today ? (

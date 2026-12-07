@@ -91,8 +91,6 @@ const TableOfContents = function TableOfContents({
       ref={ref}
       aria-label={ariaLabel}
       data-slot="table-of-contents"
-      data-side={side}
-      data-state={open ? 'open' : 'closed'}
       className={cn(
         'relative w-fit font-sans',
         isRight ? 'py-2 pl-4' : 'py-2 pr-4',
@@ -100,6 +98,8 @@ const TableOfContents = function TableOfContents({
       )}
       {...navProps}
       {...interactionProps}
+      data-side={side}
+      data-state={open ? 'open' : 'closed'}
     >
       <ol data-slot="toc-rail" className="flex w-6 flex-col">
         {items.map((item) => {

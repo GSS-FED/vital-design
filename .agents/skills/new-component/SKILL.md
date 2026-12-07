@@ -51,7 +51,7 @@ allowed-tools: Read, Write, Edit, Bash
 - 顏色使用設計系統 token（`text-grayscale-opacity-900`, `bg-primary-500` 等）
 - 不要加 `theme` prop；主題透過 CSS variables 統一處理
 - 類型使用 `import type` 語法
-- 會 render DOM 的 exported part 需有 `data-slot`；Trigger 禁止 passthrough（見 `.agents/RULES.md` 三層合約）
+- 會 render DOM 的 exported part 需有 `data-slot`；Trigger 禁止 passthrough（見 `.agents/RULES.md` 三層合約）。字面 `data-slot` 放在 `{...props}` 前面；由 prop 算出的 `data-*` 放在展開後面
 
 ## 參考範本
 

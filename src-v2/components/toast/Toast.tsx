@@ -191,13 +191,13 @@ const ToastViewport = function ToastViewport({
     <BaseToast.Viewport
       ref={ref}
       data-slot="toast-viewport"
-      data-position={position}
       className={cn(
         VIEWPORT_BASE_CLASSES,
         VIEWPORT_BY_POSITION[position],
         className,
       )}
       {...props}
+      data-position={position}
     />
   );
 };
@@ -251,14 +251,14 @@ const Toast = function Toast({
       ref={ref}
       toast={toast}
       data-slot="toast"
-      data-status={resolvedStatus}
-      data-position={position}
       className={cn(
         TOAST_ROOT_CLASSES,
         TOAST_ANCHOR_BY_POSITION[position],
         className,
       )}
       {...props}
+      data-status={resolvedStatus}
+      data-position={position}
     />
   );
 };

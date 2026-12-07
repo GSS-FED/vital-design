@@ -1,0 +1,7 @@
+---
+title: 由 prop 算出的 data 屬性維持解析後的值
+---
+
+#### 元件
+
+- 對應某個 prop 的 `data-*`（`data-variant`、`data-size`、`data-orientation`、`data-side`，以及 Tabs、Field、Toolbar、Input、Sheet、Toast、Calendar 和其他會寫出這種屬性的 part）現在維持該 prop 解析後的值。同時傳入同名屬性不會再蓋掉它。要改值請設定 `variant` 或 `size`。傳入的 `data-slot` 仍然有效，trigger 可以把自己的 slot 標在按鈕上。

@@ -91,7 +91,6 @@ const InputGroupAddon = function InputGroupAddon({
     <div
       ref={ref}
       role="group"
-      data-align={align}
       data-slot="input-group-addon"
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(event) => {
@@ -111,6 +110,7 @@ const InputGroupAddon = function InputGroupAddon({
           ?.focus();
       }}
       {...props}
+      data-align={align}
     />
   );
 };
@@ -158,11 +158,11 @@ const InputGroupButton = function InputGroupButton({
     <Button
       ref={ref}
       type={type}
-      data-size={size}
       variant="text"
       size="md"
       className={cn(inputGroupButtonVariants({ size }), className)}
       {...props}
+      data-size={size}
     />
   );
 };

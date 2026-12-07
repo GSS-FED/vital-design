@@ -49,7 +49,6 @@ const Table = function Table({
       <table
         ref={ref}
         data-slot="table"
-        data-striped={stripe}
         className={cn(
           'w-full caption-bottom border-collapse font-sans text-sm leading-5 text-grayscale-opacity-800',
           stripe &&
@@ -61,6 +60,7 @@ const Table = function Table({
           className,
         )}
         {...props}
+        data-striped={stripe}
       />
     </div>
   );

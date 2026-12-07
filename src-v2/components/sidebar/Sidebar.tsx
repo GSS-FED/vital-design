@@ -231,10 +231,6 @@ const Sidebar = function Sidebar({
         ref={ref}
         render={render}
         data-slot="sidebar"
-        data-side={side}
-        data-variant={variant}
-        data-state={state}
-        data-collapsible="none"
         className={cn(
           'group peer',
           'flex h-full min-h-0 w-full flex-col',
@@ -243,6 +239,10 @@ const Sidebar = function Sidebar({
         )}
         style={style}
         {...props}
+        data-side={side}
+        data-variant={variant}
+        data-state={state}
+        data-collapsible="none"
       >
         <div
           data-sidebar="sidebar"

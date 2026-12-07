@@ -10,36 +10,42 @@ Build Vital Design components as registry-ready primitives first. Prefer thin, c
 ## Workflow
 
 1. Read the closest existing component before editing.
+
    - Base UI wrappers: `src-v2/components/select/Select.tsx`, `src-v2/components/combobox/Combobox.tsx`, `src-v2/components/dialog/Dialog.tsx`.
    - Compound layout: `src-v2/components/button/button-group/ButtonGroup.tsx`, `src-v2/components/input/input-group/InputGroup.tsx`.
    - Native navigation with `render` composition: `src-v2/components/breadcrumb/Breadcrumb.tsx`, `src-v2/components/pagination/Pagination.tsx`.
    - Command/list internals: `src-v2/components/command/Command.tsx`, `src-v2/components/autocomplete/Autocomplete.tsx`.
 
 2. Pick the primitive boundary.
+
    - Use `@base-ui/react` for interactive primitives when available.
    - Keep the public component as a styled wrapper around Base UI parts.
 
 3. Shape the public API.
+
    - Start from `ComponentPropsWithoutRef<typeof BaseX.Part>` and omit only props you must own.
    - Accept `ref` directly from props (`ref?: Ref<ComponentRef<typeof BaseX.Part>>` or `Ref<HTML...Element>`); do not use `forwardRef` or deprecated `ElementRef`.
    - Do not invent state props unless the component owns real behavior.
    - Keep compatibility props only when they protect existing usage; map them to native/base attrs.
 
 4. Build compound parts.
+
    - Export the root and each public part with named exports.
-   - Add stable `data-slot` on every exported DOM surface: `select-trigger`, `combobox-item`, etc.
+   - Add stable `data-slot` on every exported DOM surface: `select-trigger`, `combobox-item`, etc. Put literal `data-slot="…"` before `{...props}` so a passed slot still wins. Put computed `data-*` (`data-size={size}`, `data-variant={variant}`) after the spread so a passed attribute cannot disagree with the classes.
    - Never passthrough triggers (`const X = Base.Trigger`); wrap like `DialogTrigger`.
    - Provider / state Root / bare Portal may omit slot (see `.agents/RULES.md` Tier 3).
    - Style descendants through `data-slot`, not role selectors.
    - Keep semantic/native elements: clickable controls are buttons; layout text stays spans/divs.
 
 5. Manage state ownership.
+
    - Keep one source of truth for each state value.
    - Controlled and uncontrolled modes should call change handlers once per real change.
    - Avoid effects that reset controlled state on initial mount.
    - Do not swallow keyboard events when the required handler is missing.
 
 6. Keep registry constraints.
+
    - Work in `src-v2/`, not legacy `src/`.
    - Use full icon imports, never icon barrels in component source.
    - Use `cn()` and Tailwind/design tokens. Do not add design tokens.
@@ -73,5 +79,6 @@ pnpm run build
 ```
 
 ## Final
+
 Build like shadcn. Ship like Vital.
 meaning: copyable, composable, boring API; but default UI, density, tokens, and presets feel like Vital Design.

@@ -176,9 +176,9 @@ const ItemMedia = function ItemMedia({
     <div
       ref={ref}
       data-slot="item-media"
-      data-variant={variant}
       className={cn(itemMediaVariants({ variant }), className)}
       {...props}
+      data-variant={variant}
     />
   );
 };

@@ -28,7 +28,6 @@ const Tabs = function Tabs({
       ref={ref}
       orientation={orientation}
       data-slot="tabs"
-      data-variant={variant}
       className={cn(
         'group/tabs font-sans',
         variant === 'underline' &&
@@ -38,6 +37,7 @@ const Tabs = function Tabs({
         className,
       )}
       {...props}
+      data-variant={variant}
     />
   );
 };
@@ -60,7 +60,6 @@ const TabsList = function TabsList({
     <BaseTabs.List
       ref={ref}
       data-slot="tabs-list"
-      data-bordered={bordered ? '' : undefined}
       className={cn(
         'group/tabs-list relative flex shrink-0',
         'group-data-[variant=underline]/tabs:data-[orientation=horizontal]:h-[27px] group-data-[variant=underline]/tabs:data-[orientation=horizontal]:items-stretch group-data-[variant=underline]/tabs:data-[orientation=horizontal]:gap-6',
@@ -73,6 +72,7 @@ const TabsList = function TabsList({
         className,
       )}
       {...props}
+      data-bordered={bordered ? '' : undefined}
     />
   );
 };

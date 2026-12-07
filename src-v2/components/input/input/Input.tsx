@@ -55,10 +55,10 @@ const Input = function Input({
       ref={ref}
       type={type}
       data-slot="input"
-      data-appearance={appearance}
       disabled={disabled}
       className={cn(inputVariants({ appearance }), className)}
       {...inputProps}
+      data-appearance={appearance}
     />
   );
 };

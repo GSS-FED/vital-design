@@ -243,7 +243,6 @@ const DropdownMenuItem = function DropdownMenuItem({
     <BaseMenu.Item
       ref={ref}
       data-slot="dropdown-menu-item"
-      data-variant={variant}
       className={cn(
         ITEM_BASE_CLASSES,
         ITEM_STATE_CLASSES,
@@ -251,6 +250,7 @@ const DropdownMenuItem = function DropdownMenuItem({
         className,
       )}
       {...props}
+      data-variant={variant}
     />
   );
 };

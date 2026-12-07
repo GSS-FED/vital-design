@@ -128,12 +128,12 @@ const ProgressSegments = function ProgressSegments({
   return (
     <div
       ref={ref}
-      data-joint={joint}
       data-slot="progress-segments"
       role={hasAccessibleName ? 'img' : undefined}
       aria-hidden={hasAccessibleName ? undefined : true}
       className={cn(progressSegmentsClasses, className)}
       {...props}
+      data-joint={joint}
     />
   );
 };

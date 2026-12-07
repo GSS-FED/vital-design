@@ -192,11 +192,11 @@ export function SplitButton(props: SplitButtonProps) {
   return (
     <div
       data-slot="split-button"
-      data-size={size}
-      data-theme={theme}
       className={cn('contents', className)}
       style={style}
       {...groupProps}
+      data-size={size}
+      data-theme={theme}
     >
       <ButtonGroup
         className={cn(
