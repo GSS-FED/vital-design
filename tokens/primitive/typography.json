@@ -1,7 +1,7 @@
 {
   "font": {
     "sans": {
-      "$value": "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+      "$value": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
       "$type": "fontFamily"
     }
   },

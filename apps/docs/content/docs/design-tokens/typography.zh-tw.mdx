@@ -9,6 +9,8 @@ Vittal Design 透過 `--font-sans` 提供一組無襯線字型，並註冊成 Ta
 
 ```css
 --font-sans:
+  'Roboto Variable',
+  'Noto Sans TC Variable',
   Roboto,
   'Noto Sans TC',
   'PingFang TC',
@@ -18,8 +20,18 @@ Vittal Design 透過 `--font-sans` 提供一組無襯線字型，並註冊成 Ta
 
 這組字型的順序是：
 
-1. **Roboto** — 拉丁字母與介面文字
-2. **Noto Sans TC** / **PingFang TC** / **Microsoft JhengHei** — 繁體中文的後備字型
+1. **Roboto Variable** — 拉丁字母與介面文字，來自 `@fontsource-variable/roboto`
+2. **Noto Sans TC Variable** — 繁體中文，來自 `@fontsource-variable/noto-sans-tc`
+3. **Roboto** / **Noto Sans TC** — 專案改載入非 variable 版本時的同一套字型
+4. **PingFang TC** / **Microsoft JhengHei** — 沒有載入字型時的系統後備字型
+
+`vital-design-base` preset 會安裝並 import 這兩個 fontsource 套件。既有專案可以裝 registry 的字型項目，或自己安裝套件、在全域 CSS import：
+
+```bash
+npx shadcn@latest add @vital-design/font-roboto @vital-design/font-noto-sans-tc
+```
+
+Next.js 的 `next/font` 產生的字型名稱對不上這組堆疊，做法見 [Tailwind 設定 › 字型](/zh-tw/docs/getting-started/tailwind-setup#字型)。
 
 ```html
 <p class="font-sans">Vittal Design 元件庫</p>

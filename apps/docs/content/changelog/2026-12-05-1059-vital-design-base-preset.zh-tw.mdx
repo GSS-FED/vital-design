@@ -1,0 +1,12 @@
+---
+title: 用 vital-design-base 一個指令開新專案
+---
+
+#### 安裝
+
+- **開新專案：** `vital-design-base` 可以當 `shadcn init` 的 preset，一個指令建好 Vite 專案並裝好 Vittal Design：`npx shadcn@latest init --template vite --name my-app --preset https://vittal.design/r/vital-design-base.json`。`components.json` 會自動宣告 `@vital-design` registry，不用再手寫。見[安裝](/zh-tw/docs/getting-started/installation)。
+- **`vital-design-base` 多裝的東西：** 設計 Lint 的 `vital-design.lint.json`（加上 `@shadcn/lint`、`oxlint`）與啟用它的 `.oxlintrc.json`；Roboto 與 Noto Sans TC 的 variable 字型（新的 `@vital-design/font-roboto`、`@vital-design/font-noto-sans-tc`，也可以單獨裝）；`@base-ui/react`、`class-variance-authority`，全域 CSS 也會加上 `@import "tw-animate-css"`。不會裝 shadcn 預設的 theme、lucide 與 `shadcn/tailwind.css`。
+
+#### Token
+
+- **`--font-sans`：** 開頭加上 `'Roboto Variable'`、`'Noto Sans TC Variable'`，原本的 `Roboto`、`'Noto Sans TC'` 留著當備援。已經載入一般 Roboto 的專案畫面不變；重裝 `@vital-design/vital-theme` 就會拿到新的字型清單。

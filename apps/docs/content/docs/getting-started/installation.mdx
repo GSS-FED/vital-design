@@ -9,7 +9,20 @@ description: Install Vittal Design in your React project.
 - React 19
 - Tailwind CSS 4
 
-## Initialize shadcn
+## Start a new project
+
+One command creates a Vite + React project with Vittal Design set up: the theme, `cn`, icons, the Roboto and Noto Sans TC variable fonts, and the [design lint](/docs/getting-started/design-lint) (`vital-design.lint.json` and `.oxlintrc.json`, so `npx oxlint` works right away). It also declares the `@vital-design` registry in `components.json`.
+
+```bash
+npx shadcn@latest init --template vite --name my-app \
+  --preset https://vittal.design/r/vital-design-base.json
+```
+
+The template also adds shadcn's own `src/components/ui/button.tsx` and a demo `App.tsx` that uses it. Delete that file and install `@vital-design/button` instead; on macOS it would clash with Vittal Design's `Button.tsx`, because the file system ignores case.
+
+Add `npx oxlint` to your `lint` script and CI; see [Design Lint](/docs/getting-started/design-lint).
+
+## Add to an existing project
 
 Before installing components, your project needs a `components.json` configuration file. Run the initializer once:
 

@@ -383,13 +383,69 @@ export const base = [
     type: 'registry:base',
     title: 'Vittal Design Base',
     description:
-      'One-command setup for Vittal Design: installs theme, utils, and icons',
+      'One-command setup for Vittal Design: installs theme, utils, icons, and the design lint policy. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json',
+    // Without this, init also installs shadcn's own theme, lucide, and
+    // shadcn/tailwind.css on top of vital-theme.
+    extends: 'none',
+    config: {
+      style: 'base-nova',
+      // init resolves the dependencies below through these registries, so
+      // a new project knows @vital-design before components.json exists.
+      registries: {
+        '@vital-design': 'https://vittal.design/r/{name}.json',
+      },
+    },
+    css: {
+      '@import "tw-animate-css"': {},
+    },
+    // Every VD component uses these; the Vite template's own button.tsx
+    // fails to build without them.
+    dependencies: ['@base-ui/react', 'class-variance-authority'],
+    // Turns on the design lint. Only in the preset: vital-design-lint
+    // alone must not overwrite an existing project's .oxlintrc.json.
+    files: [
+      {
+        path: 'registry/oxlintrc.json',
+        target: '~/.oxlintrc.json',
+        type: 'registry:file',
+      },
+    ],
     registryDependencies: [
       '@vital-design/vital-theme',
       '@vital-design/utils',
       '@vital-design/vital-icons',
+      '@vital-design/vital-design-lint',
+      '@vital-design/font-roboto',
+      '@vital-design/font-noto-sans-tc',
     ],
   },
+  // Variable fonts for the --font-sans stack. Both set the same family as
+  // the token, so installing either one leaves --font-sans unchanged.
+  ...(
+    [
+      ['font-roboto', 'Roboto', 'Roboto', ['latin'], 'roboto'],
+      [
+        'font-noto-sans-tc',
+        'Noto Sans TC',
+        'Noto_Sans_TC',
+        ['chinese-traditional'],
+        'noto-sans-tc',
+      ],
+    ] as const
+  ).map(([name, title, googleImport, subsets, pkg]) => ({
+    name,
+    type: 'registry:font' as const,
+    title: `${title} (variable)`,
+    description: `Loads ${title} as a variable font for --font-sans`,
+    font: {
+      family: vitalThemeCssVars.theme['font-sans'],
+      provider: 'google' as const,
+      import: googleImport,
+      variable: '--font-sans',
+      subsets: [...subsets],
+      dependency: `@fontsource-variable/${pkg}`,
+    },
+  })),
   {
     name: 'vital-design-lint',
     type: 'registry:file',

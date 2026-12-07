@@ -66,19 +66,33 @@ If your project already uses `autoprefixer`, you can keep it.
 Vittal Design uses the following font stack (defined in `--font-sans`):
 
 ```
-'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif
+'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif
 ```
 
-To load Roboto, add it to your HTML or import via a font provider. With Next.js:
+How to load them depends on how the project was set up:
 
-```tsx
-import { Roboto } from 'next/font/google';
+**Vite, new project from the preset**: nothing to do. The `shadcn init --preset` command in [Installation](/docs/getting-started/installation) installs `@fontsource-variable/roboto` and `@fontsource-variable/noto-sans-tc` and imports them in the global CSS.
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-});
+**Vite, existing project (no template)**: install the two font items. The CLI installs the packages and adds the `@import` lines to your global CSS:
+
+```bash
+npx shadcn@latest add @vital-design/font-roboto @vital-design/font-noto-sans-tc
 ```
+
+**Next.js**: do not use `next/font/google`. It generates hashed family names (such as `__Roboto_a1b2c3`) that do not match `'Roboto Variable'` in `--font-sans`, and Noto Sans TC is lost with it. Install the same fontsource packages and import them in the global CSS:
+
+```bash
+npm install @fontsource-variable/roboto @fontsource-variable/noto-sans-tc
+```
+
+```css title="app/globals.css"
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/noto-sans-tc';
+```
+
+Without any of these, `--font-sans` falls back to system fonts such as PingFang TC and Microsoft JhengHei: the UI still works but does not match the design.
 
 ## Style isolation with data-slot
 

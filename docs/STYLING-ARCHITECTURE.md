@@ -132,7 +132,7 @@
 
 ```css
 /* 字體 */
---font-sans: 'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+--font-sans: 'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 
 /* 圓角 */
 --radius-none: 0px;

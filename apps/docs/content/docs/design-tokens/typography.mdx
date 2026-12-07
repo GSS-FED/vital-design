@@ -10,6 +10,8 @@ CSS variable, registered as the Tailwind `font-sans` token.
 
 ```css
 --font-sans:
+  'Roboto Variable',
+  'Noto Sans TC Variable',
   Roboto,
   'Noto Sans TC',
   'PingFang TC',
@@ -19,9 +21,24 @@ CSS variable, registered as the Tailwind `font-sans` token.
 
 The stack prioritises:
 
-1. **Roboto** — Latin / UI text
-2. **Noto Sans TC** / **PingFang TC** / **Microsoft JhengHei** —
-   Traditional Chinese fallbacks
+1. **Roboto Variable** — Latin / UI text, from `@fontsource-variable/roboto`
+2. **Noto Sans TC Variable** — Traditional Chinese, from
+   `@fontsource-variable/noto-sans-tc`
+3. **Roboto** / **Noto Sans TC** — the same fonts if the project loads the
+   static versions instead
+4. **PingFang TC** / **Microsoft JhengHei** — system fallbacks when no font
+   is loaded
+
+The `vital-design-base` preset installs and imports both fontsource
+packages. In an existing project, add them with the registry items, or
+install the packages and import them in your global CSS:
+
+```bash
+npx shadcn@latest add @vital-design/font-roboto @vital-design/font-noto-sans-tc
+```
+
+See [Tailwind setup › Fonts](/docs/getting-started/tailwind-setup#fonts) for
+Next.js, where `next/font` does not match these family names.
 
 ```html
 <p class="font-sans">Vittal Design 元件庫</p>

@@ -5,6 +5,8 @@ export type RegistryItemName =
   | 'vital-theme'
   | 'vital-design-base'
   | 'vital-design-lint'
+  | 'font-roboto'
+  | 'font-noto-sans-tc'
   | 'vital-icons'
   | 'icon-bell'
   | 'icon-bell-slash'
@@ -147,12 +149,15 @@ export type RegistryItemName =
  * - Typed registryDependencies (enforces @vital-design/ prefix + known item names)
  * - categories field used by blocks
  */
-export type VitalRegistryItem = Omit<
-  RegistryItem,
-  'registryDependencies'
-> & {
-  registryDependencies?: `@vital-design/${RegistryItemName}`[];
-  categories?: string[];
-};
+// Distributes over RegistryItem's union, so type-specific fields such as
+// config (registry:base) and font (registry:font) stay available.
+export type VitalRegistryItem = RegistryItem extends infer Item
+  ? Item extends RegistryItem
+    ? Omit<Item, 'registryDependencies'> & {
+        registryDependencies?: `@vital-design/${RegistryItemName}`[];
+        categories?: string[];
+      }
+    : never
+  : never;
 
 export type { RegistryItem };

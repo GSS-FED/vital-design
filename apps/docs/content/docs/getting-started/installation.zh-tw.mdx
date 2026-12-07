@@ -9,7 +9,20 @@ description: 在 React 專案裡安裝 Vittal Design。
 - React 19
 - Tailwind CSS 4
 
-## 初始化 shadcn
+## 開新專案
+
+一個指令建好 Vite + React 專案，Vittal Design 也一起裝好：theme、`cn`、icons、Roboto 與 Noto Sans TC 的 variable 字型，以及[設計 Lint](/zh-tw/docs/getting-started/design-lint)（`vital-design.lint.json` 與 `.oxlintrc.json`，`npx oxlint` 就能跑）。`components.json` 也已宣告 `@vital-design` registry。
+
+```bash
+npx shadcn@latest init --template vite --name my-app \
+  --preset https://vittal.design/r/vital-design-base.json
+```
+
+模板會另外放一個 shadcn 自己的 `src/components/ui/button.tsx`，以及用到它的示範 `App.tsx`。把這個檔刪掉，改裝 `@vital-design/button`；macOS 的檔案系統不分大小寫，它會和 Vittal Design 的 `Button.tsx` 衝突。
+
+把 `npx oxlint` 加進 `lint` script 與 CI，見[設計 Lint](/zh-tw/docs/getting-started/design-lint)。
+
+## 加進既有專案
 
 安裝元件之前，專案需要一份 `components.json`。先執行一次初始化：
 

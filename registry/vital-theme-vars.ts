@@ -12,7 +12,7 @@ export const vitalThemeCssVars = {
     'radius-xl': '16px',
     'radius-full': '9999px',
     'font-sans':
-      "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+      "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
     'text-h1': '1.5rem',
     'text-h1--line-height': '2rem',
     'text-h2': '1.25rem',
