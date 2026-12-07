@@ -1,3 +1,5 @@
+'use client';
+
 import { XmarkIcon } from '@/icons/XmarkIcon';
 import { cn } from '@/lib/utils';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';

@@ -1,0 +1,7 @@
+---
+title: Hook modules are Client Components
+---
+
+#### Components
+
+- Re-install `Button`, `Breadcrumb`, `Item`, `ButtonGroup`, `PasswordInput`, `SearchBar`, `Sheet`, `Slider`, `Toast`, the data table block, `useIsMobile`, and `useDebounceValue`. Each file that calls a hook now starts with `'use client'`, so a Next.js server component can import it. Before, that import failed at build.

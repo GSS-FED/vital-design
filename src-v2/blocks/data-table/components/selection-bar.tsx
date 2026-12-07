@@ -1,3 +1,5 @@
+'use client';
+
 import { XmarkIcon } from '@/icons/XmarkIcon';
 import { useLayoutEffect, useRef, useState } from 'react';
 

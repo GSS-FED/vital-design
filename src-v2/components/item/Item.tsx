@@ -1,3 +1,5 @@
+'use client';
+
 import { Separator } from '@/components/separator/Separator';
 import { type CvaProps, cn } from '@/lib/utils';
 import { mergeProps } from '@base-ui/react/merge-props';
