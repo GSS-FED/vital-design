@@ -61,23 +61,25 @@ Page numbers, total pages, jump, and rows per page are the caller's state. For c
 
 ## Blocks, Hooks, and Setup Items
 
-| Registry id          | Type             | Target / Purpose                                                                                                                                        |
-| :------------------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sidebar-cloud-01`   | `registry:block` | Cloud sidebar: frosted glass, flat nav, no account footer (`src/blocks/sidebar-cloud-01/`)                                                              |
-| `sidebar-cloud-02`   | `registry:block` | Cloud sidebar: inline submenus + account footer (`src/blocks/sidebar-cloud-02/`)                                                                        |
-| `sidebar-cloud-03`   | `registry:block` | Cloud sidebar: dropdown submenus + header Add action (`src/blocks/sidebar-cloud-03/`)                                                                   |
-| `sidebar-cloud-04`   | `registry:block` | Cloud sidebar: flat main nav + secondary nav + account footer (`src/blocks/sidebar-cloud-04/`)                                                          |
-| `sidebar-cloud-05`   | `registry:block` | Cloud sidebar: mark logo + header search/notifications + footer (`src/blocks/sidebar-cloud-05/`)                                                        |
-| `sidebar-cloud-06`   | `registry:block` | Cloud sidebar: collapsible inline submenus + account footer (`src/blocks/sidebar-cloud-06/`)                                                            |
-| `data-table`         | `registry:block` | TanStack data table: two-level grouping, search, sortable/resizable/reorderable columns, row selection with action bar, inline and popover cell editors |
-| `table-pagination`   | `registry:block` | Table footer: page controls, page jump, rows per page, current range                                                                                    |
-| `tree-select`        | `registry:block` | Searchable hierarchical path picker with a page stack (`Command` in `Popover`)                                                                          |
-| `use-debounce-value` | `registry:hook`  | `useDebounceValue` hook (`@/hooks/useDebounceValue`)                                                                                                    |
-| `use-is-mobile`      | `registry:hook`  | `useIsMobile` 768px viewport hook (`@/hooks/useIsMobile`)                                                                                               |
-| `vital-design-base`  | `registry:base`  | `shadcn init` preset: theme, `utils`, icons, fonts, and `vital-design-lint` + `.oxlintrc.json`                                                          |
-| `vital-design-app`   | `registry:base`  | `shadcn init` preset: `vital-design-base` plus `starter-react`                                                                                          |
-| `starter-react`      | `registry:item`  | Sample product app (shell, list/detail/form/settings pages); replaces `src/App.tsx` and `main.tsx`                                                      |
-| `vital-design-lint`  | `registry:file`  | `vital-design.lint.json` for Oxlint + `@shadcn/lint` token checks                                                                                       |
+| Registry id               | Type             | Target / Purpose                                                                                                                                        |
+| :------------------------ | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sidebar-cloud-01`        | `registry:block` | Cloud sidebar: frosted glass, flat nav, no account footer (`src/blocks/sidebar-cloud-01/`)                                                              |
+| `sidebar-cloud-02`        | `registry:block` | Cloud sidebar: inline submenus + account footer (`src/blocks/sidebar-cloud-02/`)                                                                        |
+| `sidebar-cloud-03`        | `registry:block` | Cloud sidebar: dropdown submenus + header Add action (`src/blocks/sidebar-cloud-03/`)                                                                   |
+| `sidebar-cloud-04`        | `registry:block` | Cloud sidebar: flat main nav + secondary nav + account footer (`src/blocks/sidebar-cloud-04/`)                                                          |
+| `sidebar-cloud-05`        | `registry:block` | Cloud sidebar: mark logo + header search/notifications + footer (`src/blocks/sidebar-cloud-05/`)                                                        |
+| `sidebar-cloud-06`        | `registry:block` | Cloud sidebar: collapsible inline submenus + account footer (`src/blocks/sidebar-cloud-06/`)                                                            |
+| `data-table`              | `registry:block` | TanStack data table: two-level grouping, search, sortable/resizable/reorderable columns, row selection with action bar, inline and popover cell editors |
+| `table-pagination`        | `registry:block` | Table footer: page controls, page jump, rows per page, current range                                                                                    |
+| `tree-select`             | `registry:block` | Searchable hierarchical path picker with a page stack (`Command` in `Popover`)                                                                          |
+| `use-debounce-value`      | `registry:hook`  | `useDebounceValue` hook (`@/hooks/useDebounceValue`)                                                                                                    |
+| `use-is-mobile`           | `registry:hook`  | `useIsMobile` 768px viewport hook (`@/hooks/useIsMobile`)                                                                                               |
+| `vital-design-base`       | `registry:base`  | `shadcn init` preset: theme, `utils`, icons, fonts, `vital-design-lint` + `.oxlintrc.json`, and `vital-design-skills`                                   |
+| `vital-design-app`        | `registry:base`  | `shadcn init` preset: `vital-design-base` plus `starter-react`                                                                                          |
+| `starter-react`           | `registry:item`  | Sample product app (shell, list/detail/form/settings pages); replaces `src/App.tsx` and `main.tsx`                                                      |
+| `migrate-to-vital-design` | `registry:file`  | Skill for moving an existing app onto VD (Bootstrap and others); not in the presets                                                                     |
+| `vital-design-skills`     | `registry:file`  | `use-vital-design` and `upgrade-vital-design` skills in `.agents/skills/`; both presets install them                                                    |
+| `vital-design-lint`       | `registry:file`  | `vital-design.lint.json` for Oxlint + `@shadcn/lint` token checks                                                                                       |
 
 ---
 

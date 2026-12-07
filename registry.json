@@ -386,7 +386,49 @@
         "@vital-design/vital-icons",
         "@vital-design/vital-design-lint",
         "@vital-design/font-roboto",
-        "@vital-design/font-noto-sans-tc"
+        "@vital-design/font-noto-sans-tc",
+        "@vital-design/vital-design-skills"
+      ]
+    },
+    {
+      "name": "vital-design-skills",
+      "type": "registry:file",
+      "title": "Vital Design Skills",
+      "description": "Agent skills for apps on Vital Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.",
+      "files": [
+        {
+          "path": "skills/use-vital-design/SKILL.md",
+          "target": "~/.agents/skills/use-vital-design/SKILL.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "skills/use-vital-design/composition-guide.md",
+          "target": "~/.agents/skills/use-vital-design/composition-guide.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "skills/upgrade-vital-design/SKILL.md",
+          "target": "~/.agents/skills/upgrade-vital-design/SKILL.md",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "migrate-to-vital-design",
+      "type": "registry:file",
+      "title": "Migrate to Vital Design (skill)",
+      "description": "Agent skill that moves an existing app onto Vital Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.",
+      "files": [
+        {
+          "path": "skills/migrate-to-vital-design/SKILL.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/SKILL.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "skills/migrate-to-vital-design/from-bootstrap.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/from-bootstrap.md",
+          "type": "registry:file"
+        }
       ]
     },
     {
@@ -3538,6 +3580,7 @@
         "@vital-design/vital-design-lint",
         "@vital-design/font-roboto",
         "@vital-design/font-noto-sans-tc",
+        "@vital-design/vital-design-skills",
         "@vital-design/starter-react"
       ]
     }

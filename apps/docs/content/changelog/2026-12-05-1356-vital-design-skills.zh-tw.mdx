@@ -1,0 +1,8 @@
+---
+title: 給 agent 用的 Vital Design skills
+---
+
+#### 安裝
+
+- **`@vital-design/vital-design-skills`：** 兩個 agent skill，裝到專案的 `.agents/skills/`：`use-vital-design`（開新專案、安裝與組合元件）、`upgrade-vital-design`（把已安裝的 VD 升到 registry 目前版本）。`vital-design-base` 與 `vital-design-app` preset 會一起裝；既有專案可以單獨 `shadcn add`。
+- **`@vital-design/migrate-to-vital-design`：** 把既有 app（Bootstrap、其他 UI 套件、舊的 `@fed/vital-design`、自己寫的元件）分 L1／L2／L3 小步改成 VD 的 skill。新專案用不到，所以 preset 不裝；`use-vital-design` 看到這類專案時會先問要不要裝。版型、按鈕層級、文案等設計規則不在這裡，由 vittal-design-rules 的 skill 負責。

@@ -6,6 +6,8 @@ export type RegistryItemName =
   | 'vital-design-base'
   | 'vital-design-lint'
   | 'starter-react'
+  | 'vital-design-skills'
+  | 'migrate-to-vital-design'
   | 'font-roboto'
   | 'font-noto-sans-tc'
   | 'vital-icons'
