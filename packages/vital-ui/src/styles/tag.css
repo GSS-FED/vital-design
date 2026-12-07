@@ -1,0 +1,256 @@
+@import './icons.css';
+
+@layer components {
+  /* Defaults when data attributes are omitted:
+   *   data-color="default"
+   *   data-variant="solid"
+   */
+  [data-slot='tag'] {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    background-color: var(--grayscale-opacity-700);
+    color: var(--background);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 100ms;
+
+    &:is([data-selected], [data-selected='true']) {
+      outline-color: var(--primary-500);
+    }
+
+    &[data-variant='tint'] {
+      background-color: var(--grayscale-opacity-200);
+      color: var(--grayscale-opacity-800);
+    }
+
+    /* Figma Size=M - 24px: 14/20/500; the extra 4px is vertical padding. */
+    &[data-size='md'] {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    &[data-color='teal'] {
+      background-color: var(--tag-teal-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-teal-tint);
+        color: var(--tag-teal-solid);
+      }
+    }
+
+    &[data-color='olive'] {
+      background-color: var(--tag-olive-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-olive-tint);
+        color: var(--tag-olive-solid);
+      }
+    }
+
+    &[data-color='brown'] {
+      background-color: var(--tag-brown-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-brown-tint);
+        color: var(--tag-brown-solid);
+      }
+    }
+
+    &[data-color='rose'] {
+      background-color: var(--tag-rose-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-rose-tint);
+        color: var(--tag-rose-solid);
+      }
+    }
+
+    &[data-color='indigo'] {
+      background-color: var(--tag-indigo-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-indigo-tint);
+        color: var(--tag-indigo-solid);
+      }
+    }
+
+    &[data-color='blue'] {
+      background-color: var(--tag-blue-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-blue-tint);
+        color: var(--tag-blue-solid);
+      }
+    }
+
+    &[data-color='green'] {
+      background-color: var(--tag-green-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-green-tint);
+        color: var(--tag-green-solid);
+      }
+    }
+
+    &[data-color='gold'] {
+      background-color: var(--tag-gold-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-gold-tint);
+        color: var(--tag-gold-solid);
+      }
+    }
+
+    &[data-color='red'] {
+      background-color: var(--tag-red-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-red-tint);
+        color: var(--tag-red-solid);
+      }
+    }
+
+    &[data-color='purple'] {
+      background-color: var(--tag-purple-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-purple-tint);
+        color: var(--tag-purple-solid);
+      }
+    }
+
+    &[data-color='navy'] {
+      background-color: var(--tag-navy-solid);
+      color: #ffffff;
+
+      &[data-variant='tint'] {
+        background-color: var(--tag-navy-tint);
+        color: var(--tag-navy-solid);
+      }
+    }
+
+    /* Simple single-element tag without inner tag-action gets default padding */
+    &:not(:has([data-slot='tag-action'])) {
+      gap: 4px;
+      padding: 0 10px;
+
+      &:has([data-slot='tag-icon']) {
+        gap: 2px;
+        padding-left: 6px;
+      }
+    }
+
+    &:has([data-slot='tag-remove']) [data-slot='tag-action'] {
+      padding-right: 4px;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  [data-slot='tag-action'] {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+
+    &:has([data-slot='tag-icon']) {
+      gap: 2px;
+      padding-left: 6px;
+    }
+
+    &:is(button, a) {
+      cursor: pointer;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        transition: background-color 100ms;
+      }
+
+      &:hover::before {
+        background-color: color-mix(in srgb, currentColor 20%, transparent);
+      }
+    }
+  }
+
+  [data-slot='tag-icon'] {
+    display: flex;
+    align-items: center;
+
+    /* foundation.icons: 16px inside tags. */
+    & > svg,
+    & > [data-slot='icon'] {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  [data-slot='tag-label'] {
+    margin-left: auto;
+  }
+
+  [data-slot='tag-remove'] {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px 0 0;
+    border: 0;
+    border-top-right-radius: var(--radius-full);
+    border-bottom-right-radius: var(--radius-full);
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      transition: background-color 100ms;
+    }
+
+    &:hover::before {
+      background-color: color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    &:not(:has(svg, [data-slot='icon']))::after {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      background-color: currentColor;
+      mask: var(--vd-icon-xmark) center / contain no-repeat;
+    }
+  }
+}

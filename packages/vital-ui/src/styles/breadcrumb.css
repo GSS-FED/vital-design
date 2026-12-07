@@ -1,0 +1,111 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Figma Breadcrumbs (markup, no @ui-sdk module): Small 14/20 400 for pages
+     and inner blocks, Large (data-size="lg") 20/32 500 for page titles.
+     Items 4px apart; ancestors G/500, hover Primary/400, current page G/900.
+     Separators are Regular angle-right, 16px (Small) or 24px (Large). */
+  [data-slot='breadcrumb'] {
+    --vd-breadcrumb-icon: 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+
+    &[data-size='lg'] {
+      --vd-breadcrumb-icon: 24px;
+      font-size: 20px;
+      line-height: 32px;
+      font-weight: 500;
+    }
+  }
+
+  [data-slot='breadcrumb-list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--grayscale-opacity-500);
+  }
+
+  [data-slot='breadcrumb-item'] {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  [data-slot='breadcrumb-link'] {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: color 100ms ease-in;
+
+    &:hover {
+      color: var(--primary-400);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+  }
+
+  [data-slot='breadcrumb-page'] {
+    color: var(--grayscale-opacity-900);
+  }
+
+  [data-slot='breadcrumb-separator'] {
+    display: inline-flex;
+    align-items: center;
+
+    &:empty::after {
+      content: '';
+      width: var(--vd-breadcrumb-icon);
+      height: var(--vd-breadcrumb-icon);
+      background-color: currentColor;
+      mask: var(--vd-icon-angle-right) center / contain no-repeat;
+    }
+  }
+
+  /* Collapsed levels: the ellipsis opens a menu of them. Put it inside a
+     MenuTrigger; the trigger then behaves like a breadcrumb link. */
+  [data-slot='breadcrumb-ellipsis'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:empty::after {
+      content: '';
+      width: var(--vd-breadcrumb-icon);
+      height: var(--vd-breadcrumb-icon);
+      background-color: currentColor;
+      mask: var(--vd-icon-ellipsis) center / contain no-repeat;
+    }
+  }
+
+  :where([data-slot='breadcrumb-item']) > [data-slot='menu-trigger'] {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: color 100ms ease-in;
+
+    &:is(:hover, [data-popup-open], [data-open]) {
+      color: var(--primary-400);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+  }
+}

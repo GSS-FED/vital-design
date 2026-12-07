@@ -81,6 +81,7 @@ pnpm run icons:build
 - 不要手改 `src-v2/icons/*.tsx`，改 SVG 再重跑。
 - build 把非 `none` 的 fill/stroke 換成 `currentColor`，共用的 `stroke-width` 提到根節點。
 - 出現 `<path> has no fill or stroke` 會直接失敗：該形狀沒有顏色，會渲染成空白。在 SVG 補上 `fill` 或 `stroke` 再跑。
+- 同一份 `_source` 也是 Vital UI（`packages/vital-ui`）icon 的來源：`pnpm --filter @fed/vital-ui build:icons` 重新產生 `src/styles/icons.css`（元件內建的 icon，要 commit）與 `dist/` 的 `icons.json`、`icons/*.svg`、`icons.css`。新 icon 還要加進 `packages/vital-ui/support.yaml` 的 `icon` → `data-name` 清單，否則 `test/icons.test.ts` 會失敗。
 
 ## 5. 新 icon 才要做的登記
 

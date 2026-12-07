@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tooltip：Vital UI</title>
+  </head>
+  <body data-component="tooltip">
+    <!-- Open tooltips, drawn in the page: each sits 8px from its trigger, on
+         the side its data-side names, as @ui-sdk's anchor positioning puts it. -->
+    <main class="cg-page">
+      <style>
+        .cg-stage {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-around;
+          gap: 24px;
+          padding: 56px 120px;
+        }
+
+        .cg-anchor {
+          position: relative;
+          display: inline-block;
+        }
+
+        .cg-popup {
+          position: absolute;
+          width: max-content;
+
+          &[data-side='top'] {
+            bottom: 100%;
+            left: 50%;
+            translate: -50% 0;
+            margin-bottom: 8px;
+          }
+
+          &[data-side='bottom'] {
+            top: 100%;
+            left: 50%;
+            translate: -50% 0;
+            margin-top: 8px;
+          }
+
+          &[data-side='left'] {
+            right: 100%;
+            top: 50%;
+            translate: 0 -50%;
+            margin-right: 8px;
+          }
+
+          &[data-side='right'] {
+            left: 100%;
+            top: 50%;
+            translate: 0 -50%;
+            margin-left: 8px;
+          }
+
+          & > [data-slot='tooltip-arrow'] {
+            position: absolute;
+          }
+
+          &:is([data-side='top'], [data-side='bottom']) > [data-slot='tooltip-arrow'] {
+            left: calc(50% - 6px);
+          }
+
+          &:is([data-side='left'], [data-side='right']) > [data-slot='tooltip-arrow'] {
+            top: calc(50% - 6px);
+          }
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>四個方向</h2>
+        <p>
+          <code>tooltip-content</code> 和 <code>tooltip-arrow</code> 的
+          <code>data-side</code>（top、bottom、left、right）由 @ui-sdk 依位置寫上，箭頭跟著轉向。離觸發元件 8px，離視窗邊緣至少 16px。
+        </p>
+        <div class="cg-stage">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-describedby="cg-tip-top">上方</button>
+            <div id="cg-tip-top" data-slot="tooltip-content" role="tooltip" data-open data-side="top" class="cg-popup"><div data-slot="tooltip-arrow" data-side="top" aria-hidden="true"></div>在上方顯示</div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-describedby="cg-tip-bottom">下方</button>
+            <div id="cg-tip-bottom" data-slot="tooltip-content" role="tooltip" data-open data-side="bottom" class="cg-popup"><div data-slot="tooltip-arrow" data-side="bottom" aria-hidden="true"></div>在下方顯示</div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-describedby="cg-tip-left">左方</button>
+            <div id="cg-tip-left" data-slot="tooltip-content" role="tooltip" data-open data-side="left" class="cg-popup"><div data-slot="tooltip-arrow" data-side="left" aria-hidden="true"></div>在左方顯示</div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-describedby="cg-tip-right">右方</button>
+            <div id="cg-tip-right" data-slot="tooltip-content" role="tooltip" data-open data-side="right" class="cg-popup"><div data-slot="tooltip-arrow" data-side="right" aria-hidden="true"></div>在右方顯示</div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>只有圖示的按鈕</h2>
+        <p>常見用法：說明只有圖示的按鈕（按鈕本身仍要有 <code>aria-label</code>）。滑鼠移上或鍵盤聚焦時出現，這裡直接畫出打開的樣子。有快捷鍵時，@ui-sdk 在文字後面加 <code>tooltip-shortcut</code>（依平台顯示，例如 ⌘C）。</p>
+        <div class="cg-stage" style="justify-content: flex-start; padding: 56px 24px 16px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="下載報表" aria-describedby="cg-tip-download"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 3.5v9M6 8.75l4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div id="cg-tip-download" data-slot="tooltip-content" role="tooltip" data-open data-side="top" class="cg-popup"><div data-slot="tooltip-arrow" data-side="top" aria-hidden="true"></div>下載報表</div>
+          </span>
+          <span class="cg-anchor" style="margin-left: 96px">
+            <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="複製連結" aria-describedby="cg-tip-copy"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><rect x="6.5" y="6.5" width="9" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M13.5 6.5v-1A1.5 1.5 0 0 0 12 4H6A1.5 1.5 0 0 0 4.5 5.5V13A1.5 1.5 0 0 0 6 14.5h.5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
+            <div id="cg-tip-copy" data-slot="tooltip-content" role="tooltip" data-open data-side="top" class="cg-popup"><div data-slot="tooltip-arrow" data-side="top" aria-hidden="true"></div>複製連結<span data-slot="tooltip-shortcut">⌘C</span></div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>長文字</h2>
+        <p>最寬 400px，超過就換行。不放按鈕、連結等可操作的內容；需要的話改用 popover。</p>
+        <div class="cg-stage" style="justify-content: flex-start; padding: 16px 24px 96px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-describedby="cg-tip-long">封存規則</button>
+            <div id="cg-tip-long" data-slot="tooltip-content" role="tooltip" data-open data-side="bottom" class="cg-popup" style="left: 0; translate: none"><div data-slot="tooltip-arrow" data-side="bottom" aria-hidden="true" style="left: 30px"></div>專案封存後，成員仍可檢視內容與留言，但不能再編輯；擁有者可以隨時從封存清單還原。</div>
+          </span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

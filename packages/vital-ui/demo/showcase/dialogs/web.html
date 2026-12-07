@@ -1,0 +1,255 @@
+<div class="sc-dialogs">
+  <header class="sc-dialogs-header">
+    <div>
+      <h1 class="sc-dialogs-title">專案</h1>
+      <p class="sc-dialogs-subtitle">
+        4 個專案・團隊空間「產品設計部」
+      </p>
+    </div>
+    <div class="sc-dialogs-actions">
+      <ui-popover default-open>
+        <ui-popover-trigger>
+          <ui-button
+            ><button type="button" data-theme="default">
+              分享
+            </button></ui-button
+          >
+        </ui-popover-trigger>
+        <ui-popover-content
+          side="bottom"
+          align="end"
+          side-offset="8"
+          class="sc-dialogs-popover"
+        >
+          <ui-popover-arrow></ui-popover-arrow>
+          <ui-popover-title>分享連結</ui-popover-title>
+          <ui-popover-description
+            >知道連結的團隊成員都能檢視這份專案清單。</ui-popover-description
+          >
+          <div class="sc-dialogs-share-row">
+            <ui-input
+              ><input
+                readonly
+                aria-label="專案清單連結"
+                value="vital.design/p/8f3k2q"
+            /></ui-input>
+            <ui-button
+              ><button type="button" data-theme="primary">
+                複製連結
+              </button></ui-button
+            >
+          </div>
+        </ui-popover-content>
+      </ui-popover>
+      <ui-button
+        ><button type="button" data-theme="primary">
+          新增專案
+        </button></ui-button
+      >
+    </div>
+  </header>
+
+  <table class="sc-dialogs-table">
+    <thead>
+      <tr>
+        <th>專案名稱</th>
+        <th>負責人</th>
+        <th>狀態</th>
+        <th>更新時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>官網改版</td>
+        <td>林佳穎</td>
+        <td>
+          <span data-slot="tag" data-variant="tint" data-color="blue"
+            >進行中</span
+          >
+        </td>
+        <td>11 月 26 日</td>
+      </tr>
+      <tr>
+        <td>行動 App</td>
+        <td>陳冠宇</td>
+        <td>
+          <span data-slot="tag" data-variant="tint" data-color="gold"
+            >測試中</span
+          >
+        </td>
+        <td>11 月 25 日</td>
+      </tr>
+      <tr>
+        <td>年度報告</td>
+        <td>王怡君</td>
+        <td>
+          <span data-slot="tag" data-variant="tint">已封存</span>
+        </td>
+        <td>11 月 20 日</td>
+      </tr>
+      <tr>
+        <td>客服中心</td>
+        <td>張書豪</td>
+        <td>
+          <span data-slot="tag" data-variant="tint" data-color="blue"
+            >進行中</span
+          >
+        </td>
+        <td>11 月 18 日</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ui-dialog default-open>
+    <ui-dialog-backdrop></ui-dialog-backdrop>
+    <ui-dialog-content
+      inline
+      initial-focus="none"
+      data-size="small"
+      class="sc-dialogs-edit"
+    >
+      <div data-slot="dialog-header">
+        <ui-dialog-title>編輯專案</ui-dialog-title>
+      </div>
+      <div data-slot="dialog-body">
+        <div data-slot="field-group">
+          <ui-field name="name">
+            <ui-field-label>專案名稱</ui-field-label>
+            <ui-input><input required value="官網改版" /></ui-input>
+          </ui-field>
+          <ui-field name="description">
+            <ui-field-label>說明</ui-field-label>
+            <ui-textarea>
+              <textarea rows="3">
+2027 年第一季上線，含品牌視覺與產品頁改版。</textarea
+              >
+            </ui-textarea>
+          </ui-field>
+        </div>
+      </div>
+      <div data-slot="dialog-footer">
+        <ui-dialog-close
+          ><ui-button
+            ><button type="button" data-theme="default">
+              取消
+            </button></ui-button
+          ></ui-dialog-close
+        >
+        <ui-button
+          ><button type="button" data-theme="primary">
+            儲存
+          </button></ui-button
+        >
+      </div>
+      <ui-dialog-close
+        ><button type="button" aria-label="關閉"></button
+      ></ui-dialog-close>
+    </ui-dialog-content>
+  </ui-dialog>
+
+  <ui-alert-dialog default-open>
+    <ui-alert-dialog-content
+      inline
+      initial-focus="none"
+      class="sc-dialogs-delete"
+    >
+      <div data-slot="dialog-header">
+        <ui-alert-dialog-title
+          >刪除「行動 App」？</ui-alert-dialog-title
+        >
+      </div>
+      <div data-slot="dialog-body">
+        <ui-alert-dialog-description
+          >專案與 12
+          份文件會一起刪除，無法復原。</ui-alert-dialog-description
+        >
+      </div>
+      <div data-slot="dialog-footer">
+        <ui-alert-dialog-close
+          ><ui-button
+            ><button type="button" data-theme="default">
+              取消
+            </button></ui-button
+          ></ui-alert-dialog-close
+        >
+        <ui-alert-dialog-close value="confirm"
+          ><ui-button
+            ><button type="button" data-theme="dangerous">
+              刪除
+            </button></ui-button
+          ></ui-alert-dialog-close
+        >
+      </div>
+    </ui-alert-dialog-content>
+  </ui-alert-dialog>
+
+  <!-- A side panel beside the list: non-modal, no backdrop. scene.css places
+       it at the right of the scene, under the 分享 popover. -->
+  <ui-drawer default-open side="right" modal="false">
+    <ui-drawer-content initial-focus="none" class="sc-dialogs-sheet">
+      <div data-slot="sheet-header">
+        <ui-drawer-title>官網改版</ui-drawer-title>
+        <ui-drawer-description
+          >專案詳情・11 月 26 日更新</ui-drawer-description
+        >
+      </div>
+      <div data-slot="sheet-body">
+        <dl class="sc-dialogs-fields">
+          <div>
+            <dt>負責人</dt>
+            <dd>林佳穎</dd>
+          </div>
+          <div>
+            <dt>狀態</dt>
+            <dd>
+              <span
+                data-slot="tag"
+                data-variant="tint"
+                data-color="blue"
+                >進行中</span
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>預計上線</dt>
+            <dd>2027 年第一季</dd>
+          </div>
+          <div>
+            <dt>說明</dt>
+            <dd>含品牌視覺與產品頁改版。</dd>
+          </div>
+        </dl>
+      </div>
+      <div data-slot="sheet-footer">
+        <ui-button
+          ><button
+            type="button"
+            data-variant="text"
+            data-theme="alarm"
+          >
+            刪除專案
+          </button></ui-button
+        >
+        <ui-button
+          ><button type="button" data-theme="default">
+            開啟完整頁面
+          </button></ui-button
+        >
+      </div>
+      <ui-drawer-close
+        ><button type="button" aria-label="關閉"></button
+      ></ui-drawer-close>
+    </ui-drawer-content>
+  </ui-drawer>
+
+  <sc-dialogs-toaster>
+    <ui-toast-region side="top" align="center" aria-label="通知">
+      <template>
+        <ui-toast
+          ><span data-slot="toast-icon"></span
+          ><ui-toast-title></ui-toast-title
+        ></ui-toast>
+      </template>
+    </ui-toast-region>
+  </sc-dialogs-toaster>
+</div>

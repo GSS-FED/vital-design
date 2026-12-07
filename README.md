@@ -56,8 +56,8 @@ npx shadcn@latest add @vital-design/button
 | `pnpm run test:coverage`          | 計算測試覆蓋率                                                       |
 | `pnpm run test:watch`             | 監測到檔案變更時重新執行相關測試案例                                 |
 | `pnpm run storybook:build`        | 把 v1 Storybook 打包成靜態網頁（不進 CI）                            |
-| `pnpm run tokens:build`           | 重建所有 token 平台（generated.css + vital-theme-vars.ts）           |
-| `pnpm run tokens:build:css`       | 僅重建 CSS tokens                                                    |
+| `pnpm run tokens:build`           | 重建所有 token 平台（generated.css + tokens.css + tokens.json + vital-theme-vars.ts） |
+| `pnpm run tokens:build:css`       | 僅重建 CSS tokens（generated.css + tokens.css）                                        |
 | `pnpm run registry:generate`      | 從 `registry/*.ts` 產生 `registry.json`                              |
 | `pnpm run registry:build`         | 產生 `registry.json` 並建置 `public/r/`                              |
 | `pnpm run registry:validate`      | 驗證 registry 項目完整性與 npm 依賴宣告                              |

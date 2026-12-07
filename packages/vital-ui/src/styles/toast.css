@@ -1,0 +1,154 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Figma Toast: result feedback, top center, gone after 5s (the SDK's
+     default duration). 32px high, radius 4, white 14/20/500 text on the
+     status color, Depth3 shadow. Types: Basic, With icon (toast-icon first),
+     Closable (empty toast-close) and Action text (toast-action). */
+  /* The region is a manual popover in the top layer: reset the browser's
+     popover box and pin it to the top center. */
+  [data-slot='toast-region'] {
+    position: fixed;
+    inset: 16px auto auto 50%;
+    z-index: 1000;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    translate: -50% 0;
+    pointer-events: none;
+
+    /* @ui-sdk's own sheet makes the region a flex column; set it here so plain
+       HTML and every runtime match. Only while shown: a closed popover keeps
+       the browser's display: none. */
+    &:is(:popover-open, :not([popover])) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  [data-slot='toast-list'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot='toast'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100vw - 32px);
+    min-height: 32px;
+    padding: 6px 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--grayscale-700);
+    box-shadow: var(--shadow-emphasis);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    pointer-events: auto;
+    user-select: none;
+    transition:
+      opacity 100ms ease-out,
+      translate 100ms ease-out;
+
+    &[data-type='success'] {
+      background-color: var(--success-500);
+    }
+
+    &[data-type='error'] {
+      background-color: var(--destructive-500);
+    }
+
+    &[data-type='warning'] {
+      background-color: var(--warning-500);
+    }
+
+    &:has(> [data-slot='toast-close']) {
+      padding-right: 12px;
+    }
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  :is([data-slot='toast-title'], [data-slot='toast-description']) {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  /* An empty <span data-slot="toast-icon"> draws the status icon. */
+  [data-slot='toast-icon'] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+
+    &:empty {
+      background-color: currentColor;
+      mask: var(--vd-icon-circle-info-solid) center / contain
+        no-repeat;
+    }
+
+    [data-type='success'] > &:empty {
+      mask-image: var(--vd-icon-circle-check-solid);
+    }
+
+    [data-type='error'] > &:empty {
+      mask-image: var(--vd-icon-circle-xmark-solid);
+    }
+
+    /* Figma draws triangle-exclamation, which VD's icon set doesn't have yet. */
+    [data-type='warning'] > &:empty {
+      mask-image: var(--vd-icon-circle-exclamation-solid);
+    }
+  }
+
+  :is([data-slot='toast-action'], [data-slot='toast-close']) {
+    flex: none;
+    margin: 0 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6);
+    }
+  }
+
+  [data-slot='toast-action'] {
+    text-decoration: underline;
+  }
+
+  [data-slot='toast-close'] {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+
+    &:empty::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background-color: currentColor;
+      mask: var(--vd-icon-xmark) center / contain no-repeat;
+    }
+  }
+}

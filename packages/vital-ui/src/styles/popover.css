@@ -1,0 +1,158 @@
+@import './icons.css';
+
+@layer components {
+  /* @ui-sdk/web's root only groups the parts (React and Svelte render no
+     element for it): keep it out of the layout. */
+  :where(ui-popover) {
+    display: contents;
+  }
+
+  [data-slot='popover-content'] {
+    box-sizing: border-box;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0;
+    padding: 16px;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--grayscale-opacity-800);
+    outline: none;
+
+    &[hidden]:not([hidden='until-found']) {
+      display: none;
+    }
+  }
+
+  [data-slot='popover-title'] {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-800);
+  }
+
+  [data-slot='popover-description'] {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+  }
+
+  /* An empty PopoverClose goes last in popover-content and sits in the
+     top-right corner, level with the title (the runtime positions the
+     popover, so it is the containing block). The title keeps room for it. */
+  [data-slot='popover-content'] > [data-slot='popover-close']:empty {
+    position: absolute;
+    top: 17px;
+    right: 12px;
+  }
+
+  [data-slot='popover-content']:has(> [data-slot='popover-close']:empty)
+    > [data-slot='popover-title'] {
+    padding-right: 24px;
+  }
+
+  [data-slot='popover-close'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--grayscale-opacity-700);
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms;
+
+    &:hover:not(:disabled):not([data-disabled]) {
+      color: var(--grayscale-opacity-900);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &:empty::after {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 18px;
+      background-color: currentColor;
+      mask: var(--vd-icon-xmark) center / contain no-repeat;
+    }
+  }
+
+  /* Figma: solid 12x6 triangle, tip radius 2, no stroke, same fill as the body,
+     inside the body's Depth3 shadow. The shape is drawn pointing up and rotated
+     per side. The arrow box is clipped at the body edge so its shadow never
+     lands on the body. */
+  [data-slot='popover-arrow'] {
+    pointer-events: none;
+    display: block;
+    width: 12px;
+    height: 6px;
+    filter: drop-shadow(0 6px 10px rgba(35, 35, 50, 0.2));
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 6px;
+      background-color: var(--background);
+      clip-path: path('M0 6 L4.5 1.2 Q6 -0.4 7.5 1.2 L12 6 Z');
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  [data-slot='popover-content'][data-side='top'] [data-slot='popover-arrow'],
+  [data-slot='popover-arrow'][data-side='top'] {
+    bottom: -6px;
+    clip-path: inset(0 -24px -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(180deg);
+    }
+  }
+
+  [data-slot='popover-content'][data-side='bottom'] [data-slot='popover-arrow'],
+  [data-slot='popover-arrow'][data-side='bottom'] {
+    top: -6px;
+    clip-path: inset(-24px -24px 0 -24px);
+  }
+
+  [data-slot='popover-content'][data-side='left'] [data-slot='popover-arrow'],
+  [data-slot='popover-arrow'][data-side='left'] {
+    right: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: inset(-24px -24px -24px 0);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  [data-slot='popover-content'][data-side='right'] [data-slot='popover-arrow'],
+  [data-slot='popover-arrow'][data-side='right'] {
+    left: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: inset(-24px 0 -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+  }
+}

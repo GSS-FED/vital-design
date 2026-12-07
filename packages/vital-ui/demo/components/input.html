@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>input：Vital UI</title>
+  </head>
+  <body data-component="input">
+    <main class="cg-page">
+      <style>
+        .cg-input-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 240px);
+          gap: 24px;
+          align-items: start;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>狀態</h2>
+        <p>32 高、外框 G/300。滑過外框變深、聚焦變 primary，要用滑鼠和鍵盤看。錯誤用 <code>aria-invalid="true"</code>，停用用 <code>disabled</code>。重要說明不要只寫在 placeholder。</p>
+        <div class="cg-input-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-empty">空白</label>
+            <input data-slot="input" id="cg-input-empty" placeholder="輸入專案名稱" />
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-filled">已填</label>
+            <input data-slot="input" id="cg-input-filled" data-filled value="官網改版 2027" />
+          </div>
+          <div data-slot="field" data-invalid>
+            <label data-slot="field-label" for="cg-input-invalid">錯誤</label>
+            <input data-slot="input" id="cg-input-invalid" aria-invalid="true" data-invalid data-filled value="官網改版 2027" aria-describedby="cg-input-invalid-error" />
+            <p data-slot="field-error" id="cg-input-invalid-error">名稱已被使用。</p>
+          </div>
+          <div data-slot="field" data-disabled>
+            <label data-slot="field-label" for="cg-input-disabled">停用</label>
+            <input data-slot="input" id="cg-input-disabled" disabled data-disabled data-filled value="PRJ-0042" />
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>ghost</h2>
+        <p><code>data-appearance="ghost"</code>：沒有外框和底色，滑過才出現外框；只用在表格和工具列裡。省略即一般外框。</p>
+        <div class="cg-input-grid">
+          <input data-slot="input" data-appearance="ghost" aria-label="篩選名稱" placeholder="篩選名稱" />
+          <input data-slot="input" data-appearance="ghost" aria-label="專案名稱" data-filled value="春季行銷活動" />
+          <input data-slot="input" data-appearance="ghost" aria-label="代號" aria-invalid="true" data-invalid data-filled value="MKT 2027" />
+          <input data-slot="input" data-appearance="ghost" aria-label="編號" disabled data-disabled data-filled value="PRJ-0043" />
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>輸入類型</h2>
+        <p>同一個樣式用在各種 <code>type</code>；檔案輸入的按鈕文字是 14/500。</p>
+        <div class="cg-input-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-email">信箱</label>
+            <input data-slot="input" id="cg-input-email" type="email" data-filled value="jiaying.lin@vittal.design" />
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-password">密碼</label>
+            <input data-slot="input" id="cg-input-password" type="password" data-filled value="vittal-2027" />
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-date">日期</label>
+            <input data-slot="input" id="cg-input-date" type="date" data-filled value="2026-12-20" />
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-input-file">附件</label>
+            <input data-slot="input" id="cg-input-file" type="file" />
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

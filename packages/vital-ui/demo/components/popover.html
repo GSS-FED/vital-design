@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>popover：Vital UI</title>
+  </head>
+  <body data-component="popover">
+    <!-- Open popovers, drawn in the page: each sits 8px from its trigger, on
+         the side its data-side names, as @ui-sdk's anchor positioning puts it. -->
+    <main class="cg-page">
+      <style>
+        .cg-stage {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 24px;
+          padding: 0 24px;
+        }
+
+        .cg-anchor {
+          position: relative;
+          display: inline-block;
+        }
+
+        .cg-popup {
+          position: absolute;
+          width: max-content;
+
+          &[data-side='top'] {
+            bottom: 100%;
+            left: 50%;
+            translate: -50% 0;
+            margin-bottom: 8px;
+          }
+
+          &[data-side='bottom'] {
+            top: 100%;
+            left: 50%;
+            translate: -50% 0;
+            margin-top: 8px;
+          }
+
+          &[data-side='left'] {
+            right: 100%;
+            top: 50%;
+            translate: 0 -50%;
+            margin-right: 8px;
+          }
+
+          &[data-side='right'] {
+            left: 100%;
+            top: 50%;
+            translate: 0 -50%;
+            margin-left: 8px;
+          }
+
+          & > [data-slot='popover-arrow'] {
+            position: absolute;
+          }
+
+          &:is([data-side='top'], [data-side='bottom']) > [data-slot='popover-arrow'] {
+            left: calc(50% - 6px);
+          }
+
+          &:is([data-side='left'], [data-side='right']) > [data-slot='popover-arrow'] {
+            top: calc(50% - 6px);
+          }
+        }
+
+        /* Page layout inside the popovers: a row for the link field and its
+           button, and a title row that holds the ✕. */
+        .cg-share-row {
+          display: flex;
+          gap: 8px;
+          margin-top: 12px;
+        }
+
+      </style>
+
+      <section class="cg-case">
+        <h2>標題、說明與內容</h2>
+        <p>
+          <code>popover-title</code>、<code>popover-description</code>，下面放表單或按鈕等可操作的內容。最寬 400px；離觸發元件 8px（sideOffset），離視窗邊緣至少 16px。
+        </p>
+        <div class="cg-stage" style="height: 200px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="dialog" aria-expanded="true" data-open>分享</button>
+            <div role="dialog" aria-labelledby="cg-popover-share" data-slot="popover-content" data-open data-side="bottom" data-align="start" class="cg-popup" style="left: 0; translate: none; width: 320px">
+              <div data-slot="popover-arrow" data-side="bottom" style="left: 24px"></div>
+              <h2 id="cg-popover-share" data-slot="popover-title">分享連結</h2>
+              <p data-slot="popover-description">知道連結的團隊成員都能檢視這份專案清單。</p>
+              <div class="cg-share-row">
+                <input data-slot="input" data-readonly data-filled readonly aria-label="專案清單連結" value="vital.design/p/8f3k2q" />
+                <button type="button" data-slot="button" data-theme="primary">複製連結</button>
+              </div>
+            </div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>關閉按鈕</h2>
+        <p>
+          空的 <code>popover-close</code>（加 <code>aria-label</code>）畫出 ✕：放在 <code>popover-content</code> 最後，固定在右上角、和標題同一行。點外面或按 Esc 也會關閉。
+        </p>
+        <div class="cg-stage" style="height: 170px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-variant="text" data-theme="primary" aria-haspopup="dialog" aria-expanded="true" data-open>計費方式說明</button>
+            <div role="dialog" aria-labelledby="cg-popover-billing" data-slot="popover-content" data-open data-side="bottom" data-align="start" class="cg-popup" style="left: 0; translate: none; width: 300px">
+              <div data-slot="popover-arrow" data-side="bottom" style="left: 24px"></div>
+              <h2 id="cg-popover-billing" data-slot="popover-title">計費方式</h2>
+              <p data-slot="popover-description">每月 1 日依前一個月的使用人數計費，月中加入的成員按天數比例計算。</p>
+              <button type="button" data-slot="popover-close" aria-label="關閉"></button>
+            </div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>四個方向</h2>
+        <p>
+          <code>data-side</code>（top、bottom、left、right）由 @ui-sdk 依位置寫在 <code>popover-content</code>（或 <code>popover-arrow</code>）上，箭頭跟著轉向；空間不夠時會換邊。
+        </p>
+        <div class="cg-stage" style="justify-content: space-around; align-items: center; height: 220px; padding: 0 140px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="dialog" aria-expanded="true" data-open>上方</button>
+            <div role="dialog" aria-label="上方" data-slot="popover-content" data-open data-side="top" class="cg-popup">
+              <div data-slot="popover-arrow" data-side="top"></div>
+              <p data-slot="popover-description">在上方顯示</p>
+            </div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="dialog" aria-expanded="true" data-open>下方</button>
+            <div role="dialog" aria-label="下方" data-slot="popover-content" data-open data-side="bottom" class="cg-popup">
+              <div data-slot="popover-arrow" data-side="bottom"></div>
+              <p data-slot="popover-description">在下方顯示</p>
+            </div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="dialog" aria-expanded="true" data-open>左方</button>
+            <div role="dialog" aria-label="左方" data-slot="popover-content" data-open data-side="left" class="cg-popup">
+              <div data-slot="popover-arrow" data-side="left"></div>
+              <p data-slot="popover-description">在左方顯示</p>
+            </div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="dialog" aria-expanded="true" data-open>右方</button>
+            <div role="dialog" aria-label="右方" data-slot="popover-content" data-open data-side="right" class="cg-popup">
+              <div data-slot="popover-arrow" data-side="right"></div>
+              <p data-slot="popover-description">在右方顯示</p>
+            </div>
+          </span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

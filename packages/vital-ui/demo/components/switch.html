@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>switch：Vital UI</title>
+  </head>
+  <body data-component="switch">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>開關 × 可用狀態</h2>
+        <p>52×24。打開時 @ui-sdk 在 switch 和 <code>switch-thumb</code> 加 <code>data-checked</code>（<code>aria-checked="true"</code>），圓鈕移到右邊、底色變 primary。停用整個變淡；錯誤用 <code>aria-invalid="true"</code>。滑過時圓鈕出現光暈、聚焦時外框變 primary，要用滑鼠和鍵盤看。</p>
+        <div class="cg-matrix" style="--cg-cols: 2">
+          <span></span><span class="cg-label">關</span><span class="cg-label">開</span>
+          <span class="cg-label">可用</span>
+          <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="每週摘要（關）">
+            <span data-slot="switch-thumb"></span>
+          </button>
+          <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="每週摘要（開）">
+            <span data-slot="switch-thumb" data-checked></span>
+          </button>
+          <span class="cg-label">停用</span>
+          <button data-slot="switch" type="button" role="switch" aria-checked="false" disabled data-disabled aria-label="每週摘要（停用，關）">
+            <span data-slot="switch-thumb" data-disabled></span>
+          </button>
+          <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked disabled data-disabled aria-label="每週摘要（停用，開）">
+            <span data-slot="switch-thumb" data-checked data-disabled></span>
+          </button>
+          <span class="cg-label">錯誤</span>
+          <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-invalid="true" data-invalid aria-label="每週摘要（錯誤，關）">
+            <span data-slot="switch-thumb"></span>
+          </button>
+          <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-invalid="true" data-invalid aria-label="每週摘要（錯誤，開）">
+            <span data-slot="switch-thumb" data-checked></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>搭配標籤</h2>
+        <p>放在 <code>data-orientation="horizontal"</code> 的 field 裡，label 在前；有說明時用 field-content 包住標題和說明。切換立即生效，不要等「儲存」按鈕；標籤不隨狀態改變。在表格裡用 aria-label 命名。</p>
+        <div data-slot="field-group" style="width: 400px">
+          <div data-slot="field" data-orientation="horizontal">
+            <label data-slot="field-label" for="cg-switch-digest">每週摘要</label>
+            <button data-slot="switch" id="cg-switch-digest" type="button" role="switch" aria-checked="true" data-checked>
+              <span data-slot="switch-thumb" data-checked></span>
+            </button>
+          </div>
+          <div data-slot="field" data-orientation="horizontal">
+            <label data-slot="field-label" for="cg-switch-mention">被提及時通知</label>
+            <button data-slot="switch" id="cg-switch-mention" type="button" role="switch" aria-checked="false">
+              <span data-slot="switch-thumb"></span>
+            </button>
+          </div>
+          <div data-slot="field" data-orientation="horizontal">
+            <div data-slot="field-content">
+              <span data-slot="field-title" id="cg-switch-public-title">公開專案</span>
+              <p data-slot="field-description" id="cg-switch-public-description">公司內所有人都能檢視，但只有成員可以修改。</p>
+            </div>
+            <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-labelledby="cg-switch-public-title" aria-describedby="cg-switch-public-description">
+              <span data-slot="switch-thumb"></span>
+            </button>
+          </div>
+          <div data-slot="field" data-orientation="horizontal" data-disabled>
+            <label data-slot="field-label" for="cg-switch-sso">單一登入</label>
+            <button data-slot="switch" id="cg-switch-sso" type="button" role="switch" aria-checked="true" data-checked disabled data-disabled>
+              <span data-slot="switch-thumb" data-checked data-disabled></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

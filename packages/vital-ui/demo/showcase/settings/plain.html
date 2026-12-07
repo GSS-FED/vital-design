@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vital Design showcase: plain HTML</title>
+    <link rel="stylesheet" href="../showcase.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="sc-settings">
+        <header class="sc-settings-header">
+          <div>
+            <h1 class="sc-settings-title">帳號設定</h1>
+            <p class="sc-settings-subtitle">管理你的個人資料、通知方式與介面偏好。</p>
+          </div>
+          <div class="sc-settings-actions">
+            <button data-slot="button" type="button" data-theme="default" data-size="lg">取消</button>
+            <div data-slot="split-button" role="group" data-theme="primary" data-size="lg">
+              <button data-slot="split-button-action" type="button">儲存</button>
+              <span data-slot="split-button-separator" aria-hidden="true"></span>
+              <button
+                data-slot="split-button-trigger"
+                type="button"
+                aria-label="更多儲存選項"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              ></button>
+            </div>
+          </div>
+        </header>
+
+        <div data-slot="tabs">
+          <div data-slot="tabs-list" role="tablist" aria-label="設定分類">
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected>個人資料</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">通知</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">偏好</button>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel" class="sc-settings-grid">
+            <section data-slot="card">
+              <div data-slot="card-header">
+                <h2 data-slot="card-title">基本資料</h2>
+              </div>
+              <div data-slot="card-content" class="sc-settings-profile">
+                <div data-slot="field-group">
+                  <div data-slot="field" data-required>
+                    <label data-slot="field-label" for="sc-settings-name" data-required>顯示名稱</label>
+                    <input data-slot="input" id="sc-settings-name" name="displayName" required value="林佳穎" />
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-region">地區</label>
+                    <button
+                      data-slot="select-trigger"
+                      id="sc-settings-region"
+                      type="button"
+                      role="combobox"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                    >
+                      <span data-slot="select-value">台北</span>
+                    </button>
+                  </div>
+                  <div data-slot="field" class="sc-settings-hours">
+                    <label data-slot="field-label" for="sc-settings-hours">每週工時</label>
+                    <div data-slot="number-input">
+                      <div data-slot="number-input-group" role="group">
+                        <input data-slot="number-input-control" id="sc-settings-hours" inputmode="numeric" value="40" />
+                        <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+                        <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-bio">自我介紹</label>
+                    <textarea data-slot="textarea" id="sc-settings-bio" name="bio" rows="3">前端工程師，負責設計系統與元件庫。</textarea>
+                  </div>
+                </div>
+
+                <div data-slot="field">
+                  <label data-slot="field-label" for="sc-settings-start">到職日</label>
+                  <!-- Open: the calendar sits 8px under the field, right-aligned with it. -->
+                  <div data-slot="date-picker" data-open style="position: relative">
+                    <div data-slot="date-picker-field">
+                      <input data-slot="date-picker-input" id="sc-settings-start" value="2026/11/02" />
+                      <button data-slot="date-picker-clear" type="button" aria-label="清除日期"></button>
+                      <button data-slot="date-picker-trigger" type="button" aria-label="選擇日期" aria-expanded="true" data-open></button>
+                    </div>
+                    <div
+                      data-slot="date-picker-content"
+                      role="dialog"
+                      aria-label="選擇到職日"
+                      data-open
+                      data-side="bottom"
+                      data-align="end"
+                      style="position: absolute; top: 100%; right: 0; margin-top: 8px"
+                    >
+                      <div data-slot="calendar-header">
+                        <span data-slot="calendar-nav">
+                          <button data-slot="calendar-previous-year" type="button" aria-label="上一年"></button>
+                          <button data-slot="calendar-previous" type="button" aria-label="上個月"></button>
+                        </span>
+                        <h2 data-slot="calendar-heading">2026年11月</h2>
+                        <span data-slot="calendar-nav">
+                          <button data-slot="calendar-next" type="button" aria-label="下個月"></button>
+                          <button data-slot="calendar-next-year" type="button" aria-label="下一年"></button>
+                        </span>
+                      </div>
+                      <table data-slot="calendar-grid" role="grid" aria-label="2026年11月">
+                        <thead>
+                          <tr>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期日">日</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期一">一</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期二">二</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期三">三</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期四">四</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期五">五</th>
+                            <th data-slot="calendar-weekday" scope="col" aria-label="星期六">六</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月1日星期日" aria-selected="false">1</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月2日星期一" aria-selected="true" data-selected>2</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月3日星期二" aria-selected="false">3</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月4日星期三" aria-selected="false">4</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月5日星期四" aria-selected="false">5</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月6日星期五" aria-selected="false">6</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月7日星期六" aria-selected="false">7</td>
+                          </tr>
+                          <tr>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月8日星期日" aria-selected="false">8</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月9日星期一" aria-selected="false">9</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月10日星期二" aria-selected="false">10</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月11日星期三" aria-selected="false">11</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月12日星期四" aria-selected="false">12</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月13日星期五" aria-selected="false">13</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月14日星期六" aria-selected="false">14</td>
+                          </tr>
+                          <tr>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月15日星期日" aria-selected="false">15</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月16日星期一" aria-selected="false">16</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月17日星期二" aria-selected="false">17</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月18日星期三" aria-selected="false">18</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月19日星期四" aria-selected="false">19</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月20日星期五" aria-selected="false">20</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月21日星期六" aria-selected="false">21</td>
+                          </tr>
+                          <tr>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月22日星期日" aria-selected="false">22</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月23日星期一" aria-selected="false">23</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月24日星期二" aria-selected="false">24</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月25日星期三" aria-selected="false">25</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月26日星期四" aria-selected="false">26</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月27日星期五" aria-selected="false" aria-current="date" data-today>27</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月28日星期六" aria-selected="false">28</td>
+                          </tr>
+                          <tr>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月29日星期日" aria-selected="false">29</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年11月30日星期一" aria-selected="false">30</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月1日星期二" data-outside>1</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月2日星期三" data-outside>2</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月3日星期四" data-outside>3</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月4日星期五" data-outside>4</td>
+                            <td data-slot="calendar-day" role="gridcell" aria-label="2026年12月5日星期六" data-outside>5</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="sc-settings-side">
+              <div data-slot="alert" role="status" class="sc-settings-alert">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.35" fill="none" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M10 5.5v5.25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                  <circle cx="10" cy="13.75" r="0.9" fill="currentColor" />
+                </svg>
+                <p data-slot="alert-description">信箱尚未驗證，部分通知可能收不到。</p>
+              </div>
+
+              <section data-slot="card" class="sc-settings-card">
+                <div data-slot="card-header">
+                  <h2 data-slot="card-title">通知與偏好</h2>
+                </div>
+                <div data-slot="card-content">
+                  <div data-slot="field-group">
+                    <div data-slot="field" data-orientation="horizontal">
+                      <label data-slot="field-label" for="sc-settings-digest">每週摘要</label>
+                      <button data-slot="switch" id="sc-settings-digest" type="button" role="switch" aria-checked="true" data-checked>
+                        <span data-slot="switch-thumb" data-checked></span>
+                      </button>
+                    </div>
+                    <div data-slot="field">
+                      <span data-slot="field-label" id="sc-settings-channels">通知管道</span>
+                      <div data-slot="checkbox-group" role="group" aria-labelledby="sc-settings-channels" class="sc-settings-row">
+                        <label data-slot="choice">
+                          <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+                            <span data-slot="checkbox-indicator" data-checked></span>
+                          </button>
+                          電子郵件
+                        </label>
+                        <label data-slot="choice">
+                          <button data-slot="checkbox" type="button" role="checkbox" aria-checked="false"></button>
+                          簡訊
+                        </label>
+                        <label data-slot="choice">
+                          <button data-slot="checkbox" type="button" role="checkbox" aria-checked="true" data-checked>
+                            <span data-slot="checkbox-indicator" data-checked></span>
+                          </button>
+                          推播
+                        </label>
+                      </div>
+                    </div>
+                    <div data-slot="field">
+                      <span data-slot="field-label" id="sc-settings-frequency">摘要頻率</span>
+                      <div data-slot="radio-group" role="radiogroup" aria-labelledby="sc-settings-frequency" class="sc-settings-row">
+                        <label data-slot="choice">
+                          <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                          每天
+                        </label>
+                        <label data-slot="choice">
+                          <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked>
+                            <span data-slot="radio-indicator" data-checked></span>
+                          </button>
+                          每週
+                        </label>
+                        <label data-slot="choice">
+                          <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                          每月
+                        </label>
+                      </div>
+                    </div>
+                    <div data-slot="separator" role="separator"></div>
+                    <div data-slot="field" data-orientation="horizontal">
+                      <span data-slot="field-label">主題</span>
+                      <div data-slot="segmented-control" role="radiogroup" aria-label="主題">
+                        <button data-slot="segmented-control-item" type="button" role="radio" aria-checked="true" data-checked>淺色</button>
+                        <button data-slot="segmented-control-item" type="button" role="radio" aria-checked="false" tabindex="-1">深色</button>
+                        <button data-slot="segmented-control-item" type="button" role="radio" aria-checked="false" tabindex="-1">跟隨系統</button>
+                      </div>
+                    </div>
+                    <div data-slot="field" data-orientation="horizontal" class="sc-settings-font">
+                      <span data-slot="field-label" id="sc-settings-font">字級</span>
+                      <!-- 14px on a 12–20 scale: the fill and the thumb sit at 25%. -->
+                      <div data-slot="slider" role="group" aria-label="字級">
+                        <div data-slot="slider-control">
+                          <div data-slot="slider-track">
+                            <div
+                              data-slot="slider-indicator"
+                              style="position: absolute; inset-inline-start: 0; width: 25%; top: 0; bottom: 0"
+                            ></div>
+                            <div
+                              data-slot="slider-thumb"
+                              role="slider"
+                              aria-labelledby="sc-settings-font"
+                              aria-valuemin="12"
+                              aria-valuemax="20"
+                              aria-valuenow="14"
+                              tabindex="0"
+                              style="position: absolute; inset-inline: -25% 25%; margin-inline: auto; top: 50%; translate: 0 -50%"
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <section data-slot="card" class="sc-settings-account">
+              <div data-slot="card-header">
+                <h2 data-slot="card-title">帳號與聯絡</h2>
+              </div>
+              <div data-slot="card-content">
+                <div data-slot="field-group" class="sc-settings-account-fields">
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-email">公司信箱</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <span data-slot="input-group-addon">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path d="M4.65 4.65h10.7a1.5 1.5 0 0 1 1.5 1.5v7.7a1.5 1.5 0 0 1-1.5 1.5H4.65a1.5 1.5 0 0 1-1.5-1.5v-7.7a1.5 1.5 0 0 1 1.5-1.5ZM3.5 5.75 10 10.6l6.5-4.85" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      <input data-slot="input" id="sc-settings-email" name="email" type="email" value="jiaying.lin@vittal.design" aria-describedby="sc-settings-email-description" />
+                    </div>
+                    <!-- Loading message: the spinner takes the description's color. -->
+                    <p data-slot="field-description" id="sc-settings-email-description">
+                      <span data-slot="spinner" role="status" aria-label="檢查中"></span>
+                      正在檢查信箱是否可用…
+                    </p>
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-profile-url">個人頁面</label>
+                    <div data-slot="input-group" role="group" data-filled data-readonly>
+                      <input data-slot="input" id="sc-settings-profile-url" name="profileUrl" readonly value="vittal.design/u/jiaying" />
+                      <span data-slot="input-group-addon" data-align="inline-end">
+                        <button data-slot="button" type="button" data-variant="text" data-size="icon-md" aria-label="複製連結">
+                          <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start">
+                            <path d="M8.65 7.15h6.7a1.5 1.5 0 0 1 1.5 1.5v6.7a1.5 1.5 0 0 1-1.5 1.5h-6.7a1.5 1.5 0 0 1-1.5-1.5v-6.7a1.5 1.5 0 0 1 1.5-1.5ZM12.85 7.15v-2.5a1.5 1.5 0 0 0-1.5-1.5h-6.7a1.5 1.5 0 0 0-1.5 1.5v6.7a1.5 1.5 0 0 0 1.5 1.5h2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- With a description, the count shares its row on the right. -->
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-nickname">暱稱</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-nickname" name="nickname" value="林小穎" aria-describedby="sc-settings-nickname-description" />
+                    </div>
+                    <p data-slot="field-description" id="sc-settings-nickname-description">顯示在留言與提及中。</p>
+                    <div data-slot="input-count">3/20</div>
+                  </div>
+                  <!-- Over the limit: the field is invalid and the count red. -->
+                  <div data-slot="field" data-invalid>
+                    <label data-slot="field-label" for="sc-settings-status">狀態訊息</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-status" name="status" value="本週出差，訊息會晚點回覆，急事請直接撥我的手機" aria-invalid="true" data-invalid />
+                      <button data-slot="input-clear" type="button" aria-label="清除狀態訊息" data-filled></button>
+                    </div>
+                    <div data-slot="input-count" data-invalid>23/20</div>
+                  </div>
+                  <div data-slot="field">
+                    <label data-slot="field-label" for="sc-settings-allowance">每月交通補助</label>
+                    <div data-slot="input-group" role="group" data-filled>
+                      <input data-slot="input" id="sc-settings-allowance" name="commuteAllowance" inputmode="numeric" value="2000" />
+                      <span data-slot="input-group-text">元</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Sending: disabled and busy, the spinner in front of the label. -->
+              <div data-slot="card-footer">
+                <button data-slot="button" type="button" data-theme="default" disabled aria-busy="true" data-disabled>
+                  <span data-slot="spinner" data-icon="inline-start" role="status" aria-label="寄送中"></span>
+                  寄送驗證信
+                </button>
+              </div>
+            </section>
+            <!-- Grid: column lines, grouped rows, a checked row, one cell being edited. -->
+            <section data-slot="card" class="sc-settings-members">
+              <div data-slot="card-header">
+                <h2 data-slot="card-title">團隊成員</h2>
+              </div>
+              <div data-slot="table-container">
+                <table data-slot="table" data-variant="grid" class="sc-settings-members-table">
+                  <thead data-slot="table-header">
+                    <tr data-slot="table-row">
+                      <th data-slot="table-head" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="mixed" data-indeterminate aria-label="全選成員">
+                          <span data-slot="checkbox-indicator" data-indeterminate></span>
+                        </button>
+                      </th>
+                      <th data-slot="table-head" aria-sort="ascending">
+                        <button type="button" data-slot="data-table-column-header" data-sort="asc">姓名</button>
+                        <span data-slot="data-table-resize-handle" role="separator" aria-orientation="vertical" aria-label="調整姓名欄寬"></span>
+                      </th>
+                      <th data-slot="table-head" class="sc-settings-col-role">角色</th>
+                      <th data-slot="table-head" class="sc-settings-col-date">
+                        <button type="button" data-slot="data-table-column-header">加入日期</button>
+                      </th>
+                      <th data-slot="table-head" class="sc-settings-col-access">管理權限</th>
+                      <th data-slot="table-head" data-pinned="right" aria-label="操作"></th>
+                    </tr>
+                  </thead>
+                  <tbody data-slot="table-body">
+                    <tr data-slot="data-table-group-row" data-depth="0">
+                      <td data-slot="table-cell" colspan="6">
+                        <div>
+                          <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 管理員"></button>
+                          <button type="button" data-slot="button" data-variant="text" aria-expanded="true" aria-label="收合 管理員"></button>
+                          管理員
+                          <span>共 2 筆</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 林佳穎"></button>
+                      </td>
+                      <!-- Being edited: the input replaces the display. -->
+                      <td data-slot="table-cell" data-editable>
+                        <input data-slot="editable-input" aria-label="姓名" value="林佳穎" />
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 擁有者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="indigo"><span data-slot="tag-action"><span data-slot="tag-label">擁有者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2024/03/18</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="林佳穎 的管理權限">
+                          <span data-slot="switch-thumb" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="林佳穎 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 王大明"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">王大明</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 管理員" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="blue"><span data-slot="tag-action"><span data-slot="tag-label">管理員</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/01/06</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="true" data-checked aria-label="王大明 的管理權限">
+                          <span data-slot="switch-thumb" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="王大明 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="data-table-group-row" data-depth="0">
+                      <td data-slot="table-cell" colspan="6">
+                        <div>
+                          <button type="button" data-slot="checkbox" role="checkbox" aria-checked="mixed" data-indeterminate aria-label="選取 一般成員">
+                            <span data-slot="checkbox-indicator" data-indeterminate></span>
+                          </button>
+                          <button type="button" data-slot="button" data-variant="text" aria-expanded="true" aria-label="收合 一般成員"></button>
+                          一般成員
+                          <span>共 3 筆</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row" data-selected>
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="true" data-checked aria-label="選取 陳怡君">
+                          <span data-slot="checkbox-indicator" data-checked></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">陳怡君</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 編輯者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">編輯者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/06/23</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="陳怡君 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="陳怡君 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 張志豪"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">張志豪</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 檢視者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint"><span data-slot="tag-action"><span data-slot="tag-label">檢視者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2025/09/01</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="張志豪 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="張志豪 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="table-row">
+                      <td data-slot="table-cell" data-pinned="left">
+                        <button type="button" data-slot="checkbox" role="checkbox" aria-checked="false" aria-label="選取 李美玲"></button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="editable-display">李美玲</button>
+                      </td>
+                      <td data-slot="table-cell" data-editable>
+                        <button type="button" data-slot="popover-edit-trigger" aria-label="角色 編輯者" aria-haspopup="dialog" aria-expanded="false">
+                          <span data-slot="tag" data-variant="tint" data-color="teal"><span data-slot="tag-action"><span data-slot="tag-label">編輯者</span></span></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell">2026/02/14</td>
+                      <td data-slot="table-cell">
+                        <button data-slot="switch" type="button" role="switch" aria-checked="false" aria-label="李美玲 的管理權限">
+                          <span data-slot="switch-thumb"></span>
+                        </button>
+                      </td>
+                      <td data-slot="table-cell" data-pinned="right">
+                        <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="李美玲 的更多操作"></button>
+                      </td>
+                    </tr>
+                    <tr data-slot="data-table-add-row">
+                      <td data-slot="table-cell" colspan="6">
+                        <button type="button" data-slot="button" data-variant="text">
+                          <span data-slot="icon" data-name="plus" data-icon="inline-start" aria-hidden="true"></span>
+                          新增項目
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

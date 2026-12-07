@@ -54,6 +54,8 @@ variables:
   - src-v2/**/*
   - registry/**/*
   - tokens/**/*
+  # The docs site serves the experimental Vital UI pages and files.
+  - packages/vital-ui/**/*
   - .gitlab/.gitlab-ci.yml
 
 before_script:
@@ -67,6 +69,30 @@ test-job:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
+
+# Experimental @fed/vital-ui: browser tests that render the same screens
+# with plain HTML and each @ui-sdk runtime, compare their computed styles, and
+# check them against the committed snapshots (test/__snapshots__). A @ui-sdk
+# upgrade that shifts a style fails here with a readable diff.
+vital-ui-test:
+  stage: test
+  image: ${PLAYWRIGHT_IMAGE}
+  script:
+    - pnpm --filter @fed/vital-ui test
+    # The build regenerates the built-in icons from src-v2/icons/_source.
+    - git diff --exit-code -- packages/vital-ui/src/styles/icons.css
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - packages/vital-ui/**/*
+        - src-v2/icons/_source/**/*
+        # The build runs these: the icon paint rules and the token build.
+        - scripts/icon-paint.ts
+        - scripts/build-tokens.ts
+        - tokens/**/*
+        - pnpm-lock.yaml
+        - .gitlab/.gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main"'
 
 # Errors fail the job (unknown classes, raw colors). Warnings (no-restyle,
 # require-static-classes) do not: they are design questions that stay open

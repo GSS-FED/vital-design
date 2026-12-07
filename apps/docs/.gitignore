@@ -25,3 +25,7 @@ dist/
 components/previews/__sources__.ts
 content/docs/changelog.mdx
 content/docs/changelog.zh-tw.mdx
+
+# Experimental Vital UI pages (scripts/vital-ui.mts, pnpm vital-ui:build)
+public/vital-ui/
+components/contract/__data__.ts

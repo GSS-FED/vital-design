@@ -1,0 +1,65 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Defaults when data attributes are omitted:
+   *   data-variant="primary"
+   *   data-size="lg"
+   *   data-type="number"
+   */
+  [data-slot='badge'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary-500);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &[data-variant='success'] {
+      background-color: var(--success-500);
+    }
+
+    &[data-variant='warning'] {
+      background-color: var(--warning-500);
+    }
+
+    &[data-variant='destructive'] {
+      background-color: var(--destructive-500);
+    }
+
+    &[data-variant='info'] {
+      background-color: var(--info-500);
+    }
+
+    &[data-type='text'] {
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    &[data-size='md'] {
+      height: 16px;
+      padding: 0 6px;
+      font-size: 12px;
+      line-height: 16px;
+
+      &[data-type='text'] {
+        font-size: 10px;
+        line-height: 16px;
+      }
+    }
+
+    &[data-size='sm'] {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+    }
+  }
+}

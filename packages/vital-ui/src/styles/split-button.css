@@ -1,0 +1,288 @@
+@import './icons.css';
+
+@layer components {
+  [data-slot='split-button'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: stretch;
+    width: fit-content;
+    height: 30px;
+    overflow: hidden;
+    /* Figma M Default: Border Color #DEDEE2 = --border-overlap */
+    border: 1px solid var(--border-overlap);
+    border-radius: var(--radius-lg);
+    background-color: var(--background);
+    color: var(--grayscale-opacity-800);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    transition:
+      transform 150ms ease-in-out,
+      box-shadow 150ms ease-in-out,
+      opacity 150ms ease-in-out;
+
+    /* Figma Default Disabled: text and icons G/300, no veil */
+    &[data-disabled] {
+      color: var(--grayscale-opacity-300);
+    }
+
+    &[data-theme='primary'] {
+      border: 0;
+      background-color: transparent;
+      background-image: var(--gradient-primary-button);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    &[data-theme='success'] {
+      border: 0;
+      background-color: var(--success-500);
+      color: #ffffff;
+    }
+
+    &[data-theme='info'] {
+      border: 0;
+      background-color: var(--info-500);
+      color: #ffffff;
+    }
+
+    &[data-theme='warning'] {
+      border: 0;
+      background-color: var(--warning-500);
+      color: #ffffff;
+    }
+
+    &[data-theme='alarm'] {
+      border: 0;
+      background-color: var(--destructive-500);
+      color: #ffffff;
+    }
+
+    &[data-theme='dangerous'] {
+      color: var(--destructive-500);
+
+      &[data-disabled] {
+        color: var(--destructive-100);
+      }
+    }
+
+    /* Figma Primary Disabled: white 60% veil over the fill, content at 80%,
+       shadow kept. Applied to every solid theme. */
+    &:is(
+        [data-theme='primary'],
+        [data-theme='success'],
+        [data-theme='info'],
+        [data-theme='warning'],
+        [data-theme='alarm']
+      )[data-disabled] {
+      background-image: linear-gradient(
+        rgb(255 255 255 / 0.6),
+        rgb(255 255 255 / 0.6)
+      );
+      color: rgb(255 255 255 / 0.8);
+    }
+
+    &[data-theme='primary'][data-disabled] {
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6)),
+        var(--gradient-primary-button);
+    }
+
+    /* Large split buttons gain elevation shadow and subtle hover lift */
+    &[data-size='lg'] {
+      height: 32px;
+      border-radius: var(--radius-xl);
+      font-size: 16px;
+      line-height: 24px;
+      box-shadow: var(--shadow-base);
+
+      /* Figma L Default: no border, G/200 divider */
+      &:is(:not([data-theme]), [data-theme='default']) {
+        border: 0;
+
+        & [data-slot='split-button-separator'] {
+          background-color: var(--grayscale-opacity-200);
+        }
+      }
+
+      &:not([data-disabled]):hover {
+        transform: translateY(-1px);
+      }
+
+      &:not([data-disabled]):active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(35, 35, 50, 0.08);
+      }
+
+      &[data-theme='primary'] {
+        box-shadow: var(--shadow-button-primary);
+
+        &:not([data-disabled]):active {
+          box-shadow: var(--shadow-button-primary-active);
+        }
+      }
+
+      &[data-theme='success'] {
+        box-shadow: var(--shadow-button-success);
+
+        &:not([data-disabled]):active {
+          box-shadow: var(--shadow-button-success-active);
+        }
+      }
+
+      &[data-theme='info'] {
+        box-shadow: var(--shadow-button-info);
+
+        &:not([data-disabled]):active {
+          box-shadow: var(--shadow-button-info-active);
+        }
+      }
+
+      &[data-theme='warning'] {
+        box-shadow: var(--shadow-button-warning);
+
+        &:not([data-disabled]):active {
+          box-shadow: var(--shadow-button-warning-active);
+        }
+      }
+
+      &[data-theme='alarm'] {
+        box-shadow: var(--shadow-button-destructive);
+
+        &:not([data-disabled]):active {
+          box-shadow: var(--shadow-button-destructive-active);
+        }
+      }
+    }
+
+    /* Solid themes use translucent white hairline between action & trigger */
+    &:is(
+        [data-theme='primary'],
+        [data-theme='success'],
+        [data-theme='info'],
+        [data-theme='warning'],
+        [data-theme='alarm']
+      )
+      [data-slot='split-button-separator'] {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  :is(
+      [data-slot='split-button-action'],
+      [data-slot='split-button-trigger']
+    ) {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        opacity 150ms ease-in-out,
+        background-color 150ms ease-in-out;
+    }
+
+    &:not(:disabled):not([data-disabled]):hover::before {
+      background-color: var(--grayscale-opacity-100);
+      opacity: 1;
+    }
+
+    &:not(:disabled):not([data-disabled]):active::before {
+      background-color: var(--grayscale-opacity-200);
+      opacity: 1;
+    }
+
+    /* The pill clips its segments, so the focus ring sits on the root (below)
+       and the focused segment is tinted like hover. */
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::before {
+      background-color: var(--grayscale-opacity-100);
+      opacity: 1;
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+    }
+
+    &:disabled {
+      pointer-events: none;
+    }
+  }
+
+  /* Same ring as Button's --shadow-focus-primary / --shadow-focus-destructive,
+     drawn as an outline so it isn't clipped and doesn't replace the elevation. */
+  [data-slot='split-button']:has(:focus-visible) {
+    outline: 2px solid var(--primary-200);
+    outline-offset: 0;
+
+    &:is([data-theme='alarm'], [data-theme='dangerous']) {
+      outline-color: var(--destructive-200);
+    }
+  }
+
+  [data-slot='split-button-action'] {
+    padding: 0 8px 0 16px;
+
+    &:has([data-icon='inline-start']) {
+      padding-left: 12px;
+    }
+  }
+
+  [data-slot='split-button-separator'] {
+    display: block;
+    width: 1px;
+    align-self: stretch;
+    flex-shrink: 0;
+    background-color: var(--border-overlap);
+  }
+
+  [data-slot='split-button-trigger'] {
+    padding: 0 8px 0 4px;
+
+    &:not(:has(> svg, > [data-slot='icon']))::after {
+      content: '';
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: var(--vd-icon-angle-down) center / contain no-repeat;
+      transition: transform 150ms ease-in-out;
+    }
+
+    &:is([data-open], [data-popup-open]):not(:has(> svg, > [data-slot='icon']))::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  [data-slot='split-button'][data-size='lg']
+    [data-slot='split-button-trigger']:not(:has(> svg, > [data-slot='icon']))::after {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -1,0 +1,15 @@
+/* Everything the showcase scenes load: the contract, then each scene's own
+   layout CSS (built from VD tokens only). Same file for every runtime. */
+@import '@fed/vital-ui/tokens.css';
+@import '@fed/vital-ui/styles.css';
+@import '@fed/vital-ui/icons.css';
+@import './settings/scene.css';
+@import './projects/scene.css';
+@import './dialogs/scene.css';
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  font-family: var(--font-sans);
+  color: var(--grayscale-opacity-800);
+}

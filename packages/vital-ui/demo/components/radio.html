@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>radio：Vital UI</title>
+  </head>
+  <body data-component="radio">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>選取狀態 × 可用狀態</h2>
+        <p>16×16 圓形。選中時 @ui-sdk 在 radio 和 <code>radio-indicator</code> 加 <code>data-checked</code>；indicator 留空，樣式畫出白點，沒選時不放 indicator。錯誤用 <code>aria-invalid="true"</code>（紅框加紅色光暈）。滑過和聚焦出現 primary 光暈，要用滑鼠和鍵盤看。</p>
+        <div class="cg-matrix" style="--cg-cols: 2">
+          <span></span><span class="cg-label">沒選</span><span class="cg-label">選中</span>
+          <span class="cg-label">可用</span>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="false"></button>
+            每天
+          </label>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked>
+              <span data-slot="radio-indicator" data-checked></span>
+            </button>
+            每週
+          </label>
+          <span class="cg-label">停用</span>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="false" disabled data-disabled></button>
+            每天
+          </label>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked disabled data-disabled>
+              <span data-slot="radio-indicator" data-checked data-disabled></span>
+            </button>
+            每週
+          </label>
+          <span class="cg-label">錯誤</span>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="false" aria-invalid="true" data-invalid></button>
+            每天
+          </label>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>群組</h2>
+        <p>選一個項目用 <code>radio-group</code>，每個選項是 <code>&lt;label data-slot="choice"&gt;</code>、控制項在前，直接放在群組裡，選項相隔 16。超過 5 個選項改用 select。</p>
+        <div class="cg-row" style="align-items: flex-start; gap: 64px">
+          <div data-slot="field" style="width: 240px">
+            <span data-slot="field-label" id="cg-radio-frequency">摘要頻率</span>
+            <div data-slot="radio-group" role="radiogroup" aria-labelledby="cg-radio-frequency">
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                每天
+              </label>
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked>
+                  <span data-slot="radio-indicator" data-checked></span>
+                </button>
+                每週
+              </label>
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+                每月
+              </label>
+            </div>
+          </div>
+          <div data-slot="field" data-invalid style="width: 240px">
+            <span data-slot="field-label" id="cg-radio-visibility" data-required>可見範圍</span>
+            <div data-slot="radio-group" role="radiogroup" aria-labelledby="cg-radio-visibility" aria-required="true" aria-describedby="cg-radio-visibility-error">
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="false" aria-invalid="true" data-invalid></button>
+                只有成員
+              </label>
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="false" aria-invalid="true" data-invalid></button>
+                公司內所有人
+              </label>
+            </div>
+            <p data-slot="field-error" id="cg-radio-visibility-error">請選擇可見範圍。</p>
+          </div>
+          <div data-slot="field" data-disabled style="width: 240px">
+            <span data-slot="field-label" id="cg-radio-plan">方案</span>
+            <div data-slot="radio-group" role="radiogroup" aria-labelledby="cg-radio-plan" aria-disabled="true" data-disabled>
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked disabled data-disabled>
+                  <span data-slot="radio-indicator" data-checked data-disabled></span>
+                </button>
+                標準版
+              </label>
+              <label data-slot="choice">
+                <button data-slot="radio" type="button" role="radio" aria-checked="false" disabled data-disabled></button>
+                企業版
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>長標籤</h2>
+        <p>圓圈對齊標籤的第一行。</p>
+        <div data-slot="radio-group" role="radiogroup" aria-label="封存方式" style="max-width: 360px">
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="true" data-checked>
+              <span data-slot="radio-indicator" data-checked></span>
+            </button>
+            封存：保留所有檔案與留言，成員可以檢視但不能修改，之後可以還原。
+          </label>
+          <label data-slot="choice">
+            <button data-slot="radio" type="button" role="radio" aria-checked="false" tabindex="-1"></button>
+            刪除：30 天後永久刪除，期間可以由管理員復原。
+          </label>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

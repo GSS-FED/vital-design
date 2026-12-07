@@ -16,3 +16,12 @@ services:
       url: /
       title: Fixture app
       description: One URL per src-v2 story and docs example (?id=<story id>). Files in visual/fixtures/playground/ are listed first.
+  vital-ui:
+    command: >-
+      cd packages/vital-ui && pnpm run build:tokens && pnpm run build:icons &&
+      pnpm exec vite --config demo/vite.config.ts --host 0.0.0.0 --port "$PORT" --strictPort
+    health: /vital-ui/demo/components/index.html
+    portal:
+      url: /vital-ui/demo/components/index.html
+      title: Vital UI 元件頁
+      description: packages/vital-ui 的元件頁（demo/components），每頁在瀏覽器裡檢查 data-* 值和覆蓋率；showcase 場景在 /vital-ui/demo/showcase/react.html。

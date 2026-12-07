@@ -24,8 +24,8 @@ pnpm run lint:design:audit # 對 blocks 跑 no-restyle，定期找跨 block 重�
 pnpm run format            # Prettier 格式化
 pnpm run storybook:build   # 把 v1 Storybook 打包成靜態網頁（不進 CI）
 pnpm run icons:build       # 從 src-v2/icons/_source/*.svg 重新產生 icon .tsx
-pnpm run tokens:build      # 重建所有 token 平台（generated.css + vital-theme-vars.ts）
-pnpm run tokens:build:css  # 僅重建 CSS tokens
+pnpm run tokens:build      # 重建所有 token 平台（generated.css + tokens.css + tokens.json + vital-theme-vars.ts）
+pnpm run tokens:build:css  # 僅重建 CSS tokens（generated.css + tokens.css）
 pnpm run registry:generate # 從 registry/*.ts 產生 registry.json
 pnpm run registry:build    # 產生 registry.json + 建置 public/r/
 pnpm run registry:validate # 驗證 registry 完整性與 npm 依賴宣告（CI 用）
@@ -100,7 +100,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
   - `tokens/semantic/` - intent-based（shadows, gradients, color aliases）
   - `tokens/component/` - component-specific（avatar, tag）
   - `tokens/dark/` - 既有色的暗色覆寫（primitive，以及已存在的 `background` / `card` / `popover`；沒有亮色對應的名稱不要加；Style Dictionary source 不含這個資料夾）
-  - 建置輸出：`src-v2/styles/tokens/generated.css`（CSS）、`registry/vital-theme-vars.ts`（TypeScript）
+  - 建置輸出：`src-v2/styles/tokens/generated.css`（Tailwind v4 CSS）、`src-v2/styles/tokens/tokens.css`（純 CSS `:root`/`.dark`，無 `@theme inline`）、`src-v2/styles/tokens/tokens.json`（JSON）、`registry/vital-theme-vars.ts`（TypeScript）
 
 ### 文件站（apps/docs/）
 
@@ -111,6 +111,8 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 - `apps/docs/components/vital-components.ts` - `'use client'` barrel，MDX 頁面可直接 import 元件做靜態 preview（無需 state 時使用）
 - `apps/docs/content/docs/` - MDX 文件內容（changelog.mdx 由 `content/changelog/` 產生、components/、blocks/、getting-started/、design-tokens/、registry/）
 - `apps/docs/content/changelog/` - 文件站 changelog（只寫給元件庫使用者，規則見「AI 行為指引」）。一則一對檔：`YYYY-MM-DD-HHmm-<slug>.mdx` + `.zh-tw.mdx`，用 `pnpm changelog:new <slug>` 建立；frontmatter 只有 `title`。頁面依檔名的月份分組（`## Month YYYY`），組內每則是 `### title`、依檔名時間新的在上；內文的小標從 `####` 開始。`apps/docs/scripts/changelog.mts` 在 docs dev/build 前把它們組成 `content/docs/changelog.mdx` 與 `changelog.zh-tw.mdx`（gitignore，勿手改），缺任一語言就 build 失敗。這樣每個 MR 只新增檔案，不會在頁首互相衝突。不要接 semantic-release 或 npm 版號
+- `apps/docs/content/docs/experimental/` - 實驗性的 `@fed/vital-ui`（`packages/vital-ui`）文件，和 registry 是不同路線：`design-system`（CSS contract、給 agent 的檔案）與 `ui-sdk`（其中一種 runtime）。另有展示頁 `/zh-tw/showcase`（`app/zh-tw/showcase/`、`components/vd-showcase/`，不在 sidebar、`noindex`），在瀏覽器裡現場比對 `demo/showcase/` 各場景在四種 runtime 的 computed style。套件的 `demo/components/` 是一個元件一頁的 plain HTML 參考頁（`support.yaml` 的 `figmaLinks` 放 Figma 連結），打開時和 `test/components.test.ts` 都檢查 data-* 值合法、宣告的 slot 與值都有展示，並把樣式記成 `test/__snapshots__/components/*.txt`；輸出在 `/vital-ui/demo/components/`，orb 裡由 `.amp/services.yaml` 的 `contract` 服務開 portal。`pnpm vital-ui:build`（docs dev/build 前自動跑）建置套件的 `demo/` 成 iframe 用的靜態頁、複製 `llms.txt`／`support.yaml` 到 `public/vital-ui/`（設計規則不複製，只記在 `rules.lock.yaml` 釘住的 commit），並產生 `components/contract/__data__.ts`（都 gitignore）。不加 changelog
+- `apps/docs/lib/docs-page.tsx` - en 與 zh-tw 文件路由共用的頁面元件與 metadata（Next.js 的 page 檔只能 export Next.js 定義的欄位，所以不放在 `app/` 裡）
 - `apps/docs/source.config.ts` - Fumadocs MDX 設定（rehype-pretty-code）
 - `apps/docs/app/api/search/route.ts` - Orama 全文搜尋 API
 - 路徑別名：`@/` → `src-v2/`（元件庫），`~/` → `apps/docs/`（文件站）
@@ -170,7 +172,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 
 ## Known Gotchas
 
-- **Icon 系統**：icon 真實 source 是 `src-v2/icons/_source/*.svg`，分 `custom/` 與 `fontawesome/` 兩個 folder（FA 限 Free CC BY 4.0，附 `CREDITS.md`）。`.tsx` 由 `pnpm run icons:build`（SVGR）產生，**不要手改**——改 SVG 然後重跑。所有 icon API 統一為 `SVGProps<SVGSVGElement>`，預設 `width="1em" height="1em"` 與 `aria-hidden="true"`。`icons:build` 把所有非 `none` 的 `fill` / `stroke` 顏色改成 `currentColor`，`none` 保持 `none`；根節點沒寫 `fill` 時補 `currentColor`（SVG 預設黑色填色）。每個有 stroke 的形狀都帶同一個 `stroke-width` 時，提到根節點（呼叫端可用 `strokeWidth` 一次覆寫）；`stroke-linecap` / `stroke-linejoin` 留在原位。形狀自己和祖先都沒有 fill / stroke 會讓 build 失敗（避免 icon 渲染成空白）。**Figma → VD**：照 `add-icon` skill（`.agents/skills/add-icon/SKILL.md`）。重點：只匯出 Figma Icons 頁左側「SVG」欄（20×20，Regular 線寬 1.3、Solid 1.75），不要匯出 outline 過的 component；換圖時覆蓋原檔、不改名；元件裡的 icon class 用 Figma frame 尺寸。尺寸用 Tailwind `size-N`（或父層 `text-N` 經 `1em` 繼承），顏色用 `text-*` utility，**禁止 `color` / `opacity` / `fillOpacity` props**。需要動畫的 spinner 用 `<Spinner />` wrapper（含 `animate-spin` 與 `role="status"`），不要直接用 `SpinnerIcon`。每個 icon 各自一個檔案、各自一個 registry item（名稱跟設計的 Notion icon 清單一致，例如 angle-down、xmark、ban、calendar-days、magnifying-glass），import 走精確路徑（例：`@/icons/AngleDownIcon`），不使用 barrel。
+- **Icon 系統**：icon 真實 source 是 `src-v2/icons/_source/*.svg`，分 `custom/` 與 `fontawesome/` 兩個 folder（FA 限 Free CC BY 4.0，附 `CREDITS.md`）。`.tsx` 由 `pnpm run icons:build`（SVGR）產生，**不要手改**——改 SVG 然後重跑。所有 icon API 統一為 `SVGProps<SVGSVGElement>`，預設 `width="1em" height="1em"` 與 `aria-hidden="true"`。`icons:build` 把所有非 `none` 的 `fill` / `stroke` 顏色改成 `currentColor`，`none` 保持 `none`；根節點沒寫 `fill` 時補 `currentColor`（SVG 預設黑色填色）。每個有 stroke 的形狀都帶同一個 `stroke-width` 時，提到根節點（呼叫端可用 `strokeWidth` 一次覆寫）；`stroke-linecap` / `stroke-linejoin` 留在原位。形狀自己和祖先都沒有 fill / stroke 會讓 build 失敗（避免 icon 渲染成空白）。**Figma → VD**：照 `add-icon` skill（`.agents/skills/add-icon/SKILL.md`）。重點：只匯出 Figma Icons 頁左側「SVG」欄（20×20，Regular 線寬 1.3、Solid 1.75），不要匯出 outline 過的 component；換圖時覆蓋原檔、不改名；元件裡的 icon class 用 Figma frame 尺寸。尺寸用 Tailwind `size-N`（或父層 `text-N` 經 `1em` 繼承），顏色用 `text-*` utility，**禁止 `color` / `opacity` / `fillOpacity` props**。需要動畫的 spinner 用 `<Spinner />` wrapper（含 `animate-spin` 與 `role="status"`），不要直接用 `SpinnerIcon`。同一份 `_source` 也由 `packages/vital-ui/scripts/build-icons.ts` 產生 Vital UI 的 icon（元件內建的 `src/styles/icons.css` 要 commit，CI 會檢查是否最新；`dist/` 的 `icons.json`（IconifyJSON，prefix `vd`）、`icons/*.svg`、`icons.css` 不進 git），registry 的分發方式不變。每個 icon 各自一個檔案、各自一個 registry item（名稱跟設計的 Notion icon 清單一致，例如 angle-down、xmark、ban、calendar-days、magnifying-glass），import 走精確路徑（例：`@/icons/AngleDownIcon`），不使用 barrel。
 - **Icon 導入**：元件源碼禁止 barrel import，需指定完整路徑（例：`@/icons/MagnifyingGlassIcon`）；registry 安裝時 icons 會落在 `src/components/icons/*`，元件 registryDependencies 應列精確的 `@vital-design/icon-*`，不要用整包 `@vital-design/vital-icons`；stories/test 不走 registry 分發，不受此限
 - **Colors**：元件一律使用 CSS variables（`var(--primary-500)`）或 Tailwind utility class
 - **Shadows**：同上，使用 `var(--shadow-emphasis)` 等 CSS variables

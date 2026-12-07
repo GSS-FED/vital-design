@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>autocomplete：Vital UI</title>
+  </head>
+  <body data-component="autocomplete">
+    <!-- Open panels, drawn in the page: each sits 8px under its field
+         (sideOffset 8), as wide as the field (--anchor-width, which @ui-sdk
+         sets). -->
+    <main class="cg-page">
+      <style>
+        .cg-fields {
+          display: grid;
+          grid-template-columns: repeat(4, 240px);
+          gap: 8px 24px;
+
+          & .cg-label {
+            font-size: var(--text-caption-2);
+            line-height: var(--text-caption-2--line-height);
+            color: var(--grayscale-opacity-600);
+          }
+        }
+
+        .cg-stage {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 48px;
+        }
+
+        .cg-anchor {
+          position: relative;
+          width: 240px;
+        }
+
+        .cg-popup {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          margin-top: 8px;
+          --anchor-width: 240px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>欄位</h2>
+        <p>
+          值是自由輸入的文字（例如搜尋字詞），資料量很大時用：<code>autocomplete-input-group</code> 裡放 <code>autocomplete-input</code>、有文字時的空 <code>autocomplete-clear</code>（畫出清除圖示）和空的 <code>autocomplete-trigger</code>（畫出箭頭）。32px，和 select 一樣。錯誤用 <code>aria-invalid="true"</code>。
+        </p>
+        <div class="cg-fields">
+          <span class="cg-label">未填</span>
+          <span class="cg-label">已填（可清除）</span>
+          <span class="cg-label">錯誤</span>
+          <span class="cg-label">停用</span>
+          <div data-slot="autocomplete-input-group">
+            <input data-slot="autocomplete-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" />
+            <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="false" tabindex="-1"></button>
+          </div>
+          <div data-slot="autocomplete-input-group">
+            <input data-slot="autocomplete-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" value="品牌視覺" />
+            <button type="button" data-slot="autocomplete-clear" aria-label="清除"></button>
+            <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="false" tabindex="-1"></button>
+          </div>
+          <div data-slot="autocomplete-input-group">
+            <input data-slot="autocomplete-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" aria-invalid="true" />
+            <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="false" tabindex="-1"></button>
+          </div>
+          <div data-slot="autocomplete-input-group">
+            <input data-slot="autocomplete-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" value="品牌視覺" disabled />
+            <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="false" tabindex="-1" disabled></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>開啟：建議清單</h2>
+        <p>
+          <code>autocomplete-content</code> 只列建議，不放第二個搜尋框；打開時箭頭朝上。符合的字用 <code>&lt;mark&gt;</code> 標出（primary 色）；<code>data-highlighted</code> 是滑鼠移上或鍵盤移到的建議。值必須是既有選項時改用 combobox。
+        </p>
+        <div class="cg-stage" style="height: 180px">
+          <div class="cg-anchor">
+            <div data-slot="autocomplete-input-group">
+              <input data-slot="autocomplete-input" role="combobox" aria-expanded="true" aria-controls="cg-autocomplete-list-1" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" value="品牌" />
+              <button type="button" data-slot="autocomplete-clear" aria-label="清除"></button>
+              <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="true" tabindex="-1" data-open></button>
+            </div>
+            <div data-slot="autocomplete-content" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div id="cg-autocomplete-list-1" data-slot="autocomplete-list" role="listbox" aria-label="標籤建議">
+                <div data-slot="autocomplete-item" role="option" data-highlighted><span data-slot="autocomplete-item-text"><mark>品牌</mark>視覺</span></div>
+                <div data-slot="autocomplete-item" role="option"><span data-slot="autocomplete-item-text"><mark>品牌</mark>識別</span></div>
+                <div data-slot="autocomplete-item" role="option"><span data-slot="autocomplete-item-text">子<mark>品牌</mark>規劃</span></div>
+                <div data-slot="autocomplete-item" role="option" aria-disabled="true" data-disabled><span data-slot="autocomplete-item-text">舊<mark>品牌</mark>（已停用）</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>沒有建議</h2>
+        <p><code>autocomplete-empty</code> 在沒有符合的建議時顯示文字；有建議時讓它空著（空的時候隱藏）。輸入的文字仍然是有效的值。</p>
+        <div class="cg-stage" style="height: 90px">
+          <div class="cg-anchor">
+            <div data-slot="autocomplete-input-group">
+              <input data-slot="autocomplete-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-label="標籤" placeholder="輸入標籤" value="年終尾牙" />
+              <button type="button" data-slot="autocomplete-clear" aria-label="清除"></button>
+              <button type="button" data-slot="autocomplete-trigger" aria-label="顯示標籤建議" aria-expanded="true" tabindex="-1" data-open></button>
+            </div>
+            <div data-slot="autocomplete-content" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="autocomplete-empty" role="status">沒有符合的建議</div>
+              <div data-slot="autocomplete-list" role="listbox" aria-label="標籤建議"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

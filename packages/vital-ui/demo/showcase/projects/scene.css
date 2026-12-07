@@ -1,0 +1,187 @@
+/* projects scene layout: VD tokens only. */
+.sc-projects {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 860px;
+  padding: 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grayscale-opacity-800);
+}
+
+/* Breadcrumb, title and the main action. */
+.sc-projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-projects-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sc-projects-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sc-projects-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--grayscale-opacity-900);
+}
+
+.sc-projects-total {
+  color: var(--grayscale-opacity-600);
+}
+
+/* Filters: search, quick chips, then the owner and tag fields. */
+.sc-projects-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-projects-search {
+  flex: none;
+  width: 240px;
+}
+
+.sc-projects-fields {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.sc-projects-field {
+  flex: none;
+  width: 148px;
+}
+
+/* The project table: the contract styles it; the scene sets column widths. */
+.sc-projects-table {
+  table-layout: fixed;
+}
+
+.sc-projects-col-category {
+  width: 100px;
+}
+
+.sc-projects-col-members {
+  width: 172px;
+}
+
+.sc-projects-col-progress {
+  width: 150px;
+}
+
+.sc-projects-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--grayscale-opacity-900);
+}
+
+.sc-projects-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grayscale-opacity-600);
+}
+
+/* The badge's tooltip trigger. */
+.sc-projects-unread {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  font: inherit;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Recent activity, loading: an avatar and three lines of skeletons. */
+.sc-projects-activity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sc-projects-activity-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.sc-projects-activity-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sc-projects-activity-title {
+  width: 40%;
+  height: 16px;
+}
+
+.sc-projects-activity-text {
+  width: 75%;
+  height: 12px;
+}
+
+.sc-projects-activity-time {
+  width: 20%;
+  height: 12px;
+}
+
+/* The scene is measured once it stops changing (test/showcase.test.tsx and
+   the landing page's live check), so hold the pulse still here. */
+.sc-projects [data-slot='skeleton'] {
+  animation: none;
+}
+
+/* plain.html only: the open Menu and Tooltip, placed where @ui-sdk's anchor
+   positioning puts them (sideOffset 8). */
+.sc-projects-anchor {
+  position: relative;
+  /* Not a flex container, so the trigger inside keeps its own display. */
+  display: inline-block;
+}
+
+.sc-projects-open-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  margin-top: 8px;
+}
+
+.sc-projects-open-tooltip {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: 100%;
+  width: max-content;
+  margin-left: 8px;
+
+  & [data-slot='tooltip-arrow'] {
+    position: absolute;
+    top: 10px;
+  }
+}

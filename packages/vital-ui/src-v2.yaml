@@ -1,0 +1,185 @@
+# Hand-written. Where each contract component lives in src-v2 (the registry's
+# React components) and what src-v2 calls its parts, so the two can be compared
+# by slot. test/src-v2-slots.test.tsx renders every docs example in `folders`,
+# opens its popups, and writes what it finds next to the contract in
+# test/__snapshots__/src-v2-slots.md. It fails when an entry here goes stale.
+#
+# folders: under src-v2/components/. Empty when src-v2 doesn't have it.
+# slots: src-v2 slot -> contract slot, only where the two are the same part
+#   (the same Base UI / @ui-sdk part) and shadcn and @ui-sdk happen to name it
+#   differently. Same-named slots need no entry. `null` marks a src-v2 slot
+#   that has a contract slot's name but is a different part. Parts that differ
+#   in more than the name are not mapped; describe them in notes. The contract
+#   styles select only the contract's names; this file is the only mapping.
+# open: CSS selector of extra elements to click in the examples, beyond popup
+#   triggers, for UI that only appears after an action, such as toasts.
+# notes: differences a slot alias can't express; printed with the table.
+components:
+  button:
+    folders: [button]
+  split-button:
+    folders: [button/split-button]
+    notes:
+      - "src-v2 builds SplitButton from a `button-group` holding two plain `button`s (restyled with `!important`) and a `button-group-separator`; those slots are shared with Button and ButtonGroup, so they can't be aliased. The `split-button` root is `display: contents`."
+  button-group:
+    folders: [button/button-group]
+    notes:
+      - src-v2's ButtonGroup also has `button-group-text` and a vertical orientation, which the contract leaves out. src-v2 builds SplitButton from it; the contract's split-button stays separate.
+  field:
+    folders: [field]
+  input:
+    folders: [input/input]
+  number-input:
+    folders: [input/number-input]
+  textarea:
+    folders: [textarea]
+  select:
+    folders: [select]
+    slots:
+      select-item-check: select-item-indicator
+    notes:
+      - src-v2 also has a `select-item-indicator`, the check inside a multiple-select row's `select-item-checkbox`; it isn't the contract's select-item-indicator.
+  checkbox:
+    folders: [checkbox]
+    notes:
+      - src-v2 has no CheckboxGroup or choice part; its examples put each Checkbox in a horizontal `field` with a `field-label`.
+  radio:
+    folders: [radio-group]
+    slots:
+      radio-group-item: radio
+      radio-group-indicator: radio-indicator
+    notes:
+      - Each option is a horizontal `field` with a `field-label`, not a choice part.
+  switch:
+    folders: [switch]
+  tabs:
+    folders: [tabs]
+    slots:
+      tabs-trigger: tabs-tab
+      tabs-content: tabs-panel
+  dialog:
+    folders: [dialog]
+    notes:
+      - A Button passed as `render` to a trigger or close part loses `data-slot="button"` to that part's slot but keeps Button's data-variant / data-size.
+  alert-dialog:
+    folders: [alert-dialog]
+    notes:
+      - AlertDialogContent has no size option.
+      - src-v2 nests title and description in `alert-dialog-header` inside `alert-dialog-body`, followed by `alert-dialog-footer`; the contract reuses dialog-header / -body / -footer.
+  sheet:
+    folders: [sheet]
+    slots:
+      sheet-content: drawer-content
+      sheet-title: drawer-title
+      sheet-description: drawer-description
+      sheet-close: drawer-close
+      sheet-overlay: drawer-backdrop
+    notes:
+      - src-v2's Sheet is Base UI Dialog; the contract's is @ui-sdk's drawer. src-v2 is modal by default and has no viewport part; the contract's side panel is non-modal.
+  popover:
+    folders: [popover]
+  tooltip:
+    folders: [tooltip]
+  menu:
+    folders: [dropdown-menu]
+    slots:
+      dropdown-menu-content: menu-content
+      dropdown-menu-item: menu-item
+      dropdown-menu-label: menu-group-label
+      dropdown-menu-separator: menu-separator
+      dropdown-menu-trigger: menu-trigger
+      # A submenu's trigger: @ui-sdk's menu-trigger placed inside menu-content.
+      dropdown-menu-sub-trigger: menu-trigger
+    notes:
+      - src-v2 marks a destructive item with data-variant="destructive"; the contract uses data-destructive (what @ui-sdk writes from its destructive prop).
+      - The checkbox and radio items were removed from the contract on purpose (an action menu has no checked state); src-v2 still has them.
+  separator:
+    folders: [separator]
+  badge:
+    folders: [badge]
+  tag:
+    folders: [tag]
+  chips:
+    folders: [chip]
+    notes:
+      - "Not mapped: src-v2's Chip (`chip`, `chip-icon`) is a standalone pressed-state button with no group; the contract defines chips as a variant of @ui-sdk's toggle group (`toggle-group[data-variant=chips]` > `toggle`). Whether the contract gets its own chip is open."
+      - src-v2 has no chip group; its examples wrap chips in a plain `div role="group"`.
+  card:
+    folders: [card]
+  table:
+    folders: [table]
+    notes:
+      - src-v2 marks a checked row with data-state="selected"; the contract uses data-selected. src-v2 also has table-footer and table-caption, which the contract leaves out.
+  data-table:
+    folders: []
+    notes:
+      - src-v2's Grid is the data-table block (src-v2/blocks/data-table), outside the components this test renders. It uses the table-* slots plus data-table-* parts; it marks a checked row data-state="selected" (contract data-selected) and keeps editability in column meta, so the contract's data-editable is not in its DOM yet.
+  alert:
+    folders: [alert]
+  avatar:
+    folders: [avatar]
+  pagination:
+    folders: [pagination]
+    slots:
+      pagination-content: pagination-list
+  table-pagination:
+    folders: []
+    notes:
+      - src-v2's table-pagination is a block (src-v2/blocks/table-pagination) with only the root slot; its summary prop covers both page size and the total, which the contract splits into table-pagination-page-size and table-pagination-summary.
+  breadcrumb:
+    folders: [breadcrumb]
+  input-group:
+    folders: [input/input-group]
+    slots:
+      input-group-control: input
+    notes:
+      - src-v2 also has block-start / block-end addons and InputGroup around a Textarea; the contract leaves both out. src-v2 has no clear button or character counter part (`input-clear`, `input-count`).
+  search-bar:
+    folders: [search-bar]
+    notes:
+      - "Not mapped: src-v2's SearchBar (`search-bar` > `input-group-control`) is a component built from InputGroup; the contract has no search-bar component and no general input-group, only `input-group[data-variant=search-*]`. A contract gap to fill, not a naming difference."
+      - SearchBar has one look and no clear button; the contract's search-primary / search-secondary variants have no src-v2 equivalent.
+  progress:
+    folders: [progress]
+  skeleton:
+    folders: [skeleton]
+  spinner:
+    folders: [spinner]
+    notes:
+      - Both draw src-v2's half-circle arc (icons/_source/custom/spinner.svg). src-v2 renders it as an <svg>; the contract's spinner is an empty element the styles draw.
+  slider:
+    folders: [slider]
+  toast:
+    folders: [toast]
+    open: '[data-slot=button]'
+    slots:
+      toast-viewport: toast-region
+    notes:
+      - src-v2 renders toasts straight in the viewport; there is no list part.
+  segmented:
+    folders: []
+  combobox:
+    folders: [combobox]
+    slots:
+      combobox-search-input: combobox-input
+      combobox-item-check: combobox-item-indicator
+      combobox-item-indicator: null
+    notes:
+      - src-v2's `combobox-item-indicator` is the check inside a multiple-select row's `combobox-item-checkbox`; the single-select check is `combobox-item-check`.
+      - src-v2's `combobox-group`, like @ui-sdk's, groups options in the list. The input with its trigger and clear button is `combobox-input-group` on both sides; the docs examples don't use it.
+  autocomplete:
+    folders: [autocomplete]
+    slots:
+      autocomplete-popup: autocomplete-content
+    notes:
+      - src-v2's `autocomplete-group`, like @ui-sdk's, groups options in the list; the contract doesn't style it.
+  toolbar:
+    folders: [toolbar]
+    notes:
+      - Toolbar buttons are plain `button`s; src-v2 has no toolbar-button slot, count part or batch variant.
+  date-picker:
+    folders: [calendar, time-picker]
+    notes:
+      - Not a naming difference. The contract's date-picker-*, calendar-* and time-input parts are @ui-sdk's; src-v2 has no DatePicker or TimeInput (its examples compose Calendar with InputGroup and Popover), which accounts for the date-picker-* and time-input rows.
+      - src-v2's Calendar is react-day-picker, which renders the header, heading, previous / next buttons, grid and weekday cells without a data-slot. Not mapped: the contract's calendar-day is the cell, src-v2's calendar-day-button is the button inside it.
+      - The time panel is the contract's own markup (no @ui-sdk part) and uses src-v2's names, time-picker / -column / -item. The contract marks the current item data-current; src-v2 writes data-selected.

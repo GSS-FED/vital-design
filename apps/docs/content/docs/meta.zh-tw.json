@@ -6,6 +6,7 @@
     "examples",
     "design-tokens",
     "registry",
+    "experimental",
     "changelog",
     "[llms.txt](/llms.txt)"
   ]

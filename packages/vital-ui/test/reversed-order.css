@@ -1,0 +1,6 @@
+@import '@fed/vital-ui/tokens.css';
+@import '@fed/vital-ui/styles.css';
+@import 'tailwindcss';
+@import '../../../src-v2/styles/tokens/generated.css';
+
+@custom-variant dark (&:is(.dark *));

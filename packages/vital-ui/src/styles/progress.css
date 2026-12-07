@@ -1,0 +1,91 @@
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Figma Progress: a 4px track (G/200, radius 2) filled with Primary/500;
+     the message sits under it in Caption 2 (12/16, G/600), 4px away.
+     data-status="warning" or "success" on the root colors the fill and the
+     message, which then gets the status icon. Wait is value null: an empty
+     track, no animation. */
+  [data-slot='progress'] {
+    --vd-progress-color: var(--primary-500);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-600);
+
+    &[data-status='warning'] {
+      --vd-progress-color: var(--warning-500);
+      color: var(--warning-500);
+    }
+
+    &[data-status='success'] {
+      --vd-progress-color: var(--success-500);
+      color: var(--success-500);
+    }
+  }
+
+  [data-slot='progress-track'] {
+    position: relative;
+    order: -1;
+    flex: 1 0 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--grayscale-opacity-200);
+  }
+
+  [data-slot='progress-indicator'] {
+    height: 100%;
+    border-radius: 2px;
+    background-color: var(--vd-progress-color);
+    transition: width 200ms ease-out;
+
+    &[data-indeterminate] {
+      width: 0;
+    }
+  }
+
+  :is([data-slot='progress-label'], [data-slot='progress-value']) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  :is([data-status='warning'], [data-status='success'])
+    > :is(
+      [data-slot='progress-label'],
+      [data-slot='progress-value']
+    ):not(
+      :is([data-slot='progress-label'], [data-slot='progress-value'])
+        ~ *
+    )::before {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: var(--vd-icon-circle-check-solid) center / contain no-repeat;
+  }
+
+  /* Figma draws triangle-exclamation, which VD's icon set doesn't have yet. */
+  [data-status='warning']
+    > :is(
+      [data-slot='progress-label'],
+      [data-slot='progress-value']
+    ):not(
+      :is([data-slot='progress-label'], [data-slot='progress-value'])
+        ~ *
+    )::before {
+    mask-image: var(--vd-icon-circle-exclamation-solid);
+  }
+}
