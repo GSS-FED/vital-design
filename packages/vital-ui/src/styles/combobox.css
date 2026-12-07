@@ -348,6 +348,19 @@
       background-color: var(--grayscale-opacity-100);
     }
 
+    /* Without a runtime nothing sets data-highlighted, so the row under
+       the pointer shows it. Once a runtime highlights a row, only that one
+       does. */
+    :where(
+        [data-slot='combobox-content'],
+        [data-slot='autocomplete-content'],
+        [data-slot='combobox-list'],
+        [data-slot='autocomplete-list']
+      ):not(:has([data-highlighted]))
+      &:hover:not([data-disabled]) {
+      background-color: var(--grayscale-opacity-100);
+    }
+
     &:active {
       background-color: var(--grayscale-opacity-200);
     }

@@ -9,6 +9,8 @@ setup:
     - '@fed/vital-ui/styles.css'
   perComponentCss: '@fed/vital-ui/styles/<component>.css'
   darkMode: Add class="dark" to an ancestor (usually <html>).
+  perComponentManifest: 'styles/manifest.json next to the hosted files: for each styles/<component>.css, the files inlined into it (includes) and the data-slot values it styles (slots). Check that the files a page links cover every data-slot it renders.'
+  layers: 'Every stylesheet declares @layer ui-sdk, theme, base, components, utilities;. Declare that same line before any CSS of your own that uses those layer names (such as a @layer base reset), so the layers keep this order. Unlayered CSS beats every layer.'
   attributePlacement: Put data-* attributes on the element that carries data-slot. @ui-sdk/web wraps native controls (<ui-button><button>), so put them on the inner element there.
 foundation:
   # For anything not in components: use these tokens instead of literal values.
@@ -240,6 +242,7 @@ components:
           - ghost
     rules:
       - Do not put important instructions only in the placeholder.
+      - Native date, time and datetime-local inputs take data-slot="input" too; their picker is the browser's. Use date-picker for VD's calendar.
   number-input:
     uiSdk: number-input
     figma: matched
@@ -286,9 +289,12 @@ components:
       - select-label
       - select-list
       - select-separator
+      - native-select-wrapper
+      - native-select
     attributes: {}
     rules:
       - 'Open 8px from the trigger: sideOffset={8} on SelectContent.'
+      - 'Without a runtime: <div data-slot="native-select-wrapper"><select data-slot="native-select">…</select></div>. The wrapper draws the angle-down; the open list is the browser''s. For a placeholder, start with <option value="" disabled selected>.'
     styled:
       - panel width follows the trigger, kept between 120 and 400px
       - panel max height 300px
@@ -307,6 +313,7 @@ components:
       - Use for choosing several items.
       - Wrap each checkbox and its label in <label data-slot="choice">, control first. Put the choices directly inside checkbox-group; don't add your own wrapper or spacing.
       - Use CheckboxGroup (data-slot="checkbox-group") for a list; a single checkbox needs no group.
+      - 'Without a runtime, <input type="checkbox" data-slot="checkbox"> works with no checkbox-indicator: the styles draw the check from :checked and the dash from :indeterminate.'
     styled:
       - 16px between choices in a group
       - the box lines up with the first line of its label
@@ -326,6 +333,7 @@ components:
     rules:
       - Use for choosing one item; with more than 5 options, use Select.
       - Wrap each radio and its label in <label data-slot="choice">, control first. Put the choices directly inside radio-group; don't add your own wrapper or spacing.
+      - 'Without a runtime, <input type="radio" data-slot="radio"> works with no radio-indicator: the styles draw the dot from :checked.'
     styled:
       - 16px between choices in a group
       - the circle lines up with the first line of its label
@@ -1233,6 +1241,7 @@ components:
       - 'Select with search (over 20 options): ComboboxTrigger (with ComboboxValue) opens ComboboxContent sideOffset={8} anchored to it; its first child is <div data-slot="combobox-search-bar"> holding ComboboxInput (placeholder "輸入關鍵字"), then ComboboxEmpty and ComboboxList. Clear the query when it opens.'
       - 'Typing in the field, when the value must be an existing option (a customer, a person): <div data-slot="combobox-input-group"> holding ComboboxInput and an empty ComboboxTrigger. For free text, use Autocomplete instead.'
       - Leave ComboboxItemIndicator and ComboboxTrigger empty to get VD's icons.
+      - 'Without a runtime (your own positioned list): set --anchor-width on combobox-content to the field''s width, as @ui-sdk does; the panel stays 120-400px. Rows show the highlight on hover until something sets data-highlighted.'
     styled:
       - field and rows match Select; the search header stays fixed and only the list scrolls
       - matched text in items turns primary

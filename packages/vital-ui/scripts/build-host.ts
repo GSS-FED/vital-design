@@ -1,7 +1,12 @@
 // Builds dist/host/: the contract as files a page can load by URL, without
 // installing the package. The docs site serves them at /vital-ui/v0/.
 // - tokens.css, styles.css and styles/<component>.css, each with its
-//   @imports inlined so the browser makes one request per file;
+//   @imports inlined so the browser makes one request per file. Each keeps
+//   only the --vd-icon-* icons it draws, so linking several components
+//   doesn't download the icon set several times;
+// - styles/manifest.json: for each styles/<component>.css, the source files
+//   inlined into it and the data-slot values its selectors style, so a page
+//   can check that the files it links cover every slot it renders;
 // - primitives.js and verify.js as ES modules. @ui-sdk/core is not bundled:
 //   it's imported from esm.sh at the version this package is tested with,
 //   the same copy esm.sh serves to @ui-sdk/web, react and svelte.
@@ -44,6 +49,31 @@ function inline(file: string, seen = new Set<string>()): string {
   );
 }
 
+/** Drops the --vd-icon-* declarations the rest of the CSS doesn't use. */
+function onlyUsedIcons(css: string): string {
+  const used = new Set(
+    [...css.matchAll(/var\(--vd-icon-([a-z0-9-]+)\)/g)].map(
+      (match) => match[1],
+    ),
+  );
+  return css.replace(
+    /^ *--vd-icon-([a-z0-9-]+): [^\n]*;\n/gm,
+    (line, name: string) => (used.has(name) ? line : ''),
+  );
+}
+
+/** The data-slot values a stylesheet's selectors name (not its comments). */
+const slotsIn = (css: string) =>
+  [
+    ...new Set(
+      [
+        ...css
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .matchAll(/\[data-slot='([a-z0-9-]+)'\]/g),
+      ].map((match) => match[1]),
+    ),
+  ].sort();
+
 const header = (name: string) =>
   `/* Vital UI v0 (experimental): ${name}. Generated; do not edit. */\n`;
 
@@ -55,13 +85,32 @@ writeFileSync(
   join(outDir, 'styles.css'),
   header('every component') + inline(join(stylesDir, 'index.css')),
 );
-for (const file of readdirSync(stylesDir)) {
+const manifest: Record<
+  string,
+  { includes: string[]; slots: string[] }
+> = {};
+for (const file of readdirSync(stylesDir).sort()) {
   if (!file.endsWith('.css') || file === 'index.css') continue;
+  const seen = new Set<string>();
+  const full = inline(join(stylesDir, file), seen);
+  // icons.css on its own is the whole set the components draw.
+  const css = file === 'icons.css' ? full : onlyUsedIcons(full);
   writeFileSync(
     join(outDir, 'styles', file),
-    header(file.replace('.css', '')) + inline(join(stylesDir, file)),
+    header(file.replace('.css', '')) + css,
   );
+  manifest[file] = {
+    includes: [...seen]
+      .map((path) => path.slice(stylesDir.length + 1))
+      .filter((included) => included !== file)
+      .sort(),
+    slots: slotsIn(css),
+  };
 }
+writeFileSync(
+  join(outDir, 'styles/manifest.json'),
+  `${JSON.stringify(manifest, null, 2)}\n`,
+);
 
 await build({
   configFile: false,

@@ -130,6 +130,12 @@ Every stylesheet declares `@layer ui-sdk, theme, base, components, utilities;` a
 - Beats `@ui-sdk/web` default display rules (`@layer ui-sdk`) and Tailwind v4 Preflight (`@layer base`) regardless of import order.
 - Yields to Tailwind v4 utilities (`@layer utilities`) and unlayered consumer CSS without `!important`.
 
+Layer order is fixed where a layer name first appears. If your own CSS uses one of these names (such as a `@layer base` reset) and loads first, declare the same line before it.
+
+## Per-component files
+
+`styles/<component>.css` inlines the files it depends on (Checkbox includes `choice.css`, Select includes `native-select.css`) and, in the hosted copy, keeps only the `--vd-icon-*` icons it draws. The hosted `styles/manifest.json` lists, for each file, what it includes and which `data-slot` values it styles.
+
 ## Verification
 
 ```bash

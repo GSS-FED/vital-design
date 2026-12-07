@@ -59,7 +59,7 @@
       }
     }
 
-    &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed']) {
+    &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed'], :checked, :indeterminate) {
       border-color: var(--primary-500);
       background-color: var(--primary-500);
     }
@@ -70,11 +70,30 @@
       background-color: var(--grayscale-opacity-200);
       box-shadow: none;
 
-      &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed']) {
+      &:is([data-checked], [aria-checked='true'], [data-indeterminate], [aria-checked='mixed'], :checked, :indeterminate) {
         border-color: var(--primary-500);
         background-color: var(--primary-500);
         opacity: 0.4;
       }
+    }
+  }
+
+  /* A native <input type="checkbox" data-slot="checkbox"> can't hold a
+     checkbox-indicator, so the check (or the dash for indeterminate) is
+     drawn on the input itself. */
+  input[data-slot='checkbox'] {
+    margin: 0;
+    background-origin: border-box;
+    background-position: center;
+    background-size: 16px;
+    background-repeat: no-repeat;
+
+    &:checked {
+      background-image: var(--vd-icon-check-solid--white);
+    }
+
+    &:indeterminate {
+      background-image: var(--vd-icon-minus-solid--white);
     }
   }
 
