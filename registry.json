@@ -1162,12 +1162,17 @@
     {
       "name": "icon-square-arrow-out-up-right",
       "type": "registry:ui",
-      "title": "Square Arrow Out Up Right Icon",
-      "description": "Square Arrow Out Up Right Icon component",
+      "title": "Square Arrow Out Up Right Icon (deprecated)",
+      "description": "Square Arrow Out Up Right Icon (deprecated) component",
       "files": [
         {
           "path": "src-v2/icons/SquareArrowOutUpRightIcon.tsx",
           "target": "src/components/icons/SquareArrowOutUpRightIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
+          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1738,6 +1743,11 @@
           "type": "registry:ui"
         },
         {
+          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
+          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src-v2/icons/ThumbtackIcon.tsx",
           "target": "src/components/icons/ThumbtackIcon.tsx",
           "type": "registry:ui"
@@ -1755,11 +1765,6 @@
         {
           "path": "src-v2/icons/ArrowRightLongIcon.tsx",
           "target": "src/components/icons/ArrowRightLongIcon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
-          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
           "type": "registry:ui"
         },
         {
