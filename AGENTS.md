@@ -88,6 +88,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 
 - `src-v2/components/` - UI 元件
 - `src-v2/blocks/<name>/components/` - 複合區塊裡會進 registry 的檔案；範例在 `examples/`，tests 放在該 block 根目錄。文件頁用家族資料夾（`blocks/sidebar/cloud/`）；只有一個 block 的家族直接放 `blocks/<name>.mdx`（如 `blocks/data-table.mdx`）
+- `starters/<stack>/` - 起手專案（`starters/react/` = registry item `starter-react`），照使用端專案的目錄放（`src/`、`public/`）；不是 block，由 `vital-design-app` preset（`vital-design-base` + starter，定義在 `registry/starters.ts`）安裝，文件在 `getting-started/starter-react`
 - `src-v2/hooks/` - React Hooks
 - `src-v2/icons/` - SVG 圖示
 - `src-v2/lib/` - 工具函數與共用型別（`utils.ts`：`cn()`、`CvaProps`）

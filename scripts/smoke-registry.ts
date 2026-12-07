@@ -142,11 +142,20 @@ for (const [name, content] of Object.entries(files)) {
 }
 
 // pnpm passes its settings down as npm_* variables; the project uses npm.
-const env = Object.fromEntries(
-  Object.entries(process.env).filter(
-    ([key]) => !key.toLowerCase().startsWith('npm_'),
+// An empty user config and the public registry, so the projects install
+// the way a consumer's would: no internal registry, @fed scope, or token
+// from the runner's ~/.npmrc.
+const npmrc = path.join(presetDir, '.npmrc-empty');
+fs.writeFileSync(npmrc, '');
+const env = {
+  ...Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([key]) => !key.toLowerCase().startsWith('npm_'),
+    ),
   ),
-);
+  npm_config_userconfig: npmrc,
+  npm_config_registry: 'https://registry.npmjs.org/',
+};
 
 async function run(
   label: string,
@@ -215,29 +224,72 @@ try {
     ]);
     passed = types && build;
   }
-  // A new project from the preset, the way Getting Started tells
-  // consumers to start: the Vite template plus vital-design-base.
+  // A new project the way Getting Started tells consumers to start: the
+  // Vite template and the vital-design-app preset (base plus starter-react),
+  // with shadcn@latest as the docs say rather than this repo's pinned one.
+  const app = path.join(presetDir, 'app');
+  const created = await run(
+    'shadcn@latest init -p vital-design-app',
+    'npx',
+    [
+      '--yes',
+      'shadcn@latest',
+      'init',
+      '--template',
+      'vite',
+      '--name',
+      'app',
+      '--preset',
+      `${origin}/vital-design-app.json`,
+      '--yes',
+    ],
+    presetDir,
+  );
+  let standalone = false;
+  if (created) {
+    // The template always adds its own button.tsx, which collides with
+    // VD's Button.tsx. On a case-insensitive file system (macOS, Windows)
+    // both names are one file, named button.tsx with VD's content: rename
+    // it in two steps instead of deleting it. Same as the docs.
+    const ui = path.join(app, 'src/components/ui');
+    if (fs.readdirSync(ui).includes('Button.tsx')) {
+      fs.rmSync(path.join(ui, 'button.tsx'), { force: true });
+    } else {
+      fs.renameSync(
+        path.join(ui, 'button.tsx'),
+        path.join(ui, 'button.tmp.tsx'),
+      );
+      fs.renameSync(
+        path.join(ui, 'button.tmp.tsx'),
+        path.join(ui, 'Button.tsx'),
+      );
+    }
+    // The new project must not need anything outside public npm.
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(app, 'package.json'), 'utf-8'),
+    ) as Record<string, Record<string, string> | undefined>;
+    const local = Object.entries({
+      ...pkg.dependencies,
+      ...pkg.devDependencies,
+    }).filter(
+      ([name, range]) =>
+        name.startsWith('@fed/') ||
+        /^(file|link|workspace|portal):/.test(range),
+    );
+    standalone = local.length === 0;
+    console.log(
+      standalone
+        ? '  ✓ preset project uses public npm packages only'
+        : `  ✗ preset project depends on ${local.map(([n, r]) => `${n}@${r}`).join(', ')}`,
+    );
+  }
   passed =
-    (await run(
-      'shadcn init -p vital-design-base',
-      path.join(ROOT_DIR, 'node_modules/.bin/shadcn'),
-      [
-        'init',
-        '--template',
-        'vite',
-        '--name',
-        'app',
-        '--preset',
-        `${origin}/vital-design-base.json`,
-        '--yes',
-      ],
-      presetDir,
-    )) &&
+    standalone &&
     (await run(
       'preset project build',
       'npm',
       ['run', 'build'],
-      path.join(presetDir, 'app'),
+      app,
     )) &&
     // The preset's .oxlintrc.json and lint policy load, and the new
     // project passes them.
@@ -245,7 +297,7 @@ try {
       'preset project oxlint',
       'npx',
       ['oxlint', '--max-warnings', '0'],
-      path.join(presetDir, 'app'),
+      app,
     )) &&
     passed;
 } finally {

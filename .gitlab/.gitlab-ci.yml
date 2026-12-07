@@ -299,13 +299,15 @@ registry-validate-job:
         - scripts/**/*
         - package.json
         - src-v2/**/*
+        - starters/**/*
         - .gitlab/.gitlab-ci.yml
 
 # Installs the registry into a new project with npm's latest versions, so it
 # can fail without any change here when a package releases a new major. On MRs
-# that is only a warning; the scheduled pipeline on main fails. Keep the other
-# main jobs in that pipeline: visual-diff downloads visual-baseline from the
-# latest successful main pipeline.
+# that is only a warning, except when the MR changes starters/: a new project
+# from the starter must build, so those MRs fail. The scheduled pipeline on
+# main fails too. Keep the other main jobs in that pipeline: visual-diff
+# downloads visual-baseline from the latest successful main pipeline.
 registry-smoke-job:
   stage: registry-validate
   needs: []
@@ -313,6 +315,10 @@ registry-smoke-job:
     - pnpm run registry:smoke
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    # GitLab uses the first rule that matches, so this one comes first.
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - starters/**/*
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes: *registry-changes
       allow_failure: true

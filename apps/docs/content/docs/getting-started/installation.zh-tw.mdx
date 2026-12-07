@@ -18,7 +18,9 @@ npx shadcn@latest init --template vite --name my-app \
   --preset https://vittal.design/r/vital-design-base.json
 ```
 
-模板會另外放一個 shadcn 自己的 `src/components/ui/button.tsx`，以及用到它的示範 `App.tsx`。把這個檔刪掉，改裝 `@vital-design/button`；macOS 的檔案系統不分大小寫，它會和 Vittal Design 的 `Button.tsx` 衝突。
+要連同照 vd-rules 版型做好的範例 app 一起建，見 [React Starter](/zh-tw/docs/getting-started/starter-react)。
+
+模板會另外放一個 shadcn 自己的 `src/components/ui/button.tsx`，以及用到它的示範 `App.tsx`。把這個檔刪掉，改裝 `@vital-design/button`：它和 Vittal Design 的 `Button.tsx` 只差大小寫，`tsc` 會報錯，macOS 上還會互相覆蓋。
 
 把 `npx oxlint` 加進 `lint` script 與 CI，見[設計 Lint](/zh-tw/docs/getting-started/design-lint)。
 
