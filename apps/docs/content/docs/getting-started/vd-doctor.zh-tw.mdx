@@ -60,6 +60,6 @@ node scripts/vd-doctor.mjs
 
 還沒用 Vital Design 的專案只會得到一則提示，指向 `migrate-to-vital-design` skill。
 
-`vd-files-drift` 只印一行，說有幾個檔案不同；`--verbose` 與 `--json` 會逐一列出每個檔案和它的 registry 項目，另外列出 `ui/`、`icons/` 裡 registry 沒有的檔案（VD 已移除，或是專案自己的）。它不看排版：用專案的 Prettier 設定重新排過（引號、分號、換行、Tailwind class 順序）不算差異，改了文字、class 或 prop 順序才算。
+`vd-files-drift` 只印一行，說有幾個檔案不同；`--verbose` 與 `--json` 會逐一列出每個檔案和它的 registry 項目，另外列出 `ui/`、`icons/` 裡 registry 沒有的檔案（VD 已移除，或是專案自己的）。它不看排版：用專案的 Prettier 設定重新排過（引號、分號、換行、Tailwind class 順序）不算差異，改了文字、class、運算子或 prop 順序才算。
 
 `upgrade-vital-design` skill 從 `vd-files-drift` 的清單開始。刻意改過的檔案會一直在清單上；skill 會保留這些修改，重裝後再套回去。

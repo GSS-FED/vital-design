@@ -24,6 +24,7 @@ import {
   statSync,
 } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 // VD_DOCTOR_REGISTRY points the doctor at another copy of the registry, so
 // the registry smoke test can check a project against its local build.
@@ -58,7 +59,13 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (SKIP_DIRS.has(name) || name.startsWith('.')) continue;
     const p = path.join(dir, name);
-    if (statSync(p).isDirectory()) walk(p, out);
+    let stat;
+    try {
+      stat = statSync(p);
+    } catch {
+      continue; // a symlink whose target is gone
+    }
+    if (stat.isDirectory()) walk(p, out);
     else out.push(path.relative(root, p).split(path.sep).join('/'));
   }
   return out;
@@ -66,8 +73,16 @@ function walk(dir, out = []) {
 
 const componentsJson = readJson('components.json');
 const pkg = readJson('package.json');
-// Vite projects keep code in src/, Next.js also in app/.
-const sourceFiles = [...walk(abs('src')), ...walk(abs('app'))];
+// '@/' is src/ in Vite projects and in Next.js with src/; Next.js without
+// src/ maps it to the project root.
+const aliasBase = existsSync(abs('src')) ? 'src/' : '';
+// '@/components/ui' -> 'src/components/ui' (or 'components/ui')
+const aliasPath = (alias) => alias?.replace(/^@\//, aliasBase);
+const sourceFiles = aliasBase
+  ? [...walk(abs('src')), ...walk(abs('app'))]
+  : ['app', 'components', 'lib', 'hooks', 'blocks'].flatMap((d) =>
+      walk(abs(d)),
+    );
 const cssFiles = [
   ...new Set([
     ...sourceFiles.filter((f) => f.endsWith('.css')),
@@ -77,8 +92,6 @@ const cssFiles = [
   ]),
 ];
 const css = cssFiles.map((f) => readIf(f) ?? '').join('\n');
-// '@/components/ui' -> 'src/components/ui'
-const aliasPath = (alias) => alias?.replace(/^@\//, 'src/');
 
 // CI and agent files usually sit at the repository root, which may be above
 // the frontend folder (for example web/ next to a .NET server/).
@@ -105,7 +118,9 @@ async function download(url) {
   try {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, {
+          signal: AbortSignal.timeout(20_000),
+        });
         if (res.ok) return await res.json();
         if (res.status === 404) return null;
       } catch {
@@ -154,12 +169,29 @@ const install = (name) =>
   `npx shadcn@latest add @vital-design/${name}`;
 const major = (range) =>
   Number(String(range ?? '').match(/\d+/)?.[0] ?? NaN);
+// 'catalog:', 'latest', 'workspace:*' and the like name no version to check.
+const otherMajor = (range, want) =>
+  !Number.isNaN(major(range)) && major(range) !== want;
 
-// Opening tags of a JSX element, across lines. Stops at the first '>' that
-// is not part of '=>'.
+// Opening tags of a JSX element, across lines: up to the '>' that is outside
+// strings and {expressions}, so '[&>svg]:size-4' or '=>' does not end it.
 function* tags(text, name) {
-  const re = new RegExp(`<${name}\\b[\\s\\S]*?(?<!=)>`, 'g');
-  for (const m of text.matchAll(re)) yield m;
+  for (const m of text.matchAll(new RegExp(`<${name}\\b`, 'g'))) {
+    let quote = null;
+    let depth = 0;
+    for (let i = m.index + m[0].length; i < text.length; i++) {
+      const c = text[i];
+      if (quote) {
+        if (c === quote && text[i - 1] !== '\\') quote = null;
+      } else if (c === '"' || c === "'" || c === '`') quote = c;
+      else if (c === '{') depth++;
+      else if (c === '}') depth--;
+      else if (c === '>' && depth === 0) {
+        yield { 0: text.slice(m.index, i + 1), index: m.index };
+        break;
+      }
+    }
+  }
 }
 
 // ---------- common: any project on VD ----------
@@ -198,7 +230,10 @@ const common = {
     {
       id: 'registry-url',
       run: (ctx) => {
-        const url = ctx.componentsJson?.registries?.['@vital-design'];
+        // A registry is a URL string or { url, headers }.
+        const entry =
+          ctx.componentsJson?.registries?.['@vital-design'];
+        const url = typeof entry === 'object' ? entry?.url : entry;
         if (!ctx.componentsJson || url === OFFICIAL) return [];
         return [
           {
@@ -360,13 +395,19 @@ const normalize = (s) =>
           .join(' ')}'`,
     )
     .replace(/\s+\./g, '.')
-    .split(/[\s;,(){}[\]<>|]+/)
+    // < and > change meaning (a < b, a > b), so they stay as tokens.
+    .replace(/[<>]/g, ' $& ')
+    .split(/[\s;,(){}[\]|]+/)
     .filter(Boolean)
     .join(' ');
 
 // Where shadcn writes a registry file, for the item types doctor compares.
 function installedPath(file, aliases) {
-  if (file.target) return file.target.replace(/^~\//, '');
+  // shadcn drops a target's src/ when the project has no src/ folder.
+  if (file.target)
+    return file.target
+      .replace(/^~\//, '')
+      .replace(/^src\//, aliasBase);
   const base = path.basename(file.path);
   if (file.type === 'registry:ui')
     return `${aliasPath(aliases.ui)}/${base}`;
@@ -464,7 +505,7 @@ const LEGACY = [
   {
     tag: 'DropdownMenuItem',
     test: (t) =>
-      /className=[^>]*['"`\s]text-destructive(?![-\w])/.test(t),
+      /className=[\s\S]*['"`\s]text-destructive(?![-\w])/.test(t),
     message: 'DropdownMenuItem colored red with className',
     fix: 'Use variant="destructive"',
   },
@@ -490,7 +531,7 @@ const react = {
           );
         if (
           d['react-day-picker'] &&
-          major(d['react-day-picker']) !== 10
+          otherMajor(d['react-day-picker'], 10)
         )
           add(
             'warn',
@@ -499,7 +540,7 @@ const react = {
           );
         if (
           d['@tanstack/react-table'] &&
-          major(d['@tanstack/react-table']) !== 8
+          otherMajor(d['@tanstack/react-table'], 8)
         )
           add(
             'warn',
@@ -562,7 +603,7 @@ const react = {
     {
       id: 'renamed-icons',
       run: (ctx) => {
-        const dir = 'src/components/icons';
+        const dir = `${aliasPath(ctx.componentsJson.aliases?.components ?? '@/components')}/icons`;
         if (!ctx.exists(dir)) return [];
         const code = ctx.sourceFiles
           .filter(
@@ -618,8 +659,8 @@ const react = {
           aliasPath(
             ctx.componentsJson.aliases?.ui ?? '@/components/ui',
           ),
-          'src/components/icons',
-          'src/blocks',
+          `${aliasPath(ctx.componentsJson.aliases?.components ?? '@/components')}/icons`,
+          aliasPath('@/blocks'),
         ];
         const out = [];
         for (const file of ctx.sourceFiles) {
@@ -708,7 +749,10 @@ const react = {
         );
         // Files in VD's folders that no registry item ships: removed or
         // renamed items (renamed icons have their own check), or the app's own.
-        const unknown = [ui, 'src/components/icons']
+        const unknown = [
+          ui,
+          `${aliasPath(aliases?.components ?? '@/components')}/icons`,
+        ]
           .filter((dir) => ctx.exists(dir))
           .flatMap((dir) =>
             readdirSync(abs(dir))
@@ -759,7 +803,9 @@ const results = [];
 // the same shape as the built-in ones.
 const external = await Promise.all(
   valuesOf('--pack').map(
-    async (p) => (await import(path.resolve(root, p))).default,
+    async (p) =>
+      (await import(pathToFileURL(path.resolve(root, p)).href))
+        .default,
   ),
 );
 if (!ctx.usesVd)
