@@ -26,6 +26,7 @@ Each finding says what is wrong and how to fix it. The script exits with 1 when 
 | Option      | Effect                                                      |
 | ----------- | ----------------------------------------------------------- |
 | `--json`    | Print the findings as JSON, for scripts and coding agents   |
+| `--verbose` | List every installed VD file that differs from the registry |
 | `--offline` | Skip the check that downloads the registry to compare files |
 
 ## Checks
@@ -59,6 +60,6 @@ Each finding says what is wrong and how to fix it. The script exits with 1 when 
 
 A project that does not use Vital Design yet gets one note pointing to the `migrate-to-vital-design` skill.
 
-`vd-files-drift` ignores formatting: a file reformatted by your Prettier config (quotes, semicolons, line breaks, Tailwind class order) is not a difference. Changed words, classes, or prop order are.
+`vd-files-drift` prints one line with the number of differing files; `--verbose` and `--json` list each file. It ignores formatting: a file reformatted by your Prettier config (quotes, semicolons, line breaks, Tailwind class order) is not a difference. Changed words, classes, or prop order are.
 
 The `upgrade-vital-design` skill starts from the `vd-files-drift` list. A file edited on purpose stays on that list; the skill keeps such edits and reapplies them after reinstalling.

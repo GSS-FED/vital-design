@@ -21,7 +21,7 @@ The upgrade rewrites dozens of files. Do it on its own branch, separate from fea
 
 ## 2. Find the app's own edits
 
-Reinstalling overwrites every VD file, so find what the app changed in them first. vd-doctor's `vd-files-drift` lists the files that differ from the registry; the git history below says which of those the app edited and why.
+Reinstalling overwrites every VD file, so find what the app changed in them first. `node scripts/vd-doctor.mjs --verbose` lists the files that differ from the registry (`vd-files-drift`); the git history below says which of those the app edited and why.
 
 ```bash
 # The commit that first added the VD files, then every later change to them
@@ -118,7 +118,7 @@ These follow from VD design changes and the type check does not catch them. Fix 
 
 ## 7. Verify
 
-1. Rerun every baseline check. Lint warnings should not go up. Rerun `node scripts/vd-doctor.mjs`: no errors, and `vd-files-drift` lists only the files you kept as app edits.
+1. Rerun every baseline check. Lint warnings should not go up. Rerun `node scripts/vd-doctor.mjs --verbose`: no errors, and `vd-files-drift` lists only the files you kept as app edits.
 2. Compare the UI with the previous version side by side. Check out the default branch in a second worktree and run both dev servers:
 
    ```bash

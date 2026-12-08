@@ -8,8 +8,9 @@
 // versions, installed files, and workarounds newer VD made unnecessary.
 // No dependencies, Node 18+.
 //
-//   node scripts/vd-doctor.mjs [--json] [--offline] [--pack <file>]... [--url <page>]
+//   node scripts/vd-doctor.mjs [--json] [--verbose] [--offline] [--pack <file>]... [--url <page>]
 //
+// --verbose   list every installed VD file that differs from the registry
 // --offline   skip the checks that fetch the registry
 // --pack      also run a check pack from a file (same shape as the packs below)
 // --url       page for packs that check the rendered UI
@@ -727,7 +728,24 @@ if (args.includes('--json')) {
   console.log(JSON.stringify(results, null, 2));
 } else {
   const mark = { error: '✗', warn: '!', info: '·' };
-  for (const r of results) {
+  // A project behind the registry differs in dozens of files, which would
+  // bury everything else; print them as one line unless --verbose.
+  const drift = results.filter(
+    (r) => r.id === 'react/vd-files-drift' && r.file,
+  );
+  const shown =
+    drift.length > 1 && !args.includes('--verbose')
+      ? [
+          ...results.filter((r) => !drift.includes(r)),
+          {
+            id: 'react/vd-files-drift',
+            severity: 'warn',
+            message: `${drift.length} installed VD files differ from the registry: older versions, or edited in the project`,
+            fix: 'List them: node scripts/vd-doctor.mjs --verbose. Then follow upgrade-vital-design',
+          },
+        ]
+      : results;
+  for (const r of shown) {
     if (r.via === 'coverage') continue;
     const where = r.file
       ? `${r.file}${r.line ? `:${r.line}` : ''}`
@@ -742,9 +760,9 @@ if (args.includes('--json')) {
     console.log(
       coverage.map((r) => `· ${r.message}`).join('\n') + '\n',
     );
-  const count = (s) => results.filter((r) => r.severity === s).length;
+  const count = (s) => shown.filter((r) => r.severity === s).length;
   console.log(
-    results.some((r) => r.severity !== 'info')
+    shown.some((r) => r.severity !== 'info')
       ? `${count('error')} error(s), ${count('warn')} warning(s)`
       : '✓ No problems found',
   );
