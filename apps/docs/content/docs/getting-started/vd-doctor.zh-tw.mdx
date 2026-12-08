@@ -59,4 +59,6 @@ node scripts/vd-doctor.mjs
 
 還沒用 Vital Design 的專案只會得到一則提示，指向 `migrate-to-vital-design` skill。
 
+`vd-files-drift` 不看排版：用專案的 Prettier 設定重新排過（引號、分號、換行、Tailwind class 順序）不算差異，改了文字、class 或 prop 順序才算。
+
 `upgrade-vital-design` skill 從 `vd-files-drift` 的清單開始。刻意改過的檔案會一直在清單上；skill 會保留這些修改，重裝後再套回去。

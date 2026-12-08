@@ -337,14 +337,30 @@ const common = {
 
 // shadcn changes files on install: it rewrites @/ imports (@/icons/X ->
 // @/components/icons/X, @/components/select/Select -> @/components/ui/Select)
-// and drops the comment block at the top. Compare without both.
+// and drops the comment block at the top, so comments are left out. Projects also reformat the files
+// with their own Prettier config: quotes, semicolons, trailing commas, line
+// breaks, and the order of Tailwind classes inside strings. Compare the
+// tokens in order, with the words inside each string sorted, so none of that
+// counts as a difference but a changed word, class, or prop order does.
 const normalize = (s) =>
   s
-    .replace(/^(\s*\/\*[\s\S]*?\*\/)+/, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|\s)\/\/.*$/gm, '$1')
     .replace(/(['"])@\/[^'"]*\/([^/'"]+)\1/g, '$1@/$2$1')
-    .replace(/\r\n/g, '\n')
-    .replace(/[ \t]+$/gm, '')
-    .trim();
+    .replace(
+      /(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g,
+      (_, q, body) =>
+        `'${body
+          .replace(/["']/g, "'")
+          .split(/\s+/)
+          .filter(Boolean)
+          .sort()
+          .join(' ')}'`,
+    )
+    .replace(/\s+\./g, '.')
+    .split(/[\s;,(){}[\]<>|]+/)
+    .filter(Boolean)
+    .join(' ');
 
 // Where shadcn writes a registry file, for the item types doctor compares.
 function installedPath(file, aliases) {
