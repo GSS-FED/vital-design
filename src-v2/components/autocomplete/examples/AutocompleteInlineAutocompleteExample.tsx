@@ -38,7 +38,7 @@ export function AutocompleteInlineAutocompleteExample() {
       mode="both"
       openOnInputClick
     >
-      <label className="flex w-80 flex-col gap-1 font-sans text-sm leading-5 text-grayscale-opacity-800">
+      <label className="flex w-80 flex-col gap-1 font-sans text-body leading-5 text-grayscale-opacity-800">
         Search tags
         <AutocompleteInputGroup>
           <AutocompleteIcon />

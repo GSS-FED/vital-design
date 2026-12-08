@@ -16,7 +16,7 @@ export function SearchBarExample() {
         onSearch={setLastSearch}
       />
       {lastSearch && (
-        <p className="text-sm text-grayscale-opacity-500">
+        <p className="text-body text-grayscale-opacity-500">
           Searched: <strong>{lastSearch}</strong>
         </p>
       )}

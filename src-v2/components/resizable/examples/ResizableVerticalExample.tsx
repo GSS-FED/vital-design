@@ -8,7 +8,7 @@ import {
 
 function PanelContent({ children }: { children: string }) {
   return (
-    <div className="flex h-full items-center justify-center p-6 font-sans text-sm font-medium text-grayscale-opacity-800">
+    <div className="flex h-full items-center justify-center p-6 font-sans text-body font-medium text-grayscale-opacity-800">
       {children}
     </div>
   );

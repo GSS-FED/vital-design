@@ -55,7 +55,7 @@ export function ComboboxTagPickerWithFooterExample() {
             {visibleChips.map((item) => (
               <span
                 key={item.value}
-                className="inline-flex h-5 shrink-0 items-center rounded-full bg-grayscale-opacity-700 px-2.5 text-xs leading-5 text-background"
+                className="inline-flex h-5 shrink-0 items-center rounded-full bg-grayscale-opacity-700 px-2.5 text-caption-2 leading-5 text-background"
               >
                 {item.label}
               </span>

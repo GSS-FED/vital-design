@@ -24,7 +24,7 @@ export function TagClickableAndRemovableExample() {
         </Tag>
       ))}
       {lastClicked && (
-        <span className="text-sm text-grayscale-opacity-600">
+        <span className="text-body text-grayscale-opacity-600">
           Clicked: {lastClicked}
         </span>
       )}

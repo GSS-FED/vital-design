@@ -1,7 +1,32 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./vital-design.lint.mjs"],
   "rules": {
     "shadcn/no-unknown-classes": "error",
-    "shadcn/no-raw-colors": "error"
-  }
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-arbitrary-values": [
+      "warn",
+      {
+        "allow": ["*"],
+        "deny": ["color", "bg-image"],
+        "scanAllStrings": true
+      }
+    ],
+    "vital-design/no-default-text-size": "warn",
+    "vital-design/no-white-black": "warn"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/components/ui/**",
+        "**/components/icons/**",
+        "**/blocks/**"
+      ],
+      "rules": {
+        "shadcn/no-arbitrary-values": "off",
+        "vital-design/no-default-text-size": "off",
+        "vital-design/no-white-black": "off"
+      }
+    }
+  ]
 }

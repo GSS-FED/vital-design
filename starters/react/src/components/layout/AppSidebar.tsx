@@ -83,7 +83,7 @@ function FrostLayer() {
     <div
       aria-hidden
       data-slot="sidebar-cloud-frost"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden group-data-[variant=floating]:rounded-lg before:absolute before:inset-0 before:origin-center before:bg-cover before:bg-center before:bg-no-repeat before:[background-image:var(--cloud-bg-image)] before:blur-md before:content-[''] after:absolute after:inset-0 after:bg-white/80 after:content-[''] group-data-[variant=sidebar]:after:shadow-[inset_-8px_0_16px_-8px_rgba(35,35,50,0.12)]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden group-data-[variant=floating]:rounded-lg before:absolute before:inset-0 before:origin-center before:bg-cover before:bg-center before:bg-no-repeat before:[background-image:var(--cloud-bg-image)] before:blur-md before:content-[''] after:absolute after:inset-0 after:bg-background/80 after:content-[''] group-data-[variant=sidebar]:after:shadow-[inset_-8px_0_16px_-8px_rgba(35,35,50,0.12)]"
     />
   );
 }
@@ -235,10 +235,10 @@ function NavUser() {
                   'transition-[color,background-color,fill,stroke]',
                   '[transition-duration:var(--motion-duration-fast)]',
                   'ease-(--motion-easing-in)',
-                  'hover:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'active:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'data-popup-open:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'data-[state=open]:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
+                  'hover:bg-primary-700/10!',
+                  'active:bg-primary-700/10!',
+                  'data-popup-open:bg-primary-700/10!',
+                  'data-[state=open]:bg-primary-700/10!',
                 )}
               />
             }

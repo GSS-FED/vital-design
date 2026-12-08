@@ -20,7 +20,7 @@ export function EditableControlledExample() {
         <EditableDisplay />
         <EditableInput />
       </Editable>
-      <p className="font-sans text-xs text-grayscale-opacity-500">
+      <p className="font-sans text-caption-2 text-grayscale-opacity-500">
         Current value: {value || '(empty)'}
       </p>
     </div>

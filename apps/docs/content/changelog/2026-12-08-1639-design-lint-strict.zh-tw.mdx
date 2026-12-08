@@ -1,0 +1,9 @@
+---
+title: 設計 Lint 檢查寫死的顏色與預設字級
+---
+
+#### 設計 Lint
+
+- 請重新安裝 `@vital-design/vital-design-lint`。政策現在也會抓 `bg-white`、`text-black`，用任意值寫的顏色與漸層（`text-[#232332]`），以及 Tailwind 預設字級（`text-sm`）。這些目前是 warning，CI 不會失敗；每則都會說該改用哪個 token。之後的版本會改成 error，請在那之前修掉。
+- 安裝會在 `vital-design.lint.json` 旁邊加上 `vital-design.lint.mjs`。兩個檔都要留著，政策從它載入新的規則。
+- 從 vittal-design-rules 複製了 `check-ui.mjs` 的專案可以刪掉它：lint 現在檢查同樣的 class。寫在 `style` 和一般 JS 值裡的顏色不再檢查。

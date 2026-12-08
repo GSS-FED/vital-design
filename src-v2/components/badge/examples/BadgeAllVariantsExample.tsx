@@ -18,7 +18,7 @@ export function BadgeAllVariantsExample() {
           key={variant}
           className="flex flex-col items-start gap-3"
         >
-          <span className="text-xs text-grayscale-opacity-600">
+          <span className="text-caption-2 text-grayscale-opacity-600">
             {variant}
           </span>
           <Badge size="lg" type="number" variant={variant}>

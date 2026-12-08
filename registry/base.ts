@@ -492,12 +492,17 @@ export const base = [
     type: 'registry:file',
     title: 'Vital Design Lint',
     description:
-      'Design system lint policy for @shadcn/lint (Oxlint): theme tokens only, no unknown Tailwind classes',
+      'Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes',
     devDependencies: ['@shadcn/lint', 'oxlint'],
     files: [
       {
         path: 'vital-design.lint.json',
         target: '~/vital-design.lint.json',
+        type: 'registry:file',
+      },
+      {
+        path: 'vital-design.lint.mjs',
+        target: '~/vital-design.lint.mjs',
         type: 'registry:file',
       },
     ],
