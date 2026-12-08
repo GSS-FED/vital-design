@@ -10,7 +10,8 @@
 //
 //   node scripts/vd-doctor.mjs [--json] [--verbose] [--offline] [--pack <file>]... [--url <page>]
 //
-// --verbose   list every installed VD file that differs from the registry
+// --verbose   list each VD file that differs from the registry, and files in
+//             VD's folders that no registry item ships
 // --offline   skip the checks that fetch the registry
 // --pack      also run a check pack from a file (same shape as the packs below)
 // --url       page for packs that check the rendered UI
@@ -381,8 +382,12 @@ const RENAMED_ICONS = {
   CalendarIcon: 'CalendarDaysIcon',
   CaretLeftIcon: 'CaretLeftSolidIcon',
   CaretRightIcon: 'CaretRightSolidIcon',
+  ChevronDoubleLeftIcon: 'AnglesLeftIcon',
+  ChevronDoubleRightIcon: 'AnglesRightIcon',
   ChevronDownIcon: 'AngleDownIcon',
   ChevronDownSolidIcon: 'AngleDownSolidIcon',
+  ChevronLeftIcon: 'AngleLeftIcon',
+  ChevronRightIcon: 'AngleRightIcon',
   ChevronUpIcon: 'AngleUpIcon',
   ChevronUpSolidIcon: 'AngleUpSolidIcon',
   CloseIcon: 'XmarkIcon',
@@ -444,9 +449,17 @@ const LEGACY = [
     fix: 'Remove it: Toast is already above sheets and dialogs (reinstall @vital-design/toast if it is not)',
   },
   {
+    css: true,
+    block:
+      /\[data-slot=['"]?toast-viewport['"]?\][^{]*\{[^}]*\bz-index\s*:[^}]*\}/g,
+    test: () => true,
+    message: 'Toast layer overridden with z-index in CSS',
+    fix: 'Remove the rule: Toast is already above sheets and dialogs (reinstall @vital-design/toast if it is not)',
+  },
+  {
     line: /^\s*import\b[^'"]*['"][^'"]*\/cloud\.jpe?g['"]/,
     message: 'Sidebar cloud image imported from cloud.jpg',
-    fix: "Use import { cloudImage } from '@/lib/cloud-image' (installed with the sidebar-cloud block), then delete cloud.jpg",
+    fix: "Use import { cloudImage } from '@/lib/cloud-image', then delete cloud.jpg. The sidebar-cloud blocks install lib/cloud-image.ts; if the app's sidebar is its own, take only that file from https://vittal.design/r/sidebar-cloud-01.json",
   },
   {
     tag: 'DropdownMenuItem',
@@ -566,7 +579,9 @@ const react = {
               severity: 'warn',
               file: `${dir}/${name}.tsx`,
               message: `${name} was renamed to ${RENAMED_ICONS[name]}${uses ? ` (imported ${uses} time${uses > 1 ? 's' : ''})` : ''}`,
-              fix: `${install(iconItem(RENAMED_ICONS[name]))}, update the imports, then delete ${name}.tsx`,
+              fix: uses
+                ? `${install(iconItem(RENAMED_ICONS[name]))}, update the imports, then delete ${name}.tsx`
+                : `Delete ${name}.tsx; nothing imports it`,
             };
           });
       },
@@ -608,10 +623,12 @@ const react = {
         ];
         const out = [];
         for (const file of ctx.sourceFiles) {
-          if (!/\.[jt]sx$/.test(file)) continue;
+          const css = file.endsWith('.css');
+          if (!css && !/\.[jt]sx$/.test(file)) continue;
           if (vdDirs.some((d) => file.startsWith(`${d}/`))) continue;
           const text = ctx.read(file);
           for (const rule of LEGACY) {
+            if (Boolean(rule.css) !== css) continue;
             const hits = rule.line
               ? [...text.split('\n').entries()]
                   .filter(([, l]) => rule.line.test(l))
@@ -672,14 +689,45 @@ const react = {
               findings.push({
                 severity: 'warn',
                 file: p,
+                item: name,
+                size: item.files.length,
                 message: `Differs from @vital-design/${name} in the registry: older version, or edited in the project`,
                 fix: `See what changed: ${install(name)} --diff. Then follow upgrade-vital-design`,
               });
             }
           }),
         );
-        // Several items can share a file (vital-icons and icon-*).
+        // Several items can share a file (vital-icons and icon-*): name the
+        // smallest one, so reinstalling it does not pull in the others.
         const seen = new Set();
+        const ui = aliasPath(aliases?.ui ?? '@/components/ui');
+        const known = new Set(
+          index.items.flatMap((item) =>
+            (item.files ?? []).map((f) => installedPath(f, aliases)),
+          ),
+        );
+        // Files in VD's folders that no registry item ships: removed or
+        // renamed items (renamed icons have their own check), or the app's own.
+        const unknown = [ui, 'src/components/icons']
+          .filter((dir) => ctx.exists(dir))
+          .flatMap((dir) =>
+            readdirSync(abs(dir))
+              .filter((f) => /\.tsx?$/.test(f))
+              .map((f) => `${dir}/${f}`),
+          )
+          .filter(
+            (p) =>
+              !known.has(p) &&
+              !RENAMED_ICONS[path.basename(p).replace(/\.tsx$/, '')],
+          )
+          .sort((a, b) => a.localeCompare(b))
+          .map((p) => ({
+            severity: 'info',
+            file: p,
+            message:
+              "No registry item ships this file: removed or renamed in VD, or the app's own file",
+            fix: 'Check the changelog (https://vittal.design/docs/changelog.md); keep it if the app wrote it',
+          }));
         return [
           ...(failed.length
             ? [
@@ -691,8 +739,14 @@ const react = {
               ]
             : []),
           ...findings
+            .sort((a, b) => a.size - b.size)
             .filter((f) => !seen.has(f.file) && seen.add(f.file))
+            .map((f) => {
+              delete f.size;
+              return f;
+            })
             .sort((a, b) => a.file.localeCompare(b.file)),
+          ...unknown,
         ];
       },
     },
@@ -729,22 +783,32 @@ if (args.includes('--json')) {
 } else {
   const mark = { error: '✗', warn: '!', info: '·' };
   // A project behind the registry differs in dozens of files, which would
-  // bury everything else; print them as one line unless --verbose.
+  // bury everything else: without --verbose, print them as one line and
+  // leave out the app's own files in VD's folders (only upgrades need them).
+  const verbose = args.includes('--verbose');
   const drift = results.filter(
-    (r) => r.id === 'react/vd-files-drift' && r.file,
+    (r) => r.id === 'react/vd-files-drift' && r.item,
   );
-  const shown =
-    drift.length > 1 && !args.includes('--verbose')
-      ? [
-          ...results.filter((r) => !drift.includes(r)),
-          {
-            id: 'react/vd-files-drift',
-            severity: 'warn',
-            message: `${drift.length} installed VD files differ from the registry: older versions, or edited in the project`,
-            fix: 'List them: node scripts/vd-doctor.mjs --verbose. Then follow upgrade-vital-design',
-          },
-        ]
-      : results;
+  const shown = verbose
+    ? results
+    : [
+        ...results.filter(
+          (r) =>
+            r.id !== 'react/vd-files-drift' ||
+            !r.file ||
+            (drift.length === 1 && r.item),
+        ),
+        ...(drift.length > 1
+          ? [
+              {
+                id: 'react/vd-files-drift',
+                severity: 'warn',
+                message: `${drift.length} installed VD files differ from the registry: older versions, or edited in the project`,
+                fix: 'List them: node scripts/vd-doctor.mjs --verbose. Then follow upgrade-vital-design',
+              },
+            ]
+          : []),
+      ];
   for (const r of shown) {
     if (r.via === 'coverage') continue;
     const where = r.file

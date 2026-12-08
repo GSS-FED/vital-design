@@ -23,11 +23,11 @@ node scripts/vd-doctor.mjs
 
 每一項結果都會說明哪裡不對、怎麼修。有 error 時以 1 結束，所以可以放進 CI。
 
-| 選項        | 作用                                           |
-| ----------- | ---------------------------------------------- |
-| `--json`    | 以 JSON 輸出結果，給 script 與 coding agent 讀 |
-| `--verbose` | 逐一列出和 registry 不同的 VD 檔案             |
-| `--offline` | 略過需要下載 registry 來比對檔案的檢查         |
+| 選項        | 作用                                                                     |
+| ----------- | ------------------------------------------------------------------------ |
+| `--json`    | 以 JSON 輸出結果，給 script 與 coding agent 讀                           |
+| `--verbose` | 逐一列出和 registry 不同的 VD 檔案，以及 VD 資料夾裡 registry 沒有的檔案 |
+| `--offline` | 略過需要下載 registry 來比對檔案的檢查                                   |
 
 ## 檢查項目
 
@@ -49,7 +49,7 @@ node scripts/vd-doctor.mjs
 | `cn-text-sizes`      | `cn` 不認得 `text-h1` … `text-caption-2`                                                               |
 | `renamed-icons`      | 還是舊名稱的 icon 檔，例如 `CloseIcon`                                                                 |
 | `template-button`    | Vite 範本的 `button.tsx` 和 VD 的 `Button.tsx` 並存                                                    |
-| `legacy-workarounds` | 新版元件已經不需要的繞法，例如在 `DialogHeader` 裡放 `DialogClose`                                     |
+| `legacy-workarounds` | 新版元件已經不需要的繞法，例如在 `DialogHeader` 裡放 `DialogClose`，或在 CSS 裡調 Toast 的 `z-index`   |
 | `vd-files-drift`     | 已安裝的 VD 檔案和 registry 不同：版本較舊，或在專案裡改過                                             |
 
 ### Info
@@ -60,6 +60,6 @@ node scripts/vd-doctor.mjs
 
 還沒用 Vital Design 的專案只會得到一則提示，指向 `migrate-to-vital-design` skill。
 
-`vd-files-drift` 只印一行，說有幾個檔案不同；`--verbose` 與 `--json` 會逐一列出。它不看排版：用專案的 Prettier 設定重新排過（引號、分號、換行、Tailwind class 順序）不算差異，改了文字、class 或 prop 順序才算。
+`vd-files-drift` 只印一行，說有幾個檔案不同；`--verbose` 與 `--json` 會逐一列出每個檔案和它的 registry 項目，另外列出 `ui/`、`icons/` 裡 registry 沒有的檔案（VD 已移除，或是專案自己的）。它不看排版：用專案的 Prettier 設定重新排過（引號、分號、換行、Tailwind class 順序）不算差異，改了文字、class 或 prop 順序才算。
 
 `upgrade-vital-design` skill 從 `vd-files-drift` 的清單開始。刻意改過的檔案會一直在清單上；skill 會保留這些修改，重裝後再套回去。
