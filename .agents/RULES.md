@@ -86,6 +86,7 @@ import { CheckIcon, XmarkIcon } from '@/icons';
 - `src-v2/styles/` 是 registry / docs 內部使用的 theme 資產，不是 npm package 公開 API；不要在 `package.json` exports 中暴露它
 - 單行文字輸入使用 `Input` primitive；自訂輸入組合優先使用 `InputGroup` parts；按鈕群組優先使用 `ButtonGroup`。preset wrapper（如 `PasswordInput`、`SearchBar`、`SplitButton`）需維持既有 props。
 - `src-v2` 元件使用 React 19 的 `ref` prop（搭配 `Ref<ComponentRef<...>>`），不要使用 `forwardRef` 或已棄用的 `ElementRef`。
+- 檔案裡有呼叫 hook（`useState`、`useRender(` 等）時，第一行必須是 `'use client'`。裝進 Next.js 的 server component 否則會在 build 失敗。`src-v2/__tests__/use-client-hooks.test.ts` 會檢查元件、block 與 hook。
 - `src-v2` component 只使用 named exports；不要新增 component default export。
 - `Button` / `SplitButton` icon 使用 shadcn child-icon 形式：把 icon 或 spinner 放在 children，並在 icon 上加 `data-icon="inline-start"` 或 `data-icon="inline-end"`；不要新增 `icon` / `iconPlacement` props。Button label size 使用 `md` / `lg`；icon-only Button 使用 `icon-md` / `icon-lg`。
 - 看起來像按鈕的連結使用 `LinkButton`（`Button.tsx` 同檔 export）；不要用 `<Button nativeButton={false} render={<a />}>`，Base UI 對非 `<button>` 元素一律加 `role="button"`，會破壞連結語意。

@@ -1,3 +1,5 @@
+'use client';
+
 import { AngleRightIcon } from '@/icons/AngleRightIcon';
 import { EllipsisIcon } from '@/icons/EllipsisIcon';
 import { type CvaProps, cn } from '@/lib/utils';

@@ -1,0 +1,7 @@
+---
+title: 有呼叫 hook 的檔案是 Client Component
+---
+
+#### 元件
+
+- 請重新安裝 `Button`、`Breadcrumb`、`Item`、`ButtonGroup`、`PasswordInput`、`SearchBar`、`Sheet`、`Slider`、`Toast`、data table block、`useIsMobile` 與 `useDebounceValue`。有呼叫 hook 的檔案現在以 `'use client'` 開頭，Next.js 的 server component 可以 import。在這之前，這種 import 會讓 build 失敗。

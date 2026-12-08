@@ -25,6 +25,7 @@ Build Vital Design components as registry-ready primitives first. Prefer thin, c
 
    - Start from `ComponentPropsWithoutRef<typeof BaseX.Part>` and omit only props you must own.
    - Accept `ref` directly from props (`ref?: Ref<ComponentRef<typeof BaseX.Part>>` or `Ref<HTML...Element>`); do not use `forwardRef` or deprecated `ElementRef`.
+   - If the file calls a hook (`useState`, `useRender(`, …), the first statement is `'use client'`.
    - Do not invent state props unless the component owns real behavior.
    - Keep compatibility props only when they protect existing usage; map them to native/base attrs.
 

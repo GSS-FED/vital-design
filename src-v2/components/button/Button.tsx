@@ -1,3 +1,5 @@
+'use client';
+
 import { type CvaProps, cn } from '@/lib/utils';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { mergeProps } from '@base-ui/react/merge-props';

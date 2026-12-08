@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable react-refresh/only-export-components --
  * Toast.tsx intentionally co-locates the singleton managers (toastManager,
  * anchoredToastManager) and the hook (useToast) alongside components so

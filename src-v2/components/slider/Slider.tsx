@@ -1,3 +1,5 @@
+'use client';
+
 import { cn } from '@/lib/utils';
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import type {
