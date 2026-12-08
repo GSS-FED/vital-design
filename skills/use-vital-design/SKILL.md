@@ -71,7 +71,7 @@ cd -
 
 This preset installs VD's `Button.tsx`. Do not `rm button.tsx` here: on a case-insensitive file system (macOS, Windows) the two names are one file, which has VD's content but keeps the name `button.tsx`, and `rm` deletes VD's Button. The lines above delete the template's file only when there really are two files, and otherwise rename the one file in two steps.
 
-Then add `npx oxlint` to the `lint` script and CI, and skip to Recipe.
+Then add `npx oxlint` to the `lint` script and CI, run `node scripts/vd-doctor.mjs` (the preset installs it) and fix what it reports, and skip to Recipe.
 
 ### 1. Host
 
@@ -321,7 +321,7 @@ A registry add can append Vital's `@theme inline` token definitions after existi
 
 ### 5. Verify
 
-Re-read every file this run created or edited against Invariants 1–3. Run `npx oxlint` (design lint) and fix every error. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
+Re-read every file this run created or edited against Invariants 1–3. Run `npx oxlint` (design lint) and fix every error. Run `node scripts/vd-doctor.mjs` and fix every error; it checks the setup (registry URL, theme tokens, fonts, lint, dependency versions) and installed VD files that differ from the registry. Without the script, install it with `npx shadcn@latest add @vital-design/vd-doctor`. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
 
 **Done when**: each invariant holds, the production build succeeds, and the test suite passes.
 

@@ -13,14 +13,15 @@ The upgrade rewrites dozens of files. Do it on its own branch, separate from fea
 ## 1. Prepare
 
 1. **Find the VD root.** It is the directory holding `components.json` (often `web/` in a monorepo). Run every command below from there.
-2. **Check the registry URL.** `components.json` must have `"@vital-design": "https://vittal.design/r/{name}.json"`. A mirror (any other host) can be months behind; switch it to the official URL first, or the reinstall installs the old version again.
-3. **Start clean.** `git status` must be clean. Create a branch from the latest default branch (for example `chore/vd-upgrade`).
-4. **Record a baseline.** Install dependencies with the lockfile's package manager, then run the app's own checks (type check, lint, tests, production build; read the CI file for the exact list). Note the lint warning count. Every check that passes now must still pass at the end.
-5. **Read what changed.** Read the changelog from the month the app installed VD onward: https://vittal.design/docs/changelog.md (繁中：https://vittal.design/zh-tw/docs/changelog.md). Breaking entries list renamed items and changed APIs.
+2. **Run vd-doctor.** `node scripts/vd-doctor.mjs` (install it first with `npx shadcn@latest add @vital-design/vd-doctor` if the script is missing). It reports the registry URL, missing theme tokens, an old `cn`, renamed icons, workarounds newer VD makes unnecessary, and every installed file that differs from the registry; keep the output for steps 2 to 5.
+3. **Check the registry URL.** `components.json` must have `"@vital-design": "https://vittal.design/r/{name}.json"`. A mirror (any other host) can be months behind; switch it to the official URL first, or the reinstall installs the old version again.
+4. **Start clean.** `git status` must be clean. Create a branch from the latest default branch (for example `chore/vd-upgrade`).
+5. **Record a baseline.** Install dependencies with the lockfile's package manager, then run the app's own checks (type check, lint, tests, production build; read the CI file for the exact list). Note the lint warning count. Every check that passes now must still pass at the end.
+6. **Read what changed.** Read the changelog from the month the app installed VD onward: https://vittal.design/docs/changelog.md (繁中：https://vittal.design/zh-tw/docs/changelog.md). Breaking entries list renamed items and changed APIs.
 
 ## 2. Find the app's own edits
 
-Reinstalling overwrites every VD file, so find what the app changed in them first.
+Reinstalling overwrites every VD file, so find what the app changed in them first. vd-doctor's `vd-files-drift` lists the files that differ from the registry; the git history below says which of those the app edited and why.
 
 ```bash
 # The commit that first added the VD files, then every later change to them
@@ -117,7 +118,7 @@ These follow from VD design changes and the type check does not catch them. Fix 
 
 ## 7. Verify
 
-1. Rerun every baseline check. Lint warnings should not go up.
+1. Rerun every baseline check. Lint warnings should not go up. Rerun `node scripts/vd-doctor.mjs`: no errors, and `vd-files-drift` lists only the files you kept as app edits.
 2. Compare the UI with the previous version side by side. Check out the default branch in a second worktree and run both dev servers:
 
    ```bash

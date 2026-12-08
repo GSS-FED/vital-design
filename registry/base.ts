@@ -349,7 +349,7 @@ export const vitalDesignBase = {
   type: 'registry:base',
   title: 'Vittal Design Base',
   description:
-    'One-command setup for Vittal Design: installs theme, utils, icons, and the design lint policy. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json',
+    'One-command setup for Vittal Design: installs theme, utils, icons, fonts, the design lint policy, agent skills, and vd-doctor. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json',
   // Without this, init also installs shadcn's own theme, lucide, and
   // shadcn/tailwind.css on top of vital-theme.
   extends: 'none',
@@ -384,6 +384,7 @@ export const vitalDesignBase = {
     '@vital-design/font-roboto',
     '@vital-design/font-noto-sans-tc',
     '@vital-design/vital-design-skills',
+    '@vital-design/vd-doctor',
   ],
 } satisfies VitalRegistryItem;
 
@@ -491,6 +492,20 @@ export const base = [
       {
         path: 'vital-design.lint.json',
         target: '~/vital-design.lint.json',
+        type: 'registry:file',
+      },
+    ],
+  },
+  {
+    name: 'vd-doctor',
+    type: 'registry:file',
+    title: 'vd-doctor',
+    description:
+      'Checks that a project is set up the way the registry expects: registry URL, theme tokens, fonts, design lint and CI, agent skills, dependency versions, renamed icons, workarounds newer VD made unnecessary, and installed files that differ from the registry. Run node scripts/vd-doctor.mjs; no dependencies.',
+    files: [
+      {
+        path: 'registry/vd-doctor.mjs',
+        target: '~/scripts/vd-doctor.mjs',
         type: 'registry:file',
       },
     ],

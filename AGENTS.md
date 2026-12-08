@@ -95,6 +95,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 - `src-v2/styles/` - 全域 CSS（`globals.css`）
 - 路徑別名：`@/` → `src-v2/`
 - `skills/` - 對外發佈給 consumer 專案 agent 的 skill（`use-vital-design` 開新專案、安裝與組合，`upgrade-vital-design` 把已安裝的 VD 升到 registry 目前版本，`migrate-to-vital-design` 把既有 app 分層改成 VD）；前兩個以 registry item `vital-design-skills` 發佈（`vital-design-base`、`vital-design-app` preset 會一起裝到 `.agents/skills/`），`migrate-to-vital-design` 是獨立的 registry item，preset 不裝，與 `.agents/skills/` 的 repo 內部維護 skill 分開；版型與文案規則不寫在這裡，由 vittal-design-rules 的 skill 負責
+- `registry/vd-doctor.mjs` - vd-doctor 原始檔（registry item `vd-doctor`，preset 裝成使用端的 `scripts/vd-doctor.mjs`）。純 JS、不能有依賴，檢查寫成 pack（`name`、`applies`、`checks`），`--pack` 可載入外部的 pack。`registry:smoke` 對 preset 新專案跑它，要 0 error、0 warning；改檢查項目時同步更新文件 `getting-started/vd-doctor`
 - `tokens/` - Design token 定義（Style Dictionary v5，三層結構）
   - `tokens/primitive/` - raw values（colors, typography, radius）
   - `tokens/semantic/` - intent-based（shadows, gradients, color aliases）
