@@ -18,7 +18,7 @@ import {
 } from '@/components/tooltip/Tooltip';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { PanelLeftIcon } from '@/icons/PanelLeftIcon';
-import { cn } from '@/lib/utils';
+import { type CvaProps, cn } from '@/lib/utils';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { type VariantProps, cva } from 'class-variance-authority';
@@ -742,9 +742,13 @@ const sidebarMenuButtonVariants = cva(
   },
 );
 
+export type SidebarMenuButtonVariants = VariantProps<
+  typeof sidebarMenuButtonVariants
+>;
+
 export type SidebarMenuButtonProps =
   useRender.ComponentProps<'button'> &
-    VariantProps<typeof sidebarMenuButtonVariants> & {
+    CvaProps<SidebarMenuButtonVariants> & {
       isActive?: boolean;
       tooltip?:
         | string
