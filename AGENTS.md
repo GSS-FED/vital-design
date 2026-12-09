@@ -10,7 +10,8 @@
 ```bash
 # 元件庫
 pnpm install               # 安裝依賴
-pnpm run dev               # v1（src/）的 Storybook (port 6006)；v2 用 docs:dev 或 fixtures:dev
+pnpm run dev               # 文件站 dev server（同 docs:dev，port 3000）
+pnpm run storybook:dev     # v1（src/）的 Storybook (port 6006)；v2 也可用 fixtures:dev
 pnpm run build             # 建置元件庫
 pnpm run test              # 執行測試
 pnpm run test:coverage     # 計算測試覆蓋率
