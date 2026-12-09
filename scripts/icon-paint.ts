@@ -18,6 +18,9 @@ const isPaint = (value: string | undefined) =>
 // linecap / linejoin stay where the source put them.
 // A shape with no fill or stroke of its own or from an ancestor would render
 // blank (e.g. a Figma export whose colour was stripped), so it fails the build.
+// So does a source with two painted colours: both become currentColor, so a
+// white line drawn over a filled shape would vanish. Cut it out of the fill
+// (fill-rule="evenodd") instead.
 const SHAPES = new Set([
   'path',
   'circle',
@@ -28,6 +31,26 @@ const SHAPES = new Set([
   'rect',
 ]);
 
+const NAMED: Record<string, string> = {
+  white: '#ffffff',
+  black: '#000000',
+};
+
+const normalizeColour = (value: string) => {
+  const colour = value.trim().toLowerCase();
+  if (NAMED[colour] != null) return NAMED[colour];
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(colour);
+  return short
+    ? '#' +
+        short[1] +
+        short[1] +
+        short[2] +
+        short[2] +
+        short[3] +
+        short[3]
+    : colour;
+};
+
 export const normalizeIconPaint = {
   name: 'normalizeIconPaint',
   fn: () => {
@@ -35,6 +58,10 @@ export const normalizeIconPaint = {
     let rootStrokes = false;
     let strokeWithoutWidth = false;
     const painted = new WeakMap<object, boolean>();
+    const colours = new Set<string>();
+    const noteColour = (value: string | undefined) => {
+      if (isPaint(value)) colours.add(normalizeColour(value!));
+    };
     return {
       element: {
         enter: (node: PaintNode, parent: object) => {
@@ -51,7 +78,12 @@ export const normalizeIconPaint = {
           if (SHAPES.has(node.name) && !painted.get(node)) {
             throw new Error(`<${node.name}> has no fill or stroke`);
           }
+          noteColour(attributes.fill);
+          noteColour(attributes.stroke);
           if (node.name === 'svg') {
+            colours.clear();
+            noteColour(attributes.fill);
+            noteColour(attributes.stroke);
             childStrokeWidths.length = 0;
             rootStrokes =
               isPaint(attributes.stroke) ||
@@ -82,6 +114,13 @@ export const normalizeIconPaint = {
           }
         },
         exit: (node: PaintNode) => {
+          if (node.name === 'svg' && colours.size > 1) {
+            throw new Error(
+              'paints more than one colour (' +
+                [...colours].join(', ') +
+                '); an icon is one colour, so the second would turn into currentColor and disappear. Cut the shape out of the fill instead',
+            );
+          }
           if (
             node.name !== 'svg' ||
             childStrokeWidths.length === 0 ||

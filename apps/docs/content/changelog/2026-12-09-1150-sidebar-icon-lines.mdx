@@ -1,0 +1,7 @@
+---
+title: SidebarIcon shows its three lines again
+---
+
+`SidebarIcon` (`@vital-design/icon-sidebar`) had lost the three short lines on its left side since the 2026-11-20 icon update: they were drawn white on top of the filled panel, and the single-colour icon build turned them into the same colour as the panel. They are now cut out of the filled panel, so they show in any `text-*` colour, as in the design and in the icon before 2026-11-20.
+
+The shape and size of the icon are unchanged, and `strokeWidth` still changes the outline. Install `icon-sidebar` again to get the fix.
