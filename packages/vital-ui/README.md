@@ -41,7 +41,7 @@ Inside a Button, mark the icon `data-icon="inline-start"` or `"inline-end"` as y
 
 ## Where the rules come from
 
-This package owns the `data-slot` / `data-*` contract, its CSS and the checks. Design decisions live in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and stay there: `rules.lock.yaml` records the commit the contract follows, and `llms.txt` links to the rule files at that commit. `src-v2` is the reference the CSS values follow. To move to a newer commit, run `pnpm run sync:rules -- <checkout of the rules repo> [commit]`, compare the rules repo between the two commits, and update the CSS and `support.yaml` where a decision changed.
+This package owns the `data-slot` / `data-*` contract, its CSS and the checks. Design decisions live in [vittal-design-rules](https://git.gss.com.tw/FED/vittal-design-rules) and stay there: `rules.lock.yaml` records the commit the contract follows, and `llms.txt` links to the rule files at that commit. `src-v2` is the reference the CSS values follow. To move to a newer commit, run `pnpm run sync:rules -- <checkout of the rules repo> [commit]`, compare the rules repo between the two commits, and update the CSS and `support.yaml` where a decision changed.
 
 `pnpm run build` also writes `dist/host/`: the same CSS (with `@import`s inlined), `primitives.js`, `verify.js`, `llms.txt` and `support.yaml`. The docs site serves it at `https://vittal.design/vital-ui/v0/`, so a page or an agent can load VD by URL without installing anything; a breaking change moves to `v1`.
 

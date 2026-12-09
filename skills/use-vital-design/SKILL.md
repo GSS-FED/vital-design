@@ -20,7 +20,7 @@ When you find the last case, stop and ask the user whether to install the migrat
 npx shadcn@latest add @vital-design/migrate-to-vital-design
 ```
 
-**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
+**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/FED/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
 
 ## Invariants
 
