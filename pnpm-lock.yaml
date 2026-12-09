@@ -270,6 +270,9 @@ importers:
       '@fed/vital-design':
         specifier: workspace:*
         version: link:../..
+      '@fontsource/roboto':
+        specifier: 5.3.0
+        version: 5.3.0
       '@orama/orama':
         specifier: 3.1.18
         version: 3.1.18

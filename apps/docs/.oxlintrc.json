@@ -73,6 +73,17 @@
     "nextjs/no-title-in-document-head": "warn",
     "nextjs/no-typos": "warn",
     "nextjs/no-unwanted-polyfillio": "warn",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "next/font/google",
+            "message": "build 時會連 Google Fonts，網址格式異常時 next build 會中斷（#47）。請改用 next/font/local 搭配 @fontsource 套件。"
+          }
+        ]
+      }
+    ],
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "typescript/ban-ts-comment": "error",
