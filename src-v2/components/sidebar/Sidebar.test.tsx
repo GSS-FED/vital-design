@@ -288,6 +288,41 @@ describe('Sidebar', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('renders the floating SidebarTrigger appearance', () => {
+    render(
+      <SidebarProvider>
+        <SidebarTrigger appearance="floating" aria-label="Collapse" />
+        <SidebarTrigger aria-label="Default" />
+      </SidebarProvider>,
+    );
+
+    const floating = screen.getByRole('button', { name: 'Collapse' });
+    expect(floating).toHaveAttribute('data-appearance', 'floating');
+    expect(floating).toHaveClass('bg-grayscale-600', 'size-7.5');
+    expect(floating).not.toHaveClass('size-7');
+
+    const plain = screen.getByRole('button', { name: 'Default' });
+    expect(plain).toHaveAttribute('data-appearance', 'default');
+    expect(plain).toHaveClass('size-7');
+    expect(plain).not.toHaveClass('bg-grayscale-600');
+  });
+
+  it('keeps a rendered SidebarTrigger free of the floating skin', () => {
+    render(
+      <SidebarProvider>
+        <SidebarTrigger
+          appearance="floating"
+          aria-label="Quick links"
+          render={<Button variant="ghost" size="icon-md" />}
+        />
+      </SidebarProvider>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Quick links' }),
+    ).not.toHaveClass('bg-grayscale-600');
+  });
+
   it('renders SidebarMenuButton outside a provider', () => {
     render(
       <SidebarMenuButton tooltip="Home">Home</SidebarMenuButton>,

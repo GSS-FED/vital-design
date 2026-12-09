@@ -354,9 +354,41 @@ const Sidebar = function Sidebar({
   );
 };
 
-export type SidebarTriggerProps = useRender.ComponentProps<'button'>;
+const sidebarTriggerVariants = cva('', {
+  variants: {
+    appearance: {
+      default: '',
+      // The dark tab that sticks out of the sidebar's edge (the cloud
+      // sidebar blocks). The corner and offset follow the sidebar's side.
+      floating: [
+        'z-20 size-7.5 border-0',
+        'group-data-[side=left]:right-0 group-data-[side=left]:rounded-l-lg group-data-[side=left]:rounded-r-none',
+        'group-data-[side=right]:left-0 group-data-[side=right]:rounded-r-lg group-data-[side=right]:rounded-l-none',
+        'bg-grayscale-600 text-background',
+        'shadow-[0_2px_10px_0_rgba(67,67,75,0.30)]',
+        'transition-[color,background-color,fill,stroke,box-shadow]',
+        '[transition-duration:var(--motion-duration-fast)]',
+        'ease-(--motion-easing-in)',
+        'hover:bg-grayscale-500 hover:text-background',
+        'group-data-[side=left]:[&>svg]:translate-x-0.5',
+        'group-data-[side=right]:[&>svg]:-translate-x-0.5',
+      ],
+    },
+  },
+  defaultVariants: {
+    appearance: 'default',
+  },
+});
+
+export type SidebarTriggerVariants = VariantProps<
+  typeof sidebarTriggerVariants
+>;
+
+export type SidebarTriggerProps = useRender.ComponentProps<'button'> &
+  CvaProps<SidebarTriggerVariants>;
 
 const SidebarTrigger = function SidebarTrigger({
+  appearance = 'default',
   className,
   onClick,
   render,
@@ -384,6 +416,7 @@ const SidebarTrigger = function SidebarTrigger({
             'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
             'focus-visible:ring-2',
           ],
+          !render && sidebarTriggerVariants({ appearance }),
           className,
         ),
         onClick: (event: MouseEvent<HTMLButtonElement>) => {
@@ -400,6 +433,7 @@ const SidebarTrigger = function SidebarTrigger({
         ),
         ...({
           'data-sidebar': 'trigger',
+          'data-appearance': appearance,
         } as HTMLAttributes<HTMLButtonElement>),
       },
       props,

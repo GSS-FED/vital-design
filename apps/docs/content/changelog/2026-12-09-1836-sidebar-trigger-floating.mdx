@@ -1,0 +1,7 @@
+---
+title: SidebarTrigger gets appearance="floating"
+---
+
+`SidebarTrigger` has a new `appearance` prop. `appearance="floating"` is the dark tab that sticks out of the sidebar's edge, which the six cloud sidebar blocks (`sidebar-cloud-01` to `sidebar-cloud-06`) used to build with their own `className` overrides. The blocks now use the prop, and the tab looks the same as before.
+
+The default is `appearance="default"`, so existing triggers do not change. The value is also written to `data-appearance`. Install `sidebar` again to get the prop; install a cloud sidebar block again to get the shorter block code.

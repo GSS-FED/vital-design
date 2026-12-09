@@ -175,6 +175,8 @@ Applies to: `Sidebar`, `SidebarTrigger`, `SidebarGroupLabel`, `SidebarGroupActio
 </SidebarTrigger>
 ```
 
+Pass `appearance="floating"` for the dark tab that sticks out of the panel's edge, as in the cloud sidebar blocks. Its corners and offset follow the sidebar's `side`; position it yourself (for example `className="absolute bottom-4"`). The default is `appearance="default"`, and the trigger writes the value to `data-appearance`. A `render` element ignores `appearance` and keeps its own look.
+
 Call `event.preventDefault()` in `onClick` to stop the trigger from toggling.
 
 ### Root element

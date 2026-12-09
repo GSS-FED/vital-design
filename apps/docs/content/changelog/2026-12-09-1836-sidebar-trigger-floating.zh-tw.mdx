@@ -1,0 +1,7 @@
+---
+title: SidebarTrigger 新增 appearance="floating"
+---
+
+`SidebarTrigger` 新增 `appearance` prop。`appearance="floating"` 是從側邊欄邊緣突出的深色分頁，六個 cloud sidebar block（`sidebar-cloud-01` 到 `sidebar-cloud-06`）原本各自用 `className` 覆寫做出來。現在 block 改用這個 prop，外觀和之前一樣。
+
+預設是 `appearance="default"`，既有的觸發器不會變。值也會寫到 `data-appearance`。重新安裝 `sidebar` 取得新 prop；重新安裝 cloud sidebar block 會拿到精簡過的 block 程式碼。
