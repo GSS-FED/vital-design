@@ -205,7 +205,7 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
 Components marked `starter-react` are not separate registry items yet. Without `starter-react`, build them from the listed primitives and note it in your report.
 
-Match the request to [composition-guide.md](./composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
+Match the request to [references/composition-guide.md](./references/composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
 
 The icon set is small (a few dozen glyphs), so list what is published before mapping any icon, instead of guessing names from another icon library:
 
@@ -327,7 +327,7 @@ Re-read every file this run created or edited against Invariants 1–3. Run `npx
 
 ## Pointers
 
-- Recipes and registry ids: [composition-guide.md](./composition-guide.md)
+- Recipes and registry ids: [references/composition-guide.md](./references/composition-guide.md)
 - Starter app: `https://vittal.design/docs/getting-started/starter-react`
 - Catalog: `https://vittal.design/llms.txt`
 - Registry manifest: `https://vittal.design/r/registry.json`

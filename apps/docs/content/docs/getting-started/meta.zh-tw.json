@@ -8,6 +8,7 @@
     "tailwind-setup",
     "design-lint",
     "vd-doctor",
+    "agent-skills",
     "first-component"
   ]
 }

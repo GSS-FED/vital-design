@@ -403,8 +403,8 @@
           "type": "registry:file"
         },
         {
-          "path": "skills/use-vital-design/composition-guide.md",
-          "target": "~/.agents/skills/use-vital-design/composition-guide.md",
+          "path": "skills/use-vital-design/references/composition-guide.md",
+          "target": "~/.agents/skills/use-vital-design/references/composition-guide.md",
           "type": "registry:file"
         },
         {
@@ -426,8 +426,8 @@
           "type": "registry:file"
         },
         {
-          "path": "skills/migrate-to-vital-design/from-bootstrap.md",
-          "target": "~/.agents/skills/migrate-to-vital-design/from-bootstrap.md",
+          "path": "skills/migrate-to-vital-design/references/from-bootstrap.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/references/from-bootstrap.md",
           "type": "registry:file"
         }
       ]

@@ -23,11 +23,13 @@ node scripts/vd-doctor.mjs
 
 每一項結果都會說明哪裡不對、怎麼修。有 error 時以 1 結束，所以可以放進 CI。
 
-| 選項        | 作用                                                                     |
-| ----------- | ------------------------------------------------------------------------ |
-| `--json`    | 以 JSON 輸出結果，給 script 與 coding agent 讀                           |
-| `--verbose` | 逐一列出和 registry 不同的 VD 檔案，以及 VD 資料夾裡 registry 沒有的檔案 |
-| `--offline` | 略過需要下載 registry 來比對檔案的檢查                                   |
+| 選項               | 作用                                                                     |
+| ------------------ | ------------------------------------------------------------------------ |
+| `--json`           | 以 JSON 輸出結果，給 script 與 coding agent 讀                           |
+| `--verbose`        | 逐一列出和 registry 不同的 VD 檔案，以及 VD 資料夾裡 registry 沒有的檔案 |
+| `--offline`        | 略過需要下載 registry 來比對檔案的檢查                                   |
+| `--pack <檔案>`    | 掛載外部檢查包（例：`vittal-design-rules/scripts/doctor-pack.mjs`）      |
+| `--url <頁面網址>` | 提供給檢查包做瀏覽器畫面與版面幾何檢查                                   |
 
 ## 檢查項目
 
