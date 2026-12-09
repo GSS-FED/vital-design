@@ -54,10 +54,14 @@ export default {
   meta: { name: 'vital-design' },
   rules: {
     'no-default-text-size': classRule(
-      "Use the VD type scale (text-h1 … text-caption-2), not Tailwind's default sizes",
-      classPattern('text-(xs|sm|base|lg|xl|[2-9]xl)'),
+      "Use the VD type scale (text-h1 … text-caption-2), not Tailwind's default or arbitrary sizes",
+      classPattern(
+        'text-(?:(xs|sm|base|lg|xl|[2-9]xl)|\\[(?:\\d+(?:\\.\\d+)?(?:px|rem|em|pt)|length:[^\\]]+)\\])',
+      ),
       (m) =>
-        `"${m[0]}" is a Tailwind default size. Use the VD type scale: ${DEFAULT_SIZES[m[1]] ?? 'text-h1'} (${SCALE}).`,
+        m[1]
+          ? `"${m[0]}" is a Tailwind default size. Use the VD type scale: ${DEFAULT_SIZES[m[1]] ?? 'text-h1'} (${SCALE}).`
+          : `"${m[0]}" is an arbitrary font size. Use the VD type scale (${SCALE}).`,
     ),
     'no-white-black': classRule(
       'Use theme colors for surfaces and text, not fixed white or black',
@@ -66,6 +70,12 @@ export default {
       ),
       (m) =>
         `"${m[0]}" stays white or black in dark mode. Use a theme color such as bg-background, text-foreground, or border-border. text-white on dark or colored surfaces is fine.`,
+    ),
+    'no-font-semibold': classRule(
+      'Use font-normal, font-medium, or font-bold (H1 only), not font-semibold',
+      classPattern('font-semibold'),
+      (m) =>
+        `"${m[0]}" is not in the VD typography weight scale. Use font-medium (or font-bold for H1).`,
     ),
   },
 };
