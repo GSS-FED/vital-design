@@ -42,6 +42,7 @@
     "docs:dev": "pnpm --filter @fed/vital-docs dev",
     "docs:dev:portless": "cd apps/docs && portless",
     "docs:lint": "pnpm --filter @fed/vital-docs lint",
+    "docs:typecheck": "pnpm --filter @fed/vital-docs typecheck",
     "changelog:new": "pnpm --filter @fed/vital-docs changelog:new",
     "changelog:build": "pnpm --filter @fed/vital-docs changelog:build",
     "docs:copy-registry": "mkdir -p apps/docs/public/r && cp public/r/*.json apps/docs/public/r/",

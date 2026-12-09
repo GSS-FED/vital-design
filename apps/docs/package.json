@@ -11,7 +11,9 @@
     "predev": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && pnpm markdown:build",
     "prebuild": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && pnpm markdown:build",
     "dev": "next dev",
-    "lint": "oxlint --type-aware --max-warnings 0",
+    "codegen": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && fumadocs-mdx",
+    "lint": "pnpm codegen && oxlint --type-aware --max-warnings 0",
+    "typecheck": "pnpm codegen && tsc --noEmit",
     "build": "next build && node scripts/set-html-lang.mjs",
     "start": "next start"
   },
