@@ -50,8 +50,14 @@
 
     /* An empty option chosen (<option value="" disabled selected>請選擇…)
        reads as select-value's placeholder. */
-    &:has(> option[value='']:checked) {
+    &:where(:has(> option[value='']:checked)):not(:disabled) {
       color: var(--grayscale-opacity-400);
+    }
+
+    /* Let the browser paint native options and their selection in dark
+       mode, without changing the scheme of unrelated controls. */
+    :where(.dark) & {
+      color-scheme: dark;
     }
 
     & option {

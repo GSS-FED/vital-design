@@ -103,7 +103,7 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    color: #ffffff;
+    color: var(--primary-foreground);
     pointer-events: none;
 
     &:not(:has(svg, [data-slot='icon']))::before {

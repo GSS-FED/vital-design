@@ -125,7 +125,7 @@ optimizeDeps: {
 
 ## Cascade layers
 
-Every stylesheet declares `@layer ui-sdk, theme, base, components, utilities;` and places component rules inside `@layer components`:
+`styles.css` and `styles/*.css` declare `@layer ui-sdk, theme, base, components, utilities;` and place component rules inside `@layer components`. `tokens.css` only defines variables, without a layer:
 
 - Beats `@ui-sdk/web` default display rules (`@layer ui-sdk`) and Tailwind v4 Preflight (`@layer base`) regardless of import order.
 - Yields to Tailwind v4 utilities (`@layer utilities`) and unlayered consumer CSS without `!important`.
@@ -134,7 +134,9 @@ Layer order is fixed where a layer name first appears. If your own CSS uses one 
 
 ## Per-component files
 
-`styles/<component>.css` inlines the files it depends on (Checkbox includes `choice.css`, Select includes `native-select.css`) and, in the hosted copy, keeps only the `--vd-icon-*` icons it draws. The hosted `styles/manifest.json` lists, for each file, what it includes and which `data-slot` values it styles.
+`styles/<component>.css` inlines the files it depends on (Checkbox includes `choice.css`, Select includes `native-select.css`) and, in the hosted copy, keeps only the `--vd-icon-*` icons it draws. Load `icons.css` if custom markup uses other icon variables; per-component files no longer supply the full icon set.
+
+The hosted `styles/manifest.json` lists, for each file, its inlined files (`includes`) and the `data-slot` values its selectors mention (`mentions`). A mention may only align a child or test an ancestor; it does not prove complete styling coverage. Link the stylesheet for each component you use.
 
 ## Verification
 
@@ -154,4 +156,3 @@ pnpm --filter @fed/vital-ui test
 ## Checking a page
 
 `@fed/vital-ui/verify` checks rendered markup against the contract in the browser, given `components` from `support.yaml`: `checkAttributes` reports VD `data-*` values the contract doesn't allow, and `slotStyles` / `diffSlotStyles` compare computed styles of every contract part between two renderings. The showcase page and `test/showcase.test.tsx` both use it.
-

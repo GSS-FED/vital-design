@@ -37,11 +37,14 @@ test('each component file defines exactly the icons it draws', () => {
 test('manifest.json lists every component file and what it inlines', () => {
   const manifest = JSON.parse(
     readFileSync(join(stylesDir, 'manifest.json'), 'utf8'),
-  ) as Record<string, { includes: string[]; slots: string[] }>;
+  ) as Record<string, { includes: string[]; mentions: string[] }>;
   expect(Object.keys(manifest).sort()).toEqual(files.sort());
   expect(manifest['checkbox.css'].includes).toEqual([
     'choice.css',
     'icons.css',
   ]);
-  expect(manifest['select.css'].slots).toContain('native-select');
+  expect(manifest['select.css'].mentions).toContain('native-select');
+  // choice.css aligns checkboxes too; a mention is not full style coverage.
+  expect(manifest['radio.css'].mentions).toContain('checkbox');
+  expect(manifest['radio.css']).not.toHaveProperty('slots');
 });

@@ -9,8 +9,8 @@ setup:
     - '@fed/vital-ui/styles.css'
   perComponentCss: '@fed/vital-ui/styles/<component>.css'
   darkMode: Add class="dark" to an ancestor (usually <html>).
-  perComponentManifest: 'styles/manifest.json next to the hosted files: for each styles/<component>.css, the files inlined into it (includes) and the data-slot values it styles (slots). Check that the files a page links cover every data-slot it renders.'
-  layers: 'Every stylesheet declares @layer ui-sdk, theme, base, components, utilities;. Declare that same line before any CSS of your own that uses those layer names (such as a @layer base reset), so the layers keep this order. Unlayered CSS beats every layer.'
+  perComponentManifest: 'styles/manifest.json next to the hosted files: for each styles/<component>.css, the files inlined into it (includes) and the data-slot values its selectors mention (mentions). A mention may only align a child or test an ancestor; it does not prove that the file supplies the slot’s complete appearance. Link the stylesheet for each component you use.'
+  layers: 'styles.css and styles/*.css declare @layer ui-sdk, theme, base, components, utilities;. tokens.css only defines variables, without a layer. Declare that same layer line before any CSS of your own that uses those layer names (such as a @layer base reset), so the layers keep this order. Unlayered CSS beats every layer.'
   attributePlacement: Put data-* attributes on the element that carries data-slot. @ui-sdk/web wraps native controls (<ui-button><button>), so put them on the inner element there.
 foundation:
   # For anything not in components: use these tokens instead of literal values.
@@ -65,7 +65,7 @@ foundation:
   spacing: 'Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.'
   icons:
     # Vital Design's own icon set (Font Awesome Regular style, 20px grid). Use its names; don't draw icons yourself.
-    use: 'With icons.css loaded: <span data-slot="icon" data-name="bell" aria-hidden="true"></span>, any name from the icon component below. In a single HTML page that can''t load images from another host, inline <svg> from icons/<name>.svg instead. React registry projects use the src-v2 icon components (BellIcon); bundlers can use icons.json (IconifyJSON, prefix vd).'
+    use: 'With icons.css loaded: <span data-slot="icon" data-name="bell" aria-hidden="true"></span>, any name from the icon component below. Hosted styles/<component>.css only defines the --vd-icon-* variables that component uses; load icons.css for custom icon use. In a single HTML page that can''t load images from another host, inline <svg> from icons/<name>.svg instead. React registry projects use the src-v2 icon components (BellIcon); bundlers can use icons.json (IconifyJSON, prefix vd).'
     color: fill or stroke currentColor, so the parent's color token applies
     size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags
     stroke: 1.3px for outline (Regular) icons

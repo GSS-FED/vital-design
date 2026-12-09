@@ -10,6 +10,7 @@
  * `pnpm exec vitest run test/components.test.ts -u`.
  */
 import { describe, expect, onTestFinished, test } from 'vitest';
+import { page as screen, userEvent } from 'vitest/browser';
 import { parse } from 'yaml';
 import '../demo/components/gallery.css';
 import {
@@ -78,6 +79,11 @@ describe('component pages', () => {
       // No hover styles from wherever an earlier test left the pointer.
       host.style.pointerEvents = 'none';
       document.body.append(host);
+      // Match gallery.ts: HTML cannot set the native indeterminate property.
+      for (const input of host.querySelectorAll<HTMLInputElement>(
+        'input[type="checkbox"][data-indeterminate]',
+      ))
+        input.indeterminate = true;
       // Even when the test fails, or the page shifts every later page.
       onTestFinished(() => host.remove());
       await settle();
@@ -91,4 +97,72 @@ describe('component pages', () => {
       ).toMatchFileSnapshot(`./__snapshots__/components/${name}.txt`);
     });
   }
+});
+
+test.each(['combobox', 'autocomplete'])(
+  '%s: fallback hover yields to pressed and runtime highlight',
+  async (name) => {
+    const host = document.createElement('div');
+    host.innerHTML = `<div data-slot="${name}-list">
+      <div data-slot="${name}-item">One</div>
+      <div data-slot="${name}-item">Two</div>
+    </div>`;
+    document.body.append(host);
+    onTestFinished(() => host.remove());
+    const [one, two] = host.querySelectorAll<HTMLElement>(
+      `[data-slot="${name}-item"]`,
+    );
+    const target = screen.getByText('Two', { exact: true });
+    expect(getComputedStyle(two).backgroundColor).toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+    await userEvent.hover(target);
+    expect(getComputedStyle(two).backgroundColor).toBe(
+      'rgba(35, 35, 50, 0.03)',
+    );
+    let pressed = '';
+    two.addEventListener('mousedown', () => {
+      pressed = getComputedStyle(two).backgroundColor;
+    });
+    await userEvent.click(target);
+    expect(pressed).toBe('rgba(35, 35, 50, 0.08)');
+
+    one.dataset.highlighted = '';
+    expect(getComputedStyle(one).backgroundColor).toBe(
+      'rgba(35, 35, 50, 0.03)',
+    );
+    expect(getComputedStyle(two).backgroundColor).toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+    await userEvent.click(target);
+    expect(pressed).toBe('rgba(35, 35, 50, 0.08)');
+  },
+);
+
+test('native select: disabled placeholder and scoped dark scheme', () => {
+  const host = document.createElement('div');
+  host.innerHTML = `<select data-slot="native-select">
+    <option value="">Choose</option><option value="taipei">Taipei</option>
+  </select><input>`;
+  document.body.append(host);
+  onTestFinished(() => host.remove());
+  const select = host.querySelector('select')!;
+  expect(getComputedStyle(select).color).toBe(
+    'rgba(35, 35, 50, 0.25)',
+  );
+  select.disabled = true;
+  expect(getComputedStyle(select).color).toBe(
+    'rgba(35, 35, 50, 0.4)',
+  );
+  select.value = 'taipei';
+  expect(getComputedStyle(select).color).toBe(
+    'rgba(35, 35, 50, 0.4)',
+  );
+  select.disabled = false;
+  expect(getComputedStyle(select).colorScheme).toBe('normal');
+  host.classList.add('dark');
+  expect(getComputedStyle(select).colorScheme).toBe('dark');
+  expect(
+    getComputedStyle(host.querySelector('input')!).colorScheme,
+  ).toBe('normal');
 });

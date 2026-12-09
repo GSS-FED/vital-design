@@ -5,8 +5,7 @@
 //   only the --vd-icon-* icons it draws, so linking several components
 //   doesn't download the icon set several times;
 // - styles/manifest.json: for each styles/<component>.css, the source files
-//   inlined into it and the data-slot values its selectors style, so a page
-//   can check that the files it links cover every slot it renders;
+//   inlined into it and the data-slot values its selectors mention;
 // - primitives.js and verify.js as ES modules. @ui-sdk/core is not bundled:
 //   it's imported from esm.sh at the version this package is tested with,
 //   the same copy esm.sh serves to @ui-sdk/web, react and svelte.
@@ -63,7 +62,7 @@ function onlyUsedIcons(css: string): string {
 }
 
 /** The data-slot values a stylesheet's selectors name (not its comments). */
-const slotsIn = (css: string) =>
+const mentionsIn = (css: string) =>
   [
     ...new Set(
       [
@@ -87,7 +86,7 @@ writeFileSync(
 );
 const manifest: Record<
   string,
-  { includes: string[]; slots: string[] }
+  { includes: string[]; mentions: string[] }
 > = {};
 for (const file of readdirSync(stylesDir).sort()) {
   if (!file.endsWith('.css') || file === 'index.css') continue;
@@ -104,7 +103,7 @@ for (const file of readdirSync(stylesDir).sort()) {
       .map((path) => path.slice(stylesDir.length + 1))
       .filter((included) => included !== file)
       .sort(),
-    slots: slotsIn(css),
+    mentions: mentionsIn(css),
   };
 }
 writeFileSync(
