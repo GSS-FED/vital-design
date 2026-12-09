@@ -221,6 +221,11 @@ function indexPage(main: HTMLElement) {
 }
 
 const main = document.querySelector<HTMLElement>('main.cg-page')!;
+// Native indeterminate is a DOM property, not an HTML attribute.
+for (const input of main.querySelectorAll<HTMLInputElement>(
+  'input[type="checkbox"][data-indeterminate]',
+))
+  input.indeterminate = true;
 const name = document.body.dataset.component;
 if (name) componentPage(main, name);
 else indexPage(main);

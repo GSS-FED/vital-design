@@ -6,6 +6,9 @@
 // - src/styles/icons.css (committed): the icons the component styles draw
 //   themselves, as --vd-icon-<name> data URIs for CSS masks. Only the names
 //   src/styles/*.css use; a name with no source fails the build.
+//   --vd-icon-<name>--white is the same icon painted white, for a
+//   background-image where a mask can't go (a native <input> has no child
+//   to mask, so a checked checkbox draws its check as a background).
 // - dist/icons/<name>.svg: one file per icon, for inline SVG, <img> or a
 //   build tool. CREDITS.md for the Font Awesome icons goes with them.
 // - dist/icons.json: the set in IconifyJSON format, prefix `vd`, for
@@ -92,9 +95,9 @@ const inner = (svg: string) =>
   svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
 
 /** A CSS mask only reads alpha, so any opaque colour will do. */
-const dataUri = (svg: string) =>
+const dataUri = (svg: string, paint = 'black') =>
   `url("data:image/svg+xml,${svg
-    .replaceAll('currentColor', 'black')
+    .replaceAll('currentColor', paint)
     .replaceAll('"', "'")
     .replace(/[<>#%{}]/g, encodeURIComponent)}")`;
 
@@ -116,7 +119,14 @@ const used = [
   ),
 ].sort();
 const byName = new Map(icons.map((icon) => [icon.name, icon]));
-const missing = used.filter((name) => !byName.has(name));
+/** check-solid--white -> the check-solid source, painted white. */
+const iconFor = (variable: string) => {
+  const [name, paint] = variable.split('--');
+  const icon = byName.get(name);
+  if (!icon || (paint && paint !== 'white')) return undefined;
+  return dataUri(icon.svg, paint);
+};
+const missing = used.filter((name) => !iconFor(name));
 if (missing.length)
   throw new Error(
     `No source SVG for --vd-icon-${missing.join(', --vd-icon-')}`,
@@ -129,7 +139,7 @@ writeFileSync(
 
 @layer theme {
   :root {
-${used.map((name) => `    --vd-icon-${name}: ${dataUri(byName.get(name)!.svg)};`).join('\n')}
+${used.map((name) => `    --vd-icon-${name}: ${iconFor(name)};`).join('\n')}
   }
 }
 `,

@@ -1,5 +1,7 @@
 @layer ui-sdk, theme, base, components, utilities;
 
+@import './icons.css';
+
 @layer components {
   /* Figma Progress: a 4px track (G/200, radius 2) filled with Primary/500;
      the message sits under it in Caption 2 (12/16, G/600), 4px away.

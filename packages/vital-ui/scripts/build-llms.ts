@@ -40,6 +40,8 @@ type Support = {
     hosted: string;
     css: string[];
     perComponentCss: string;
+    perComponentManifest: string;
+    layers: string;
     darkMode: string;
     attributePlacement: string;
   };
@@ -190,6 +192,8 @@ Components listed below must follow their contract. Anything else may be built f
 
 - No install (any page, even a single HTML file): load ${code(`<link rel="stylesheet" href="${setup.hosted}tokens.css">`)} then ${code(`<link rel="stylesheet" href="${setup.hosted}styles.css">`)}. One component only: ${code(`${setup.hosted}styles/<component>.css`)}. For behavior, load each @ui-sdk/web custom element you use: ${code(`<script type="module" src="https://esm.sh/@ui-sdk/web@${uiSdkTested}/<component>"></script>`)}. ${code(`${setup.hosted}verify.js`)} checks a rendered page against the contract (${code('checkAttributes')}, ${code('slotStyles')}); ${code(`${setup.hosted}primitives.js`)} has the VD-only primitives.
 - With a bundler: install the @ui-sdk binding for your framework (${code(support.uiSdk)}) and load once, in this order: ${list(setup.css)}. One component only: ${code(setup.perComponentCss)}. (${code('@fed/vital-ui')} isn't on npm yet; use the hosted files or the repository.)
+- Per-component files: ${setup.perComponentManifest}
+- Cascade layers: ${setup.layers}
 - Dark mode: ${setup.darkMode}
 - Attribute placement: ${setup.attributePlacement}
 - Plain HTML: pure-style components work with markup alone; interactive ones need ${code('@ui-sdk/web')} custom elements.
