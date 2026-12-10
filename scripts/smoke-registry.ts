@@ -184,6 +184,44 @@ async function run(
   }
 }
 
+// The preset installs vd-doctor; a new project must pass it with nothing to
+// fix. Its installed files are compared with this build of the registry, so
+// a change to how shadcn rewrites files shows up here as drift.
+type Finding = { id: string; severity: string; file?: string };
+async function doctor(cwd: string): Promise<boolean> {
+  let stdout: string;
+  try {
+    ({ stdout } = await promisify(execFile)(
+      'node',
+      ['scripts/vd-doctor.mjs', '--json'],
+      {
+        cwd,
+        env: { ...env, VD_DOCTOR_REGISTRY: `${origin}/{name}.json` },
+      },
+    ));
+  } catch (e) {
+    stdout = (e as { stdout?: string }).stdout ?? '';
+  }
+  let problems: Finding[];
+  try {
+    problems = (JSON.parse(stdout) as Finding[]).filter(
+      (r) => r.severity !== 'info',
+    );
+  } catch {
+    console.error('  ✗ preset project vd-doctor');
+    console.error(stdout);
+    return false;
+  }
+  if (problems.length) {
+    console.error('  ✗ preset project vd-doctor');
+    for (const p of problems)
+      console.error(`    ${p.severity} ${p.id} ${p.file ?? ''}`);
+    return false;
+  }
+  console.log('  ✓ preset project vd-doctor');
+  return true;
+}
+
 // registry:base items are for `shadcn init`, not `shadcn add`.
 const names = registry.items
   .filter((item) => item.type !== 'registry:base')
@@ -299,6 +337,7 @@ try {
       ['oxlint', '--max-warnings', '0'],
       app,
     )) &&
+    (await doctor(app)) &&
     passed;
 } finally {
   server.close();

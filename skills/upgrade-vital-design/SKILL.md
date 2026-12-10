@@ -13,14 +13,15 @@ The upgrade rewrites dozens of files. Do it on its own branch, separate from fea
 ## 1. Prepare
 
 1. **Find the VD root.** It is the directory holding `components.json` (often `web/` in a monorepo). Run every command below from there.
-2. **Check the registry URL.** `components.json` must have `"@vital-design": "https://vittal.design/r/{name}.json"`. A mirror (any other host) can be months behind; switch it to the official URL first, or the reinstall installs the old version again.
-3. **Start clean.** `git status` must be clean. Create a branch from the latest default branch (for example `chore/vd-upgrade`).
-4. **Record a baseline.** Install dependencies with the lockfile's package manager, then run the app's own checks (type check, lint, tests, production build; read the CI file for the exact list). Note the lint warning count. Every check that passes now must still pass at the end.
-5. **Read what changed.** Read the changelog from the month the app installed VD onward: https://vittal.design/docs/changelog.md (繁中：https://vittal.design/zh-tw/docs/changelog.md). Breaking entries list renamed items and changed APIs.
+2. **Run vd-doctor.** `node scripts/vd-doctor.mjs` (install it first with `npx shadcn@latest add @vital-design/vd-doctor` if the script is missing). It reports the registry URL, missing theme tokens, an old `cn`, renamed icons, workarounds newer VD makes unnecessary, and every installed file that differs from the registry; keep the output for steps 2 to 5.
+3. **Check the registry URL.** `components.json` must have `"@vital-design": "https://vittal.design/r/{name}.json"`. A mirror (any other host) can be months behind; switch it to the official URL first, or the reinstall installs the old version again.
+4. **Start clean.** `git status` must be clean. Create a branch from the latest default branch (for example `chore/vd-upgrade`).
+5. **Record a baseline.** Install dependencies with the lockfile's package manager, then run the app's own checks (type check, lint, tests, production build; read the CI file for the exact list). Note the lint warning count. Every check that passes now must still pass at the end. A check that already fails stays on the list: fix it if the upgrade is the cause (for example a format check failing on `scripts/vd-doctor.mjs`, see step 3), otherwise tell the owner.
+6. **Read what changed.** Read the changelog from the month the app installed VD onward: https://vittal.design/docs/changelog.md (繁中：https://vittal.design/zh-tw/docs/changelog.md). Breaking entries list renamed items and changed APIs.
 
 ## 2. Find the app's own edits
 
-Reinstalling overwrites every VD file, so find what the app changed in them first.
+Reinstalling overwrites every VD file, so find what the app changed in them first. `node scripts/vd-doctor.mjs --verbose` lists the files that differ from the registry (`vd-files-drift`); the git history below says which of those the app edited and why.
 
 ```bash
 # The commit that first added the VD files, then every later change to them
@@ -40,32 +41,32 @@ Read each changed file's diff and sort it:
 
   Before keeping an edit, check whether the registry already does the same thing (`curl -s https://vittal.design/r/<name>.json | jq -r '.files[0].content'`). Example: a `Toast` raised to `z-[10050]` to cover dialogs is no longer needed once the registry `Toast` is `z-10000`.
 
+- **Workarounds in the app's own CSS and wrappers** (`[data-slot=…]` rules in global CSS, props passed in every call): treat them the same way. vd-doctor's `legacy-workarounds` names the known ones; for others, compare with the registry file and drop what it now does itself.
+
 **Done when**: every changed VD file is marked reinstall, keep as app code, or reapply.
 
 ## 3. Reinstall
 
-Map each installed file to its registry item: `components/ui/DropdownMenu.tsx` → `dropdown-menu`, `components/icons/AngleDownIcon.tsx` → `icon-angle-down`, `blocks/<name>/…` → `<name>`. Some files ship inside another item (`ComboboxTagsValue.tsx` is part of `combobox`). Check that each item still exists:
+vd-doctor names the registry item of every file that differs. Files that ship inside another item (`ComboboxTagsValue.tsx` is part of `combobox`) get that item's name:
 
 ```bash
-kebab() { sed -E 's/([a-z0-9])([A-Z])/\1-\2/g' | tr A-Z a-z; }
-for f in src/components/ui/*.tsx; do n=$(basename "$f" .tsx | kebab)
-  [ "$(curl -s -o /dev/null -w '%{http_code}' "https://vittal.design/r/$n.json")" = 200 ] || echo "missing: $n"; done
-for f in src/components/icons/*Icon.tsx; do n=icon-$(basename "$f" Icon.tsx | kebab)
-  [ "$(curl -s -o /dev/null -w '%{http_code}' "https://vittal.design/r/$n.json")" = 200 ] || echo "missing: $n"; done
+node scripts/vd-doctor.mjs --json | jq -r '.[] | select(.id=="react/vd-files-drift" and .item) | .item' | sort -u
 ```
 
-A missing item was renamed or removed (step 5) or is the app's own file. Then reinstall everything that exists, with the theme and utils, in one command (runner from the lockfile, as in use-vital-design):
+`--verbose` also lists files in `ui/` and `icons/` that no registry item ships: an item VD removed (step 5), or the app's own file (keep it). Renamed icons are listed by `renamed-icons` instead.
+
+Reinstall those items with the theme and utils in one command (runner from the lockfile, as in use-vital-design). Files that already match the registry need no reinstall:
 
 ```bash
 npx shadcn@latest add @vital-design/vital-theme @vital-design/utils @vital-design/<item> … --yes --overwrite
 ```
 
-Also add the new names of renamed icons the app uses (for example `@vital-design/icon-xmark`). Then review what the reinstall touched outside `ui/` and `icons/`:
+Also add the new names of renamed icons the app uses (for example `@vital-design/icon-xmark`). Leave out deprecated aliases (`icon-info`, `icon-caret-down`, `icon-caret-up`); add their replacements from the step 5 table instead (`icon-circle-info`, `icon-caret-down-solid`, `icon-caret-up-solid`) when the app imports them. Skip renamed icons nothing imports; delete the old file. Then review what the reinstall touched outside `ui/` and `icons/`:
 
 - **`package.json`**: version ranges the registry now requires (for example `react-day-picker` `^9` → `^10`). Install so the lockfile follows.
 - **Global CSS**: the theme adds tokens (`--border-overlap`, `--app-canvas`, the `text-h1`…`text-caption-2` type scale, `.dark` overrides). Delete the `/* ---break--- */` comment shadcn may leave, and any local CSS that now duplicates a theme token.
 - **`lib/utils.ts`**: keep the registry version (`createCn`, which knows the type scale) and add back only exports the app itself added.
-- **Formatting**: if the app runs Prettier, format now so the diff shows real changes only.
+- **Formatting**: if the app runs Prettier, format now so the diff shows real changes only. Add `scripts/vd-doctor.mjs` to `.prettierignore`: reinstalling overwrites it, and a format check would fail on it.
 
 **Done when**: the type check runs (it may still fail on renamed imports).
 
@@ -111,13 +112,14 @@ These follow from VD design changes and the type check does not catch them. Fix 
 - **Dialogs.** `DialogPopup` now renders its own ✕:
   - pass `closeLabel` in the app's language (`closeLabel={t('common:actions.close')}`); the default is `"Close"`;
   - remove a `<DialogClose />` the app placed in `DialogHeader`, or there will be two;
+  - a wrapper that hid the built-in ✕ (`showCloseButton={false}`) and drew its own only to translate the label: remove both and pass `closeLabel`;
   - pass `showCloseButton={false}` on confirmations that already have explicit buttons;
   - `DialogHeader` is now white with the description under the title; tell the owner every dialog changes look.
 - **Ellipsis and other glyphs** may change tone (for example `EllipsisIcon` dropped its built-in 0.55 opacity). Accept VD's look unless the owner says otherwise.
 
 ## 7. Verify
 
-1. Rerun every baseline check. Lint warnings should not go up.
+1. Rerun every baseline check. Lint warnings should not go up. Rerun `node scripts/vd-doctor.mjs --verbose`: no errors, and `vd-files-drift` lists only the files you kept as app edits. Run it again right before committing: the registry can publish during a long upgrade, and files you already reinstalled then differ again. Reinstall those items.
 2. Compare the UI with the previous version side by side. Check out the default branch in a second worktree and run both dev servers:
 
    ```bash

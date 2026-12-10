@@ -5,6 +5,7 @@ export type RegistryItemName =
   | 'vital-theme'
   | 'vital-design-base'
   | 'vital-design-lint'
+  | 'vd-doctor'
   | 'starter-react'
   | 'vital-design-skills'
   | 'migrate-to-vital-design'

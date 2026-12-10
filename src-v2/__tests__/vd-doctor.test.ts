@@ -1,0 +1,157 @@
+import { execFileSync } from 'child_process';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import { afterAll, describe, expect, it } from 'vitest';
+
+// Runs registry/vd-doctor.mjs on small broken projects. The registry smoke
+// only checks that a new project has no findings, which an empty check list
+// would also pass; these cases make each check prove it still fires.
+const doctor = path.resolve(
+  __dirname,
+  '../../registry/vd-doctor.mjs',
+);
+const dirs: string[] = [];
+
+type Finding = { id: string; message: string; file?: string };
+
+function run(files: Record<string, string>): Finding[] {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vd-doctor-'));
+  dirs.push(dir);
+  for (const [file, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), {
+      recursive: true,
+    });
+    fs.writeFileSync(path.join(dir, file), text);
+  }
+  let out: string;
+  try {
+    out = execFileSync('node', [doctor, '--offline', '--json'], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+  } catch (error) {
+    // Exit 1 means it found an error; the JSON is still on stdout.
+    out = (error as { stdout: string }).stdout;
+  }
+  return JSON.parse(out) as Finding[];
+}
+
+const componentsJson = (registry: unknown) =>
+  JSON.stringify({
+    style: 'base-nova',
+    tailwind: { css: 'src/index.css' },
+    aliases: {
+      components: '@/components',
+      ui: '@/components/ui',
+      utils: '@/lib/utils',
+      lib: '@/lib',
+      hooks: '@/hooks',
+    },
+    registries: { '@vital-design': registry },
+  });
+const oldCn = `import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+export const cn = (...inputs) => twMerge(clsx(inputs));
+`;
+
+afterAll(() => {
+  for (const dir of dirs)
+    fs.rmSync(dir, { recursive: true, force: true });
+});
+
+describe('vd-doctor', () => {
+  it('reports each problem in a broken Vite project', () => {
+    const findings = run({
+      'components.json': componentsJson(
+        'https://mirror.example/r/{name}.json',
+      ),
+      'package.json': JSON.stringify({
+        dependencies: {
+          react: '^19.0.0',
+          'react-day-picker': '^9.0.0',
+          '@tanstack/react-table': 'catalog:',
+        },
+      }),
+      'src/index.css': '@import "tailwindcss";\n',
+      'src/lib/utils.ts': oldCn,
+      'src/components/icons/CloseIcon.tsx':
+        'export const CloseIcon = () => null;\n',
+      'src/App.tsx': `import { CloseIcon } from '@/components/icons/CloseIcon';
+export const App = () => (
+  <>
+    <TooltipContent collisionPadding={16}>Hi</TooltipContent>
+    <DropdownMenuItem className="[&>svg]:size-4 text-destructive">Delete</DropdownMenuItem>
+    <CloseIcon />
+  </>
+);
+`,
+    });
+    const ids = findings.map((f) => f.id);
+
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'common/registry-url',
+        'common/theme-tokens',
+        'react/dependencies',
+        'react/cn-text-sizes',
+        'react/renamed-icons',
+      ]),
+    );
+    const messages = findings.map((f) => f.message);
+    expect(messages).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('mirror.example'),
+        expect.stringContaining('react-day-picker ^9.0.0'),
+        expect.stringContaining('collisionPadding'),
+        // The '>' inside the class list must not end the tag early.
+        expect.stringContaining('DropdownMenuItem colored red'),
+      ]),
+    );
+    // 'catalog:' names no version, so it is not reported as the wrong one.
+    expect(messages.join('\n')).not.toContain(
+      '@tanstack/react-table',
+    );
+  });
+
+  it('reads a registry written as { url, headers }', () => {
+    const findings = run({
+      'components.json': componentsJson({
+        url: 'https://mirror.example/r/{name}.json',
+        headers: {},
+      }),
+      'package.json': '{}',
+    });
+    const url = findings.find((f) => f.id === 'common/registry-url');
+
+    expect(url?.message).toContain(
+      'https://mirror.example/r/{name}.json',
+    );
+  });
+
+  it('finds VD files in a Next.js project without src/', () => {
+    const findings = run({
+      'components.json': componentsJson(
+        'https://vittal.design/r/{name}.json',
+      ),
+      'package.json': JSON.stringify({
+        dependencies: { react: '^19.0.0' },
+      }),
+      'lib/utils.ts': oldCn,
+      'components/icons/SearchIcon.tsx':
+        'export const SearchIcon = () => null;\n',
+      'app/page.tsx': `export default function Page() {
+  return <TooltipContent collisionPadding={16}>Hi</TooltipContent>;
+}
+`,
+    });
+
+    expect(findings.map((f) => f.file)).toEqual(
+      expect.arrayContaining([
+        'lib/utils.ts',
+        'components/icons/SearchIcon.tsx',
+        'app/page.tsx',
+      ]),
+    );
+  });
+});
