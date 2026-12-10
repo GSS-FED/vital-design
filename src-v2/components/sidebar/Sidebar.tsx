@@ -365,7 +365,7 @@ const sidebarTriggerVariants = cva('', {
         'group-data-[side=left]:right-0 group-data-[side=left]:rounded-l-lg group-data-[side=left]:rounded-r-none',
         'group-data-[side=right]:left-0 group-data-[side=right]:rounded-r-lg group-data-[side=right]:rounded-l-none',
         'bg-grayscale-600 text-background',
-        'shadow-[0_2px_10px_0_rgba(67,67,75,0.30)]',
+        'shadow-floating',
         'transition-[color,background-color,fill,stroke,box-shadow]',
         '[transition-duration:var(--motion-duration-fast)]',
         'ease-(--motion-easing-in)',
