@@ -207,10 +207,16 @@ const iconGroups = [
     title: 'Spinner Icon',
     files: ['SpinnerIcon'],
   },
+  // Deprecated alias of icon-arrow-up-right-from-square, kept because it shipped
+  // before the Notion name. Installs both files; SquareArrowOutUpRightIcon
+  // re-exports ArrowUpRightFromSquareIcon.
   {
     name: 'icon-square-arrow-out-up-right',
-    title: 'Square Arrow Out Up Right Icon',
-    files: ['SquareArrowOutUpRightIcon'],
+    title: 'Square Arrow Out Up Right Icon (deprecated)',
+    files: [
+      'SquareArrowOutUpRightIcon',
+      'ArrowUpRightFromSquareIcon',
+    ],
   },
   {
     name: 'icon-thumbtack',
