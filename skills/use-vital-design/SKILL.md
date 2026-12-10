@@ -20,7 +20,7 @@ When you find the last case, stop and ask the user whether to install the migrat
 npx shadcn@latest add @vital-design/migrate-to-vital-design
 ```
 
-**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
+**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/FED/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
 
 ## Invariants
 
@@ -205,7 +205,7 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
 Components marked `starter-react` are not separate registry items yet. Without `starter-react`, build them from the listed primitives and note it in your report.
 
-Match the request to [composition-guide.md](./composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
+Match the request to [references/composition-guide.md](./references/composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
 
 The icon set is small (a few dozen glyphs), so list what is published before mapping any icon, instead of guessing names from another icon library:
 
@@ -327,7 +327,7 @@ Re-read every file this run created or edited against Invariants 1–3. Run `npx
 
 ## Pointers
 
-- Recipes and registry ids: [composition-guide.md](./composition-guide.md)
+- Recipes and registry ids: [references/composition-guide.md](./references/composition-guide.md)
 - Starter app: `https://vittal.design/docs/getting-started/starter-react`
 - Catalog: `https://vittal.design/llms.txt`
 - Registry manifest: `https://vittal.design/r/registry.json`

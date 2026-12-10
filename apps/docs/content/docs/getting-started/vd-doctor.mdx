@@ -23,11 +23,13 @@ node scripts/vd-doctor.mjs
 
 Each finding says what is wrong and how to fix it. The script exits with 1 when there is an error, so it can run in CI.
 
-| Option      | Effect                                                                                                    |
-| ----------- | --------------------------------------------------------------------------------------------------------- |
-| `--json`    | Print the findings as JSON, for scripts and coding agents                                                 |
-| `--verbose` | List each VD file that differs from the registry, and files in the VD folders that no registry item ships |
-| `--offline` | Skip the check that downloads the registry to compare files                                               |
+| Option           | Effect                                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| `--json`         | Print the findings as JSON, for scripts and coding agents                                                 |
+| `--verbose`      | List each VD file that differs from the registry, and files in the VD folders that no registry item ships |
+| `--offline`      | Skip the check that downloads the registry to compare files                                               |
+| `--pack <file>`  | Load an external check pack (for example `vittal-design-rules/scripts/doctor-pack.mjs`)                   |
+| `--url <page>`   | Page URL passed to packs that run rendered browser checks                                                 |
 
 ## Checks
 

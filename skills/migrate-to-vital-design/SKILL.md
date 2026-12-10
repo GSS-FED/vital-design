@@ -30,7 +30,7 @@ Then run `node scripts/vd-doctor.mjs` (the base installs it) and fix its errors 
 
 Files the app already has, such as its own `.oxlintrc.json`, are left alone; add `"jsPlugins": ["@shadcn/lint"]` and `"extends": ["./vital-design.lint.json"]` to it yourself. Do not change any screen in this step. Commit it on its own. Remove the old framework's stylesheet only when every screen that needs it has moved; until then both load.
 
-From Bootstrap, also read [from-bootstrap.md](./from-bootstrap.md) for forms and tests.
+From Bootstrap, also read [references/from-bootstrap.md](./references/from-bootstrap.md) for forms and tests.
 
 ## 2. Change in layers
 
@@ -52,7 +52,7 @@ Always in this order. Do not start a layer until the one before it passes the ch
 ### L2
 
 - One kind of component per step and per commit.
-- Keep behavior: events, disabled states, ARIA, keyboard, and test selectors (`data-testid`, roles). Update tests whose contract moved; see the table in [from-bootstrap.md](./from-bootstrap.md).
+- Keep behavior: events, disabled states, ARIA, keyboard, and test selectors (`data-testid`, roles). Update tests whose contract moved; see the table in [references/from-bootstrap.md](./references/from-bootstrap.md).
 - Check "Compiles but renders wrong" in use-vital-design for every component you add.
 - Do not edit files in `src/components/ui/`, `src/components/icons/`, or `src/blocks/`. To change a VD block's content, copy it into the app's own folder; to adjust a component's style, scope it from outside with `data-slot`.
 
