@@ -15,7 +15,7 @@ const states = [
 
 export function ButtonStatesExample() {
   return (
-    <div className="inline-grid grid-cols-[auto_repeat(3,auto)] items-center justify-items-start gap-x-6 gap-y-3 text-sm text-grayscale-opacity-700">
+    <div className="inline-grid grid-cols-[auto_repeat(3,auto)] items-center justify-items-start gap-x-6 gap-y-3 text-body text-grayscale-opacity-700">
       <span />
       {variants.map(({ variant, label }) => (
         <span key={variant}>{label}</span>

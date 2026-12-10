@@ -33,7 +33,7 @@ export function ItemImageRowsExample() {
       {rows.map(({ label, state, description, action }) => (
         <Item key={label} size="list" {...state}>
           <ItemMedia variant="image">
-            <span className="grid size-full place-content-center rounded-full border border-primary-200 bg-primary-50 text-sm text-primary-500">
+            <span className="grid size-full place-content-center rounded-full border border-primary-200 bg-primary-50 text-body text-primary-500">
               VD
             </span>
           </ItemMedia>

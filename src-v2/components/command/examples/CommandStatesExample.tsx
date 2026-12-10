@@ -12,7 +12,7 @@ import {
 
 export function CommandStatesExample() {
   return (
-    <div className="grid w-fit grid-cols-[auto_auto] items-start gap-x-6 gap-y-3 text-sm text-grayscale-opacity-700">
+    <div className="grid w-fit grid-cols-[auto_auto] items-start gap-x-6 gap-y-3 text-body text-grayscale-opacity-700">
       <span>Loading</span>
       <Command label="Loading" className="max-h-[300px] w-[260px]">
         <CommandInput placeholder="Search" />
