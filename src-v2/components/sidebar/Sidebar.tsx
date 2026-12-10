@@ -753,6 +753,23 @@ const SidebarMenuItem = function SidebarMenuItem({
   );
 };
 
+// The cloud sidebar blocks' menu look: grey text, a light grey hover, and
+// an active item marked by primary text (the edge rail comes from the item)
+// instead of a filled background. Shared by menu and sub-menu buttons.
+const CLOUD_MENU_BUTTON_CLASSES = [
+  'text-grayscale-700',
+  'transition-[color,background-color,fill,stroke,box-shadow]',
+  '[transition-duration:var(--motion-duration-fast)]',
+  'ease-(--motion-easing-in)',
+  'hover:bg-grayscale-opacity-200 hover:text-grayscale-700',
+  'active:bg-grayscale-opacity-200',
+  'data-[active=true]:bg-transparent data-[active=true]:font-medium',
+  'data-[active=true]:text-primary-500',
+  'data-[active=true]:hover:bg-transparent',
+  'data-[active=true]:hover:text-primary-500',
+  'data-[active=true]:active:bg-transparent',
+];
+
 const sidebarMenuButtonVariants = cva(
   // Icon-collapse: hide label spans only — not Avatar (Base UI root is often <span data-slot=avatar>)
   'peer/menu-button relative flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm text-grayscale-800 ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-1.5! hover:bg-grayscale-200 focus-visible:ring-2 active:bg-grayscale-200 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-grayscale-200 data-[active=true]:font-medium data-popup-open:bg-grayscale-200 [&>span:last-child]:truncate group-data-[collapsible=icon]:[&>span:not([data-slot=avatar])]:hidden [&>svg]:size-5 [&>svg]:shrink-0',
@@ -768,10 +785,15 @@ const sidebarMenuButtonVariants = cva(
         sm: 'h-7 text-xs',
         lg: 'h-12 text-sm group-data-[collapsible=icon]:p-0!',
       },
+      appearance: {
+        default: '',
+        cloud: CLOUD_MENU_BUTTON_CLASSES,
+      },
     },
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      appearance: 'default',
     },
   },
 );
@@ -793,6 +815,7 @@ const SidebarMenuButton = function SidebarMenuButton({
   isActive = false,
   variant = 'default',
   size = 'default',
+  appearance = 'default',
   tooltip,
   className,
   render,
@@ -804,12 +827,13 @@ const SidebarMenuButton = function SidebarMenuButton({
   // Outside a SidebarProvider (e.g. a tree rendered on its own), act expanded.
   const context = useContext(SidebarContext);
   const buttonClassName = cn(
-    sidebarMenuButtonVariants({ variant, size }),
+    sidebarMenuButtonVariants({ variant, size, appearance }),
     className,
   );
   const dataAttrs = {
     'data-sidebar': 'menu-button',
     'data-size': size,
+    'data-appearance': appearance,
     'data-active': isActive,
   } as HTMLAttributes<HTMLButtonElement>;
 
@@ -1014,6 +1038,8 @@ const SidebarMenuSubItem = function SidebarMenuSubItem({
 export type SidebarMenuSubButtonProps =
   useRender.ComponentProps<'button'> & {
     size?: 'sm' | 'md';
+    /** `cloud`: the cloud sidebar look, same as `SidebarMenuButton`'s. */
+    appearance?: 'default' | 'cloud';
     isActive?: boolean;
   };
 
@@ -1021,6 +1047,7 @@ const SidebarMenuSubButton = function SidebarMenuSubButton({
   className,
   render,
   size = 'md',
+  appearance = 'default',
   isActive = false,
   children,
   ref,
@@ -1049,12 +1076,14 @@ const SidebarMenuSubButton = function SidebarMenuSubButton({
           size === 'sm' && 'text-xs',
           size === 'md' && 'text-sm',
           'group-data-[collapsible=icon]:hidden',
+          appearance === 'cloud' && CLOUD_MENU_BUTTON_CLASSES,
           className,
         ),
         children: content,
         ...({
           'data-sidebar': 'menu-sub-button',
           'data-size': size,
+          'data-appearance': appearance,
           'data-active': isActive,
         } as HTMLAttributes<HTMLButtonElement>),
       },

@@ -11,20 +11,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/dropdown-menu/DropdownMenu';
 import {
-  Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-  SidebarTrigger,
   useSidebar,
 } from '@/components/sidebar/Sidebar';
 import { CalendarDaysIcon } from '@/icons/CalendarDaysIcon';
@@ -33,14 +29,15 @@ import { FlagIcon } from '@/icons/FlagIcon';
 import { MagnifyingGlassIcon } from '@/icons/MagnifyingGlassIcon';
 import { PanelLeftIcon } from '@/icons/PanelLeftIcon';
 import { UserIcon } from '@/icons/UserIcon';
-import { cloudImage } from '@/lib/cloud-image';
-import { cn } from '@/lib/utils';
 import {
-  type CSSProperties,
-  type ComponentProps,
-  type ReactNode,
-  type Ref,
-} from 'react';
+  CloudSidebarFooter,
+  CloudSidebarFrame,
+  type CloudSidebarFrameProps,
+  CloudSidebarHeader,
+  CloudSidebarMenuItem,
+} from '@/lib/cloud-sidebar';
+import { cn } from '@/lib/utils';
+import { type ReactNode } from 'react';
 
 /** Sample data — logos/avatar are public URLs; frost photo is imported. */
 const data = {
@@ -92,16 +89,6 @@ const data = {
   }[],
 };
 
-function FrostLayer() {
-  return (
-    <div
-      aria-hidden
-      data-slot="sidebar-cloud-frost"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden group-data-[variant=floating]:rounded-lg before:absolute before:inset-0 before:origin-center before:bg-cover before:bg-center before:bg-no-repeat before:[background-image:var(--cloud-bg-image)] before:blur-md before:content-[''] after:absolute after:inset-0 after:bg-white/80 after:content-[''] group-data-[variant=sidebar]:after:shadow-[inset_-8px_0_16px_-8px_rgba(35,35,50,0.12)]"
-    />
-  );
-}
-
 function DefaultBrand() {
   const { state, isMobile } = useSidebar();
   const collapsed = !isMobile && state === 'collapsed';
@@ -128,75 +115,6 @@ function DefaultBrand() {
           alt="Brand"
           className="h-7 max-h-7 w-auto object-contain object-left"
         />
-      )}
-    </div>
-  );
-}
-
-/**
- * Desktop collapse control — bullet on the panel’s free edge.
- * Hidden on mobile (sheet is opened from the consumer inset trigger).
- */
-function CollapseControl({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarTrigger>) {
-  const { isMobile } = useSidebar();
-  if (isMobile) return null;
-
-  return (
-    <SidebarTrigger
-      appearance="floating"
-      className={className}
-      {...props}
-    />
-  );
-}
-
-function Header({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarHeader>) {
-  return (
-    <SidebarHeader
-      className={cn(
-        'gap-4 p-4 group-data-[collapsible=icon]:p-3!',
-        className,
-      )}
-      {...props}
-    >
-      <DefaultBrand />
-    </SidebarHeader>
-  );
-}
-
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarContent>) {
-  return <SidebarContent className={className} {...props} />;
-}
-
-function Footer({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof SidebarFooter>) {
-  return (
-    <div data-cloud-footer-dock="" className="relative z-1 shrink-0">
-      <CollapseControl className="absolute bottom-full" />
-      {children == null || children === false ? null : (
-        <SidebarFooter
-          data-cloud-sidebar-footer=""
-          className={cn(
-            'bg-primary-700/5',
-            'group-data-[variant=floating]:rounded-b-lg',
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </SidebarFooter>
       )}
     </div>
   );
@@ -266,26 +184,30 @@ function NavMain() {
           <SidebarGroupContent>
             <SidebarMenu>
               {group.items.map((item) => (
-                <MenuItem key={item.title}>
-                  <MenuButton
+                <CloudSidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    appearance="cloud"
                     isActive={item.isActive}
                     tooltip={item.title}
                   >
                     {item.icon}
                     <span>{item.title}</span>
-                  </MenuButton>
+                  </SidebarMenuButton>
                   {item.items && item.items.length > 0 ? (
                     <SidebarMenuSub>
                       {item.items.map((sub) => (
                         <SidebarMenuSubItem key={sub.title}>
-                          <MenuSubButton isActive={sub.isActive}>
+                          <SidebarMenuSubButton
+                            appearance="cloud"
+                            isActive={sub.isActive}
+                          >
                             {sub.title}
-                          </MenuSubButton>
+                          </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       ))}
                     </SidebarMenuSub>
                   ) : null}
-                </MenuItem>
+                </CloudSidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
@@ -295,126 +217,24 @@ function NavMain() {
   );
 }
 
-function MenuButton({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarMenuButton>) {
-  return (
-    <SidebarMenuButton
-      className={cn(
-        'text-grayscale-700',
-        'transition-[color,background-color,fill,stroke,box-shadow]',
-        '[transition-duration:var(--motion-duration-fast)]',
-        'ease-(--motion-easing-in)',
-        'hover:bg-grayscale-opacity-200 hover:text-grayscale-700',
-        'active:bg-grayscale-opacity-200',
-        'data-[active=true]:bg-transparent data-[active=true]:font-medium',
-        'data-[active=true]:text-primary-500',
-        'data-[active=true]:hover:bg-transparent',
-        'data-[active=true]:hover:text-primary-500',
-        'data-[active=true]:active:bg-transparent',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function MenuItem({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarMenuItem>) {
-  return (
-    <SidebarMenuItem
-      className={cn(
-        'relative',
-        'group-data-[state=expanded]:group-data-[side=left]:-ml-3',
-        'group-data-[state=expanded]:group-data-[side=left]:pl-3',
-        'group-data-[state=expanded]:group-data-[side=right]:-mr-3',
-        'group-data-[state=expanded]:group-data-[side=right]:pr-3',
-        'before:pointer-events-none before:absolute before:top-1/2 before:z-10',
-        'group-data-[side=left]:before:left-0',
-        'group-data-[side=right]:before:right-0 group-data-[side=right]:before:left-auto',
-        "before:hidden before:h-5 before:w-1 before:-translate-y-1/2 before:bg-primary-500 before:content-['']",
-        'has-[[data-sidebar=menu-button][data-active=true]]:before:block',
-        'group-data-[collapsible=icon]:before:hidden!',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function MenuSubButton({
-  className,
-  ...props
-}: ComponentProps<typeof SidebarMenuSubButton>) {
-  return (
-    <SidebarMenuSubButton
-      className={cn(
-        'text-grayscale-700',
-        'transition-[color,background-color,fill,stroke,box-shadow]',
-        '[transition-duration:var(--motion-duration-fast)]',
-        'ease-(--motion-easing-in)',
-        'hover:bg-grayscale-opacity-200 hover:text-grayscale-700',
-        'active:bg-grayscale-opacity-200',
-        'data-[active=true]:bg-transparent data-[active=true]:font-medium',
-        'data-[active=true]:text-primary-500',
-        'data-[active=true]:hover:bg-transparent',
-        'data-[active=true]:hover:text-primary-500',
-        'data-[active=true]:active:bg-transparent',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
 /**
  * Cloud product sidebar. Sample nav/brand/footer live in this file so
  * `<CloudSidebar />` matches the docs preview. Frost photo is imported and shipped.
  */
-export const CloudSidebar = function CloudSidebar({
-  className,
-  style,
-  ref,
-  ...props
-}: Omit<ComponentProps<typeof Sidebar>, 'ref'> & {
-  ref?: Ref<HTMLDivElement>;
-}) {
+export const CloudSidebar = function CloudSidebar(
+  props: CloudSidebarFrameProps,
+) {
   return (
-    <Sidebar
-      ref={ref}
-      className={cn(
-        '[--sidebar:transparent]',
-        'bg-transparent',
-        'border-r-0 group-data-[side=left]:border-r-0 group-data-[side=right]:border-l-0',
-        '**:data-[slot=sidebar-inner]:relative',
-        '**:data-[slot=sidebar-inner]:isolate',
-        'group-data-[variant=floating]:**:data-[slot=sidebar-inner]:overflow-hidden',
-        'group-data-[variant=inset]:**:data-[slot=sidebar-inner]:overflow-hidden',
-        'group-data-[variant=floating]:**:data-[slot=sidebar-inner]:border-0',
-        '[&_[data-slot=sidebar-inner]>:not([data-slot=sidebar-trigger]):not([data-slot=sidebar-cloud-frost]):not([data-cloud-footer-dock])]:relative',
-        '[&_[data-slot=sidebar-inner]>:not([data-slot=sidebar-trigger]):not([data-slot=sidebar-cloud-frost]):not([data-cloud-footer-dock])]:z-1',
-        className,
-      )}
-      style={
-        {
-          ['--cloud-bg-image' as string]: `url(${cloudImage})`,
-          ['--sidebar-width-icon' as string]: '56px',
-          ...style,
-        } as CSSProperties
-      }
-      {...props}
-    >
-      <FrostLayer />
-      <Header />
-      <Content>
+    <CloudSidebarFrame {...props}>
+      <CloudSidebarHeader>
+        <DefaultBrand />
+      </CloudSidebarHeader>
+      <SidebarContent>
         <NavMain />
-      </Content>
-      <Footer>
+      </SidebarContent>
+      <CloudSidebarFooter>
         <NavUser />
-      </Footer>
-    </Sidebar>
+      </CloudSidebarFooter>
+    </CloudSidebarFrame>
   );
 };

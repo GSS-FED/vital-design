@@ -3112,6 +3112,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3150,6 +3155,11 @@
         {
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
           "type": "registry:lib"
         }
       ]
@@ -3191,6 +3201,11 @@
         {
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
           "type": "registry:lib"
         }
       ]
@@ -3234,6 +3249,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3276,6 +3296,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -3316,6 +3341,11 @@
         {
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/lib/cloud-sidebar.tsx",
+          "target": "src/lib/cloud-sidebar.tsx",
           "type": "registry:lib"
         }
       ]
