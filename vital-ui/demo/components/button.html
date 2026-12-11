@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>button：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="button">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>種類 × 主題</h2>
+        <p>列是 <code>data-variant</code>（省略即實心），欄是 <code>data-theme</code>。ghost 和 text 不能用 dangerous。hover、active 要用滑鼠看。</p>
+        <div class="cg-matrix" style="--cg-cols: 7">
+          <span></span><span class="cg-label">primary</span><span class="cg-label">default</span><span class="cg-label">success</span><span class="cg-label">info</span><span class="cg-label">warning</span><span class="cg-label">alarm</span><span class="cg-label">dangerous</span>
+          <span class="cg-label">實心（省略 data-variant）</span>
+          <button type="button" data-slot="button" data-theme="primary">主要</button>
+          <button type="button" data-slot="button" data-theme="default">次要</button>
+          <button type="button" data-slot="button" data-theme="success">成功</button>
+          <button type="button" data-slot="button" data-theme="info">資訊</button>
+          <button type="button" data-slot="button" data-theme="warning">警告</button>
+          <button type="button" data-slot="button" data-theme="alarm">警示</button>
+          <button type="button" data-slot="button" data-theme="dangerous">刪除</button>
+          <span class="cg-label">ghost</span>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="primary">主要</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="default">次要</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="success">成功</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="info">資訊</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="warning">警告</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="alarm">警示</button>
+          <span class="cg-label">不可用，改用 alarm</span>
+          <span class="cg-label">text</span>
+          <button type="button" data-slot="button" data-variant="text" data-theme="primary">主要</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="default">次要</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="success">成功</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="info">資訊</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="warning">警告</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="alarm">警示</button>
+          <span class="cg-label">不可用，改用 alarm</span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>尺寸</h2>
+        <p><code>data-size</code>：省略是 md（30），lg 是 32；只有 icon 的按鈕用 icon-md、icon-lg，要有 aria-label，圖示也要標 <code>data-icon</code>。</p>
+        <div class="cg-row">
+          <button type="button" data-slot="button" data-theme="primary">md</button>
+          <button type="button" data-slot="button" data-theme="primary" data-size="lg">lg</button>
+          <button type="button" data-slot="button" data-theme="default" data-size="icon-md" aria-label="新增（icon-md）"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></button>
+          <button type="button" data-slot="button" data-theme="default" data-size="icon-lg" aria-label="新增（icon-lg）"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></button>
+          <button type="button" data-slot="button" data-variant="text" data-size="icon-md" aria-label="新增（text icon-md）"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></button>
+          <button type="button" data-slot="button" data-variant="text" data-size="icon-lg" aria-label="新增（text icon-lg）"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>圖示</h2>
+        <p>圖示標 <code>data-icon="inline-start"</code> 或 <code>"inline-end"</code>；md 裡 18px，lg 裡 20px。</p>
+        <div class="cg-row">
+          <button type="button" data-slot="button" data-theme="primary"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>新增專案</button>
+          <button type="button" data-slot="button" data-theme="default">下一步<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <button type="button" data-slot="button" data-theme="primary" data-size="lg"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>新增專案</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="primary"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>新增項目</button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>停用</h2>
+        <div class="cg-row">
+          <button type="button" data-slot="button" data-theme="primary" disabled>實心 primary</button>
+          <button type="button" data-slot="button" data-theme="default" disabled>實心 default</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="primary" disabled>ghost primary</button>
+          <button type="button" data-slot="button" data-variant="ghost" data-theme="default" disabled>ghost default</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="primary" disabled>text primary</button>
+          <button type="button" data-slot="button" data-variant="text" data-theme="default" disabled>text default</button>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>送出中</h2>
+        <p>spinner 放在最前面並標 <code>data-icon="inline-start"</code>，按鈕停用並加 <code>aria-busy="true"</code>。</p>
+        <div class="cg-row">
+          <button type="button" data-slot="button" data-theme="primary" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="儲存中"></span>儲存</button>
+          <button type="button" data-slot="button" data-theme="default" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="寄送中"></span>寄送</button>
+          <button type="button" data-slot="button" data-theme="primary" data-size="lg" disabled aria-busy="true"><span data-slot="spinner" data-icon="inline-start" role="status" aria-label="上傳中"></span>上傳</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

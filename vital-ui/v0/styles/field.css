@@ -1,0 +1,142 @@
+/* Vital UI v0 (experimental): field. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  [data-slot='field-set'] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-slot='field-legend'] {
+    margin: 0 0 6px;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-800);
+
+    &[data-variant='label'] {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  [data-slot='field-group'] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  [data-slot='field'] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    font-family: var(--font-sans);
+
+    &[data-orientation='horizontal'] {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+
+      &:has(> [data-slot='field-content']) {
+        align-items: flex-start;
+      }
+
+      /* vd-rules form.md: a label before its control is a fixed 100px column. */
+      & > [data-slot='field-label']:first-child {
+        flex: none;
+        width: 100px;
+      }
+    }
+  }
+
+  [data-slot='field-content'] {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.375;
+  }
+
+  [data-slot='field-label'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    user-select: none;
+
+    &:is([data-disabled], [data-disabled='true']) {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Required indicator floats out of flow so label text stays flush with input */
+    &:is([data-required], [data-required='true'])::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: -8px;
+      width: 4px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background-color: var(--destructive-500);
+    }
+  }
+
+  [data-slot='field']:is([data-disabled], [data-disabled='true'])
+    > [data-slot='field-label'],
+  [data-slot='field']:is([data-disabled], [data-disabled='true'])
+    > [data-slot='field-title'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  [data-slot='field-title'] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-800);
+  }
+
+  [data-slot='field-description'] {
+    margin: 0;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-600);
+  }
+
+  [data-slot='field-error'] {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--destructive-500);
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vital-design-lint",
+  "title": "Vital Design Lint",
+  "description": "Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes",
+  "devDependencies": [
+    "@shadcn/lint",
+    "oxlint"
+  ],
+  "files": [
+    {
+      "path": "vital-design.lint.json",
+      "content": "{\n  \"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n  \"jsPlugins\": [\"./vital-design.lint.mjs\"],\n  \"rules\": {\n    \"shadcn/no-unknown-classes\": \"error\",\n    \"shadcn/no-raw-colors\": \"error\",\n    \"shadcn/no-arbitrary-values\": [\n      \"warn\",\n      {\n        \"allow\": [\"*\"],\n        \"deny\": [\"color\", \"bg-image\"],\n        \"scanAllStrings\": true\n      }\n    ],\n    \"vital-design/no-default-text-size\": \"warn\",\n    \"vital-design/no-white-black\": \"warn\",\n    \"vital-design/no-font-semibold\": \"warn\"\n  },\n  \"overrides\": [\n    {\n      \"files\": [\n        \"**/components/ui/**\",\n        \"**/components/icons/**\",\n        \"**/blocks/**\",\n        \"**/scripts/vd-doctor.mjs\",\n        \"**/vital-design.lint.mjs\"\n      ],\n      \"rules\": {\n        \"shadcn/no-arbitrary-values\": \"off\",\n        \"vital-design/no-default-text-size\": \"off\",\n        \"vital-design/no-white-black\": \"off\",\n        \"vital-design/no-font-semibold\": \"off\"\n      }\n    }\n  ]\n}\n",
+      "type": "registry:file",
+      "target": "~/vital-design.lint.json"
+    },
+    {
+      "path": "vital-design.lint.mjs",
+      "content": "// Plain JS shipped to consumer projects with no dependencies, so AST nodes are\n// untyped and the type-aware no-unsafe-* rules flag every access.\n/* oxlint-disable typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access */\n// Oxlint rules for Vital Design that @shadcn/lint has no option for.\n// vital-design.lint.json loads this file; install both with\n// npx shadcn@latest add @vital-design/vital-design-lint\n\n// Tailwind's default sizes and the VD type scale step closest to each.\nconst DEFAULT_SIZES = {\n  xs: 'text-caption-2',\n  sm: 'text-body',\n  base: 'text-h3',\n  lg: 'text-h3',\n  xl: 'text-h2',\n};\nconst SCALE =\n  'text-h1, text-h2, text-h3, text-body, text-caption-1, text-caption-2';\n\n// A class in a string, with variants (md:, hover:), an opacity or line-height\n// modifier (/80), and ! on either side.\nconst classPattern = (body) =>\n  new RegExp(\n    `(?<=^|[\\\\s:'\"\\`])!?(?:${body})(?:/[\\\\w.[\\\\]-]+)?!?(?=$|[\\\\s'\"\\`])`,\n    'g',\n  );\n\n// Reports every match of `pattern` in string literals and template strings,\n// so class lists outside className (maps, cn() arguments) are checked too.\nconst classRule = (description, pattern, message) => ({\n  meta: {\n    type: 'problem',\n    docs: {\n      description,\n      url: 'https://vittal.design/docs/getting-started/design-lint',\n    },\n  },\n  create(context) {\n    const check = (node, text) => {\n      for (const m of text.matchAll(pattern))\n        context.report({ node, message: message(m) });\n    };\n    return {\n      Literal(node) {\n        if (typeof node.value === 'string') check(node, node.value);\n      },\n      TemplateElement(node) {\n        check(node, node.value.cooked ?? node.value.raw);\n      },\n    };\n  },\n});\n\nexport default {\n  meta: { name: 'vital-design' },\n  rules: {\n    'no-default-text-size': classRule(\n      \"Use the VD type scale (text-h1 … text-caption-2), not Tailwind's default or arbitrary sizes\",\n      classPattern(\n        'text-(?:(xs|sm|base|lg|xl|[2-9]xl)|\\\\[(?:\\\\d+(?:\\\\.\\\\d+)?(?:px|rem|em|pt)|length:[^\\\\]]+)\\\\])',\n      ),\n      (m) =>\n        m[1]\n          ? `\"${m[0]}\" is a Tailwind default size. Use the VD type scale: ${DEFAULT_SIZES[m[1]] ?? 'text-h1'} (${SCALE}).`\n          : `\"${m[0]}\" is an arbitrary font size. Use the VD type scale (${SCALE}).`,\n    ),\n    'no-white-black': classRule(\n      'Use theme colors for surfaces and text, not fixed white or black',\n      classPattern(\n        '(?:bg|border|ring|fill|stroke)-(?:white|black)|text-black',\n      ),\n      (m) =>\n        `\"${m[0]}\" stays white or black in dark mode. Use a theme color such as bg-background, text-foreground, or border-border. text-white on dark or colored surfaces is fine.`,\n    ),\n    'no-font-semibold': classRule(\n      'Use font-normal, font-medium, or font-bold (H1 only), not font-semibold',\n      classPattern('font-semibold'),\n      (m) =>\n        `\"${m[0]}\" is not in the VD typography weight scale. Use font-medium (or font-bold for H1).`,\n    ),\n  },\n};\n",
+      "type": "registry:file",
+      "target": "~/vital-design.lint.mjs"
+    }
+  ],
+  "type": "registry:file"
+}

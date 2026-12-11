@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pagination：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="pagination">
+    <main class="cg-page">
+      <!-- Page-local: the open menu of hidden pages sits under its ellipsis. -->
+      <style>
+        .cg-anchor {
+          position: relative;
+          display: flex;
+        }
+
+        .cg-anchor > [data-slot='menu-content'] {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: -moz-max-content;
+          width: max-content;
+          margin-top: 8px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>第一頁</h2>
+        <p>頁碼每 5 個一組。目前頁有 <code>aria-current="page"</code> 和 <code>data-current</code>，實心圓。在第一頁時第一頁、上一頁箭頭停用（<code>aria-disabled="true"</code>、<code>data-disabled</code>）。箭頭按鈕保持空的，樣式畫圖示；hover 灰底要用滑鼠看。</p>
+        <nav data-slot="pagination" aria-label="專案分頁">
+          <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li><li data-slot="pagination-item"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>中間頁</h2>
+        <p>前後都有隱藏的頁時，兩邊各一個省略號；省略號放在 MenuTrigger 裡，看起來和頁碼一樣。</p>
+        <nav data-slot="pagination" aria-label="專案分頁">
+          <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="menu-trigger" aria-label="第 1 - 5 頁" aria-haspopup="menu" aria-expanded="false"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">6</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>7</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">8</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">9</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">10</button></li><li data-slot="pagination-item"><button type="button" data-slot="menu-trigger" aria-label="第 11 - 13 頁" aria-haspopup="menu" aria-expanded="false"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>最後一頁</h2>
+        <p>在最後一頁時下一頁、最後一頁箭頭停用。</p>
+        <nav data-slot="pagination" aria-label="專案分頁">
+          <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="menu-trigger" aria-label="第 1 - 10 頁" aria-haspopup="menu" aria-expanded="false"><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">11</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">12</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>13</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁" aria-disabled="true" data-disabled></button></li></ul>
+        </nav>
+      </section>
+
+      <section class="cg-case">
+        <h2>省略號選單打開</h2>
+        <p>省略號打開隱藏頁碼的選單，每頁一個 MenuItem。打開時 MenuTrigger 有 <code>data-open</code>、<code>aria-expanded="true"</code>，灰底。</p>
+        <div style="min-height: 280px">
+          <nav data-slot="pagination" aria-label="專案分頁">
+            <ul data-slot="pagination-list"><li data-slot="pagination-item"><button type="button" data-slot="pagination-first" aria-label="第一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-previous" aria-label="上一頁" aria-disabled="true" data-disabled></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link" aria-current="page" data-current>1</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">2</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">3</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">4</button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-link">5</button></li><li data-slot="pagination-item" class="cg-anchor"><button type="button" data-slot="menu-trigger" aria-label="第 6 - 10 頁" aria-haspopup="menu" aria-expanded="true" data-open><span data-slot="pagination-ellipsis" aria-hidden="true">…</span></button><div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start"><div data-slot="menu-item" role="menuitem">第 6 頁</div><div data-slot="menu-item" role="menuitem">第 7 頁</div><div data-slot="menu-item" role="menuitem">第 8 頁</div><div data-slot="menu-item" role="menuitem">第 9 頁</div><div data-slot="menu-item" role="menuitem">第 10 頁</div></div></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-next" aria-label="下一頁"></button></li><li data-slot="pagination-item"><button type="button" data-slot="pagination-last" aria-label="最後一頁"></button></li></ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

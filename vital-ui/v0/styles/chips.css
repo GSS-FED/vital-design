@@ -1,0 +1,80 @@
+/* Vital UI v0 (experimental): chips. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Chips: filter chips built on @ui-sdk's ToggleGroup (multiple) and Toggle.
+     Put data-variant="chips" on the toggle-group. Figma Chips: 30 high,
+     radius 15, 14/20, G/200 → G/300 on hover, Primary/100 when selected and
+     Primary/200 when selected and hovered (the component's fills, not a mask).
+     Chips sit 8px apart and wrap as a group; a single chip never wraps. */
+  [data-slot='toggle-group'][data-variant='chips'] {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-sans);
+  }
+
+  [data-slot='toggle-group'][data-variant='chips'] [data-slot='toggle'] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    margin: 0;
+    padding: 5px 16px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--grayscale-opacity-200);
+    color: var(--grayscale-opacity-800);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 100ms ease-in,
+      color 100ms ease-in;
+
+    &:has([data-slot='toggle-icon']) {
+      padding-left: 12px;
+    }
+
+    &:hover:not(:disabled):not([data-disabled]) {
+      background-color: var(--grayscale-opacity-300);
+    }
+
+    &:is([data-pressed], [aria-pressed='true']) {
+      background-color: var(--primary-100);
+      color: var(--primary-500);
+
+      &:hover:not(:disabled):not([data-disabled]) {
+        background-color: var(--primary-200);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      color: var(--grayscale-opacity-500);
+    }
+
+    & [data-slot='toggle-icon'] {
+      display: inline-flex;
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+
+      & > svg,
+      & > [data-slot='icon'] {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+}

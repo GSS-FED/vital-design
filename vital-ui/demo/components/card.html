@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>card：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="card">
+    <main class="cg-page">
+      <style>
+        /* The gray app canvas the white cards sit on. */
+        .cg-canvas {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: start;
+          gap: 24px;
+          padding: 24px;
+          border-radius: var(--radius-sm);
+          background-color: var(--app-canvas);
+        }
+
+        .cg-text {
+          margin: 0;
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>完整的卡片</h2>
+        <p><code>card-header</code> 放 <code>card-title</code>、<code>card-description</code>，有 <code>card-action</code> 時它在右上角、跨兩列；接著 <code>card-content</code> 和 <code>card-footer</code>。卡片放在灰色的 app canvas 上。</p>
+        <div class="cg-canvas">
+          <section data-slot="card">
+            <div data-slot="card-header">
+              <h2 data-slot="card-title">近期活動</h2>
+              <p data-slot="card-description">專案成員最近 7 天的更新。</p>
+              <div data-slot="card-action">
+                <button type="button" data-slot="button" data-variant="text" data-theme="primary">查看全部</button>
+              </div>
+            </div>
+            <div data-slot="card-content">
+              <p class="cg-text">林佳穎更新了「官網改版 2027」的時程，陳冠宇在「行動 App 2.0」留下 3 則留言。</p>
+            </div>
+            <div data-slot="card-footer">
+              <button type="button" data-slot="button" data-theme="default">取消</button>
+              <button type="button" data-slot="button" data-theme="primary">儲存</button>
+            </div>
+          </section>
+
+          <section data-slot="card">
+            <div data-slot="card-header">
+              <h2 data-slot="card-title">近期活動</h2>
+              <div data-slot="card-action">
+                <div data-slot="button-group" role="group" aria-label="切換週次"
+                  ><button type="button" data-slot="button" data-theme="default">上一週</button
+                  ><button type="button" data-slot="button" data-theme="default">本週</button
+                  ><button type="button" data-slot="button" data-theme="default">下一週</button
+                ></div>
+              </div>
+            </div>
+            <div data-slot="card-content">
+              <p class="cg-text">沒有描述時，<code>card-action</code> 和標題同一列。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>只有標題和內容</h2>
+        <p>設定頁的區塊：沒有 action 和 footer。</p>
+        <div class="cg-canvas">
+          <section data-slot="card">
+            <div data-slot="card-header">
+              <h2 data-slot="card-title">基本資料</h2>
+            </div>
+            <div data-slot="card-content">
+              <div data-slot="field">
+                <label data-slot="field-label" for="cg-card-name">顯示名稱</label>
+                <input data-slot="input" id="cg-card-name" data-filled value="林佳穎" />
+              </div>
+            </div>
+          </section>
+
+          <section data-slot="card">
+            <div data-slot="card-header">
+              <h2 data-slot="card-title">帳號與聯絡</h2>
+              <p data-slot="card-description">驗證信會寄到公司信箱。</p>
+            </div>
+            <div data-slot="card-content">
+              <p class="cg-text">jiaying.lin@vittal.design</p>
+            </div>
+            <div data-slot="card-footer">
+              <button type="button" data-slot="button" data-theme="default">寄送驗證信</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

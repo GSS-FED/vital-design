@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>menu：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="menu">
+    <!-- Open menus, drawn in the page: each panel sits 8px under its trigger
+         (sideOffset 8), as @ui-sdk's anchor positioning puts it. -->
+    <main class="cg-page">
+      <style>
+        .cg-stage {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 160px;
+          padding: 0 24px;
+        }
+
+        .cg-anchor {
+          position: relative;
+          display: inline-block;
+        }
+
+        .cg-popup {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: -moz-max-content;
+          width: max-content;
+          margin-top: 8px;
+        }
+
+        /* A submenu opens beside its trigger. */
+        .cg-submenu {
+          position: absolute;
+          width: -moz-max-content;
+          width: max-content;
+        }
+
+        .cg-menu-icon {
+          flex: none;
+          width: 20px;
+          height: 20px;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>操作選單</h2>
+        <p>
+          觸發按鈕打開 <code>menu-content</code>，裡面是 <code>menu-item</code>；<code>menu-separator</code> 分開破壞性的操作，放在最後並標
+          <code>data-destructive</code>（紅字）。寬 120–400px。
+        </p>
+        <div class="cg-stage" style="height: 250px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>操作<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="menu-item" role="menuitem">編輯</div>
+              <div data-slot="menu-item" role="menuitem">複製連結</div>
+              <div data-slot="menu-item" role="menuitem">封存</div>
+              <div data-slot="menu-separator" role="separator"></div>
+              <div data-slot="menu-item" role="menuitem" data-destructive>刪除</div>
+            </div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>項目狀態與圖示</h2>
+        <p>
+          <code>data-highlighted</code>（滑鼠移上或鍵盤移到的項目，由 @ui-sdk 設定）、<code>data-disabled</code>（灰字，不能選）、<code>data-destructive</code>（只有文字變紅，圖示維持中性色）。圖示 20px 放在文字前面。
+        </p>
+        <div class="cg-stage" style="height: 250px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>檔案<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="menu-item" role="menuitem" data-highlighted><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 15.5 7.5 8 15H5v-3l7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></svg>重新命名</div>
+              <div data-slot="menu-item" role="menuitem"><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6 8.75l4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>下載</div>
+              <div data-slot="menu-item" role="menuitem" aria-disabled="true" data-disabled><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5V15a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4.5M10 13V3.5M6.5 7 10 3.5 13.5 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>發布（沒有權限）</div>
+              <div data-slot="menu-separator" role="separator"></div>
+              <div data-slot="menu-item" role="menuitem" data-destructive><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.75 9.5h7.5L14.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>刪除</div>
+              <div data-slot="menu-item" role="menuitem" aria-disabled="true" data-disabled data-destructive><svg class="cg-menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.75 9.5h7.5L14.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>封存（沒有權限）</div>
+            </div>
+          </span>
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>更多<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div data-slot="menu-item" role="menuitem">複製</div>
+              <div data-slot="menu-item" role="menuitem" data-highlighted data-destructive>移除成員</div>
+            </div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>分組與快捷鍵</h2>
+        <p>
+          <code>menu-group-label</code> 標示一組項目，組與組之間用 <code>menu-separator</code>；<code>menu-shortcut</code> 靠右顯示快捷鍵。選單只放操作，不放勾選或單選項目（選資料用 select）。
+        </p>
+        <div class="cg-stage" style="height: 330px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>編輯<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup">
+              <div role="group" aria-labelledby="cg-menu-group-1">
+                <div id="cg-menu-group-1" data-slot="menu-group-label">剪貼簿</div>
+                <div data-slot="menu-item" role="menuitem">剪下<span data-slot="menu-shortcut">⌘X</span></div>
+                <div data-slot="menu-item" role="menuitem">複製<span data-slot="menu-shortcut">⌘C</span></div>
+                <div data-slot="menu-item" role="menuitem">貼上<span data-slot="menu-shortcut">⌘V</span></div>
+              </div>
+              <div data-slot="menu-separator" role="separator"></div>
+              <div role="group" aria-labelledby="cg-menu-group-2">
+                <div id="cg-menu-group-2" data-slot="menu-group-label">歷程</div>
+                <div data-slot="menu-item" role="menuitem">復原<span data-slot="menu-shortcut">⌘Z</span></div>
+                <div data-slot="menu-item" role="menuitem">取消復原<span data-slot="menu-shortcut">⇧⌘Z</span></div>
+              </div>
+            </div>
+          </span>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>子選單</h2>
+        <p>
+          子選單的觸發是放在 <code>menu-content</code> 裡的 <code>menu-trigger</code>（@ui-sdk 的寫法），是上層選單裡的一項，右邊畫出箭頭（angle-right）；打開時標 <code>data-open</code>（底色和 highlighted 相同），子選單的 <code>menu-content</code> 開在它旁邊。
+        </p>
+        <div class="cg-stage" style="height: 220px">
+          <span class="cg-anchor">
+            <button type="button" data-slot="button" data-theme="default" aria-haspopup="menu" aria-expanded="true" data-open>新增<svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-end"><path d="m5.5 8 4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div data-slot="menu-content" role="menu" data-open data-side="bottom" data-align="start" class="cg-popup" style="width: 180px">
+              <div data-slot="menu-item" role="menuitem">專案</div>
+              <div data-slot="menu-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="true" data-open>從範本建立</div>
+              <div data-slot="menu-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">匯入</div>
+            </div>
+            <!-- The submenu: beside its trigger (its row, 8px gap + 40px row down). -->
+            <div data-slot="menu-content" role="menu" aria-label="從範本建立" data-open data-side="right" data-align="start" class="cg-submenu" style="top: calc(100% + 48px); left: 180px">
+              <div data-slot="menu-item" role="menuitem" data-highlighted>行銷活動</div>
+              <div data-slot="menu-item" role="menuitem">產品開發</div>
+              <div data-slot="menu-item" role="menuitem">招募流程</div>
+            </div>
+          </span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

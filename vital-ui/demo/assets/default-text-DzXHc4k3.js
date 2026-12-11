@@ -1,0 +1,1 @@
+import{a as i,b as f}from"./checkbox-D-vYerKX.js";i();f();function d(e,s,a,n){const o=()=>{Array.from(e.querySelectorAll(a)).filter(t=>t.closest(e.localName)===e).forEach((t,u)=>{if(!("text"in t.dataset)&&t.childNodes.length)return;t.dataset.text="";const r=n(t,s,u);t.textContent!==r&&(t.textContent=r)})},c=s.subscribe(o);return queueMicrotask(o),c}export{d as s};

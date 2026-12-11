@@ -1,0 +1,150 @@
+/* Vital UI v0 (experimental): radio. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* A checkbox or radio with its label after it. Figma: the 16px control sits
+     in a 20px line (2px above and below), 8px from a 14/20 label. Put choices
+     directly inside checkbox-group or radio-group, which space them 16px. */
+  [data-slot='choice'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: fit-content;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    cursor: pointer;
+
+    & > :is([data-slot='checkbox'], [data-slot='radio']) {
+      margin-block: 2px;
+    }
+
+    &:has(
+        > :is([data-slot='checkbox'], [data-slot='radio']):is(
+            :disabled,
+            [data-disabled]
+          )
+      ) {
+      color: var(--grayscale-opacity-500);
+      cursor: not-allowed;
+    }
+  }
+}
+
+@layer components {
+  [data-slot='radio-group'] {
+    box-sizing: border-box;
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    font-family: var(--font-sans);
+  }
+
+  [data-slot='radio'] {
+    /* A <button> in React and Svelte, a custom element in @ui-sdk/web: take
+       the surrounding text style either way instead of the browser's
+       13.33px black button font. */
+    font: inherit;
+    color: inherit;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--grayscale-opacity-400);
+    border-radius: var(--radius-full);
+    background-color: var(--background);
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    transition:
+      border-color 100ms,
+      background-color 100ms,
+      box-shadow 100ms;
+
+    &:hover:not(:disabled):not([data-disabled]):not([aria-invalid='true']):not(
+        [data-invalid]
+      ) {
+      border-color: var(--primary-500);
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+
+    &:focus-visible {
+      border-color: var(--primary-500);
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+
+    &:is([aria-invalid='true'], [data-invalid]),
+    &:is([aria-invalid='true'], [data-invalid]):hover {
+      border-color: var(--destructive-500);
+      box-shadow: var(--shadow-focus-ring-destructive);
+    }
+
+    &:is([data-checked], [aria-checked='true'], :checked) {
+      border-color: transparent;
+      background-color: var(--primary-500);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      border-color: var(--grayscale-opacity-300);
+      background-color: var(--grayscale-opacity-200);
+      box-shadow: none;
+
+      &:is([data-checked], [aria-checked='true'], :checked) {
+        border-color: var(--primary-500);
+        background-color: var(--primary-500);
+        opacity: 0.4;
+      }
+    }
+  }
+
+  /* A native <input type="radio" data-slot="radio"> can't hold a
+     radio-indicator, so its 6px dot is drawn on the input itself. */
+  input[data-slot='radio'] {
+    margin: 0;
+
+    &:checked {
+      background-image: radial-gradient(
+        circle,
+        var(--primary-foreground) 0 3px,
+        transparent 3.5px
+      );
+    }
+  }
+
+  [data-slot='radio-indicator'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+
+    &:empty::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-foreground);
+    }
+  }
+
+  [data-slot='radio']:is(
+      :disabled,
+      [data-disabled]
+    )
+    [data-slot='radio-indicator'] {
+    opacity: 0.8;
+  }
+}

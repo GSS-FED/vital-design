@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>number-input：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="number-input">
+    <main class="cg-page">
+      <style>
+        .cg-number-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 160px);
+          gap: 24px;
+          align-items: start;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>結構與狀態</h2>
+        <p><code>number-input-control</code> 後面依序放 <code>number-input-increment</code>、<code>number-input-decrement</code>，留空就會畫出上下三角。數字靠右；寬度配合要讀的數字，不加字數計數。滑過和聚焦要用滑鼠和鍵盤看。</p>
+        <div class="cg-number-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-number-empty">人數</label>
+            <div data-slot="number-input">
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-empty" inputmode="numeric" placeholder="0" />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+              </div>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-number-filled">每週工時</label>
+            <div data-slot="number-input">
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-filled" inputmode="numeric" value="40" />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+              </div>
+            </div>
+          </div>
+          <div data-slot="field" data-invalid>
+            <label data-slot="field-label" for="cg-number-invalid">折扣（%）</label>
+            <div data-slot="number-input">
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-invalid" inputmode="numeric" value="120" aria-invalid="true" data-invalid aria-describedby="cg-number-invalid-error" />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+              </div>
+            </div>
+            <p data-slot="field-error" id="cg-number-invalid-error">最多 100。</p>
+          </div>
+          <div data-slot="field" data-disabled>
+            <label data-slot="field-label" for="cg-number-disabled">庫存</label>
+            <div data-slot="number-input" data-disabled>
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-disabled" inputmode="numeric" value="12" disabled />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1" aria-disabled="true" data-disabled></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1" aria-disabled="true" data-disabled></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>到達上下限</h2>
+        <p>值到 min 或 max 時，那一邊的按鈕帶 <code>data-disabled</code>、<code>aria-disabled="true"</code>（@ui-sdk 也加 <code>data-at-bound</code>），箭頭變淡。</p>
+        <div class="cg-number-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-number-min">份數（最少 1）</label>
+            <div data-slot="number-input">
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-min" inputmode="numeric" value="1" />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1" aria-disabled="true" data-disabled data-at-bound></button>
+              </div>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-number-max">評分（最多 5）</label>
+            <div data-slot="number-input">
+              <div data-slot="number-input-group" role="group">
+                <input data-slot="number-input-control" id="cg-number-max" inputmode="numeric" value="5" />
+                <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1" aria-disabled="true" data-disabled data-at-bound></button>
+                <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>寬度</h2>
+        <p>沒有尺寸屬性；寬度由外層決定，配合要讀的數字。</p>
+        <div class="cg-row">
+          <div data-slot="number-input" style="width: 96px">
+            <div data-slot="number-input-group" role="group">
+              <input data-slot="number-input-control" aria-label="數量" inputmode="numeric" value="3" />
+              <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+              <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+            </div>
+          </div>
+          <div data-slot="number-input" style="width: 200px">
+            <div data-slot="number-input-group" role="group">
+              <input data-slot="number-input-control" aria-label="預算" inputmode="numeric" value="1,280,000" />
+              <button data-slot="number-input-increment" type="button" aria-label="增加" tabindex="-1"></button>
+              <button data-slot="number-input-decrement" type="button" aria-label="減少" tabindex="-1"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

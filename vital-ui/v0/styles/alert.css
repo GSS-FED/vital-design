@@ -1,0 +1,66 @@
+/* Vital UI v0 (experimental): alert. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  [data-slot='alert'] {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    color: var(--grayscale-opacity-800);
+
+    &:has(> svg, > [data-slot='icon']) {
+      grid-template-columns: auto 1fr;
+    }
+
+    & > svg,
+    & > [data-slot='icon'] {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Beside both the title and the description. With only one of them, a
+       second row would be empty and its row-gap would pad the bottom. */
+    &:has(> [data-slot='alert-title']):has(
+        > [data-slot='alert-description']
+      )
+      > :is(svg, [data-slot='icon']) {
+      grid-row: span 2;
+    }
+
+    &:has(> svg, > [data-slot='icon']) [data-slot='alert-title'],
+    &:has(> svg, > [data-slot='icon'])
+      [data-slot='alert-description'] {
+      grid-column-start: 2;
+    }
+  }
+
+  [data-slot='alert-title'] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-800);
+  }
+
+  [data-slot='alert-description'] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-700);
+  }
+
+  [data-slot='alert-action'] {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+}
