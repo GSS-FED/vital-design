@@ -175,6 +175,8 @@ Vittal Design 用 Base UI 的 `render` prop，不用 Radix 的 `asChild`：
 </SidebarTrigger>
 ```
 
+傳 `appearance="floating"` 會變成從面板邊緣突出的深色分頁，cloud sidebar 系列 block 用的就是這個。圓角與偏移跟著側邊欄的 `side`；位置自己放（例如 `className="absolute bottom-4"`）。預設是 `appearance="default"`，觸發器會把值寫到 `data-appearance`。用 `render` 換上去的元素不吃 `appearance`，保留自己的外觀。
+
 在 `onClick` 裡呼叫 `event.preventDefault()`，觸發器就不會切換。
 
 ### 根元素 [#root-element]
