@@ -193,4 +193,80 @@ describe('Combobox', () => {
       portalContainer.remove();
     }
   });
+
+  it('uses object labels and values as chip text, keys, and remove labels', () => {
+    const onValueChange = vi.fn();
+    const items = [
+      { label: 'React', value: 'react' },
+      { label: 2026, value: 2026 },
+    ];
+    render(
+      <Combobox
+        multiple
+        items={items}
+        value={items}
+        onValueChange={onValueChange}
+      >
+        <ComboboxTrigger nativeButton={false} render={<div />}>
+          <ComboboxTagsValue />
+        </ComboboxTrigger>
+      </Combobox>,
+    );
+
+    expect(screen.getByText('React')).toBeInTheDocument();
+    expect(screen.getByText('2026')).toBeInTheDocument();
+    expect(screen.getByLabelText('Remove React')).toBeInTheDocument();
+    expect(screen.getByLabelText('Remove 2026')).toBeInTheDocument();
+  });
+
+  it('supports custom tag accessors and overflow labels', () => {
+    const items = [
+      { name: 'One' },
+      { name: 'Two' },
+      { name: 'Three' },
+    ];
+    render(
+      <Combobox multiple items={items} value={items}>
+        <ComboboxTrigger nativeButton={false} render={<div />}>
+          <ComboboxTagsValue
+            maxDisplayCount={1}
+            getItemKey={(_, index) => index}
+            getItemLabel={(item) => (item as { name: string }).name}
+            overflowLabel={(count) => `${count} hidden`}
+          />
+        </ComboboxTrigger>
+      </Combobox>,
+    );
+
+    expect(screen.getByText('One')).toBeInTheDocument();
+    expect(screen.getByText('2 hidden')).toBeInTheDocument();
+  });
+
+  it('clamps a negative display count and labels non-text chips generically', () => {
+    const items = [{ label: <strong>Rich label</strong> }];
+    render(
+      <Combobox multiple items={items} value={items}>
+        <ComboboxTrigger nativeButton={false} render={<div />}>
+          <ComboboxTagsValue maxDisplayCount={-1} />
+        </ComboboxTrigger>
+      </Combobox>,
+    );
+
+    expect(screen.getByText('+1')).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Remove item'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows the input placeholder for an empty selection', () => {
+    render(
+      <Combobox multiple items={[]} value={[]}>
+        <ComboboxTrigger nativeButton={false} render={<div />}>
+          <ComboboxTagsValue inputPlaceholder="Pick tags" />
+        </ComboboxTrigger>
+      </Combobox>,
+    );
+
+    expect(screen.getByText('Pick tags')).toBeInTheDocument();
+  });
 });

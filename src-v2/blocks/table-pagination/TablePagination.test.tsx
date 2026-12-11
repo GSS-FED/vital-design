@@ -1,4 +1,5 @@
 import {
+  fireEvent,
   render,
   screen,
   waitFor,
@@ -51,10 +52,9 @@ it('renders one footer row with the current range', () => {
     screen.getByRole('button', { name: 'Go to first page' }),
   ).toHaveAttribute('aria-disabled', 'true');
 });
-
 it('changes page from the page controls and the jump field', async () => {
   const user = userEvent.setup();
-  const onPageChange = vi.fn();
+  const onPageChange = vi.fn<(page: number) => void>();
   render(<Harness onPageChange={onPageChange} />);
 
   await user.click(screen.getByRole('button', { name: 'Page 2' }));
@@ -219,4 +219,86 @@ it('replaces a region when a slot is passed', () => {
 
   expect(screen.getByText('自訂頁碼')).toBeInTheDocument();
   expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+});
+
+it('clamps jump values and ignores empty input and the current page', async () => {
+  const user = userEvent.setup();
+  const onPageChange = vi.fn();
+  render(
+    <TablePagination
+      page={2}
+      pageSize={10}
+      total={25}
+      onPageChange={onPageChange}
+    />,
+  );
+  const jump = screen.getByRole('textbox', { name: '前往第' });
+
+  await user.clear(jump);
+  fireEvent.blur(jump);
+  expect(onPageChange).not.toHaveBeenCalled();
+
+  await user.type(jump, '0');
+  fireEvent.blur(jump);
+  expect(onPageChange).toHaveBeenLastCalledWith(1);
+
+  await user.clear(jump);
+  await user.type(jump, '99');
+  fireEvent.blur(jump);
+  expect(onPageChange).toHaveBeenLastCalledWith(3);
+
+  await user.clear(jump);
+  await user.type(jump, '2');
+  fireEvent.blur(jump);
+  expect(onPageChange).toHaveBeenCalledTimes(2);
+});
+
+it('uses first, previous, next, and last controls', async () => {
+  const user = userEvent.setup();
+  const onPageChange = vi.fn<(page: number) => void>();
+  render(
+    <TablePagination
+      page={3}
+      pageSize={10}
+      total={50}
+      onPageChange={onPageChange}
+    />,
+  );
+
+  await user.click(
+    screen.getByRole('button', { name: 'Go to first page' }),
+  );
+  await user.click(
+    screen.getByRole('button', { name: 'Go to previous page' }),
+  );
+  await user.click(
+    screen.getByRole('button', { name: 'Go to next page' }),
+  );
+  await user.click(
+    screen.getByRole('button', { name: 'Go to last page' }),
+  );
+
+  expect(onPageChange).toHaveBeenNthCalledWith(1, 1);
+  expect(onPageChange).toHaveBeenNthCalledWith(2, 2);
+  expect(onPageChange).toHaveBeenNthCalledWith(3, 4);
+  expect(onPageChange).toHaveBeenNthCalledWith(4, 5);
+});
+
+it('replaces jump and summary regions', () => {
+  render(
+    <TablePagination
+      page={1}
+      pageSize={10}
+      total={0}
+      jump={<p>Custom jump</p>}
+      summary={<p>Custom summary</p>}
+    />,
+  );
+
+  expect(screen.getByText('Custom jump')).toBeInTheDocument();
+  expect(screen.getByText('Custom summary')).toBeInTheDocument();
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Page 1' }),
+  ).toHaveAttribute('aria-current', 'page');
 });
