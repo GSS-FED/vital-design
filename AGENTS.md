@@ -33,7 +33,8 @@ pnpm run registry:smoke    # 用 npm 最新版把整個 registry 裝進新專案
 
 # 文件站（apps/docs/）
 pnpm docs:dev              # Fumadocs dev server (port 3000)
-pnpm docs:lint             # 檢查 docs app 的 Oxlint 與 Next.js 規則（apps/docs/.oxlintrc.json）
+pnpm docs:lint             # 檢查 docs app 的 Oxlint 與 Next.js 規則（apps/docs/.oxlintrc.json）；先跑 codegen 產生 gitignore 的檔，CI 的 docs-check-job
+pnpm docs:typecheck        # docs app 的 tsc --noEmit（同樣先跑 codegen）；CI 的 docs-check-job
 pnpm docs:build            # 建置文件站靜態頁面（含 registry JSON → /r）
 pnpm docs:start            # 啟動生產環境文件站
 pnpm changelog:new <slug>  # 新增一則 changelog（en + zh-TW 兩個檔）
