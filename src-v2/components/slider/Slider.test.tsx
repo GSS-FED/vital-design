@@ -28,10 +28,23 @@ function renderSlider(rootProps: Partial<SliderProps> = {}) {
 it('renders the Base UI slider input with the default value', () => {
   renderSlider({ defaultValue: 30 });
 
-  expect(screen.getByRole('slider')).toHaveAttribute(
-    'aria-valuenow',
-    '30',
+  expect(
+    screen.getByRole('slider', { name: 'Slider' }),
+  ).toHaveAttribute('aria-valuenow', '30');
+});
+
+it('allows the default slider name to be overridden', () => {
+  render(
+    <Slider defaultValue={50}>
+      <SliderControl>
+        <SliderThumb aria-label="Brightness" />
+      </SliderControl>
+    </Slider>,
   );
+
+  expect(
+    screen.getByRole('slider', { name: 'Brightness' }),
+  ).toBeInTheDocument();
 });
 
 it('passes Base UI root props through to the range input', () => {
@@ -64,8 +77,12 @@ it('renders two Base UI inputs for a range slider', () => {
 
   const inputs = screen.getAllByRole('slider');
   expect(inputs).toHaveLength(2);
+  expect(inputs[0]).toHaveAccessibleName('Start value');
+  expect(inputs[1]).toHaveAccessibleName('End value');
   expect(inputs[0]).toHaveAttribute('aria-valuenow', '20');
   expect(inputs[1]).toHaveAttribute('aria-valuenow', '80');
+  expect(inputs[0]).toHaveAttribute('aria-valuetext', '20');
+  expect(inputs[1]).toHaveAttribute('aria-valuetext', '80');
 });
 
 it('forwards refs from Base UI sub-components', () => {
@@ -113,6 +130,9 @@ it('renders Base UI label and value parts', () => {
 
   expect(screen.getByText('Volume')).toBeInTheDocument();
   expect(screen.getByText('75')).toBeInTheDocument();
+  expect(
+    screen.getByRole('slider', { name: 'Volume' }),
+  ).toBeInTheDocument();
 });
 
 it('exposes named slider parts', () => {

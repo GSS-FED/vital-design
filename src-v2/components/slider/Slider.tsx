@@ -11,7 +11,13 @@ import type {
   SliderTrack as BaseSliderTrack,
   SliderValue as BaseSliderValue,
 } from '@base-ui/react/slider';
-import { createContext, useContext, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import type { ReactElement, Ref } from 'react';
 
 export type SliderRootValue = number | readonly number[];
@@ -20,12 +26,18 @@ type SliderStepContextValue = {
   draggingThumbIndex: number | null;
   setDraggingThumbIndex: (index: number | null) => void;
   showStepDots: boolean;
+  hasLabel: boolean;
+  isRange: boolean;
+  registerLabel: () => () => void;
 };
 
 const SliderStepContext = createContext<SliderStepContextValue>({
   draggingThumbIndex: null,
   setDraggingThumbIndex: () => undefined,
   showStepDots: false,
+  hasLabel: false,
+  isRange: false,
+  registerLabel: () => () => undefined,
 });
 
 type ClassNameProp<State> =
@@ -91,6 +103,11 @@ const Slider = function Slider<
   const [draggingThumbIndex, setDraggingThumbIndex] = useState<
     number | null
   >(null);
+  const [labelCount, setLabelCount] = useState(0);
+  const registerLabel = useCallback(() => {
+    setLabelCount((count) => count + 1);
+    return () => setLabelCount((count) => count - 1);
+  }, []);
   const {
     className,
     max = 100,
@@ -106,6 +123,9 @@ const Slider = function Slider<
         draggingThumbIndex,
         setDraggingThumbIndex,
         showStepDots: props.step !== undefined,
+        hasLabel: labelCount > 0,
+        isRange: Array.isArray(props.value ?? props.defaultValue),
+        registerLabel,
       }}
     >
       <BaseSlider.Root
@@ -280,7 +300,12 @@ const SliderIndicator = function SliderIndicator({
 export type SliderThumbProps = BaseSliderThumb.Props;
 
 const SliderThumb = function SliderThumb({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-valuetext': ariaValueText,
   className,
+  getAriaLabel,
+  getAriaValueText,
   index,
   onPointerCancel,
   onPointerDown,
@@ -288,14 +313,27 @@ const SliderThumb = function SliderThumb({
   ref,
   ...props
 }: Omit<SliderThumbProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
-  const { draggingThumbIndex, setDraggingThumbIndex } =
-    useContext(SliderStepContext);
+  const {
+    draggingThumbIndex,
+    hasLabel,
+    isRange,
+    setDraggingThumbIndex,
+  } = useContext(SliderStepContext);
   const thumbIndex = index ?? 0;
+  const defaultAriaLabel = (currentIndex: number) => {
+    if (!isRange) return 'Slider';
+    if (currentIndex === 0) return 'Start value';
+    if (currentIndex === 1) return 'End value';
+    return `Value ${currentIndex + 1}`;
+  };
 
   return (
     <BaseSlider.Thumb
       ref={ref}
       data-slot="slider-thumb"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      aria-valuetext={ariaValueText}
       className={(state) =>
         cn(
           sliderThumbClasses,
@@ -310,6 +348,18 @@ const SliderThumb = function SliderThumb({
         )
       }
       index={index}
+      getAriaLabel={
+        getAriaLabel ??
+        (ariaLabel || ariaLabelledBy || (hasLabel && !isRange)
+          ? undefined
+          : defaultAriaLabel)
+      }
+      getAriaValueText={
+        getAriaValueText ??
+        (ariaValueText
+          ? undefined
+          : (formattedValue) => formattedValue)
+      }
       onPointerCancel={(event) => {
         setDraggingThumbIndex(null);
         onPointerCancel?.(event);
@@ -354,6 +404,10 @@ const SliderLabel = function SliderLabel({
   ref,
   ...props
 }: Omit<SliderLabelProps, 'ref'> & { ref?: Ref<HTMLDivElement> }) {
+  const { registerLabel } = useContext(SliderStepContext);
+
+  useEffect(() => registerLabel(), [registerLabel]);
+
   return (
     <BaseSlider.Label
       ref={ref}
