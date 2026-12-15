@@ -7,7 +7,7 @@ description: Check that a project is set up the way the Vital Design registry ex
 
 `vd-doctor` checks the project around your components: settings, versions, and the files the registry installed. The [design lint](/docs/getting-started/design-lint) checks the classes in your code; `vd-doctor` finds what makes a correct component render wrong, such as a theme missing newer tokens or a `cn` that drops the type scale.
 
-It is one script with no dependencies (Node 18+). The `vital-design-base` and `vital-design-app` presets install it as `scripts/vd-doctor.mjs`. In an existing project:
+It is one script with no dependencies (Node 20.19+). The `vital-design-base` and `vital-design-app` presets install it as `scripts/vd-doctor.mjs`. In an existing project:
 
 ```bash
 npx shadcn@latest add @vital-design/vd-doctor
