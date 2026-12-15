@@ -18,9 +18,9 @@ const cloudSidebarFiles = (name: string) => [
     type: 'registry:lib' as const,
   },
   {
-    path: 'src-v2/lib/cloud-sidebar.tsx',
-    target: 'src/lib/cloud-sidebar.tsx',
-    type: 'registry:lib' as const,
+    path: 'src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx',
+    target: 'src/blocks/sidebar-cloud/cloud-sidebar.tsx',
+    type: 'registry:component' as const,
   },
 ];
 

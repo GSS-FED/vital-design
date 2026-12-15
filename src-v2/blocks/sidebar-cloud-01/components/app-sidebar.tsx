@@ -1,6 +1,13 @@
 'use client';
 
 import {
+  CloudSidebarFooter,
+  CloudSidebarFrame,
+  type CloudSidebarFrameProps,
+  CloudSidebarHeader,
+  CloudSidebarMenuItem,
+} from '@/blocks/sidebar-cloud/components/cloud-sidebar';
+import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
@@ -15,13 +22,6 @@ import { FlagIcon } from '@/icons/FlagIcon';
 import { MagnifyingGlassIcon } from '@/icons/MagnifyingGlassIcon';
 import { PanelLeftIcon } from '@/icons/PanelLeftIcon';
 import { UserIcon } from '@/icons/UserIcon';
-import {
-  CloudSidebarFooter,
-  CloudSidebarFrame,
-  type CloudSidebarFrameProps,
-  CloudSidebarHeader,
-  CloudSidebarMenuItem,
-} from '@/lib/cloud-sidebar';
 import { cn } from '@/lib/utils';
 import { type ReactNode } from 'react';
 
