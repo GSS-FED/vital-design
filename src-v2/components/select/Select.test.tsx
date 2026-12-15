@@ -121,6 +121,21 @@ describe('Select', () => {
   it('renders placeholder in Trigger', () => {
     renderSelect();
     expect(screen.getByText('Select a fruit')).toBeInTheDocument();
+    expect(
+      screen.getByRole('combobox', { name: 'Select an option' }),
+    ).toBeInTheDocument();
+  });
+
+  it('allows the fallback trigger name to be overridden', () => {
+    render(
+      <Select items={fruitItems}>
+        <SelectTrigger aria-label="Favourite fruit" />
+      </Select>,
+    );
+
+    expect(
+      screen.getByRole('combobox', { name: 'Favourite fruit' }),
+    ).toBeInTheDocument();
   });
 
   it('opens menu on Trigger click', () => {
@@ -194,6 +209,8 @@ describe('Select', () => {
     const trigger = screen.getByRole('combobox', { name: 'Fruit' });
 
     expect(label).toHaveAttribute('data-slot', 'select-field-label');
+    expect(trigger).not.toHaveAttribute('aria-label');
+    expect(trigger).toHaveAttribute('aria-labelledby');
     fireEvent.click(label);
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
