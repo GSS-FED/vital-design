@@ -65,10 +65,12 @@ function findSlots(
   return els;
 }
 
-function renderAutocomplete(props: { defaultValue?: string } = {}) {
+function renderAutocomplete(
+  props: { defaultOpen?: boolean; defaultValue?: string } = {},
+) {
   return render(
     <Autocomplete
-      defaultOpen
+      defaultOpen={props.defaultOpen ?? true}
       defaultValue={props.defaultValue}
       items={tags}
       itemToStringValue={(tag: Tag) => tag.value}
@@ -99,6 +101,41 @@ describe('Autocomplete', () => {
 
     expect(
       screen.getByRole('combobox', { name: 'Search tags' }),
+    ).toBeInTheDocument();
+  });
+
+  it('names icon-only controls and allows aria-label overrides', () => {
+    const { baseElement } = renderAutocomplete({
+      defaultOpen: false,
+      defaultValue: 'feature',
+    });
+
+    expect(
+      screen.getByRole('button', { name: 'Open options' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Clear input' }),
+    ).toBeInTheDocument();
+
+    expect(
+      findSlot(baseElement, 'autocomplete-trigger'),
+    ).toHaveAttribute('aria-label', 'Open options');
+  });
+
+  it('uses consumer-provided names for icon-only controls', () => {
+    render(
+      <Autocomplete defaultValue="feature" items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteClear aria-label="Remove query" />
+        <AutocompleteTrigger aria-label="Show suggestions" />
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Show suggestions' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Remove query' }),
     ).toBeInTheDocument();
   });
 

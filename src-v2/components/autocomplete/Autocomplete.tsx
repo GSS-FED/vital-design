@@ -95,6 +95,7 @@ const Trigger = function AutocompleteTrigger({
     <BaseAutocomplete.Trigger
       ref={ref}
       data-slot="autocomplete-trigger"
+      aria-label="Open options"
       className={cn(
         'grid h-5 w-5 shrink-0 cursor-pointer place-content-center text-grayscale-opacity-700 outline-none transition-colors duration-200',
         'hover:text-grayscale-opacity-900 focus-visible:shadow-focus-primary',
@@ -162,6 +163,7 @@ const Clear = function AutocompleteClear({
     <BaseAutocomplete.Clear
       ref={ref}
       data-slot="autocomplete-clear"
+      aria-label="Clear input"
       className={cn(
         'grid h-5 w-5 shrink-0 cursor-pointer place-content-center text-grayscale-opacity-900 outline-none',
         'hover:[&_svg>path]:fill-grayscale-opacity-700 hover:[&_svg>path]:transition-colors hover:[&_svg>path]:duration-200',
