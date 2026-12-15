@@ -1,6 +1,7 @@
+import { Field as BaseField } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   Slider,
   SliderControl,
@@ -28,23 +29,85 @@ function renderSlider(rootProps: Partial<SliderProps> = {}) {
 it('renders the Base UI slider input with the default value', () => {
   renderSlider({ defaultValue: 30 });
 
-  expect(
-    screen.getByRole('slider', { name: 'Slider' }),
-  ).toHaveAttribute('aria-valuenow', '30');
+  expect(screen.getByRole('slider')).toHaveAttribute(
+    'aria-valuenow',
+    '30',
+  );
 });
 
-it('allows the default slider name to be overridden', () => {
-  render(
-    <Slider defaultValue={50}>
-      <SliderControl>
-        <SliderThumb aria-label="Brightness" />
-      </SliderControl>
-    </Slider>,
-  );
+describe('accessible names', () => {
+  it('uses SliderLabel text', () => {
+    render(
+      <Slider defaultValue={50}>
+        <SliderLabel>Volume</SliderLabel>
+        <SliderControl>
+          <SliderThumb />
+        </SliderControl>
+      </Slider>,
+    );
 
-  expect(
-    screen.getByRole('slider', { name: 'Brightness' }),
-  ).toBeInTheDocument();
+    expect(screen.getByRole('slider')).toHaveAccessibleName('Volume');
+  });
+
+  it('uses an outer Base UI Field label', () => {
+    render(
+      <BaseField.Root>
+        <BaseField.Label>Volume</BaseField.Label>
+        <Slider defaultValue={50}>
+          <SliderControl>
+            <SliderThumb />
+          </SliderControl>
+        </Slider>
+      </BaseField.Root>,
+    );
+
+    expect(screen.getByRole('slider')).toHaveAccessibleName('Volume');
+  });
+
+  it('prefers an explicit aria-label', () => {
+    render(
+      <Slider defaultValue={50}>
+        <SliderLabel>Volume</SliderLabel>
+        <SliderControl>
+          <SliderThumb aria-label="Brightness" />
+        </SliderControl>
+      </Slider>,
+    );
+
+    expect(screen.getByRole('slider')).toHaveAccessibleName(
+      'Brightness',
+    );
+  });
+
+  it('preserves Base UI names and value text for a labelled range', () => {
+    render(
+      <Slider defaultValue={[20, 80]}>
+        <SliderLabel>Price</SliderLabel>
+        <SliderControl>
+          <SliderThumb index={0} />
+          <SliderThumb index={1} />
+        </SliderControl>
+      </Slider>,
+    );
+
+    const inputs = screen.getAllByRole('slider');
+    expect(inputs[0]).toHaveAccessibleName('Price');
+    expect(inputs[1]).toHaveAccessibleName('Price');
+    expect(inputs[0]).toHaveAttribute(
+      'aria-valuetext',
+      '20 start range',
+    );
+    expect(inputs[1]).toHaveAttribute(
+      'aria-valuetext',
+      '80 end range',
+    );
+  });
+
+  it('does not add a fallback name', () => {
+    renderSlider();
+
+    expect(screen.getByRole('slider')).not.toHaveAccessibleName();
+  });
 });
 
 it('passes Base UI root props through to the range input', () => {
@@ -77,12 +140,8 @@ it('renders two Base UI inputs for a range slider', () => {
 
   const inputs = screen.getAllByRole('slider');
   expect(inputs).toHaveLength(2);
-  expect(inputs[0]).toHaveAccessibleName('Start value');
-  expect(inputs[1]).toHaveAccessibleName('End value');
   expect(inputs[0]).toHaveAttribute('aria-valuenow', '20');
   expect(inputs[1]).toHaveAttribute('aria-valuenow', '80');
-  expect(inputs[0]).toHaveAttribute('aria-valuetext', '20');
-  expect(inputs[1]).toHaveAttribute('aria-valuetext', '80');
 });
 
 it('forwards refs from Base UI sub-components', () => {

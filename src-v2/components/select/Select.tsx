@@ -1,5 +1,3 @@
-'use client';
-
 import { AngleDownIcon } from '@/icons/AngleDownIcon';
 import { AngleUpIcon } from '@/icons/AngleUpIcon';
 import { CheckIcon } from '@/icons/CheckIcon';
@@ -12,52 +10,12 @@ import type {
   ReactNode,
   Ref,
 } from 'react';
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useId,
-  useLayoutEffect,
-  useState,
-} from 'react';
 
 export type SelectProps = ComponentPropsWithoutRef<
   typeof BaseSelect.Root
 >;
 
-type SelectLabelContextValue = {
-  hasFieldLabel: boolean;
-  labelId: string | undefined;
-  registerFieldLabel: () => () => void;
-};
-
-const SelectLabelContext = createContext<SelectLabelContextValue>({
-  hasFieldLabel: false,
-  labelId: undefined,
-  registerFieldLabel: () => () => undefined,
-});
-
-const Select = function Select(props: SelectProps) {
-  const [labelCount, setLabelCount] = useState(0);
-  const generatedRootId = useId();
-  const rootId = props.id ?? `select-${generatedRootId}`;
-  const registerFieldLabel = useCallback(() => {
-    setLabelCount((count) => count + 1);
-    return () => setLabelCount((count) => count - 1);
-  }, []);
-
-  return (
-    <SelectLabelContext.Provider
-      value={{
-        hasFieldLabel: labelCount > 0,
-        labelId: `${rootId}-label`,
-        registerFieldLabel,
-      }}
-    >
-      <BaseSelect.Root {...props} id={rootId} />
-    </SelectLabelContext.Provider>
-  );
-} as typeof BaseSelect.Root;
+const Select = BaseSelect.Root;
 
 export type SelectGroupProps = ComponentPropsWithoutRef<
   typeof BaseSelect.Group
@@ -125,10 +83,6 @@ const SelectFieldLabel = function SelectFieldLabel({
 }: Omit<SelectFieldLabelProps, 'ref'> & {
   ref?: Ref<ComponentRef<typeof BaseSelect.Label>>;
 }) {
-  const { registerFieldLabel } = useContext(SelectLabelContext);
-
-  useLayoutEffect(() => registerFieldLabel(), [registerFieldLabel]);
-
   return (
     <BaseSelect.Label
       ref={ref}
@@ -152,8 +106,6 @@ export type SelectTriggerProps = ComponentPropsWithoutRef<
 };
 
 const SelectTrigger = function SelectTrigger({
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
   children,
   className,
   placeholder = '',
@@ -162,21 +114,10 @@ const SelectTrigger = function SelectTrigger({
 }: Omit<SelectTriggerProps, 'ref'> & {
   ref?: Ref<ComponentRef<typeof BaseSelect.Trigger>>;
 }) {
-  const { hasFieldLabel, labelId } = useContext(SelectLabelContext);
-
   return (
     <BaseSelect.Trigger
       ref={ref}
       data-slot="select-trigger"
-      aria-label={
-        ariaLabel ??
-        (ariaLabelledBy || hasFieldLabel
-          ? undefined
-          : 'Select an option')
-      }
-      aria-labelledby={
-        ariaLabelledBy ?? (hasFieldLabel ? labelId : undefined)
-      }
       className={cn(
         'group box-border flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded border border-grayscale-opacity-300 bg-background py-2 pr-1.5 pl-3 font-sans text-sm leading-5 font-normal text-grayscale-opacity-800 transition-colors duration-200',
         'hover:border-grayscale-opacity-500 focus:border-primary-500 focus:outline-none',

@@ -1,3 +1,4 @@
+import { Field as BaseField } from '@base-ui/react/field';
 import {
   fireEvent,
   queryByAttribute,
@@ -121,21 +122,58 @@ describe('Select', () => {
   it('renders placeholder in Trigger', () => {
     renderSelect();
     expect(screen.getByText('Select a fruit')).toBeInTheDocument();
-    expect(
-      screen.getByRole('combobox', { name: 'Select an option' }),
-    ).toBeInTheDocument();
   });
 
-  it('allows the fallback trigger name to be overridden', () => {
-    render(
-      <Select items={fruitItems}>
-        <SelectTrigger aria-label="Favourite fruit" />
-      </Select>,
-    );
+  describe('accessible names', () => {
+    it('uses SelectFieldLabel text', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectFieldLabel>Fruit</SelectFieldLabel>
+          <SelectTrigger />
+        </Select>,
+      );
 
-    expect(
-      screen.getByRole('combobox', { name: 'Favourite fruit' }),
-    ).toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Fruit',
+      );
+    });
+
+    it('uses an outer Base UI Field label', () => {
+      render(
+        <BaseField.Root>
+          <BaseField.Label>Favourite fruit</BaseField.Label>
+          <Select items={fruitItems}>
+            <SelectTrigger />
+          </Select>
+        </BaseField.Root>,
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Favourite fruit',
+      );
+    });
+
+    it('uses an explicit aria-label', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectTrigger aria-label="Custom fruit" />
+        </Select>,
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Custom fruit',
+      );
+    });
+
+    it('does not add a fallback name', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectTrigger placeholder="Select a fruit" />
+        </Select>,
+      );
+
+      expect(screen.getByRole('combobox')).not.toHaveAccessibleName();
+    });
   });
 
   it('opens menu on Trigger click', () => {

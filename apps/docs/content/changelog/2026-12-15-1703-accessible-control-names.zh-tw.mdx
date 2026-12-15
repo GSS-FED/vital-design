@@ -2,4 +2,4 @@
 title: 表單控制項補上無障礙名稱
 ---
 
-`Autocomplete` 圖示按鈕、`SelectTrigger`、`SliderThumb` 與 `TimePicker` 欄位現在有英文預設備援無障礙名稱，既有 ARIA props 仍可覆寫。`TimePicker` 新增可選的 `labels`；slider 範圍名稱與值文字可繼續用 `getAriaLabel`、`getAriaValueText` 自訂。
+`Autocomplete` 圖示按鈕與 `TimePicker` 欄位現在有英文預設備援無障礙名稱。Select 與 slider 範例補上可見標籤；`SelectFieldLabel`、`SliderLabel` 和外層 Base UI field label 會保留原生關聯，不補泛用備援名稱。無法使用可見標籤時，請明確傳入 ARIA props。`TimePicker` 新增可選的 `labels`；slider 範圍名稱與值文字可繼續用 `getAriaLabel`、`getAriaValueText` 自訂。

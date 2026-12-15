@@ -26,7 +26,7 @@ Use it for 6–20 options. For 2–5 mutually exclusive options, use [RadioGroup
 
 Label it with `SelectFieldLabel` inside `Select`, before `SelectTrigger`, and wrap both in `Field`; add `field` from the registry too. `SelectFieldLabel` gives the trigger its accessible name, and clicking it focuses the trigger without opening the list. Do not point a `FieldLabel htmlFor` at the trigger: the browser passes the label click on to the trigger button, which opens the list. `SelectLabel` is a different part: the heading of a `SelectGroup` inside the list.
 
-Every example uses a visible `SelectFieldLabel`. If a visible label is not possible, pass `aria-label` or `aria-labelledby` to `SelectTrigger`; otherwise it falls back to the English name “Select an option”. Placeholder text is a value, not a label.
+Every example uses a visible `SelectFieldLabel`, which Base UI associates with the trigger. If a visible label is not possible, pass a specific, localised `aria-label` or `aria-labelledby` to `SelectTrigger`. There is no fallback accessible name: placeholder text is a value, not a label.
 
 ## Multiple
 
@@ -125,11 +125,11 @@ In a `horizontal` `Field`, or a wide `responsive` one, it gets the same 100px la
 
 ### SelectTrigger
 
-| Prop              | Type        | Default              | Description                                  |
-| ----------------- | ----------- | -------------------- | -------------------------------------------- |
-| `placeholder`     | `ReactNode` | `''`                 | Placeholder text when nothing is selected    |
-| `aria-label`      | `string`    | `'Select an option'` | Accessible name when no visible label exists |
-| `aria-labelledby` | `string`    | —                    | IDs of elements that name the trigger        |
+| Prop              | Type        | Default | Description                                  |
+| ----------------- | ----------- | ------- | -------------------------------------------- |
+| `placeholder`     | `ReactNode` | `''`    | Placeholder text when nothing is selected    |
+| `aria-label`      | `string`    | —       | Accessible name when no visible label exists |
+| `aria-labelledby` | `string`    | —       | IDs of elements that name the trigger        |
 
 ### SelectItem
 
