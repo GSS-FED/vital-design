@@ -23,6 +23,34 @@ describe('TimePicker', () => {
       'time-picker-column',
     );
     expect(columns).toHaveLength(3);
+    expect(
+      screen.getByRole('listbox', { name: 'Hours' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('listbox', { name: 'Minutes' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('listbox', { name: 'Seconds' }),
+    ).toBeInTheDocument();
+  });
+
+  it('allows column names to be localised', () => {
+    render(
+      <TimePicker
+        value={at(9, 30)}
+        labels={{ hours: '小時', minutes: '分鐘', seconds: '秒' }}
+      />,
+    );
+
+    expect(
+      screen.getByRole('listbox', { name: '小時' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('listbox', { name: '分鐘' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('listbox', { name: '秒' }),
+    ).toBeInTheDocument();
   });
 
   it('hides the seconds column when showSeconds is false', () => {
