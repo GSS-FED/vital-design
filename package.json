@@ -14,7 +14,7 @@
   },
   "scripts": {
     "prepare": "husky install",
-    "dev": "pnpm run storybook:dev",
+    "dev": "pnpm run docs:dev",
     "dev:portless": "portless --script storybook:dev",
     "build": "tsc -b && vite build",
     "lint": "oxlint --disable-nested-config --report-unused-disable-directives --max-warnings 0",
