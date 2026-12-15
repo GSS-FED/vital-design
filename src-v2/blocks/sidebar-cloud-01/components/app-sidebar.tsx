@@ -198,11 +198,13 @@ function MenuButton({
         'ease-(--motion-easing-in)',
         'hover:bg-grayscale-opacity-200 hover:text-grayscale-700',
         'active:bg-grayscale-opacity-200',
+        'aria-[haspopup=menu]:data-popup-open:bg-grayscale-opacity-200',
         'data-[active=true]:bg-transparent data-[active=true]:font-medium',
         'data-[active=true]:text-primary-500',
         'data-[active=true]:hover:bg-transparent',
         'data-[active=true]:hover:text-primary-500',
         'data-[active=true]:active:bg-transparent',
+        'data-[active=true]:aria-[haspopup=menu]:data-popup-open:bg-transparent',
         className,
       )}
       {...props}

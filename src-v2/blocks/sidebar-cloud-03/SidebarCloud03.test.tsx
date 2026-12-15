@@ -159,7 +159,14 @@ describe('CloudSidebar 03', () => {
     expect(
       screen.getByRole('menuitem', { name: 'Archived' }),
     ).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
     expect(trigger).toHaveAttribute('data-popup-open');
+    expect(trigger).toHaveClass(
+      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-opacity-200',
+    );
+    expect(trigger).not.toHaveClass(
+      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
+    );
   });
 
   it('mounts the cloud frost layer and imported background image', () => {

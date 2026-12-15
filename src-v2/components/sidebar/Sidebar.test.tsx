@@ -1,15 +1,25 @@
 import { Button } from '@/components/button/Button';
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/collapsible/Collapsible';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/dropdown-menu/DropdownMenu';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import {
+  fireEvent,
   queryByAttribute,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -647,6 +657,7 @@ describe('Sidebar', () => {
     const trigger = screen.getByRole('button', { name: 'Account' });
     expect(trigger).toHaveAttribute('data-sidebar', 'menu-button');
     expect(trigger).toHaveAttribute('data-size', 'lg');
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
 
     await user.click(trigger);
     expect(
@@ -654,7 +665,88 @@ describe('Sidebar', () => {
     ).toBeInTheDocument();
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(trigger).toHaveAttribute('data-popup-open');
-    expect(trigger).toHaveClass('data-popup-open:bg-grayscale-200');
+    expect(trigger).toHaveClass(
+      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
+    );
+    expect(trigger).not.toHaveClass(
+      'data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('does not apply the menu popup-open style when only its tooltip opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <SidebarMenuButton tooltip="Inbox">Inbox</SidebarMenuButton>
+      </SidebarProvider>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Inbox' });
+    await user.hover(trigger);
+
+    await waitFor(() => {
+      expect(
+        querySlot(document.body, 'tooltip-content'),
+      ).toHaveTextContent('Inbox');
+    });
+    expect(trigger).toHaveAttribute('data-popup-open');
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+    expect(trigger).not.toHaveClass(
+      'data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('keeps collapsible triggers separate from popup-open state', async () => {
+    const user = userEvent.setup();
+    render(
+      <Collapsible>
+        <CollapsibleTrigger>Projects</CollapsibleTrigger>
+        <CollapsibleContent>Current projects</CollapsibleContent>
+      </Collapsible>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Projects' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).not.toHaveAttribute('aria-controls');
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+    expect(trigger).not.toHaveAttribute('data-popup-open');
+
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(trigger).toHaveAttribute('data-panel-open');
+    expect(trigger).not.toHaveAttribute('data-popup-open');
+  });
+
+  it('exposes menu popup attributes on submenu triggers', async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Top level</DropdownMenuItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const submenuTrigger = await screen.findByRole('menuitem', {
+      name: 'More',
+    });
+    expect(submenuTrigger).toHaveAttribute('aria-haspopup', 'menu');
+    expect(submenuTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.hover(submenuTrigger);
+    expect(
+      await screen.findByRole('menuitem', { name: 'Profile' }),
+    ).toBeInTheDocument();
+    expect(submenuTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(submenuTrigger).toHaveAttribute('data-popup-open');
   });
 
   it('forwards skin className/style to the mobile sheet panel', async () => {
