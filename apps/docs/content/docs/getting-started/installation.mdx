@@ -23,11 +23,11 @@ To start with a sample app that follows the vd-rules layouts, see [React Starter
 The template also adds shadcn's own `src/components/ui/button.tsx` and a demo `App.tsx` that uses it. Delete the template button, install `@vital-design/button`, and update the demo import to match Vittal Design's `Button.tsx` casing. Run these commands after the initializer finishes:
 
 ```bash
-cd my-app
-rm src/components/ui/button.tsx
-npx shadcn@latest add @vital-design/button
-sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx
-rm src/App.tsx.bak
+cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
 ```
 
 The two Button file names differ only in case, which `tsc` rejects and which can cause one file to overwrite the other on macOS.

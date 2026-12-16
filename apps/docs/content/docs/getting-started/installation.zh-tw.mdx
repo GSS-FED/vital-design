@@ -23,11 +23,11 @@ npx shadcn@latest init --template vite --name my-app \
 模板會另外放一個 shadcn 自己的 `src/components/ui/button.tsx`，以及用到它的示範 `App.tsx`。刪除模板的 button、安裝 `@vital-design/button`，再把示範 import 改成和 Vittal Design 的 `Button.tsx` 相同大小寫。初始化完成後執行：
 
 ```bash
-cd my-app
-rm src/components/ui/button.tsx
-npx shadcn@latest add @vital-design/button
-sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx
-rm src/App.tsx.bak
+cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
 ```
 
 兩個 Button 檔名只差大小寫，`tsc` 會報錯，macOS 上還可能互相覆蓋。
