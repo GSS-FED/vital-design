@@ -103,8 +103,11 @@ function DefaultBrand() {
   );
 }
 
-const headerActionButtonClass =
-  'size-8 overflow-visible rounded-md p-0! [&_[data-icon]]:size-5!';
+const headerActionButtonClass = cn(
+  'size-8 overflow-visible rounded-md p-0! [&_[data-icon]]:size-5!',
+  'hover:not-disabled:not-data-[disabled]:before:bg-grayscale-opacity-200',
+  'hover:not-disabled:not-data-[disabled]:text-grayscale-700',
+);
 
 function HeaderActions() {
   return (
