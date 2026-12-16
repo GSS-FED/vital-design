@@ -104,7 +104,7 @@ describe('Autocomplete', () => {
     ).toBeInTheDocument();
   });
 
-  it('names icon-only controls and allows aria-label overrides', () => {
+  it('names the default trigger and clear icons', () => {
     const { baseElement } = renderAutocomplete({
       defaultOpen: false,
       defaultValue: 'feature',
@@ -120,6 +120,34 @@ describe('Autocomplete', () => {
     expect(
       findSlot(baseElement, 'autocomplete-trigger'),
     ).toHaveAttribute('aria-label', 'Open options');
+  });
+
+  it('uses the trigger text as its accessible name', () => {
+    render(
+      <Autocomplete items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteTrigger>展開</AutocompleteTrigger>
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: '展開' }),
+    ).toBeInTheDocument();
+  });
+
+  it('uses nested clear button text as its accessible name', () => {
+    render(
+      <Autocomplete defaultValue="feature" items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteClear>
+          <span>清除</span>
+        </AutocompleteClear>
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: '清除' }),
+    ).toBeInTheDocument();
   });
 
   it('uses consumer-provided names for icon-only controls', () => {
