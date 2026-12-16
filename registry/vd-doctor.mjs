@@ -6,7 +6,8 @@
 // vd-doctor: checks that Vittal Design is set up the way the registry
 // expects. Lint checks source lines; this checks the project: settings,
 // versions, installed files, and workarounds newer VD made unnecessary.
-// No dependencies, Node 18+.
+// Runs on Node 18+ without dependencies and checks the project requirement
+// of Node ^20.19.0 || >=22.12.0.
 //
 //   node scripts/vd-doctor.mjs [--json] [--verbose] [--offline] [--pack <file>]... [--url <page>]
 //
@@ -799,6 +800,21 @@ const react = {
 
 // ---------- run ----------
 const results = [];
+const [nodeMajor, nodeMinor] = process.versions.node
+  .split('.')
+  .map(Number);
+if (
+  !(nodeMajor === 20 && nodeMinor >= 19) &&
+  !(nodeMajor === 22 && nodeMinor >= 12) &&
+  nodeMajor < 23
+)
+  results.push({
+    id: 'common/node-version',
+    severity: 'error',
+    message: `Node ${process.versions.node} does not meet the project requirement`,
+    fix: 'Upgrade Node to ^20.19.0 || >=22.12.0',
+  });
+
 // Check packs from outside VD (for example the design rules' own pack) use
 // the same shape as the built-in ones.
 const external = await Promise.all(
