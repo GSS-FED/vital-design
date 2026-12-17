@@ -21,6 +21,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 在 `Slider` 裡組合 `SliderControl`、`SliderTrack`、`SliderIndicator`，並為每個值放一個 `SliderThumb`。加上 `SliderLabel` 與 `SliderValue` 可顯示 slider 控制的項目與目前的值。單一值是 `number`；`onValueChange` 依值的形狀收到 `number` 或陣列，存進 state 前要先判斷型別。
 
+每個 thumb 都要有無障礙名稱。Base UI 會把看得見的 `SliderLabel` 關聯到每個 thumb；沒有可見標籤時，使用具體且符合產品語系的 `aria-label`、`aria-labelledby` 或 `getAriaLabel`。元件不會補備援無障礙名稱。範圍上下界需要不同名稱時，請分別命名 thumb。Base UI 預設會在格式化後的值加上英文「start range」與「end range」；請用 `getAriaValueText` 在地化或取代這段文字。
+
 ## 範圍 [#range]
 
 使用陣列值，並為每個值渲染一個滑塊。
@@ -82,13 +84,15 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### SliderThumb
 
-| Prop               | Type                                       | Default | 說明                    |
-| ------------------ | ------------------------------------------ | ------- | ----------------------- |
-| `index`            | `number`                                   | `0`     | 範圍 slider 的滑塊索引  |
-| `getAriaLabel`     | `(index: number) => string`                | —       | input 的無障礙標籤      |
-| `getAriaValueText` | `(formatted, value, index) => string`      | —       | 無障礙的值文字          |
-| `inputRef`         | `Ref<HTMLInputElement>`                    | —       | 內部 range input 的 ref |
-| `className`        | `string \| (state) => string \| undefined` | —       | 滑塊的額外 class        |
+| Prop               | Type                                       | Default          | 說明                        |
+| ------------------ | ------------------------------------------ | ---------------- | --------------------------- |
+| `index`            | `number`                                   | `0`              | 範圍 slider 的滑塊索引      |
+| `aria-label`       | `string`                                   | —                | input 的無障礙標籤          |
+| `aria-labelledby`  | `string`                                   | —                | 用來命名 input 的元素 ID    |
+| `getAriaLabel`     | `(index: number) => string`                | —                | 可在地化的 input 無障礙標籤 |
+| `getAriaValueText` | `(formatted, value, index) => string`      | Base UI 的值文字 | 可在地化的無障礙值文字      |
+| `inputRef`         | `Ref<HTMLInputElement>`                    | —                | 內部 range input 的 ref     |
+| `className`        | `string \| (state) => string \| undefined` | —                | 滑塊的額外 class            |
 
 ### Slider 部件 [#slider-parts]
 

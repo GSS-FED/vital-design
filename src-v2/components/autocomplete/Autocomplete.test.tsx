@@ -65,10 +65,12 @@ function findSlots(
   return els;
 }
 
-function renderAutocomplete(props: { defaultValue?: string } = {}) {
+function renderAutocomplete(
+  props: { defaultOpen?: boolean; defaultValue?: string } = {},
+) {
   return render(
     <Autocomplete
-      defaultOpen
+      defaultOpen={props.defaultOpen ?? true}
       defaultValue={props.defaultValue}
       items={tags}
       itemToStringValue={(tag: Tag) => tag.value}
@@ -99,6 +101,69 @@ describe('Autocomplete', () => {
 
     expect(
       screen.getByRole('combobox', { name: 'Search tags' }),
+    ).toBeInTheDocument();
+  });
+
+  it('names the default trigger and clear icons', () => {
+    const { baseElement } = renderAutocomplete({
+      defaultOpen: false,
+      defaultValue: 'feature',
+    });
+
+    expect(
+      screen.getByRole('button', { name: 'Open options' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Clear input' }),
+    ).toBeInTheDocument();
+
+    expect(
+      findSlot(baseElement, 'autocomplete-trigger'),
+    ).toHaveAttribute('aria-label', 'Open options');
+  });
+
+  it('uses the trigger text as its accessible name', () => {
+    render(
+      <Autocomplete items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteTrigger>展開</AutocompleteTrigger>
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: '展開' }),
+    ).toBeInTheDocument();
+  });
+
+  it('uses nested clear button text as its accessible name', () => {
+    render(
+      <Autocomplete defaultValue="feature" items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteClear>
+          <span>清除</span>
+        </AutocompleteClear>
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: '清除' }),
+    ).toBeInTheDocument();
+  });
+
+  it('uses consumer-provided names for icon-only controls', () => {
+    render(
+      <Autocomplete defaultValue="feature" items={tags}>
+        <AutocompleteInput aria-label="Tags" />
+        <AutocompleteClear aria-label="Remove query" />
+        <AutocompleteTrigger aria-label="Show suggestions" />
+      </Autocomplete>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Show suggestions' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Remove query' }),
     ).toBeInTheDocument();
   });
 

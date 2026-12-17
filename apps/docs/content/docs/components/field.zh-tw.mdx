@@ -57,7 +57,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 群組欄位 [#grouped-fields]
 
-用 `FieldSet` + `FieldLegend` 包一組表單區塊，用 `FieldGroup` 控制欄位之間的垂直間距，用 `FieldSeparator` 做區段中的分隔。
+用 `FieldSet` + `FieldLegend` 包一組表單區塊，用 `FieldGroup` 控制欄位之間的垂直間距，用 `FieldSeparator` 做區段中的分隔。群組裡的控制項仍要各自命名；checkbox 範例使用 `FieldLabel htmlFor`，不只依賴旁邊沒有綁定的文字。
 
 <ComponentPreview name="FieldGroupedExample">
   <FieldGroupedExample />
