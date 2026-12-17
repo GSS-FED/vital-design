@@ -7,7 +7,9 @@ description: 檢查專案的設定是否符合 Vital Design registry 的預期�
 
 `vd-doctor` 檢查元件以外的部分：專案設定、套件版本，以及 registry 裝進來的檔案。[設計 Lint](/zh-tw/docs/getting-started/design-lint) 檢查程式碼裡的 class；`vd-doctor` 找的是讓元件本身沒錯、卻畫錯的原因，例如 theme 缺了較新的 token，或 `cn` 把字級 utility 吃掉。
 
-`vd-doctor` 不需要額外依賴，可在 Node.js 18 以上執行。它會檢查目前的 Node.js 版本是否符合專案需求 `^20.19.0 || >=22.12.0`。`vital-design-base` 與 `vital-design-app` 兩個 preset 會把它裝成 `scripts/vd-doctor.mjs`。既有專案：
+安裝後，`vd-doctor` 可在 Node.js 18 以上獨立執行，無需其他相依套件。透過 shadcn CLI 安裝時，請使用 CLI 支援的 Node.js 版本。
+
+`vital-design-base` 與 `vital-design-app` 兩個 preset 會把它裝成 `scripts/vd-doctor.mjs`。既有專案：
 
 ```bash
 npx shadcn@latest add @vital-design/vd-doctor
@@ -23,6 +25,8 @@ node scripts/vd-doctor.mjs
 
 每一項結果都會說明哪裡不對、怎麼修。有 error 時以 1 結束，所以可以放進 CI。
 
+如果目前的 Node.js 版本不符合 Vite 範本的需求 `^20.19.0 || >=22.12.0`，且專案直接使用要求此版本範圍的 Vite 或 `@vitejs/plugin-react`，`vd-doctor` 會回報錯誤並以狀態碼 1 結束。其他情況只會發出版本警告，不會因此讓 CI 失敗。
+
 | 選項               | 作用                                                                     |
 | ------------------ | ------------------------------------------------------------------------ |
 | `--json`           | 以 JSON 輸出結果，給 script 與 coding agent 讀                           |
@@ -37,7 +41,7 @@ node scripts/vd-doctor.mjs
 
 | 檢查           | 找什麼                                                              |
 | -------------- | ------------------------------------------------------------------- |
-| `node-version` | 目前的 Node.js 版本不符合專案需求                                   |
+| `node-version` | 目前的 Node.js 版本不符合專案的 Vite 工具鏈需求                     |
 | `registry-url` | `components.json` 沒有 `@vital-design` registry，或指向鏡像         |
 | `theme-tokens` | theme 比元件舊（缺 `--app-canvas`、`--border-overlap`、字級 token） |
 | `dependencies` | React 低於 19                                                       |
@@ -46,6 +50,7 @@ node scripts/vd-doctor.mjs
 
 | 檢查                 | 找什麼                                                                                                 |
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
+| `node-version`       | Node.js 版本超出 Vite 範本的範圍，但無法確認專案有相同限制                                             |
 | `dependencies`       | `react-day-picker` 不是 10、`@tanstack/react-table` 不是 8、`@fed/vital-design`、CSS-in-JS、其他 UI 庫 |
 | `fonts`              | 沒有載入 Roboto 或 Noto Sans TC                                                                        |
 | `design-lint`        | 沒有 extend `vital-design.lint.json` 的 `.oxlintrc.json`，或 CI 沒跑 lint                              |

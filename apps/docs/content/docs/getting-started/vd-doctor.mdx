@@ -7,7 +7,9 @@ description: Check that a project is set up the way the Vital Design registry ex
 
 `vd-doctor` checks the project around your components: settings, versions, and the files the registry installed. The [design lint](/docs/getting-started/design-lint) checks the classes in your code; `vd-doctor` finds what makes a correct component render wrong, such as a theme missing newer tokens or a `cn` that drops the type scale.
 
-`vd-doctor` runs on Node.js 18 or later without dependencies. It checks whether the current Node.js version meets the project requirement of `^20.19.0 || >=22.12.0`. The `vital-design-base` and `vital-design-app` presets install it as `scripts/vd-doctor.mjs`. In an existing project:
+Once installed, `vd-doctor` runs on Node.js 18 or later without dependencies. Installation with the shadcn CLI requires a Node.js version supported by the CLI.
+
+The `vital-design-base` and `vital-design-app` presets install it as `scripts/vd-doctor.mjs`. In an existing project:
 
 ```bash
 npx shadcn@latest add @vital-design/vd-doctor
@@ -23,6 +25,8 @@ node scripts/vd-doctor.mjs
 
 Each finding says what is wrong and how to fix it. The script exits with 1 when there is an error, so it can run in CI.
 
+If Node.js falls outside the Vite preset range `^20.19.0 || >=22.12.0`, `vd-doctor` reports an error and exits with code 1 when the project directly depends on a version of Vite or `@vitejs/plugin-react` that requires this range. Otherwise, the version check only warns and does not fail CI.
+
 | Option          | Effect                                                                                                    |
 | --------------- | --------------------------------------------------------------------------------------------------------- |
 | `--json`        | Print the findings as JSON, for scripts and coding agents                                                 |
@@ -37,7 +41,7 @@ Each finding says what is wrong and how to fix it. The script exits with 1 when 
 
 | Check          | Finds                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------- |
-| `node-version` | The current Node.js version falls outside the required range                           |
+| `node-version` | Node.js does not meet the Vite toolchain requirement                                   |
 | `registry-url` | `components.json` without the `@vital-design` registry, or pointing at a mirror        |
 | `theme-tokens` | A theme older than the components (`--app-canvas`, `--border-overlap`, the type scale) |
 | `dependencies` | React below 19                                                                         |
@@ -46,6 +50,7 @@ Each finding says what is wrong and how to fix it. The script exits with 1 when 
 
 | Check                | Finds                                                                                                                         |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `node-version`       | Node.js falls outside the Vite preset range, but the project may support it                                                   |
 | `dependencies`       | `react-day-picker` other than 10, `@tanstack/react-table` other than 8, `@fed/vital-design`, CSS-in-JS, other UI libraries    |
 | `fonts`              | Roboto or Noto Sans TC not loaded                                                                                             |
 | `design-lint`        | No `.oxlintrc.json` extending `vital-design.lint.json`, or CI that does not run the lint                                      |

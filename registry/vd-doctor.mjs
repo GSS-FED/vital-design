@@ -6,8 +6,7 @@
 // vd-doctor: checks that Vittal Design is set up the way the registry
 // expects. Lint checks source lines; this checks the project: settings,
 // versions, installed files, and workarounds newer VD made unnecessary.
-// Runs on Node 18+ without dependencies and checks the project requirement
-// of Node ^20.19.0 || >=22.12.0.
+// Runs on Node 18+ without dependencies and checks the Vite preset’s Node range.
 //
 //   node scripts/vd-doctor.mjs [--json] [--verbose] [--offline] [--pack <file>]... [--url <page>]
 //
@@ -808,13 +807,31 @@ const supportedNode =
   ((nodeMajor === 20 && nodeMinor >= 19) ||
     (nodeMajor === 22 && nodeMinor >= 12) ||
     nodeMajor >= 23);
-if (!supportedNode)
+if (!supportedNode) {
+  const range = '^20.19.0 || >=22.12.0';
+  // Only enforce a known requirement of a direct dependency. Catalogs,
+  // aliases and mixed ranges may resolve to an older toolchain.
+  const requiresRange = (name, majors) => {
+    const spec = ctx.deps[name];
+    if (!spec) return false;
+    const engine = readJson(`node_modules/${name}/package.json`)
+      ?.engines?.node;
+    if (engine) return engine === range;
+    const match = /^[~^]?(\d+)(?:\.(?:\d+|x)){0,2}$/.exec(spec);
+    return !!match && majors.includes(Number(match[1]));
+  };
+  const required =
+    requiresRange('vite', [7, 8]) ||
+    requiresRange('@vitejs/plugin-react', [5, 6]);
   results.push({
     id: 'common/node-version',
-    severity: 'error',
-    message: `Node ${process.versions.node} does not meet the project requirement`,
-    fix: 'Upgrade Node to ^20.19.0 || >=22.12.0',
+    severity: required ? 'error' : 'warn',
+    message: `Node ${process.versions.node} is outside the ${required ? 'Vite toolchain' : 'Vite preset'} range (${range})`,
+    fix: required
+      ? `Upgrade Node to ${range}`
+      : 'Check the Node requirements of your project and CLI before using the Vite preset',
   });
+}
 
 // Check packs from outside VD (for example the design rules' own pack) use
 // the same shape as the built-in ones.
