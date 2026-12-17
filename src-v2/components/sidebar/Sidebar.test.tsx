@@ -666,10 +666,45 @@ describe('Sidebar', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(trigger).toHaveAttribute('data-popup-open');
     expect(trigger).toHaveClass(
-      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
+      'aria-[haspopup=menu]:aria-expanded:bg-grayscale-200',
     );
     expect(trigger).not.toHaveClass(
       'data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('keeps the dropdown closed when only its sidebar button tooltip opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<SidebarMenuButton tooltip="Account details" />}
+          >
+            Account
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>Profile</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarProvider>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Account' });
+    await user.hover(trigger);
+
+    await waitFor(() => {
+      expect(
+        querySlot(document.body, 'tooltip-content'),
+      ).toHaveTextContent('Account details');
+    });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    expect(trigger).toHaveAttribute('data-popup-open');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(trigger).toHaveClass('hover:bg-grayscale-200');
+    expect(trigger).not.toHaveClass(
+      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
     );
   });
 

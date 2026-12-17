@@ -208,7 +208,7 @@ function NavUser() {
                   'ease-(--motion-easing-in)',
                   'hover:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                   'active:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'aria-[haspopup=menu]:data-popup-open:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]',
+                  'aria-[haspopup=menu]:aria-expanded:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]',
                   'data-[state=open]:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                 )}
               />
@@ -313,13 +313,13 @@ function MenuButton({
         'ease-(--motion-easing-in)',
         'hover:bg-grayscale-opacity-200 hover:text-grayscale-700',
         'active:bg-grayscale-opacity-200',
-        'aria-[haspopup=menu]:data-popup-open:bg-grayscale-opacity-200',
+        'aria-[haspopup=menu]:aria-expanded:bg-grayscale-opacity-200',
         'data-[active=true]:bg-transparent data-[active=true]:font-medium',
         'data-[active=true]:text-primary-500',
         'data-[active=true]:hover:bg-transparent',
         'data-[active=true]:hover:text-primary-500',
         'data-[active=true]:active:bg-transparent',
-        'data-[active=true]:aria-[haspopup=menu]:data-popup-open:bg-transparent',
+        'data-[active=true]:aria-[haspopup=menu]:aria-expanded:bg-transparent',
         className,
       )}
       {...props}

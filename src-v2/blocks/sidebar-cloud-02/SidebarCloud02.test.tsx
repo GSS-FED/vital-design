@@ -113,7 +113,7 @@ describe('CloudSidebar 02', () => {
     expect(inbox).not.toHaveAttribute('aria-haspopup');
     expect(inbox).toHaveClass('hover:bg-grayscale-opacity-200');
     expect(inbox).not.toHaveClass(
-      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
+      'aria-[haspopup=menu]:aria-expanded:bg-grayscale-200',
     );
   });
 
