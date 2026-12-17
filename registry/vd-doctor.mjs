@@ -803,11 +803,12 @@ const results = [];
 const [nodeMajor, nodeMinor] = process.versions.node
   .split('.')
   .map(Number);
-if (
-  !(nodeMajor === 20 && nodeMinor >= 19) &&
-  !(nodeMajor === 22 && nodeMinor >= 12) &&
-  nodeMajor < 23
-)
+const supportedNode =
+  !process.versions.node.includes('-') &&
+  ((nodeMajor === 20 && nodeMinor >= 19) ||
+    (nodeMajor === 22 && nodeMinor >= 12) ||
+    nodeMajor >= 23);
+if (!supportedNode)
   results.push({
     id: 'common/node-version',
     severity: 'error',
@@ -829,7 +830,7 @@ if (!ctx.usesVd)
     id: 'common/uses-vd',
     severity: 'info',
     message:
-      'This project does not use Vittal Design yet, so the setup checks were skipped',
+      'This project does not use Vittal Design yet, so the VD-specific checks were skipped',
     fix: 'Start with the migrate-to-vital-design skill',
   });
 for (const pack of [common, react, ...external]) {

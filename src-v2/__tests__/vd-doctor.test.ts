@@ -1,4 +1,4 @@
-import { execFileSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -13,7 +13,13 @@ const doctor = path.resolve(
 );
 const dirs: string[] = [];
 
-type Finding = { id: string; message: string; file?: string };
+type Finding = {
+  id: string;
+  message: string;
+  file?: string;
+  fix?: string;
+  severity: string;
+};
 
 function run(files: Record<string, string>): Finding[] {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vd-doctor-'));
@@ -61,6 +67,48 @@ afterAll(() => {
 });
 
 describe('vd-doctor', () => {
+  it.each([
+    ['18.16.0', 1],
+    ['20.18.1', 1],
+    ['20.19.0', 0],
+    ['21.7.3', 1],
+    ['22.11.0', 1],
+    ['22.12.0-rc.1', 1],
+    ['22.12.0', 0],
+    ['23.0.0', 0],
+  ] as const)(
+    'checks Node %s before VD is installed',
+    (version, status) => {
+      const cwd = fs.mkdtempSync(
+        path.join(os.tmpdir(), 'vd-doctor-'),
+      );
+      dirs.push(cwd);
+      const result = spawnSync(
+        process.execPath,
+        [
+          '-e',
+          `Object.defineProperty(process.versions, 'node', { value: '${version}' });
+           import(require('node:url').pathToFileURL(process.argv[1]).href);`,
+          doctor,
+          '--offline',
+          '--json',
+        ],
+        { cwd, encoding: 'utf8' },
+      );
+      expect(result.status).toBe(status);
+      const findings = JSON.parse(result.stdout) as Finding[];
+      const issue = findings.find(
+        (f) => f.id === 'common/node-version',
+      );
+      if (status === 0) expect(issue).toBeUndefined();
+      else {
+        expect(issue?.severity).toBe('error');
+        expect(issue?.message).toContain(version);
+        expect(issue?.fix).toContain('^20.19.0 || >=22.12.0');
+      }
+    },
+  );
+
   it('reports each problem in a broken Vite project', () => {
     const findings = run({
       'components.json': componentsJson(
