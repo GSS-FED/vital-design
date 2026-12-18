@@ -52,6 +52,10 @@
   }
 
   #nd-docs-layout :is(#nd-sidebar, #nd-sidebar-mobile) {
+    .dark & {
+      --sidebar-foreground: var(--docs-fg);
+    }
+
     /* Keep the theme switch pill concentric with its circular indicator. */
     & :is(button, a) {
       &:not([data-theme-toggle]) {
@@ -100,8 +104,12 @@
 
       &[data-active='true'] {
         --docs-sidebar-highlight: var(--sidebar-accent);
-        color: var(--sidebar-accent-foreground);
+        color: var(--primary-600);
         font-weight: var(--font-weight-medium);
+
+        .dark & {
+          color: var(--sidebar-accent-foreground);
+        }
       }
 
       &:focus-visible {

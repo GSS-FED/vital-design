@@ -9,6 +9,14 @@
     }
 
     & > div > table {
+      .dark & {
+        border-color: var(--grayscale-300);
+
+        & th {
+          background-color: var(--grayscale-200);
+        }
+      }
+
       & th {
         font-weight: var(--font-weight-medium);
         background-color: var(--docs-bg-subtle);

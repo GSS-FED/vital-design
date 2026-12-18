@@ -48,6 +48,11 @@
     );
   }
 
+  .dark {
+    --docs-bg-code: var(--grayscale-300);
+    --docs-sidebar-hover: var(--grayscale-200);
+  }
+
   body {
     --docs-font-sans: var(--font-roboto), 'Noto Sans TC',
       'PingFang TC', 'Microsoft JhengHei', sans-serif;
