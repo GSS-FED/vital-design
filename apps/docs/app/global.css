@@ -9,5 +9,6 @@
 @import './styles/code.css';
 @import './styles/tables.css';
 @import './styles/navigation.css';
+@import './styles/interactions.css';
 
 @source "../../../src-v2/**/*.{tsx,ts}";

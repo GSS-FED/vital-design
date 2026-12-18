@@ -1,0 +1,67 @@
+@layer utilities {
+  #nd-page button[data-copy-state] {
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--docs-fg-link);
+        background-color: var(--interactive-subtle);
+      }
+    }
+
+    &:active {
+      background-color: var(--primary-100);
+      color: var(--primary-700);
+    }
+
+    &[data-copy-state='copied'] {
+      background-color: var(--success-100);
+      color: var(--success-800);
+    }
+
+    &[data-copy-state='failed'] {
+      background-color: var(--destructive-100);
+      color: var(--destructive-800);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-700);
+      outline-offset: -2px;
+    }
+  }
+
+  #nd-page .docs-toolbar-tab {
+    &:not(:disabled):active {
+      background-color: var(--interactive-subtle);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-700);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #nd-page button[data-copy-state],
+    #nd-page .docs-toolbar-tab,
+    .docs-search [data-result],
+    #nd-sidebar [data-active]::after {
+      transition:
+        background-color 120ms ease-out,
+        color 120ms ease-out;
+    }
+
+    #nd-page
+      button[data-copy-state]:not([data-copy-state='idle'])
+      > svg {
+      animation: docs-copy-feedback 160ms ease-out;
+    }
+  }
+
+  @keyframes docs-copy-feedback {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+  }
+}
