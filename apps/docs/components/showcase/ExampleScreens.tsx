@@ -337,10 +337,10 @@ export function TasksScreen() {
           <div className="flex flex-col gap-6 p-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-xl font-semibold text-grayscale-opacity-900">
+                <h2 className="text-xl font-semibold text-foreground">
                   審查任務
                 </h2>
-                <p className="mt-1 text-sm text-grayscale-opacity-600">
+                <p className="mt-1 text-sm text-grayscale-700">
                   追蹤每個揭露項目的負責人、進度與期限。
                 </p>
               </div>
@@ -422,9 +422,7 @@ function SettingRow({
     <div className="flex items-center justify-between gap-4">
       <div>
         <Label htmlFor={id}>{title}</Label>
-        <p className="text-sm text-grayscale-opacity-600">
-          {description}
-        </p>
+        <p className="text-sm text-grayscale-700">{description}</p>
       </div>
       <Switch id={id} defaultChecked={defaultChecked} />
     </div>
@@ -444,10 +442,10 @@ export function SettingsScreen() {
     <ToastProvider toastManager={manager} position="top-right">
       <div className="w-full rounded-xl border border-grayscale-opacity-200 bg-grayscale-opacity-100 p-6">
         <div className="mb-6">
-          <h2 className="text-xl font-semibold text-grayscale-opacity-900">
+          <h2 className="text-xl font-semibold text-foreground">
             帳號設定
           </h2>
-          <p className="mt-1 text-sm text-grayscale-opacity-600">
+          <p className="mt-1 text-sm text-grayscale-700">
             管理個人資料、通知與帳號安全。
           </p>
         </div>

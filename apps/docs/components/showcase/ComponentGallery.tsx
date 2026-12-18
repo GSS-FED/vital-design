@@ -148,7 +148,7 @@ function Surface({
   return (
     <div
       className={cn(
-        'rounded-(--radius-md) border border-grayscale-opacity-200 bg-background p-3 text-sm text-grayscale-opacity-800 shadow-(--shadow-emphasis)',
+        'rounded-(--radius-md) border border-grayscale-opacity-200 bg-background p-3 text-sm text-grayscale-800 shadow-(--shadow-emphasis)',
         className,
       )}
     >
@@ -182,13 +182,13 @@ const previews: Record<string, ReactNode> = {
         <CircleExclamationSolidIcon className="mt-0.5 size-4 shrink-0 text-warning-500" />
         <div>
           <div className="font-medium">Delete this project?</div>
-          <p className="mt-1 text-grayscale-opacity-700">
+          <p className="mt-1 text-grayscale-700">
             This can&apos;t be undone.
           </p>
         </div>
       </div>
       <div className="mt-2 flex justify-end gap-4">
-        <Button variant="text" className="text-grayscale-opacity-600">
+        <Button variant="text" className="text-grayscale-700">
           Cancel
         </Button>
         <Button variant="text" theme="alarm">
@@ -308,23 +308,23 @@ const previews: Record<string, ReactNode> = {
   ),
   collapsible: (
     <div className="flex w-60 flex-col gap-2">
-      <div className="flex items-center justify-between rounded-(--radius-sm) px-3 py-2 text-sm font-medium text-grayscale-opacity-800">
+      <div className="flex items-center justify-between rounded-(--radius-sm) px-3 py-2 text-sm font-medium text-grayscale-800">
         Can I use this?
         <AngleDownIcon className="size-4 rotate-180" />
       </div>
-      <div className="rounded-(--radius-sm) bg-grayscale-opacity-100 p-3 text-sm text-grayscale-opacity-700">
+      <div className="rounded-(--radius-sm) bg-grayscale-opacity-100 p-3 text-sm text-grayscale-700">
         Yes. Free for personal and commercial use.
       </div>
     </div>
   ),
   combobox: (
     <div className="flex w-52 flex-col gap-1">
-      <div className="flex h-8 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-opacity-800">
+      <div className="flex h-8 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-800">
         Taiwan
         <AngleDownIcon className="size-4 text-grayscale-opacity-500" />
       </div>
       <Surface className="p-1">
-        <div className="flex items-center gap-2 border-b border-grayscale-opacity-200 px-2 pb-1.5 text-grayscale-opacity-500">
+        <div className="flex items-center gap-2 border-b border-grayscale-opacity-200 px-2 pb-1.5 text-grayscale-700">
           <MagnifyingGlassIcon className="size-3.5" />
           Search
         </div>
@@ -364,12 +364,12 @@ const previews: Record<string, ReactNode> = {
   dialog: (
     <Surface className="w-64 p-4">
       <div className="flex items-start justify-between">
-        <div className="font-semibold text-grayscale-opacity-900">
+        <div className="font-semibold text-foreground">
           Submit request?
         </div>
         <XmarkIcon className="size-4 text-grayscale-opacity-500" />
       </div>
-      <p className="mt-1 text-grayscale-opacity-600">
+      <p className="mt-1 text-grayscale-700">
         Approvers will be notified.
       </p>
       <div className="mt-3 flex justify-end gap-2">
@@ -387,7 +387,7 @@ const previews: Record<string, ReactNode> = {
         <AngleDownIcon data-icon="inline-end" />
       </Button>
       <Surface className="w-40 p-1">
-        <div className="px-2 py-1 text-xs text-grayscale-opacity-500">
+        <div className="px-2 py-1 text-xs text-grayscale-700">
           My account
         </div>
         <div className="rounded-(--radius-sm) bg-grayscale-opacity-100 px-2 py-1.5">
@@ -499,10 +499,10 @@ const previews: Record<string, ReactNode> = {
     <div className="flex flex-col items-center gap-1">
       <Button theme="default">View details</Button>
       <Surface className="w-52">
-        <div className="font-semibold text-grayscale-opacity-900">
+        <div className="font-semibold text-foreground">
           Popover title
         </div>
-        <div className="mt-1 text-grayscale-opacity-600">
+        <div className="mt-1 text-grayscale-700">
           Rich content anchored to a trigger.
         </div>
       </Surface>
@@ -537,13 +537,13 @@ const previews: Record<string, ReactNode> = {
       className="h-28 w-60 rounded-(--radius-sm) border border-grayscale-opacity-300"
     >
       <ResizablePanel defaultSize="40%">
-        <div className="flex h-full items-center justify-center text-sm text-grayscale-opacity-700">
+        <div className="flex h-full items-center justify-center text-sm text-grayscale-700">
           One
         </div>
       </ResizablePanel>
       <ResizableHandle />
       <ResizablePanel defaultSize="60%">
-        <div className="flex h-full items-center justify-center text-sm text-grayscale-opacity-700">
+        <div className="flex h-full items-center justify-center text-sm text-grayscale-700">
           Two
         </div>
       </ResizablePanel>
@@ -555,7 +555,7 @@ const previews: Record<string, ReactNode> = {
         (tag) => (
           <div
             key={tag}
-            className="border-b border-grayscale-opacity-200 px-3 py-1.5 text-sm text-grayscale-opacity-700"
+            className="border-b border-grayscale-opacity-200 px-3 py-1.5 text-sm text-grayscale-700"
           >
             {tag}
           </div>
@@ -568,7 +568,7 @@ const previews: Record<string, ReactNode> = {
   ),
   select: (
     <div className="flex w-48 flex-col gap-1">
-      <div className="flex h-8 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-opacity-800">
+      <div className="flex h-8 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-800">
         Weekly
         <AngleDownIcon className="size-4 text-grayscale-opacity-500" />
       </div>
@@ -581,7 +581,7 @@ const previews: Record<string, ReactNode> = {
     </div>
   ),
   separator: (
-    <div className="flex w-56 flex-col gap-3 text-sm text-grayscale-opacity-700">
+    <div className="flex w-56 flex-col gap-3 text-sm text-grayscale-700">
       <span>Account</span>
       <Separator />
       <span>Billing</span>
@@ -590,7 +590,7 @@ const previews: Record<string, ReactNode> = {
   sheet: (
     <div className="relative h-32 w-64 overflow-hidden rounded-(--radius-sm) border border-grayscale-opacity-200 bg-grayscale-opacity-100">
       <div className="absolute inset-y-0 right-0 w-36 border-l border-grayscale-opacity-200 bg-background p-3 shadow-(--shadow-emphasis)">
-        <div className="text-sm font-semibold text-grayscale-opacity-900">
+        <div className="text-sm font-semibold text-foreground">
           Edit profile
         </div>
         <Skeleton className="mt-3 h-3 w-full" />
@@ -600,7 +600,7 @@ const previews: Record<string, ReactNode> = {
   ),
   sidebar: (
     <div className="flex h-32 w-64 overflow-hidden rounded-(--radius-sm) border border-grayscale-opacity-200 bg-background">
-      <div className="flex w-24 flex-col gap-1 border-r border-grayscale-opacity-200 bg-grayscale-opacity-100 p-2 text-xs text-grayscale-opacity-700">
+      <div className="flex w-24 flex-col gap-1 border-r border-grayscale-opacity-200 bg-grayscale-opacity-100 p-2 text-xs text-grayscale-700">
         <div className="flex items-center gap-1.5 rounded-(--radius-sm) bg-background px-1.5 py-1 font-medium shadow-(--shadow-base)">
           <HomeIcon className="size-3.5" /> Home
         </div>
@@ -726,7 +726,7 @@ const previews: Record<string, ReactNode> = {
     />
   ),
   'time-picker': (
-    <div className="flex h-8 w-40 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-opacity-800">
+    <div className="flex h-8 w-40 items-center justify-between rounded-(--radius-sm) border border-grayscale-opacity-300 bg-background px-2.5 text-sm text-grayscale-800">
       09:30
       <ClockIcon className="size-4 text-grayscale-opacity-500" />
     </div>
@@ -800,17 +800,17 @@ export function ComponentGallery({
         return (
           <div
             key={slug}
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background transition-shadow hover:border-grayscale-opacity-300 hover:shadow-(--shadow-base) has-[a:focus-visible]:border-primary-500 has-[a:focus-visible]:shadow-(--shadow-focus-ring-primary)"
+            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow hover:border-grayscale-opacity-300 hover:shadow-(--shadow-base) has-[a:focus-visible]:border-primary has-[a:focus-visible]:shadow-(--shadow-focus-ring-primary)"
           >
             <div
               inert
-              className="flex h-44 items-center justify-center overflow-hidden bg-grayscale-opacity-100 p-4"
+              className="flex h-44 items-center justify-center overflow-hidden bg-muted p-4"
             >
               {previews[slug]}
             </div>
             <a
               href={`${base}/${slug}`}
-              className="border-t border-grayscale-opacity-200 px-4 py-3 text-sm font-medium text-grayscale-opacity-900 outline-none after:absolute after:inset-0 group-hover:text-primary-500"
+              className="border-t border-border px-4 py-3 text-sm font-medium text-foreground outline-none after:absolute after:inset-0 group-hover:text-primary"
             >
               {titleFor(slug)}
             </a>

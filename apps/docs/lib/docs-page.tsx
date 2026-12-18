@@ -16,7 +16,7 @@ import {
 } from 'fumadocs-ui/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import type { FC } from 'react';
+import type { ComponentProps, FC } from 'react';
 import { MdxPre } from '~/components/docs/MdxPre';
 import { TitleActions } from '~/components/docs/TitleActions';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
@@ -34,6 +34,68 @@ interface CompiledPageData {
   body: FC<any>;
   toc: TableOfContents;
   full?: boolean;
+}
+
+// Keep string literals intact and let long generic types wrap before
+// their arguments without introducing spaces into copied code.
+function DocsApiCode({ children, ...props }: ComponentProps<'code'>) {
+  if (typeof children !== 'string')
+    return <code {...props}>{children}</code>;
+
+  const generic = /^(\w+)(<\w+>)$/.exec(children);
+  if (generic) {
+    return (
+      <code {...props}>
+        {generic[1]}
+        <wbr />
+        {generic[2]}
+      </code>
+    );
+  }
+
+  if (/^'[^']+'( \| '[^']+')+$/.test(children)) {
+    return (
+      <code {...props}>
+        {children.split(' | ').map((value, index) => (
+          <span key={value}>
+            {index > 0 && ' | '}
+            <span data-api-literal="">{value}</span>
+          </span>
+        ))}
+      </code>
+    );
+  }
+
+  return <code {...props}>{children}</code>;
+}
+
+function DocsTableHeader({
+  children,
+  ...props
+}: ComponentProps<'th'>) {
+  const apiColumn =
+    typeof children === 'string'
+      ? {
+          Prop: 'prop',
+          Field: 'field',
+          欄位: 'field',
+          Option: 'option',
+          選項: 'option',
+          Method: 'method',
+          方法: 'method',
+        }[children]
+      : undefined;
+  return (
+    <th {...props} data-api-column={apiColumn}>
+      {children}
+    </th>
+  );
+}
+
+function DocsCallout(props: ComponentProps<typeof Callout>) {
+  return (
+    <Callout {...props} data-docs-callout={props.type ?? 'info'} />
+  );
 }
 
 const REGISTRY_BASE_URL = 'https://vittal.design/r';
@@ -87,13 +149,20 @@ export async function DocsContentPage({
   );
   const translated = locale === 'en' || hasZhTranslation(slug);
   const registryUrl = registryUrlFor(slug);
-
+  const slugPath = slug?.join('/') ?? '';
   return (
     <DocsPage
+      article={{
+        lang: translated && locale === 'zh-tw' ? 'zh-TW' : 'en',
+        className:
+          slugPath === 'getting-started/installation'
+            ? 'docs-installation'
+            : undefined,
+      }}
       toc={
         // Changelog: list only months (##) and entries (###), not the
         // #### sections inside each entry.
-        slug?.join('/') === 'changelog'
+        slugPath === 'changelog'
           ? data.toc.filter((item) => item.depth <= 3)
           : data.toc
       }
@@ -105,19 +174,23 @@ export async function DocsContentPage({
           此頁尚無繁體中文，以下為英文原文。
         </Callout>
       ) : null}
-      <DocsTitle>{data.title}</DocsTitle>
-      <DocsDescription>{data.description}</DocsDescription>
-      <TitleActions
-        markdownUrl={`${page.url}.md`}
-        registryUrl={registryUrl}
-        locale={locale}
-      />
+      <header className="docs-article-header">
+        <DocsTitle>{data.title}</DocsTitle>
+        <DocsDescription>{data.description}</DocsDescription>
+        <TitleActions
+          markdownUrl={`${page.url}.md`}
+          registryUrl={registryUrl}
+          locale={locale}
+        />
+      </header>
       <DocsBody>
         <MDX
           components={{
             ...defaultMdxComponents,
             pre: MdxPre,
-            Callout,
+            code: DocsApiCode,
+            th: DocsTableHeader,
+            Callout: DocsCallout,
             Step,
             Steps,
             Tab,

@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: 錨在觸發元素上的簡短提示，可控制箭頭與側邊。
+description: 當滑鼠移到元素上或元素取得焦點時顯示簡短提示，可設定顯示位置和箭頭。
 ---
 
 import { TooltipAlignmentsExample } from '@/components/tooltip/examples/TooltipAlignmentsExample';
@@ -74,7 +74,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 [`Tooltip.Root`](https://base-ui.com/react/components/tooltip#api-reference-tooltiproot)
 的所有 prop。
 
-| Prop                    | Type                             | Default  | 說明                   |
+| Prop                    | 型別                             | 預設值   | 說明                   |
 | ----------------------- | -------------------------------- | -------- | ---------------------- |
 | `defaultOpen`           | `boolean`                        | `false`  | 提示一開始是否開啟     |
 | `open`                  | `boolean`                        | —        | 受控的開啟狀態         |
@@ -85,17 +85,17 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### TooltipProvider
 
-| Prop         | Type     | Default | 說明                             |
-| ------------ | -------- | ------- | -------------------------------- |
-| `delay`      | `number` | `200`   | 開啟延遲（毫秒）                 |
-| `closeDelay` | `number` | `100`   | 關閉延遲（毫秒）                 |
-| `timeout`    | `number` | `400`   | 這段時間內，相鄰的提示會立刻開啟 |
+| Prop         | 型別     | 預設值 | 說明                             |
+| ------------ | -------- | ------ | -------------------------------- |
+| `delay`      | `number` | `200`  | 開啟延遲（毫秒）                 |
+| `closeDelay` | `number` | `100`  | 關閉延遲（毫秒）                 |
+| `timeout`    | `number` | `400`  | 這段時間內，相鄰的提示會立刻開啟 |
 
 ### TooltipContent
 
 `TooltipContent` 會把 children 用 portal 送出，以 Base UI 定位，並加上有樣式的彈出層與可選箭頭。
 
-| Prop                    | Type                                                                       | Default                       | 說明                                     |
+| Prop                    | 型別                                                                       | 預設值                        | 說明                                     |
 | ----------------------- | -------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------- |
 | `side`                  | `'top' \| 'right' \| 'bottom' \| 'left' \| 'inline-start' \| 'inline-end'` | `'top'`                       | 相對於 trigger 的側邊                    |
 | `sideOffset`            | `number`                                                                   | `8`                           | 與 trigger 的距離（px）                  |

@@ -36,7 +36,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 箭頭的無障礙名稱預設是 `More options`。用 `splitLabel` 說明選單內容，或改成其他語言：
 
 ```tsx
-<SplitButton splitLabel="更多儲存選項" splitRender={<DropdownMenuTrigger />}>
+<SplitButton
+  splitLabel="更多儲存選項"
+  splitRender={<DropdownMenuTrigger />}
+>
   儲存
 </SplitButton>
 ```
@@ -75,14 +78,14 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 屬性 [#props]
 
-| Prop                    | Type                                                                                   | Default     | 說明                                           |
-| ----------------------- | -------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------- |
-| `open`                  | `boolean`                                                                              | —           | 讓箭頭呈現開啟狀態。搭配 `splitRender` 時不用設定 |
-| `splitRender`           | `ReactElement`                                                                         | —           | 把箭頭渲染成其他元素，通常是 `<DropdownMenuTrigger />` |
+| Prop                    | 型別                                                                                   | 預設值           | 說明                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| `open`                  | `boolean`                                                                              | —                | 讓箭頭呈現開啟狀態。搭配 `splitRender` 時不用設定                               |
+| `splitRender`           | `ReactElement`                                                                         | —                | 把箭頭渲染成其他元素，通常是 `<DropdownMenuTrigger />`                          |
 | `splitLabel`            | `string`                                                                               | `'More options'` | 箭頭的無障礙名稱。設定 `open` 時預設為 `'Expand options'`／`'Collapse options'` |
-| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'default'` | 色彩主題（與 `Button` 相同）                   |
-| `size`                  | `'md' \| 'lg'`                                                                         | `'md'`      | 按鈕尺寸                                       |
-| `onClick`               | `(e: MouseEvent) => void`                                                              | —           | 主要按鈕區域的處理函式                         |
-| `splitOnClick`          | `(e: MouseEvent) => void`                                                              | —           | 箭頭觸發的處理函式                             |
-| `focusableWhenDisabled` | `boolean`                                                                              | `false`     | 套用停用樣式時，按鈕仍可被鍵盤聚焦             |
-| `disabled`              | `boolean`                                                                              | `false`     | 停用整個按鈕                                   |
+| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'default'`      | 色彩主題（與 `Button` 相同）                                                    |
+| `size`                  | `'md' \| 'lg'`                                                                         | `'md'`           | 按鈕尺寸                                                                        |
+| `onClick`               | `(e: MouseEvent) => void`                                                              | —                | 主要按鈕區域的處理函式                                                          |
+| `splitOnClick`          | `(e: MouseEvent) => void`                                                              | —                | 箭頭觸發的處理函式                                                              |
+| `focusableWhenDisabled` | `boolean`                                                                              | `false`          | 套用停用樣式時，按鈕仍可被鍵盤聚焦                                              |
+| `disabled`              | `boolean`                                                                              | `false`          | 停用整個按鈕                                                                    |

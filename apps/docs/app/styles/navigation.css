@@ -1,0 +1,84 @@
+@layer utilities {
+  #nd-docs-layout :is(#nd-sidebar, #nd-sidebar-mobile) {
+    /* Keep the theme switch pill concentric with its circular indicator. */
+    & :is(button, a) {
+      &:not([data-theme-toggle]) {
+        border-radius: var(--radius-md);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--docs-sidebar-hover);
+          color: var(--sidebar-foreground);
+        }
+      }
+    }
+
+    &
+      [data-radix-scroll-area-viewport]
+      :is(a[data-active], button[aria-expanded][data-state]) {
+      isolation: isolate;
+      background-color: transparent;
+
+      /* Clear the group guide, keeping the full end padding around the chevron. */
+      &::after {
+        position: absolute;
+        z-index: -1;
+        inset-block: 0.125rem;
+        inset-inline: max(
+            0px,
+            calc(var(--sidebar-item-offset) - 0.5rem)
+          )
+          0;
+        border-radius: inherit;
+        background-color: var(--docs-sidebar-highlight, transparent);
+        content: '';
+        pointer-events: none;
+      }
+
+      /* Standalone top-level links sit directly inside the viewport wrapper. */
+      &:where(
+          [aria-expanded],
+          :has(> [data-icon]),
+          [data-radix-scroll-area-viewport] > div > a
+        ) {
+        color: var(--sidebar-foreground);
+        font-weight: var(--font-weight-medium);
+      }
+
+      &[data-active='true'] {
+        --docs-sidebar-highlight: var(--sidebar-accent);
+        color: var(--sidebar-accent-foreground);
+        font-weight: var(--font-weight-medium);
+      }
+
+      &:focus-visible {
+        outline: none;
+        &::after {
+          outline: 2px solid var(--sidebar-accent-foreground);
+          outline-offset: -2px;
+        }
+      }
+
+      &:not([data-active='true']):is(:focus-visible, :active) {
+        --docs-sidebar-highlight: var(--docs-sidebar-hover);
+      }
+
+      @media (hover: hover) {
+        &:not([data-active='true']):hover {
+          --docs-sidebar-highlight: var(--docs-sidebar-hover);
+          color: var(--sidebar-foreground);
+        }
+      }
+
+      @media (pointer: coarse) {
+        min-block-size: 2.75rem;
+      }
+    }
+  }
+
+  #nd-page #nd-toc a[data-active='true'] {
+    color: var(--primary-700);
+    font-weight: var(--font-weight-medium);
+  }
+}

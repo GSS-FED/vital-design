@@ -1,0 +1,184 @@
+@layer utilities {
+  #nd-page > article > .prose {
+    /* Stack API rows according to available space between the sidebars. */
+    &
+      > div:has(
+        > table > thead th[data-api-column]:nth-last-child(n + 3)
+      ) {
+      container: docs-props / inline-size;
+    }
+
+    & > div > table {
+      & th {
+        font-weight: var(--font-weight-medium);
+        background-color: var(--docs-bg-subtle);
+      }
+
+      & :is(th, td) {
+        padding: 0.75rem;
+        vertical-align: top;
+        line-height: var(--docs-leading-compact);
+      }
+    }
+  }
+
+  #nd-page
+    > article
+    > .prose
+    > div
+    > table:has(> thead th[data-api-column]:nth-last-child(n + 3)) {
+    table-layout: fixed;
+
+    & :is(th, td) {
+      border-inline: 0;
+      padding: 0.875rem 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    & th {
+      padding-block: 0.625rem;
+      color: var(--docs-fg);
+      font-size: var(--text-caption-1);
+    }
+
+    & th:first-child {
+      width: 12.75rem;
+    }
+
+    /* Type and default stay aligned when Tabs adds a leading Part column. */
+    & th:nth-last-child(3):not(:first-child) {
+      width: 31%;
+    }
+
+    & th:nth-last-child(2) {
+      width: 15%;
+    }
+
+    & th:nth-child(2):nth-last-child(2) {
+      width: 36%;
+    }
+
+    &:has(th[data-api-column]:nth-child(2)) {
+      & th:first-child,
+      & th:nth-child(2) {
+        width: 19%;
+      }
+
+      & th:nth-child(3) {
+        width: 23%;
+      }
+    }
+
+    & td {
+      color: var(--docs-fg);
+    }
+
+    & td:first-child {
+      font-weight: var(--font-weight-medium);
+    }
+
+    & td code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding: 0.125rem 0.3125rem;
+      box-decoration-break: clone;
+      font-size: var(--text-caption-1);
+      font-weight: var(--font-weight-normal);
+    }
+
+    & [data-api-literal],
+    & td:last-child code {
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    @media (hover: hover) {
+      & tbody tr:hover {
+        background: var(--docs-bg-subtle);
+      }
+    }
+
+    @container docs-props (max-width: 639px) {
+      & thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      & tbody {
+        display: block;
+      }
+
+      & tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.375rem;
+        padding: 1rem;
+      }
+
+      & tr + tr {
+        border-block-start: 1px solid var(--border);
+      }
+
+      & tbody td {
+        border: 0;
+        padding: 0;
+      }
+
+      & td:first-child code {
+        font-size: var(--docs-text-body);
+      }
+
+      & td:last-child {
+        grid-row: 2;
+        margin-bottom: 0.25rem;
+      }
+
+      & td:not(:first-child, :last-child) {
+        position: relative;
+        padding-inline-start: 3.5rem;
+
+        &::before {
+          position: absolute;
+          inset-inline-start: 0;
+          color: var(--grayscale-700);
+          font-size: var(--text-caption-1);
+          content: 'Type';
+        }
+      }
+
+      &:lang(zh) td:not(:first-child, :last-child)::before {
+        content: '型別';
+      }
+
+      & td:nth-last-child(2):nth-child(n + 3)::before {
+        content: 'Default';
+      }
+
+      &:lang(zh) td:nth-last-child(2):nth-child(n + 3)::before {
+        content: '預設值';
+      }
+
+      &:has(th[data-api-column]:nth-child(2))
+        td:nth-child(2)::before {
+        content: 'Prop';
+      }
+
+      &:has(th[data-api-column='method']) td:nth-child(2) {
+        padding-inline-start: 4.5rem;
+        &::before {
+          content: 'Signature';
+        }
+      }
+
+      &:lang(zh):has(th[data-api-column='method']) td:nth-child(2) {
+        padding-inline-start: 3.5rem;
+        &::before {
+          content: '簽章';
+        }
+      }
+    }
+  }
+}

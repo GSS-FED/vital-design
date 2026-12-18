@@ -9,14 +9,8 @@ Vittal Design ships a single sans-serif stack via the `--font-sans`
 CSS variable, registered as the Tailwind `font-sans` token.
 
 ```css
---font-sans:
-  'Roboto Variable',
-  'Noto Sans TC Variable',
-  Roboto,
-  'Noto Sans TC',
-  'PingFang TC',
-  'Microsoft JhengHei',
-  sans-serif;
+--font-sans: 'Roboto Variable', 'Noto Sans TC Variable', Roboto,
+  'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 ```
 
 The stack prioritises:
@@ -45,7 +39,7 @@ Next.js, where `next/font` does not match these family names.
 ```
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="font-sans text-base text-grayscale-opacity-900">
+  <p className="font-sans text-base text-foreground">
     Vittal Design 元件庫 — Roboto, 你好, 1234567890
   </p>
 </div>
@@ -56,38 +50,50 @@ The theme ships the Figma type scale as Tailwind font-size tokens. Each
 utility sets the font size and its line height. Set the weight
 separately with a `font-*` utility, as listed below.
 
-| Utility | Figma style | Size / line height (px) | Weight | Use |
-| --- | --- | --- | --- | --- |
-| `text-h1` | H1 | 24 / 32 | `font-bold` | Page title |
-| `text-h2` | H2 | 20 / 32 | `font-medium` | Section title |
-| `text-h3` | H3 | 16 / 24 | `font-medium` or `font-normal` | Card and subsection title |
-| `text-body` | Body | 14 / 20 | `font-medium` or `font-normal` | Body text, table cells, form values |
-| `text-caption-1` | Caption 1 | 13 / 20 | `font-normal` | Secondary descriptions |
-| `text-caption-2` | Caption 2 | 12 / 16 | `font-normal` | Labels, metadata, badges |
+| Utility          | Figma style | Size / line height (px) | Weight                         | Use                                 |
+| ---------------- | ----------- | ----------------------- | ------------------------------ | ----------------------------------- |
+| `text-h1`        | H1          | 24 / 32                 | `font-bold`                    | Page title                          |
+| `text-h2`        | H2          | 20 / 32                 | `font-medium`                  | Section title                       |
+| `text-h3`        | H3          | 16 / 24                 | `font-medium` or `font-normal` | Card and subsection title           |
+| `text-body`      | Body        | 14 / 20                 | `font-medium` or `font-normal` | Body text, table cells, form values |
+| `text-caption-1` | Caption 1   | 13 / 20                 | `font-normal`                  | Secondary descriptions              |
+| `text-caption-2` | Caption 2   | 12 / 16                 | `font-normal`                  | Labels, metadata, badges            |
 
 <div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-h1 font-bold text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h1</span>
+  <p className="text-h1 font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-h1
+    </span>
     Customer list
   </p>
-  <p className="text-h2 font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h2</span>
+  <p className="text-h2 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-h2
+    </span>
     Basic information
   </p>
-  <p className="text-h3 font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h3</span>
+  <p className="text-h3 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-h3
+    </span>
     Contact person
   </p>
-  <p className="text-body font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-body</span>
+  <p className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-body
+    </span>
     Orders placed in the last 30 days.
   </p>
-  <p className="text-caption-1 font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-1</span>
+  <p className="text-caption-1 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-caption-1
+    </span>
     Updated 5 minutes ago
   </p>
-  <p className="text-caption-2 font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-2</span>
+  <p className="text-caption-2 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      text-caption-2
+    </span>
     ID 20261130
   </p>
 </div>
@@ -116,16 +122,22 @@ UI text uses Regular and Medium. Bold is only for the page title
 (`text-h1`). There is no SemiBold in the design.
 
 <div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-body font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-normal</span>
+  <p className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      font-normal
+    </span>
     Regular — body text, captions
   </p>
-  <p className="text-body font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-medium</span>
+  <p className="text-body font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      font-medium
+    </span>
     Medium — section titles, emphasized text
   </p>
-  <p className="text-body font-bold text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-bold</span>
+  <p className="text-body font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
+      font-bold
+    </span>
     Bold — page title only
   </p>
 </div>
@@ -143,21 +155,31 @@ the same text token reads consistently on light and tinted
 backgrounds. Use the semantic `--text-*` tokens for intent, or pick
 a grayscale step directly when you need exact contrast control.
 
-| Usage           | Semantic                     | Grayscale step       |
-| --------------- | ---------------------------- | -------------------- |
-| Primary content | `text-(--foreground)`      | `text-grayscale-opacity-900` |
-| Body / paragraph| —                            | `text-grayscale-opacity-800` |
-| Secondary text  | `text-(--muted-foreground)`    | `text-grayscale-opacity-700` |
-| Muted text      | `text-(--text-tertiary)`     | `text-grayscale-opacity-600` |
-| Placeholder     | `text-(--text-disabled)`     | `text-grayscale-opacity-400` |
-| On accent bg    | `text-(--primary-foreground)`    | —                    |
+| Usage            | Semantic                      | Grayscale step               |
+| ---------------- | ----------------------------- | ---------------------------- |
+| Primary content  | `text-(--foreground)`         | `text-grayscale-opacity-900` |
+| Body / paragraph | —                             | `text-grayscale-opacity-800` |
+| Secondary text   | `text-(--muted-foreground)`   | `text-grayscale-opacity-700` |
+| Muted text       | `text-(--text-tertiary)`      | `text-grayscale-opacity-600` |
+| Placeholder      | `text-(--text-disabled)`      | `text-grayscale-opacity-400` |
+| On accent bg     | `text-(--primary-foreground)` | —                            |
 
 <div className="not-prose my-4 grid gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-opacity-900">Primary — grayscale-opacity-900</p>
-  <p className="text-base text-grayscale-opacity-800">Body — grayscale-opacity-800</p>
-  <p className="text-base text-grayscale-opacity-700">Secondary — grayscale-opacity-700</p>
-  <p className="text-base text-grayscale-opacity-600">Muted — grayscale-opacity-600</p>
-  <p className="text-base text-grayscale-opacity-400">Placeholder — grayscale-opacity-400</p>
+  <p className="text-base text-grayscale-opacity-900">
+    Primary — grayscale-opacity-900
+  </p>
+  <p className="text-base text-grayscale-opacity-800">
+    Body — grayscale-opacity-800
+  </p>
+  <p className="text-base text-grayscale-opacity-700">
+    Secondary — grayscale-opacity-700
+  </p>
+  <p className="text-base text-grayscale-opacity-600">
+    Muted — grayscale-opacity-600
+  </p>
+  <p className="text-base text-grayscale-opacity-400">
+    Placeholder — grayscale-opacity-400
+  </p>
 </div>
 
 ## Inline Elements
@@ -165,9 +187,9 @@ a grayscale step directly when you need exact contrast control.
 ### Code
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-opacity-800">
+  <p className="text-base text-grayscale-800">
     Use{' '}
-    <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-grayscale-opacity-900">
+    <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
       var(--primary-500)
     </code>{' '}
     inside CSS or the matching Tailwind utility in markup.
@@ -177,7 +199,7 @@ a grayscale step directly when you need exact contrast control.
 ### Link
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-opacity-800">
+  <p className="text-base text-grayscale-800">
     Read the{' '}
     <a className="text-primary-500 underline underline-offset-4 hover:text-primary-600">
       tailwind setup guide

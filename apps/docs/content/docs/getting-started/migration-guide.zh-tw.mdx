@@ -1,6 +1,6 @@
 ---
 title: 從 v0 遷移到 v1
-description: 從舊的 npm 套件表面，改用 registry 的 src-v2 元件。
+description: 將專案從舊版 npm 套件遷移至透過 registry 安裝的 src-v2 元件。
 ---
 
 ## 哪些東西會變
@@ -54,53 +54,53 @@ v0 套件的 barrel 會匯出 `Avatar`、`Button`、`Checkbox`、`Chip`、
 `RadioGroup`、`SearchBar`、`Select`、`SplitButton`、`Switch`、`Tag`
 與 `TreeSelect`。`ActionList` 與 `ActionInfiniteList` 已不再從 v0 匯出，替代方式見下表。其他列是舊原始碼與 v1 registry 的對應。
 
-| v0 元件或原始碼              | v0 原始檔                                              | v1 registry 項目                                  | v1 原始檔                                                                         | 說明                                                                                                                                                                                                 |
-| ---------------------------- | ------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Avatar`                     | `src/components/avatar/Avatar.tsx`                     | `@vital-design/avatar`                            | `src-v2/components/avatar/Avatar.tsx`                                             | 角色相同                                                                                                                                                                                             |
-| `Button`                     | `src/components/button/Button.tsx`                     | `@vital-design/button`                            | `src-v2/components/button/Button.tsx`                                             | 圖示與載入中的 API 已改                                                                                                                                                                              |
-| `SplitButton`                | `src/components/button/split-button/SplitButton.tsx`   | `@vital-design/split-button`                      | `src-v2/components/button/split-button/SplitButton.tsx`                           | 內部使用 `ButtonGroup`                                                                                                                                                                               |
-| `Checkbox`                   | `src/components/checkbox/Checkbox.tsx`                 | `@vital-design/checkbox`                          | `src-v2/components/checkbox/Checkbox.tsx`                                         | 角色相同                                                                                                                                                                                             |
-| `Chip`                       | `src/components/chip/Chip.tsx`                         | `@vital-design/chip`                              | `src-v2/components/chip/Chip.tsx`                                                 | 角色相同                                                                                                                                                                                             |
-| `RadioGroup`                 | `src/components/radio-group/RadioGroup.tsx`            | `@vital-design/radio-group`                       | `src-v2/components/radio-group/RadioGroup.tsx`                                    | 角色相同                                                                                                                                                                                             |
-| `SearchBar`                  | `src/components/search-bar/SearchBar.tsx`              | `@vital-design/search-bar`                        | `src-v2/components/search-bar/SearchBar.tsx`                                      | 以 `InputGroup` 組成                                                                                                                                                                                 |
-| `Select`                     | `src/components/select/Select.tsx`                     | `@vital-design/select`                            | `src-v2/components/select/Select.tsx`                                             | 單選或多選的平面下拉                                                                                                                                                                                 |
-| `Switch`                     | `src/components/switch/Switch.tsx`                     | `@vital-design/switch`                            | `src-v2/components/switch/Switch.tsx`                                             | 角色相同                                                                                                                                                                                             |
-| `Tag`                        | `src/components/tag/Tag.tsx`                           | `@vital-design/tag`                               | `src-v2/components/tag/Tag.tsx`                                                   | 角色相同                                                                                                                                                                                             |
-| `TextInput`                  | `src/components/input/textInput/TextInput.tsx`         | `@vital-design/input`                             | `src-v2/components/input/input/Input.tsx`                                         | 用 `Input`；附加內容用 `InputGroup`；走 value 風格的呼叫端優先用 Base UI 的 `onValueChange`                                                                                                          |
-| `TextareaInput` → `Textarea` | `src/components/input/textareaInput/TextareaInput.tsx` | `@vital-design/textarea`                          | `src-v2/components/textarea/Textarea.tsx`                                         | 原生 textarea primitive；只有自訂輸入外殼才用 `InputGroupTextarea`                                                                                                                                   |
-| `PasswordInput`              | `src/components/input/passwordInput/PasswordInput.tsx` | `@vital-design/password-input`                    | `src-v2/components/input/password-input/PasswordInput.tsx`                        | 以 `InputGroup` 組成                                                                                                                                                                                 |
-| `Mask`                       | `src/components/mask/Mask.tsx`                         | `@vital-design/scroll-area`                       | `src-v2/components/scroll-area/ScrollArea.tsx`                                    | 沒有一對一的包裝元件；視窗需要邊緣淡出時，自己組合 `ScrollArea`                                                                                                                                     |
-| `ActionList`                 | （已移除）                                             | 依用途選擇，見說明                                | —                                                                                 | 動作選單 → `@vital-design/dropdown-menu`；值選擇器 → `@vital-design/combobox`；階層選擇 → `@vital-design/command` + `@vital-design/popover`；顯示列 → `@vital-design/item`                            |
-| `ActionInfiniteList`         | （已移除）                                             | 依用途選擇，見說明                                | —                                                                                 | 與 `ActionList` 相同；載入與分頁由應用自己處理                                                                                                                                                       |
-| `TreeSelect`                 | `src/components/tree-select/TreeSelect.tsx`            | `@vital-design/tree-select`                       | `src-v2/blocks/tree-select/components/tree-select.tsx`                            | 安裝區塊後直接修改；畫面自己管理資料、載入與已選路徑                                                                                                                                                |
+| v0 元件或原始碼              | v0 原始檔                                              | v1 registry 項目               | v1 原始檔                                                  | 說明                                                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------ | ------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Avatar`                     | `src/components/avatar/Avatar.tsx`                     | `@vital-design/avatar`         | `src-v2/components/avatar/Avatar.tsx`                      | 角色相同                                                                                                                                                                   |
+| `Button`                     | `src/components/button/Button.tsx`                     | `@vital-design/button`         | `src-v2/components/button/Button.tsx`                      | 圖示與載入中的 API 已改                                                                                                                                                    |
+| `SplitButton`                | `src/components/button/split-button/SplitButton.tsx`   | `@vital-design/split-button`   | `src-v2/components/button/split-button/SplitButton.tsx`    | 內部使用 `ButtonGroup`                                                                                                                                                     |
+| `Checkbox`                   | `src/components/checkbox/Checkbox.tsx`                 | `@vital-design/checkbox`       | `src-v2/components/checkbox/Checkbox.tsx`                  | 角色相同                                                                                                                                                                   |
+| `Chip`                       | `src/components/chip/Chip.tsx`                         | `@vital-design/chip`           | `src-v2/components/chip/Chip.tsx`                          | 角色相同                                                                                                                                                                   |
+| `RadioGroup`                 | `src/components/radio-group/RadioGroup.tsx`            | `@vital-design/radio-group`    | `src-v2/components/radio-group/RadioGroup.tsx`             | 角色相同                                                                                                                                                                   |
+| `SearchBar`                  | `src/components/search-bar/SearchBar.tsx`              | `@vital-design/search-bar`     | `src-v2/components/search-bar/SearchBar.tsx`               | 以 `InputGroup` 組成                                                                                                                                                       |
+| `Select`                     | `src/components/select/Select.tsx`                     | `@vital-design/select`         | `src-v2/components/select/Select.tsx`                      | 單選或多選的平面下拉                                                                                                                                                       |
+| `Switch`                     | `src/components/switch/Switch.tsx`                     | `@vital-design/switch`         | `src-v2/components/switch/Switch.tsx`                      | 角色相同                                                                                                                                                                   |
+| `Tag`                        | `src/components/tag/Tag.tsx`                           | `@vital-design/tag`            | `src-v2/components/tag/Tag.tsx`                            | 角色相同                                                                                                                                                                   |
+| `TextInput`                  | `src/components/input/textInput/TextInput.tsx`         | `@vital-design/input`          | `src-v2/components/input/input/Input.tsx`                  | 用 `Input`；附加內容用 `InputGroup`；走 value 風格的呼叫端優先用 Base UI 的 `onValueChange`                                                                                |
+| `TextareaInput` → `Textarea` | `src/components/input/textareaInput/TextareaInput.tsx` | `@vital-design/textarea`       | `src-v2/components/textarea/Textarea.tsx`                  | 原生 textarea primitive；只有自訂輸入外殼才用 `InputGroupTextarea`                                                                                                         |
+| `PasswordInput`              | `src/components/input/passwordInput/PasswordInput.tsx` | `@vital-design/password-input` | `src-v2/components/input/password-input/PasswordInput.tsx` | 以 `InputGroup` 組成                                                                                                                                                       |
+| `Mask`                       | `src/components/mask/Mask.tsx`                         | `@vital-design/scroll-area`    | `src-v2/components/scroll-area/ScrollArea.tsx`             | 沒有一對一的包裝元件；視窗需要邊緣淡出時，自己組合 `ScrollArea`                                                                                                            |
+| `ActionList`                 | （已移除）                                             | 依用途選擇，見說明             | —                                                          | 動作選單 → `@vital-design/dropdown-menu`；值選擇器 → `@vital-design/combobox`；階層選擇 → `@vital-design/command` + `@vital-design/popover`；顯示列 → `@vital-design/item` |
+| `ActionInfiniteList`         | （已移除）                                             | 依用途選擇，見說明             | —                                                          | 與 `ActionList` 相同；載入與分頁由應用自己處理                                                                                                                             |
+| `TreeSelect`                 | `src/components/tree-select/TreeSelect.tsx`            | `@vital-design/tree-select`    | `src-v2/blocks/tree-select/components/tree-select.tsx`     | 安裝區塊後直接修改；畫面自己管理資料、載入與已選路徑                                                                                                                       |
 
 ## 只有 v1 才有的新元件
 
 這些元件不在 v0 的 npm 套件裡：
 
-| 元件          | Registry 項目                | 使用時機                    |
-| ------------- | ---------------------------- | --------------------------- |
+| 元件          | Registry 項目                | 使用時機                       |
+| ------------- | ---------------------------- | ------------------------------ |
 | `ButtonGroup` | `@vital-design/button-group` | 把按鈕或分割按鈕的部分排成一組 |
-| `Input`       | `@vital-design/input`        | 單行文字欄位                |
-| `InputGroup`  | `@vital-design/input-group`  | 自訂輸入外殼                |
-| `Item`        | `@vital-design/item`         | 帶媒體與動作的顯示列        |
-| `Label`       | `@vital-design/label`        | 表單控制項的標籤            |
-| `Combobox`    | `@vital-design/combobox`     | 可搜尋的選擇器或標籤選擇器  |
-| `Skeleton`    | `@vital-design/skeleton`     | 載入中的佔位                |
-| `Spinner`     | `@vital-design/spinner`      | 載入指示                    |
+| `Input`       | `@vital-design/input`        | 單行文字欄位                   |
+| `InputGroup`  | `@vital-design/input-group`  | 自訂輸入外殼                   |
+| `Item`        | `@vital-design/item`         | 帶媒體與動作的顯示列           |
+| `Label`       | `@vital-design/label`        | 表單控制項的標籤               |
+| `Combobox`    | `@vital-design/combobox`     | 可搜尋的選擇器或標籤選擇器     |
+| `Skeleton`    | `@vital-design/skeleton`     | 載入中的佔位                   |
+| `Spinner`     | `@vital-design/spinner`      | 載入指示                       |
 
 ## 怎麼選選擇器
 
 依新的分工來選：
 
-| 需求                                       | v1 元件                                                   |
-| ------------------------------------------ | --------------------------------------------------------- |
-| 單選或多選的平面值選擇器                   | `Select`                                                  |
-| 可搜尋的值選擇器、自動完成或 chips         | `Combobox`                                                |
-| 階層路徑選擇                               | `tree-select` 區塊（`Command` + `Popover`）               |
-| 每一項都會觸發 callback 的動作選單         | `DropdownMenu`                                            |
-| 顯示用的列                                 | `Item` + `ItemGroup`（選擇器密度用 `size="list"`）        |
-| 命令面板                                   | `Command`                                                 |
+| 需求                               | v1 元件                                            |
+| ---------------------------------- | -------------------------------------------------- |
+| 單選或多選的平面值選擇器           | `Select`                                           |
+| 可搜尋的值選擇器、自動完成或 chips | `Combobox`                                         |
+| 階層路徑選擇                       | `tree-select` 區塊（`Command` + `Popover`）        |
+| 每一項都會觸發 callback 的動作選單 | `DropdownMenu`                                     |
+| 顯示用的列                         | `Item` + `ItemGroup`（選擇器密度用 `size="list"`） |
+| 命令面板                           | `Command`                                          |
 
 `Command` 是公開 primitive（`@vital-design/command`），用來做命令面板、自訂的可搜尋彈出層，以及分頁的階層選擇器。
 
@@ -284,13 +284,13 @@ import { Label } from '@/components/ui/Label';
 
 目前 v2 的 label 盤點：
 
-| 位置                                                                             | 要改成 `Label`？ | 說明                                      |
-| -------------------------------------------------------------------------------- | ---------------- | ----------------------------------------- |
-| `src-v2/components/label/Label.tsx`                                              | 否               | primitive 本身的實作                      |
-| `src-v2/components/checkbox/Checkbox.tsx`                                        | 是               | 在呼叫端用 `Label htmlFor` 配對           |
-| `src-v2/components/radio-group/RadioGroup.tsx`                                   | 是               | 在呼叫端用 `Label htmlFor` 配對每個項目   |
-| `src-v2/components/input/input-group/InputGroup.test.tsx`                        | 否               | 只在測試裡覆寫 addon 的語意               |
-| 應用與文件裡 `Input`、`InputGroupInput`、`Textarea`、`PasswordInput` 的範例      | 是               | 欄位有可見標籤文字時加上 `Label htmlFor`  |
+| 位置                                                                        | 要改成 `Label`？ | 說明                                     |
+| --------------------------------------------------------------------------- | ---------------- | ---------------------------------------- |
+| `src-v2/components/label/Label.tsx`                                         | 否               | primitive 本身的實作                     |
+| `src-v2/components/checkbox/Checkbox.tsx`                                   | 是               | 在呼叫端用 `Label htmlFor` 配對          |
+| `src-v2/components/radio-group/RadioGroup.tsx`                              | 是               | 在呼叫端用 `Label htmlFor` 配對每個項目  |
+| `src-v2/components/input/input-group/InputGroup.test.tsx`                   | 否               | 只在測試裡覆寫 addon 的語意              |
+| 應用與文件裡 `Input`、`InputGroupInput`、`Textarea`、`PasswordInput` 的範例 | 是               | 欄位有可見標籤文字時加上 `Label htmlFor` |
 
 ### 樣式
 

@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Trigger actions with default, text, and ghost variants, multiple themes, and icon support.
+description: Use Button to trigger an action, such as saving a form or confirming a choice.
 ---
 
 import { ButtonDefaultButtonExample } from '@/components/button/examples/ButtonDefaultButtonExample';
@@ -23,11 +23,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Usage
 
-Pick a `variant` for the emphasis and a `theme` for the color. Put icons and
-spinners in as children; the label sizes are `md` and `lg`.
-
-Use `md` everywhere except the page header, which uses `lg`. Lay out separate
-buttons in a row with `flex gap-2`, with at most one Primary, placed last.
+- **Emphasis and color.** Set emphasis with `variant` and color with `theme`.
+- **Size and icons.** Use `md` for most buttons and `lg` in page headers. Pass icons and spinners as children.
+- **Buttons in a row.** Use `flex gap-2` to space separate buttons. Use at most one primary button and place it last.
 
 ## Variants
 
@@ -126,16 +124,16 @@ import Link from 'next/link';
 
 ### Button
 
-| Prop                    | Type                                                                                   | Default                                       | Description                                                      |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------- |
-| `variant`               | `'default' \| 'text' \| 'ghost'`                                                       | `'default'`                                   | Visual variant                                                   |
-| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'primary'` for default, `'default'` for text | Color theme (`'dangerous'` only available on `default`)          |
-| `size`                  | `'md' \| 'lg' \| 'icon-md' \| 'icon-lg'`                                               | `'md'`                                        | Button size                                                      |
-| `focusableWhenDisabled` | `boolean`                                                                              | `false`                                       | Keeps the button focusable even when disabled styling is applied |
-| `disabled`              | `boolean`                                                                              | `false`                                       | Native disabled attribute                                        |
-| `className`             | `string`                                                                               | —                                             | Classes for the `<button>` itself                                |
-| `contentClassName`      | `string`                                                                               | —                                             | Classes for the inner content wrapper (see below)                |
-| `style`                 | `CSSProperties`                                                                        | —                                             | Inline styles                                                    |
+| Prop                    | Type                                                                                   | Default     | Description                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| `variant`               | `'default' \| 'text' \| 'ghost'`                                                       | `'default'` | Visual variant                                                                 |
+| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'primary'` | Text buttons default to `'default'`. Only solid buttons support `'dangerous'`. |
+| `size`                  | `'md' \| 'lg' \| 'icon-md' \| 'icon-lg'`                                               | `'md'`      | Button size                                                                    |
+| `focusableWhenDisabled` | `boolean`                                                                              | `false`     | Keeps the button focusable even when disabled styling is applied               |
+| `disabled`              | `boolean`                                                                              | `false`     | Native disabled attribute                                                      |
+| `className`             | `string`                                                                               | —           | Classes for the `<button>` itself                                              |
+| `contentClassName`      | `string`                                                                               | —           | Classes for the inner content wrapper (see below)                              |
+| `style`                 | `CSSProperties`                                                                        | —           | Inline styles                                                                  |
 
 ### LinkButton
 

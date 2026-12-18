@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: 打斷使用者、需要回應後才能繼續的模態確認視窗。
+description: 需要使用者回應才能繼續操作的確認對話框。
 ---
 
 import { AlertDialogCheckboxExample } from '@/components/alert-dialog/examples/AlertDialogCheckboxExample';
@@ -16,7 +16,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 用法 [#usage]
 
-`AlertDialog` 建立在 Base UI Alert Dialog 上。使用者必須回應才能繼續時（例如確認刪除）用它，而不是 [Dialog](/zh-tw/docs/components/dialog)。它的 role 是 `alertdialog`，點擊外部不會關閉；只會由 `AlertDialogClose` 動作或 Escape 鍵關閉。
+`AlertDialog` 以 Base UI Alert Dialog 為基礎。若使用者必須先回應才能繼續操作，例如確認刪除，請選用 `AlertDialog`。一般對話框則使用 [Dialog](/zh-tw/docs/components/dialog)。`AlertDialog` 會設定 `role="alertdialog"`。點擊視窗外部不會關閉對話框，使用者需觸發 `AlertDialogClose` 或按 Escape 鍵。
 
 在 root 裡、觸發器旁邊放 `AlertDialogContent`；它和 `DialogContent` 一樣會畫出 portal、backdrop、viewport 與 popup。它裡面由 `AlertDialogBody` 把選用的 `AlertDialogMedia` 圖示排在 `AlertDialogHeader` 旁邊，標題與說明放在 `AlertDialogHeader`。動作以文字按鈕放在 `AlertDialogFooter`，取消放第一個：對話框打開時焦點會落在第一個動作上。
 
@@ -77,16 +77,16 @@ popup 出現在畫面頂端置中，離頂端 16px。頁面有固定頁首時，
 
 ### AlertDialogPortal
 
-| Prop          | Type                                                  | Default         | 說明                                 |
+| Prop          | 型別                                                  | 預設值          | 說明                                 |
 | ------------- | ----------------------------------------------------- | --------------- | ------------------------------------ |
 | `container`   | `HTMLElement \| ShadowRoot \| RefObject<...> \| null` | `document.body` | backdrop 與 popup 要 portal 進的元素 |
 | `keepMounted` | `boolean`                                             | `false`         | 關閉時仍把 popup 留在 DOM 裡         |
 
 ### AlertDialogClose
 
-| Prop     | Type        | Default | 說明                          |
-| -------- | ----------- | ------- | ----------------------------- |
-| `render` | `ReactNode` | -       | 渲染成自訂元素，例如 `Button` |
+| Prop     | 型別        | 預設值 | 說明                          |
+| -------- | ----------- | ------ | ----------------------------- |
+| `render` | `ReactNode` | -      | 渲染成自訂元素，例如 `Button` |
 
 ## 無障礙 [#accessibility]
 

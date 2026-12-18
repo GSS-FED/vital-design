@@ -1,0 +1,264 @@
+@layer utilities {
+  [role='dialog'] .text-fd-popover-foreground\/80 {
+    color: var(--grayscale-800);
+  }
+
+  #nd-page > article > div:first-child > a:hover {
+    opacity: 1;
+    color: var(--grayscale-800);
+  }
+
+  /* Fumadocs breadcrumb above the title. */
+  #nd-page > article > div:first-child > .text-fd-primary {
+    color: var(--docs-fg-link);
+  }
+
+  .docs-article-header > h1,
+  #nd-page > article > .prose > h2 {
+    font-family: var(--font-roboto-semibold), var(--docs-font-sans);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .docs-article-header {
+    margin-block-end: 1rem;
+    padding-block: clamp(1.25rem, 2vw, 1.75rem);
+    padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: linear-gradient(
+      120deg,
+      var(--interactive-subtle),
+      var(--background) 90%
+    );
+
+    .dark & {
+      background: linear-gradient(
+        120deg,
+        var(--primary-100),
+        var(--primary-50) 55%,
+        var(--background)
+      );
+
+      & > p {
+        color: var(--docs-fg);
+      }
+    }
+
+    & > h1 {
+      margin: 0;
+      font-size: var(--docs-text-title);
+      letter-spacing: var(--tracking-tight);
+      line-height: var(--docs-leading-title);
+      text-wrap: balance;
+    }
+
+    & > p {
+      max-inline-size: 46ch;
+      margin-block: 1rem 1.5rem;
+      color: var(--grayscale-700);
+      font-size: var(--docs-text-description);
+      line-height: var(--docs-leading-compact);
+      text-wrap: pretty;
+    }
+
+    & > .title-actions {
+      margin-block: 0;
+
+      & > button {
+        min-block-size: 2.75rem;
+        padding-inline: 0.75rem;
+        box-shadow: none;
+        font-size: var(--text-caption-1);
+
+        @media (max-width: 639px) {
+          padding-inline: 0.5rem;
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--primary-700);
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+
+  /* Target the prose without styling the example panels. */
+  #nd-page > article > .prose {
+    --tw-prose-body: var(--docs-fg);
+
+    & a:not([data-card], .not-prose *):hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    & > :is(p, ul, ol, blockquote, [data-docs-callout]) {
+      font-size: var(--docs-text-body);
+      line-height: var(--docs-leading-body);
+    }
+
+    & > :is(p, ul, ol) {
+      margin-block: 1rem 1.5rem;
+    }
+
+    & > p {
+      color: var(--docs-fg);
+    }
+
+    & > :is(ul, ol) {
+      color: var(--docs-fg-list);
+    }
+
+    & > :is(ul, ol) > li + li {
+      margin-block-start: 0.625rem;
+    }
+
+    & > :is(h2, h3) {
+      line-height: var(--docs-leading-heading);
+      text-wrap: balance;
+    }
+
+    & > h2 {
+      font-size: var(--docs-text-section);
+      letter-spacing: var(--docs-tracking-section);
+    }
+
+    & > h2:not(:first-child) {
+      margin-block-start: clamp(2rem, 4vw, 3rem);
+      border-block-start: 1px solid var(--border);
+      padding-block-start: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    & > h3 {
+      font-size: var(--text-h2);
+      font-weight: var(--font-weight-medium);
+    }
+
+    & > :is(p, ul, ol, blockquote, [data-docs-callout]) a {
+      color: var(--docs-fg-link);
+      font-weight: var(--font-weight-medium);
+      text-decoration-thickness: from-font;
+      text-underline-position: from-font;
+    }
+
+    & code:not(:where(pre *, .not-prose *)) {
+      border: 0;
+      color: var(--docs-fg-code);
+      background-color: var(--docs-bg-code);
+    }
+
+    &
+      > :is(p, ul, ol, blockquote, [data-docs-callout])
+      code:not(pre code) {
+      overflow-wrap: anywhere;
+    }
+
+    & > :is(blockquote, [data-docs-callout]) {
+      border-inline-start: 2px solid var(--docs-callout-border);
+      border-radius: 0.5rem;
+      background-color: var(--docs-callout-bg);
+      padding: 1rem 1.25rem;
+      color: var(--docs-fg);
+      font-style: normal;
+      font-weight: var(--font-weight-normal);
+      quotes: none;
+
+      & p {
+        font-style: normal;
+        quotes: none;
+      }
+
+      & > :first-child {
+        margin-block-start: 0;
+      }
+
+      & > :last-child {
+        margin-block-end: 0;
+      }
+
+      & p::before,
+      & p::after {
+        content: none;
+      }
+    }
+
+    /* Keep Fumadocs icons, with one accent line shared by all notes. */
+    & > [data-docs-callout] {
+      border-width: 0;
+      border-inline-start-width: 2px;
+      box-shadow: none;
+
+      & > [role='none'] {
+        display: none;
+      }
+
+      & > svg {
+        flex-shrink: 0;
+        margin-block-start: 0.175rem;
+      }
+
+      & .prose-no-margin {
+        color: inherit;
+      }
+
+      &:is(
+          [data-docs-callout='warn'],
+          [data-docs-callout='warning']
+        ) {
+        border-inline-start-color: var(--warning);
+        background-color: var(--docs-warning-bg);
+
+        & > svg {
+          color: var(--warning-700);
+          fill: none;
+        }
+      }
+    }
+
+    & > figure.shiki {
+      border-radius: var(--radius-md);
+      background-color: var(--docs-bg-subtle);
+      box-shadow: none;
+
+      & pre {
+        font-size: var(--text-caption-1);
+        line-height: var(--docs-leading-code);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--sidebar-accent-foreground);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  /* Keep the two setup links together, ahead of the prerequisites. */
+  #nd-page > article.docs-installation > .prose {
+    & > ul:first-child {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      padding: 0;
+      list-style: none;
+
+      @media (pointer: coarse) {
+        gap: 0.25rem 1rem;
+
+        & > li > a {
+          display: inline-flex;
+          align-items: center;
+          min-block-size: 2.75rem;
+        }
+      }
+
+      & > li {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    & > ul:first-child + h2 {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.25rem;
+    }
+  }
+}

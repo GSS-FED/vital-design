@@ -1,8 +1,17 @@
 'use client';
 
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useState } from 'react';
 
-export function CopySourceButton({ source }: { source: string }) {
+export function CopySourceButton({
+  source,
+  inline = false,
+}: {
+  source: string;
+  inline?: boolean;
+}) {
+  const { locale } = useI18n();
+  const isZh = locale === 'zh-tw';
   const [copied, setCopied] = useState(false);
 
   return (
@@ -14,18 +23,31 @@ export function CopySourceButton({ source }: { source: string }) {
           setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="absolute right-2 top-2 z-10 inline-flex h-7 items-center gap-1 rounded-md border border-grayscale-opacity-200 bg-background px-2 text-xs font-medium text-grayscale-opacity-700 shadow-sm transition-colors hover:bg-grayscale-100"
-      aria-label="Copy source"
+      className={
+        inline
+          ? 'inline-flex min-h-9 min-w-20 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-body font-medium text-grayscale-700 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary-700'
+          : 'absolute right-2 top-2 z-10 inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2 text-caption-2 font-medium text-grayscale-700 shadow-sm transition-colors hover:bg-(--docs-bg-subtle)'
+      }
+      aria-live="polite"
+      aria-label={
+        copied
+          ? isZh
+            ? '已複製原始碼'
+            : 'Source copied'
+          : isZh
+            ? '複製原始碼'
+            : 'Copy source'
+      }
     >
       {copied ? (
         <>
           <CheckIcon className="size-3" />
-          Copied
+          {isZh ? '已複製' : 'Copied'}
         </>
       ) : (
         <>
           <CopyIcon className="size-3" />
-          Copy
+          {isZh ? '複製' : 'Copy'}
         </>
       )}
     </button>

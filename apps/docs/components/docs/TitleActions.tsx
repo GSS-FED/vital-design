@@ -40,7 +40,7 @@ export function TitleActions({
   const labels = copyLabels[locale];
 
   return (
-    <div className="not-prose -mt-2 mb-6 flex flex-wrap items-center gap-2">
+    <div className="title-actions not-prose -mt-2 mb-6 flex flex-wrap items-center gap-2">
       <CopyButton
         copy={() => copyMarkdown(markdownUrl)}
         label={labels.markdown}
@@ -83,10 +83,20 @@ function CopyButton({
           setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-grayscale-opacity-200 bg-background px-2.5 text-xs font-medium text-grayscale-opacity-800 shadow-sm transition-colors hover:bg-grayscale-100"
+      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-grayscale-800 shadow-sm transition-colors hover:bg-(--docs-bg-subtle)"
     >
       {copied ? <CheckIcon className="size-3.5" /> : children}
-      {copied ? copiedLabel : label}
+      <span className="grid" aria-live="polite">
+        <span
+          className="invisible col-start-1 row-start-1"
+          aria-hidden="true"
+        >
+          {label}
+        </span>
+        <span className="col-start-1 row-start-1">
+          {copied ? copiedLabel : label}
+        </span>
+      </span>
     </button>
   );
 }

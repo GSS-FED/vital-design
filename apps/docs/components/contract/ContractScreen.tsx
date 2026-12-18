@@ -1,6 +1,7 @@
 'use client';
 
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useState } from 'react';
 import { CopySourceButton } from '~/components/preview/CopySourceButton';
 import { demoSources } from './__data__';
@@ -14,10 +15,10 @@ const frameworks = [
 type Framework = (typeof frameworks)[number]['value'];
 
 const tabClass =
-  'cursor-pointer rounded-md px-3 py-1 font-medium text-grayscale-opacity-700 outline-none transition-colors hover:text-grayscale-opacity-900 data-[active]:bg-background data-[active]:text-grayscale-opacity-900 data-[active]:shadow-sm';
+  'cursor-pointer rounded-md px-3 py-1 font-medium text-grayscale-700 outline-none transition-colors hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm';
 
 const codeClass =
-  'overflow-auto bg-grayscale-100 p-4 font-mono text-[13px] leading-6 [&_pre]:!m-0 [&_pre]:!bg-transparent';
+  'overflow-auto bg-grayscale-100 p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent';
 
 /**
  * The same screen in each framework: a live demo next to its source. The
@@ -27,6 +28,7 @@ const codeClass =
  * site's dark mode itself (demo/frame.ts).
  */
 export function ContractScreen() {
+  const { locale } = useI18n();
   const [framework, setFramework] = useState<Framework>('react');
   const source = demoSources[framework];
   const binding = frameworks.find(
@@ -39,7 +41,7 @@ export function ContractScreen() {
         value={framework}
         onValueChange={(value) => setFramework(value as Framework)}
       >
-        <BaseTabs.List className="inline-flex w-fit items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-sm">
+        <BaseTabs.List className="inline-flex w-fit items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-body">
           {frameworks.map(({ value, label }) => (
             <BaseTabs.Tab
               key={value}
@@ -53,14 +55,18 @@ export function ContractScreen() {
       </BaseTabs.Root>
 
       <div className="overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background">
-        <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-4 py-2 text-xs text-grayscale-opacity-600">
+        <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-4 py-2 text-caption-2 text-grayscale-700">
           <code>{binding}</code>
           <code>{source.file}</code>
         </div>
         <iframe
           key={framework}
           src={`/vital-ui/demo/${framework}.html`}
-          title={`Notification settings rendered with ${binding}`}
+          title={
+            locale === 'zh-tw'
+              ? `使用 ${binding} 實作的通知設定`
+              : `Notification settings rendered with ${binding}`
+          }
           className="block h-[22rem] w-full border-0 border-b border-grayscale-opacity-200"
         />
         <div className="relative">

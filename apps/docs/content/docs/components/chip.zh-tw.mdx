@@ -63,12 +63,12 @@ const [selected, setSelected] = useState('All');
 
 ## 屬性 [#props]
 
-| Prop        | Type                          | Default | 說明                     |
-| ----------- | ----------------------------- | ------- | ------------------------ |
-| `children`  | `ReactNode`                   | —       | Chip 標籤內容            |
-| `selected`  | `boolean`                     | —       | **必填。** 控制選取狀態  |
-| `onChange`  | `(selected: boolean) => void` | —       | 點擊時以下一個選取值呼叫 |
-| `icon`      | `ReactNode`                   | —       | 渲染在標籤左側的選用圖示 |
-| `className` | `string`                      | —       | 額外的 CSS class         |
+| Prop        | 型別                          | 預設值 | 說明                     |
+| ----------- | ----------------------------- | ------ | ------------------------ |
+| `children`  | `ReactNode`                   | —      | Chip 標籤內容            |
+| `selected`  | `boolean`                     | —      | **必填。** 控制選取狀態  |
+| `onChange`  | `(selected: boolean) => void` | —      | 點擊時以下一個選取值呼叫 |
+| `icon`      | `ReactNode`                   | —      | 渲染在標籤左側的選用圖示 |
+| `className` | `string`                      | —      | 額外的 CSS class         |
 
 其他 `<button>` props（例如 `aria-*`、`id`、`style`、`onClick`、`ref`）會傳給按鈕。

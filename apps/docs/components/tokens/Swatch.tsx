@@ -36,21 +36,17 @@ function ModeChip({
 export function ColorSwatch({ name, utility }: ColorEntry) {
   const { lightValue, darkValue } = themeValues(name);
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-3">
+    <div className="flex flex-col gap-2 rounded-md border border-border bg-background p-3">
       <div className="flex overflow-hidden rounded-md border border-grayscale-opacity-300/60">
         <ModeChip paper={light.background} value={lightValue} />
         <ModeChip paper={dark.background} value={darkValue} />
       </div>
       <div className="min-w-0 font-mono text-xs [overflow-wrap:anywhere]">
-        <div className="text-grayscale-opacity-900">{name}</div>
-        <div className="text-grayscale-opacity-600">
-          L {lightValue}
-        </div>
-        <div className="text-grayscale-opacity-600">
-          D {darkValue}
-        </div>
+        <div className="text-foreground">{name}</div>
+        <div className="text-grayscale-700">L {lightValue}</div>
+        <div className="text-grayscale-700">D {darkValue}</div>
         {utility ? (
-          <div className="text-[11px] text-grayscale-opacity-500">
+          <div className="text-(length:--docs-text-micro) text-grayscale-700">
             {utility}
           </div>
         ) : null}
@@ -102,10 +98,10 @@ export function AvatarPalette({
       {tokens.map((token) => (
         <div
           key={token.name}
-          className="flex items-center gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-3"
+          className="flex items-center gap-3 rounded-md border border-border bg-background p-3"
         >
           <div
-            className="flex size-10 items-center justify-center rounded-full border text-sm font-semibold"
+            className="flex size-10 items-center justify-center rounded-full border text-body font-semibold"
             style={{
               background: `var(${token.bg})`,
               borderColor: `var(${token.border})`,
@@ -115,10 +111,10 @@ export function AvatarPalette({
             Aa
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium text-grayscale-opacity-800">
+            <div className="text-body font-medium text-grayscale-800">
               {token.name}
             </div>
-            <div className="font-mono text-[11px] text-grayscale-opacity-500">
+            <div className="font-mono text-(length:--docs-text-micro) text-grayscale-700">
               --avatar-{token.name}-*
             </div>
           </div>
@@ -140,10 +136,10 @@ export function TagPalette({ tokens }: { tokens: TagSwatchEntry[] }) {
       {tokens.map((token) => (
         <div
           key={token.name}
-          className="flex items-center gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-3"
+          className="flex items-center gap-3 rounded-md border border-border bg-background p-3"
         >
           <span
-            className="rounded-full px-2.5 py-1 text-xs font-medium"
+            className="rounded-full px-2.5 py-1 text-caption-2 font-medium"
             style={{
               background: `var(${token.tint})`,
               color: `var(${token.solid})`,
@@ -152,10 +148,10 @@ export function TagPalette({ tokens }: { tokens: TagSwatchEntry[] }) {
             Tag
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium text-grayscale-opacity-800">
+            <div className="text-body font-medium text-grayscale-800">
               {token.name}
             </div>
-            <div className="font-mono text-[11px] text-grayscale-opacity-500">
+            <div className="font-mono text-(length:--docs-text-micro) text-grayscale-700">
               --tag-{token.name}-*
             </div>
           </div>
@@ -177,21 +173,21 @@ export function RadiusPalette({ tokens }: { tokens: RadiusEntry[] }) {
       {tokens.map((token) => (
         <div
           key={token.name}
-          className="flex flex-col items-center gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-4"
+          className="flex flex-col items-center gap-2 rounded-md border border-border bg-background p-4"
         >
           <div
             className="size-16 border border-primary-300 bg-primary-100"
             style={{ borderRadius: `var(${token.name})` }}
           />
           <div className="text-center">
-            <div className="font-mono text-xs text-grayscale-opacity-900">
+            <div className="font-mono text-caption-2 text-foreground">
               {token.name}
             </div>
-            <div className="font-mono text-[11px] text-grayscale-opacity-600">
+            <div className="font-mono text-(length:--docs-text-micro) text-grayscale-700">
               {token.value}
             </div>
             {token.utility ? (
-              <div className="font-mono text-[11px] text-grayscale-opacity-500">
+              <div className="font-mono text-(length:--docs-text-micro) text-grayscale-700">
                 {token.utility}
               </div>
             ) : null}
@@ -214,18 +210,18 @@ export function ShadowPalette({ tokens }: { tokens: ShadowEntry[] }) {
       {tokens.map((token) => (
         <div
           key={token.name}
-          className="flex flex-col items-center gap-3 rounded-md bg-grayscale-opacity-100 p-6"
+          className="flex flex-col items-center gap-3 rounded-md bg-muted p-6"
         >
           <div
             className="size-20 rounded-md bg-background"
             style={{ boxShadow: `var(${token.name})` }}
           />
           <div className="text-center">
-            <div className="font-mono text-xs text-grayscale-opacity-900">
+            <div className="font-mono text-caption-2 text-foreground">
               {token.name}
             </div>
             {token.utility ? (
-              <div className="font-mono text-[11px] text-grayscale-opacity-500">
+              <div className="font-mono text-(length:--docs-text-micro) text-grayscale-700">
                 {token.utility}
               </div>
             ) : null}
@@ -250,13 +246,13 @@ export function GradientPalette({
       {tokens.map((token) => (
         <div
           key={token.name}
-          className="flex flex-col gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-3"
+          className="flex flex-col gap-2 rounded-md border border-border bg-background p-3"
         >
           <div
             className="h-20 w-full rounded-md"
             style={{ backgroundImage: `var(${token.name})` }}
           />
-          <div className="font-mono text-xs text-grayscale-opacity-900">
+          <div className="font-mono text-caption-2 text-foreground">
             {token.name}
           </div>
         </div>
@@ -277,12 +273,12 @@ export function TokenSection({
   return (
     <div className="my-6">
       {title ? (
-        <h3 className="text-base font-semibold text-grayscale-opacity-900">
+        <h3 className="text-base font-semibold text-foreground">
           {title}
         </h3>
       ) : null}
       {description ? (
-        <p className="mt-1 text-sm text-grayscale-opacity-700">
+        <p className="mt-1 text-body text-grayscale-700">
           {description}
         </p>
       ) : null}

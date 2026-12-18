@@ -19,11 +19,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <DataTableExample />
 </ComponentPreview>
 
-The table ships with a review-task example. Click a cell to edit it: 任務 and 備註 edit inline, while 狀態, 協作者, 期限, and 標籤 open a popover. Hover a header to sort, and drag a header edge to resize. Check rows to bring up the selection bar. Use **分群** to group rows and **顯示欄位** to hide or reorder columns.
+In the review task example, click a cell to edit it. Task (任務) and Notes (備註) are editable inline. Status (狀態), Collaborators (協作者), Due date (期限), and Tags (標籤) open a popover.
+
+Click a column header to sort or drag its edge to resize. Select rows to show the selection toolbar. Use **Group by (分群)** to group rows and **Show columns (顯示欄位)** to hide or reorder columns.
 
 ### One level of grouping
 
-Every group gets its own header and its own 新增任務 row, which starts the new row with that group's values.
+Every group gets its own header and an **Add task (新增任務)** row, which starts the new row with that group's values.
 
 <ComponentPreview
   name="DataTableOneLevelExample"
@@ -59,13 +61,13 @@ The block is meant to be copied and changed. `data-table.tsx` is generic; the re
 
 2. Write the data columns. The table adds the checkbox and actions columns itself. It reads three `meta` fields:
 
-   | Field        | Effect                                                       |
-   | ------------ | ------------------------------------------------------------ |
-   | `label`      | Name in 顯示欄位 and for screen readers. Defaults to the id. |
-   | `editable`   | Cells get the editable hover.                                |
-   | `searchable` | The search box matches this column's value.                  |
+   | Field        | Effect                                                         |
+   | ------------ | -------------------------------------------------------------- |
+   | `label`      | Label for Show columns and screen readers. Defaults to the id. |
+   | `editable`   | Cells get the editable hover.                                  |
+   | `searchable` | The search box matches this column's value.                    |
 
-   `enableHiding: false` keeps a column on in 顯示欄位. Cells save edits with `table.options.meta.updateRow(row.id, patch)`.
+   `enableHiding: false` prevents users from hiding a column in Show columns. Cells save edits with `table.options.meta.updateRow(row.id, patch)`.
 
    ```tsx
    export const memberColumns: ColumnDef<Member>[] = [
@@ -82,7 +84,7 @@ The block is meant to be copied and changed. `data-table.tsx` is generic; the re
    ];
    ```
 
-3. Render the table. Keys in `groupingConfig` are the fields the 分群 menu offers. Leave out `createRow` to hide the 新增 rows.
+3. Render the table. Keys in `groupingConfig` are the fields the Group by menu offers. Leave out `createRow` to hide the controls for adding rows.
 
    ```tsx
    <DataTable
@@ -117,8 +119,8 @@ This block is built on the following Vittal Design primitives:
 | `columns.tsx`                  | Example columns, with text, status, people, date, and tag cells |
 | `data.ts`                      | Example rows, people, tags, and grouping config                 |
 | `group-tree.ts`                | Builds the group tree from rows and grouping keys               |
-| `action-bar.tsx`               | Search, 分群 menu, 顯示欄位 card, and the row menu              |
-| `add-row.tsx`                  | 新增 row at the end of the table or a group                     |
+| `action-bar.tsx`               | Search, Group by menu, Show columns panel, and row menu         |
+| `add-row.tsx`                  | Control for adding a row at the end of the table or a group     |
 | `data-table-column-header.tsx` | Sortable header with hover arrows                               |
 | `group-row.tsx`                | Group header row and nesting rails                              |
 | `pinning.ts`                   | Pinned column offsets and display order                         |
