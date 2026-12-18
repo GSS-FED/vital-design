@@ -10,13 +10,13 @@ import { CopySourceButton } from './CopySourceButton';
 type Align = 'center' | 'start' | 'stretch';
 
 const alignClass: Record<Align, string> = {
-  center: 'items-center justify-center',
+  center: 'items-center justify-center max-xl:justify-center-safe',
   start: 'items-start justify-start flex-col',
   stretch: 'items-stretch justify-stretch flex-col',
 };
 
 const tabClass =
-  'relative min-h-11 cursor-pointer px-2 text-body font-medium text-grayscale-700 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700 data-[active]:text-primary-700 data-[active]:after:absolute data-[active]:after:inset-x-2 data-[active]:after:bottom-0 data-[active]:after:h-0.5 data-[active]:after:bg-primary';
+  'relative min-h-11 docs-toolbar-tab cursor-pointer px-2 text-body font-medium text-grayscale-700 hover:text-foreground data-[active]:text-primary-700 data-[active]:after:absolute data-[active]:after:inset-x-2 data-[active]:after:bottom-0 data-[active]:after:h-0.5 data-[active]:after:bg-primary';
 
 type ComponentPreviewProps = {
   children: ReactNode;
@@ -49,7 +49,7 @@ export function ComponentPreview({
   const preview = (
     <div
       className={cn(
-        'flex flex-wrap gap-4',
+        'flex flex-wrap gap-4 max-xl:relative max-xl:overflow-x-auto max-xl:overscroll-x-contain',
         resolvedAlign === 'start' ? 'p-2 sm:p-4' : 'p-4 sm:p-8',
         minHeight,
         alignClass[resolvedAlign],

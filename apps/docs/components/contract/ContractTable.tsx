@@ -33,27 +33,29 @@ export function ContractTable({
   locale?: keyof typeof contractTableLabels;
 }) {
   return (
-    <table>
-      <thead>
-        <tr>
-          {contractTableLabels[locale].columns.map((column) => (
-            <th key={column}>{column}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {contractTableRows(locale).map(
-          ({ name, behavior, behaviorText, figma }) => (
-            <tr key={name}>
-              <td>{name}</td>
-              <td>
-                {behavior ? <code>{behavior}</code> : behaviorText}
-              </td>
-              <td>{figma}</td>
-            </tr>
-          ),
-        )}
-      </tbody>
-    </table>
+    <div className="overflow-x-auto overscroll-x-contain">
+      <table>
+        <thead>
+          <tr>
+            {contractTableLabels[locale].columns.map((column) => (
+              <th key={column}>{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {contractTableRows(locale).map(
+            ({ name, behavior, behaviorText, figma }) => (
+              <tr key={name}>
+                <td>{name}</td>
+                <td>
+                  {behavior ? <code>{behavior}</code> : behaviorText}
+                </td>
+                <td>{figma}</td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 }

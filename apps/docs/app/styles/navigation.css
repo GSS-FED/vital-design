@@ -1,4 +1,56 @@
 @layer utilities {
+  @media (width < 48rem) {
+    :root:has(#nd-tocnav) {
+      --fd-tocnav-height: 2.75rem;
+    }
+
+    #nd-tocnav a {
+      padding-block: 0.75rem;
+      min-block-size: 2.75rem;
+    }
+
+    #nd-sidebar-mobile
+      > div:first-child
+      > div:has([data-theme-toggle]) {
+      gap: 0.25rem;
+
+      & :is(a, button):not([data-theme-toggle]) {
+        min-block-size: 2.75rem;
+        min-inline-size: 2.75rem;
+        padding-inline: 0.25rem;
+      }
+
+      /* Expand the hit area without changing the pill or selected icon. */
+      & [data-theme-toggle] {
+        position: relative;
+        flex-shrink: 0;
+        &::before {
+          content: '';
+          position: absolute;
+          inset-inline: 0;
+          inset-block-start: 50%;
+          transform: translateY(-50%);
+          block-size: 2.75rem;
+        }
+      }
+    }
+
+    body:has(
+        #nd-sidebar-mobile
+          [aria-haspopup='dialog'][aria-expanded='true']
+      )
+      [data-radix-popper-content-wrapper]
+      [role='dialog']
+      > button {
+      min-block-size: 2.75rem;
+    }
+
+    #nd-subnav button {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+
   #nd-docs-layout :is(#nd-sidebar, #nd-sidebar-mobile) {
     /* Keep the theme switch pill concentric with its circular indicator. */
     & :is(button, a) {

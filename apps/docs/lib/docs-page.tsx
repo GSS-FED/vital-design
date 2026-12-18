@@ -18,6 +18,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ComponentProps, FC } from 'react';
 import { MdxPre } from '~/components/docs/MdxPre';
+import { MobileTableOfContents } from '~/components/docs/MobileTableOfContents';
 import { TitleActions } from '~/components/docs/TitleActions';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
 import { type DocsLocale } from '~/lib/i18n';
@@ -166,6 +167,7 @@ export async function DocsContentPage({
           ? data.toc.filter((item) => item.depth <= 3)
           : data.toc
       }
+      tableOfContentPopover={{ component: <MobileTableOfContents /> }}
       full={data.full}
       footer={{ items: neighbours }}
     >

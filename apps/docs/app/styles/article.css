@@ -11,6 +11,11 @@
   /* Fumadocs breadcrumb above the title. */
   #nd-page > article > div:first-child > .text-fd-primary {
     color: var(--docs-fg-link);
+
+    @media (width < 40rem) {
+      padding-block: 0.75rem;
+      margin-block: -0.75rem;
+    }
   }
 
   .docs-article-header > h1,
@@ -44,6 +49,22 @@
       }
     }
 
+    @media (width < 40rem) {
+      padding: 1rem;
+      overflow-wrap: anywhere;
+
+      & > p {
+        margin-block: 0.75rem 1rem;
+      }
+
+      /* Keep both copy actions on one row when only the labels fit. */
+      @media (width < 22rem) {
+        & > .title-actions:has(> button + button) > button > svg {
+          display: none;
+        }
+      }
+    }
+
     & > h1 {
       margin: 0;
       font-size: var(--docs-text-title);
@@ -54,7 +75,10 @@
 
     & > p {
       max-inline-size: 46ch;
-      margin-block: 1rem 1.5rem;
+      @media (width >= 40rem) {
+        margin-block: 1rem 1.5rem;
+      }
+
       color: var(--grayscale-700);
       font-size: var(--docs-text-description);
       line-height: var(--docs-leading-compact);
@@ -89,6 +113,22 @@
     & a:not([data-card], .not-prose *):hover {
       opacity: 1;
       text-decoration: underline;
+    }
+
+    @media (width < 40rem) {
+      &
+        > :is(
+          h2,
+          h3,
+          h4,
+          p,
+          ul,
+          ol,
+          blockquote,
+          [data-docs-callout]
+        ) {
+        overflow-wrap: anywhere;
+      }
     }
 
     & > :is(p, ul, ol, blockquote, [data-docs-callout]) {

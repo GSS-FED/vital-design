@@ -271,7 +271,7 @@ export function TasksScreen() {
           <CloudSidebar collapsible="icon" />
         )}
         <SidebarInset className="min-w-0 overflow-y-auto">
-          <header className="flex h-14 shrink-0 items-center gap-3 border-b border-grayscale-opacity-200 px-4">
+          <header className="flex h-14 shrink-0 items-center gap-3 border-b border-grayscale-opacity-200 px-4 max-sm:h-auto max-sm:flex-wrap max-sm:gap-2 max-sm:p-3">
             <SidebarTrigger className="md:hidden" />
             <Breadcrumb>
               <BreadcrumbList>
@@ -284,7 +284,7 @@ export function TasksScreen() {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2 max-sm:w-full">
               <SearchBar placeholder="搜尋任務" onSearch={() => {}} />
               <div className="relative">
                 <TooltipProvider>
@@ -334,7 +334,7 @@ export function TasksScreen() {
             </div>
           </header>
 
-          <div className="flex flex-col gap-6 p-6">
+          <div className="flex flex-col gap-6 p-6 max-sm:p-3">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-xl font-semibold text-foreground">
@@ -344,7 +344,7 @@ export function TasksScreen() {
                   追蹤每個揭露項目的負責人、進度與期限。
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 max-sm:gap-1.5">
                 <AvatarGroup>
                   <Avatar name="Arthur Lu" color="blue" size="sm" />
                   <Avatar
@@ -440,7 +440,7 @@ export function SettingsScreen() {
 
   return (
     <ToastProvider toastManager={manager} position="top-right">
-      <div className="w-full rounded-xl border border-grayscale-opacity-200 bg-grayscale-opacity-100 p-6">
+      <div className="w-full rounded-xl border border-grayscale-opacity-200 bg-grayscale-opacity-100 p-6 max-sm:p-3">
         <div className="mb-6">
           <h2 className="text-xl font-semibold text-foreground">
             帳號設定
