@@ -26,7 +26,7 @@ const items: TableOfContentsItem[] = [
 export function TableOfContentsExample() {
   return (
     <div className="flex min-h-100 w-full items-start justify-between gap-8">
-      <div className="max-w-sm space-y-2 text-sm leading-5 text-grayscale-opacity-600">
+      <div className="max-w-sm space-y-2 text-body leading-5 text-grayscale-opacity-600">
         <p className="font-medium text-grayscale-opacity-800">
           Hover the rail on the right →
         </p>

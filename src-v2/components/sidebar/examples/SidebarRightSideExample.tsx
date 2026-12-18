@@ -240,7 +240,7 @@ export function SidebarRightSideExample() {
         </Sidebar>
         <SidebarInset>
           <header className="flex h-12 items-center gap-2 border-b border-sidebar-border px-4">
-            <span className="text-sm text-sidebar-foreground">
+            <span className="text-body text-sidebar-foreground">
               Dashboard
             </span>
             <SidebarTrigger className="ml-auto" />

@@ -207,10 +207,16 @@ const iconGroups = [
     title: 'Spinner Icon',
     files: ['SpinnerIcon'],
   },
+  // Deprecated alias of icon-arrow-up-right-from-square, kept because it shipped
+  // before the Notion name. Installs both files; SquareArrowOutUpRightIcon
+  // re-exports ArrowUpRightFromSquareIcon.
   {
     name: 'icon-square-arrow-out-up-right',
-    title: 'Square Arrow Out Up Right Icon',
-    files: ['SquareArrowOutUpRightIcon'],
+    title: 'Square Arrow Out Up Right Icon (deprecated)',
+    files: [
+      'SquareArrowOutUpRightIcon',
+      'ArrowUpRightFromSquareIcon',
+    ],
   },
   {
     name: 'icon-thumbtack',
@@ -349,7 +355,7 @@ export const vitalDesignBase = {
   type: 'registry:base',
   title: 'Vittal Design Base',
   description:
-    'One-command setup for Vittal Design: installs theme, utils, icons, and the design lint policy. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json',
+    'One-command setup for Vittal Design: installs theme, utils, icons, fonts, the design lint policy, agent skills, and vd-doctor. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json',
   // Without this, init also installs shadcn's own theme, lucide, and
   // shadcn/tailwind.css on top of vital-theme.
   extends: 'none',
@@ -384,6 +390,7 @@ export const vitalDesignBase = {
     '@vital-design/font-roboto',
     '@vital-design/font-noto-sans-tc',
     '@vital-design/vital-design-skills',
+    '@vital-design/vd-doctor',
   ],
 } satisfies VitalRegistryItem;
 
@@ -431,7 +438,7 @@ export const base = [
       'Agent skills for apps on Vital Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.',
     files: [
       'use-vital-design/SKILL.md',
-      'use-vital-design/composition-guide.md',
+      'use-vital-design/references/composition-guide.md',
       'upgrade-vital-design/SKILL.md',
     ].map((file) => ({
       path: `skills/${file}`,
@@ -447,7 +454,7 @@ export const base = [
     title: 'Migrate to Vital Design (skill)',
     description:
       'Agent skill that moves an existing app onto Vital Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.',
-    files: ['SKILL.md', 'from-bootstrap.md'].map((file) => ({
+    files: ['SKILL.md', 'references/from-bootstrap.md'].map((file) => ({
       path: `skills/migrate-to-vital-design/${file}`,
       target: `~/.agents/skills/migrate-to-vital-design/${file}`,
       type: 'registry:file' as const,
@@ -485,12 +492,31 @@ export const base = [
     type: 'registry:file',
     title: 'Vital Design Lint',
     description:
-      'Design system lint policy for @shadcn/lint (Oxlint): theme tokens only, no unknown Tailwind classes',
+      'Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes',
     devDependencies: ['@shadcn/lint', 'oxlint'],
     files: [
       {
         path: 'vital-design.lint.json',
         target: '~/vital-design.lint.json',
+        type: 'registry:file',
+      },
+      {
+        path: 'vital-design.lint.mjs',
+        target: '~/vital-design.lint.mjs',
+        type: 'registry:file',
+      },
+    ],
+  },
+  {
+    name: 'vd-doctor',
+    type: 'registry:file',
+    title: 'vd-doctor',
+    description:
+      'Checks that a project is set up the way the registry expects: registry URL, theme tokens, fonts, design lint and CI, agent skills, dependency versions, renamed icons, workarounds newer VD made unnecessary, and installed files that differ from the registry. Run node scripts/vd-doctor.mjs; no dependencies.',
+    files: [
+      {
+        path: 'registry/vd-doctor.mjs',
+        target: '~/scripts/vd-doctor.mjs',
         type: 'registry:file',
       },
     ],

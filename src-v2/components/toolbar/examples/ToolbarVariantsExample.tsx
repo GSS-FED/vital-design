@@ -14,7 +14,7 @@ export function ToolbarVariantsExample() {
     <div className="flex flex-col gap-4">
       {variants.map((variant) => (
         <div key={variant} className="flex flex-col gap-1">
-          <span className="font-sans text-xs text-grayscale-opacity-600">
+          <span className="font-sans text-caption-2 text-grayscale-opacity-600">
             variant=&quot;{variant}&quot;
           </span>
           <Toolbar variant={variant}>

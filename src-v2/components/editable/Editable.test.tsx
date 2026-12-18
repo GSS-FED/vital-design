@@ -1,7 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { Editable, EditableDisplay, EditableInput } from './Editable';
+import {
+  Editable,
+  EditableDisplay,
+  EditableInput,
+  EditableTextarea,
+} from './Editable';
 
 function setup(
   props?: Partial<React.ComponentProps<typeof Editable>>,
@@ -109,5 +115,131 @@ describe('Editable', () => {
     await user.click(screen.getByText('hello'));
     fireEvent.blur(screen.getByDisplayValue('hello'));
     expect(onCommit).not.toHaveBeenCalled();
+  });
+
+  it('keeps a controlled display unchanged until its owner updates', async () => {
+    const onCommit = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Editable value="controlled" onCommit={onCommit}>
+        <EditableDisplay />
+        <EditableInput />
+      </Editable>,
+    );
+
+    await user.click(screen.getByText('controlled'));
+    const input = screen.getByDisplayValue('controlled');
+    await user.clear(input);
+    await user.type(input, 'next{Enter}');
+
+    expect(onCommit).toHaveBeenCalledWith('next');
+    expect(screen.getByText('controlled')).toBeInTheDocument();
+  });
+
+  it('updates when a controlled owner accepts the commit', async () => {
+    function Controlled() {
+      const [value, setValue] = useState('before');
+      return (
+        <Editable value={value} onCommit={setValue}>
+          <EditableDisplay />
+          <EditableInput />
+        </Editable>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+
+    await user.click(screen.getByText('before'));
+    const input = screen.getByDisplayValue('before');
+    await user.clear(input);
+    await user.type(input, 'after{Enter}');
+
+    expect(screen.getByText('after')).toBeInTheDocument();
+  });
+
+  it('edits textarea content, places the caret at the end, and commits on blur', async () => {
+    const onCommit = vi.fn();
+    const ref = createRef<HTMLTextAreaElement>();
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue="long note" onCommit={onCommit}>
+        <EditableDisplay />
+        <EditableTextarea ref={ref} aria-label="Note" />
+      </Editable>,
+    );
+
+    await user.click(screen.getByText('long note'));
+    const textarea = screen.getByRole('textbox', { name: 'Note' });
+    expect(ref.current).toBe(textarea);
+    expect(textarea).toHaveFocus();
+    expect(textarea).toHaveProperty('selectionStart', 9);
+
+    await user.clear(textarea);
+    await user.type(textarea, 'changed');
+    fireEvent.blur(textarea);
+    expect(onCommit).toHaveBeenCalledWith('changed');
+    expect(screen.getByText('changed')).toBeInTheDocument();
+  });
+
+  it('cancels textarea edits on Escape and calls a supplied key handler', async () => {
+    const onCommit = vi.fn();
+    const onKeyDown = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue="note" onCommit={onCommit}>
+        <EditableDisplay>Open note</EditableDisplay>
+        <EditableTextarea onKeyDown={onKeyDown} aria-label="Note" />
+      </Editable>,
+    );
+
+    await user.click(screen.getByText('Open note'));
+    await user.type(
+      screen.getByRole('textbox', { name: 'Note' }),
+      'x{Escape}',
+    );
+
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(screen.getByText('Open note')).toBeInTheDocument();
+  });
+
+  it('does not use text selection APIs for a number input', async () => {
+    const selectionSpy = vi.spyOn(
+      HTMLInputElement.prototype,
+      'setSelectionRange',
+    );
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue="12">
+        <EditableDisplay />
+        <EditableInput type="number" />
+      </Editable>,
+    );
+
+    await user.click(screen.getByText('12'));
+    expect(screen.getByRole('spinbutton')).toHaveFocus();
+    expect(selectionSpy).not.toHaveBeenCalled();
+  });
+
+  it('forwards callback refs and custom display children', async () => {
+    const inputRef = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue="value">
+        <EditableDisplay>Custom display</EditableDisplay>
+        <EditableInput ref={inputRef} />
+      </Editable>,
+    );
+
+    await user.click(screen.getByText('Custom display'));
+    expect(inputRef).toHaveBeenCalledWith(
+      screen.getByDisplayValue('value'),
+    );
+  });
+
+  it('rejects subcomponents outside the root', () => {
+    expect(() => render(<EditableDisplay />)).toThrow(
+      'Editable subcomponents must be rendered inside <Editable>',
+    );
   });
 });

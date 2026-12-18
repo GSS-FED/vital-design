@@ -41,7 +41,7 @@ Inside a Button, mark the icon `data-icon="inline-start"` or `"inline-end"` as y
 
 ## Where the rules come from
 
-This package owns the `data-slot` / `data-*` contract, its CSS and the checks. Design decisions live in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and stay there: `rules.lock.yaml` records the commit the contract follows, and `llms.txt` links to the rule files at that commit. `src-v2` is the reference the CSS values follow. To move to a newer commit, run `pnpm run sync:rules -- <checkout of the rules repo> [commit]`, compare the rules repo between the two commits, and update the CSS and `support.yaml` where a decision changed.
+This package owns the `data-slot` / `data-*` contract, its CSS and the checks. Design decisions live in [vittal-design-rules](https://git.gss.com.tw/FED/vittal-design-rules) and stay there: `rules.lock.yaml` records the commit the contract follows, and `llms.txt` links to the rule files at that commit. `src-v2` is the reference the CSS values follow. To move to a newer commit, run `pnpm run sync:rules -- <checkout of the rules repo> [commit]`, compare the rules repo between the two commits, and update the CSS and `support.yaml` where a decision changed.
 
 `pnpm run build` also writes `dist/host/`: the same CSS (with `@import`s inlined), `primitives.js`, `verify.js`, `llms.txt` and `support.yaml`. The docs site serves it at `https://vittal.design/vital-ui/v0/`, so a page or an agent can load VD by URL without installing anything; a breaking change moves to `v1`.
 
@@ -125,10 +125,18 @@ optimizeDeps: {
 
 ## Cascade layers
 
-Every stylesheet declares `@layer ui-sdk, theme, base, components, utilities;` and places component rules inside `@layer components`:
+`styles.css` and `styles/*.css` declare `@layer ui-sdk, theme, base, components, utilities;` and place component rules inside `@layer components`. `tokens.css` only defines variables, without a layer:
 
 - Beats `@ui-sdk/web` default display rules (`@layer ui-sdk`) and Tailwind v4 Preflight (`@layer base`) regardless of import order.
 - Yields to Tailwind v4 utilities (`@layer utilities`) and unlayered consumer CSS without `!important`.
+
+Layer order is fixed where a layer name first appears. If your own CSS uses one of these names (such as a `@layer base` reset) and loads first, declare the same line before it.
+
+## Per-component files
+
+`styles/<component>.css` inlines the files it depends on (Checkbox includes `choice.css`, Select includes `native-select.css`) and, in the hosted copy, keeps only the `--vd-icon-*` icons it draws. Load `icons.css` if custom markup uses other icon variables; per-component files no longer supply the full icon set.
+
+The hosted `styles/manifest.json` lists, for each file, its inlined files (`includes`) and the `data-slot` values its selectors mention (`mentions`). A mention may only align a child or test an ancestor; it does not prove complete styling coverage. Link the stylesheet for each component you use.
 
 ## Verification
 
@@ -148,4 +156,3 @@ pnpm --filter @fed/vital-ui test
 ## Checking a page
 
 `@fed/vital-ui/verify` checks rendered markup against the contract in the browser, given `components` from `support.yaml`: `checkAttributes` reports VD `data-*` values the contract doesn't allow, and `slotStyles` / `diffSlotStyles` compare computed styles of every contract part between two renderings. The showcase page and `test/showcase.test.tsx` both use it.
-

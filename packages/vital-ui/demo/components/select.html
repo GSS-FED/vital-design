@@ -134,6 +134,50 @@
           </div>
         </div>
       </section>
+
+      <section class="cg-case">
+        <h2>原生 select</h2>
+        <p>沒有 runtime 時，用 <code>&lt;select data-slot="native-select"&gt;</code> 包在 <code>&lt;div data-slot="native-select-wrapper"&gt;</code> 裡：外觀和 <code>select-trigger</code> 一樣，向下的角括號由 wrapper 畫出，打開的清單是瀏覽器的。選到 <code>value=""</code> 的選項時，文字和 placeholder 一樣淡。</p>
+        <div class="cg-select-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-native-placeholder">地區</label>
+            <div data-slot="native-select-wrapper">
+              <select data-slot="native-select" id="cg-native-placeholder">
+                <option value="" disabled selected>請選擇地區</option>
+                <option value="tpe">台北</option>
+                <option value="hsz">新竹</option>
+              </select>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-native-value">地區</label>
+            <div data-slot="native-select-wrapper">
+              <select data-slot="native-select" id="cg-native-value">
+                <option value="tpe" selected>台北</option>
+                <option value="hsz">新竹</option>
+              </select>
+            </div>
+          </div>
+          <div data-slot="field" data-invalid>
+            <label data-slot="field-label" for="cg-native-invalid" data-required>負責部門</label>
+            <div data-slot="native-select-wrapper">
+              <select data-slot="native-select" id="cg-native-invalid" required aria-invalid="true" aria-describedby="cg-native-invalid-error">
+                <option value="" disabled selected>請選擇部門</option>
+                <option value="design">設計部</option>
+              </select>
+            </div>
+            <p data-slot="field-error" id="cg-native-invalid-error">請選擇負責部門。</p>
+          </div>
+          <div data-slot="field" data-disabled>
+            <label data-slot="field-label" for="cg-native-disabled">幣別</label>
+            <div data-slot="native-select-wrapper">
+              <select data-slot="native-select" id="cg-native-disabled" disabled>
+                <option value="twd" selected>新台幣（TWD）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <script type="module" src="./gallery.ts"></script>
   </body>

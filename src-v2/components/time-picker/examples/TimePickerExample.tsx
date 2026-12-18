@@ -10,7 +10,7 @@ export function TimePickerExample() {
   return (
     <div className="flex flex-col items-center gap-4">
       <TimePicker value={value} onValueChange={setValue} />
-      <code className="text-sm text-grayscale-opacity-600">
+      <code className="text-body text-grayscale-opacity-600">
         {format(value, 'HH:mm:ss')}
       </code>
     </div>

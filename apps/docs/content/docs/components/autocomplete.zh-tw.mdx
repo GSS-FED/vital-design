@@ -26,6 +26,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 用 `Field` 與 `FieldLabel` 加上標籤，並把標籤的 `htmlFor` 對到 `AutocompleteInput` 的 `id`。也要從 registry 加入 `field`。
 
+`AutocompleteTrigger` 與 `AutocompleteClear` 只有在使用預設圖示時，才會分別補上「Open options」與「Clear input」。自訂文字會成為按鈕的無障礙名稱。若要翻譯預設名稱，或自訂內容只有圖示，請用 `aria-label` 或 `aria-labelledby` 提供名稱。
+
 ## 模式 [#modes]
 
 預設 `mode="list"` 只篩選建議清單，不改輸入值。標示中的項目也要暫時把文字補進行內時，用 `mode="both"`。

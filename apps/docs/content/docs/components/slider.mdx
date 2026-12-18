@@ -21,6 +21,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 Compose `SliderControl`, `SliderTrack`, `SliderIndicator`, and one `SliderThumb` per value inside `Slider`. Add `SliderLabel` and `SliderValue` to show what the slider controls and its current value. A single value is a `number`; `onValueChange` receives a `number` or an array depending on the value shape, so narrow it before storing it.
 
+Give every thumb an accessible name. Base UI associates a visible `SliderLabel` with every thumb; without one, use a specific, localised `aria-label`, `aria-labelledby`, or `getAriaLabel`. There is no fallback accessible name. For a range, use per-thumb labels when the bounds need distinct names. Base UI's default value text adds “start range” and “end range” to the formatted values; use `getAriaValueText` to localise or replace that wording.
+
 ## Range
 
 Use an array value and render one thumb for each value.
@@ -82,13 +84,15 @@ Step values render tick dots on the track.
 
 ### SliderThumb
 
-| Prop               | Type                                       | Default | Description                      |
-| ------------------ | ------------------------------------------ | ------- | -------------------------------- |
-| `index`            | `number`                                   | `0`     | Thumb index for range sliders    |
-| `getAriaLabel`     | `(index: number) => string`                | —       | Accessible label for the input   |
-| `getAriaValueText` | `(formatted, value, index) => string`      | —       | Accessible value text            |
-| `inputRef`         | `Ref<HTMLInputElement>`                    | —       | Ref for the nested range input   |
-| `className`        | `string \| (state) => string \| undefined` | —       | Additional classes for the thumb |
+| Prop               | Type                                       | Default            | Description                              |
+| ------------------ | ------------------------------------------ | ------------------ | ---------------------------------------- |
+| `index`            | `number`                                   | `0`                | Thumb index for range sliders            |
+| `aria-label`       | `string`                                   | —                  | Accessible label for the input           |
+| `aria-labelledby`  | `string`                                   | —                  | IDs of elements that name the input      |
+| `getAriaLabel`     | `(index: number) => string`                | —                  | Localised accessible label for the input |
+| `getAriaValueText` | `(formatted, value, index) => string`      | Base UI value text | Localised accessible value text          |
+| `inputRef`         | `Ref<HTMLInputElement>`                    | —                  | Ref for the nested range input           |
+| `className`        | `string \| (state) => string \| undefined` | —                  | Additional classes for the thumb         |
 
 ### Slider Parts
 

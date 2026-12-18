@@ -435,7 +435,7 @@ export { default as ComponentName } from './components/component-name/ComponentN
 
 ```bash
 # 啟動 Storybook
-pnpm run dev
+pnpm run storybook:dev
 ```
 
 在 Storybook 中檢查：

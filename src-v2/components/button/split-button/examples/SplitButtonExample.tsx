@@ -35,7 +35,7 @@ export function SplitButtonExample() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <p className="text-sm text-grayscale-opacity-700">
+      <p className="text-body text-grayscale-opacity-700">
         {lastAction}
       </p>
     </div>

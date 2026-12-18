@@ -1,0 +1,7 @@
+---
+title: Data Table no longer draws over fixed headers and menus
+---
+
+#### Blocks
+
+- **Data Table:** the table's scroll container now creates its own stacking context (`isolate`). Before, the sticky header, group rows, add row, and column resize handles (`z-10` to `z-30`) were compared with elements outside the table, so they could draw on top of a fixed header or an open menu on the page, for example the docs site's "On this page" menu below 1280px. Sticky positioning inside the table is unchanged. Re-run `shadcn add` for the Data Table block to pick it up; nothing else to change.

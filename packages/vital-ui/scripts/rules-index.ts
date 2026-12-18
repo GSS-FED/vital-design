@@ -3,7 +3,7 @@
 // names ("差異待確認表") and lines that say the question is closed.
 
 export const RULES_REPO =
-  'https://git.gss.com.tw/wendy_lee/vittal-design-rules';
+  'https://git.gss.com.tw/FED/vittal-design-rules';
 
 const DOC_NAME = /差異待確認表|待確認統整/g;
 const STILL_OPEN = /待定|待確認|待設計|待前端|草案/;

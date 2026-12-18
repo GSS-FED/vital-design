@@ -26,6 +26,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 用放在 `Select` 裡、`SelectTrigger` 前面的 `SelectFieldLabel` 加上標籤，兩者再包進 `Field`；也要從 registry 加入 `field`。`SelectFieldLabel` 會成為觸發器的無障礙名稱，點它會聚焦觸發器、不會打開清單。不要用 `FieldLabel htmlFor` 指向觸發器：瀏覽器會把標籤上的點擊轉給觸發器按鈕，清單就會打開。`SelectLabel` 是另一個部件：清單裡 `SelectGroup` 的標題。
 
+所有範例都使用看得見的 `SelectFieldLabel`，Base UI 會把它關聯到觸發器。無法顯示標籤時，把具體且符合產品語系的 `aria-label` 或 `aria-labelledby` 傳給 `SelectTrigger`。元件不會補備援無障礙名稱：placeholder 是值，不是標籤。
+
 ## 多選 [#multiple]
 
 <ComponentPreview name="SelectMultipleExample">
@@ -36,12 +38,12 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 怎麼選 [#when-to-choose-what]
 
-| 需求                                 | 使用            |
-| ------------------------------------ | -------------- |
-| 平面的單選或多選值選擇器             | `Select`       |
-| 可搜尋的選擇器或標籤選擇器           | `Combobox`     |
-| 階層路徑選擇器                       | `Command` + `Popover` |
-| 帶 callback 的命令選單               | `DropdownMenu` |
+| 需求                       | 使用                  |
+| -------------------------- | --------------------- |
+| 平面的單選或多選值選擇器   | `Select`              |
+| 可搜尋的選擇器或標籤選擇器 | `Combobox`            |
+| 階層路徑選擇器             | `Command` + `Popover` |
+| 帶 callback 的命令選單     | `DropdownMenu`        |
 
 ## 匯出 [#exports]
 
@@ -115,24 +117,26 @@ import {
 
 接受 Base UI `Select.Label` 的 props，render 成 `<div>`。必須放在 `Select` 裡。
 
-| Prop       | Type      | Default | 說明                              |
-| ---------- | --------- | ------- | --------------------------------- |
+| Prop       | Type      | Default | 說明                               |
+| ---------- | --------- | ------- | ---------------------------------- |
 | `required` | `boolean` | `false` | 顯示必填紅點，和 `FieldLabel` 一樣 |
 
 在 `horizontal` 或寬版 `responsive` 的 `Field` 裡，和 `FieldLabel` 一樣佔 100px 的標籤欄。
 
 ### SelectTrigger
 
-| Prop          | Type        | Default | 說明                               |
-| ------------- | ----------- | ------- | ---------------------------------- |
-| `placeholder` | `ReactNode` | `''`    | 尚未選取時的佔位內容               |
+| Prop              | Type        | Default | 說明                       |
+| ----------------- | ----------- | ------- | -------------------------- |
+| `placeholder`     | `ReactNode` | `''`    | 尚未選取時的佔位內容       |
+| `aria-label`      | `string`    | —       | 沒有可見標籤時的無障礙名稱 |
+| `aria-labelledby` | `string`    | —       | 用來命名觸發器的元素 ID    |
 
 ### SelectItem
 
-| Prop       | Type               | Default | 說明        |
-| ---------- | ------------------ | ------- | ----------- |
-| `value`    | `string \| number` | —       | 項目值      |
-| `children` | `ReactNode`        | —       | 項目內容    |
+| Prop       | Type               | Default | 說明         |
+| ---------- | ------------------ | ------- | ------------ |
+| `value`    | `string \| number` | —       | 項目值       |
+| `children` | `ReactNode`        | —       | 項目內容     |
 | `disabled` | `boolean`          | `false` | 停用這個項目 |
 
 依需要的視覺提示，在項目裡使用 `<SelectItemText>`、`<SelectItemCheck>` 與 `<SelectItemCheckbox>`。

@@ -20,7 +20,7 @@ When you find the last case, stop and ask the user whether to install the migrat
 npx shadcn@latest add @vital-design/migrate-to-vital-design
 ```
 
-**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/wendy_lee/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
+**This skill covers how to install and use components, not what screens should look like.** Layouts, which button is primary and where it goes, dialog vs. sheet vs. page, empty and error states, and copy come from the design rules in [vittal-design-rules](https://git.gss.com.tw/FED/vittal-design-rules) and its own skill. When the two disagree, the rules decide how a screen looks and is laid out; this skill decides how a component is installed and called. The rules repository is internal: if you cannot read it, keep installing and composing components, and say in your report which layout decisions were made without the rules.
 
 ## Invariants
 
@@ -71,7 +71,7 @@ cd -
 
 This preset installs VD's `Button.tsx`. Do not `rm button.tsx` here: on a case-insensitive file system (macOS, Windows) the two names are one file, which has VD's content but keeps the name `button.tsx`, and `rm` deletes VD's Button. The lines above delete the template's file only when there really are two files, and otherwise rename the one file in two steps.
 
-Then add `npx oxlint` to the `lint` script and CI, and skip to Recipe.
+Then add `npx oxlint` to the `lint` script and CI, run `node scripts/vd-doctor.mjs` (the preset installs it) and fix what it reports, and skip to Recipe.
 
 ### 1. Host
 
@@ -205,7 +205,7 @@ If any are missing, establish the host in this order. Match the bundler and CSS 
 
 Components marked `starter-react` are not separate registry items yet. Without `starter-react`, build them from the listed primitives and note it in your report.
 
-Match the request to [composition-guide.md](./composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
+Match the request to [references/composition-guide.md](./references/composition-guide.md). For props, slots, or variants the guide does not list, fetch `https://vittal.design/r/{name}.json` (source of truth). The HTML doc page is client-rendered and often empty over plain HTTP; use a browser only for rendered examples.
 
 The icon set is small (a few dozen glyphs), so list what is published before mapping any icon, instead of guessing names from another icon library:
 
@@ -321,13 +321,13 @@ A registry add can append Vital's `@theme inline` token definitions after existi
 
 ### 5. Verify
 
-Re-read every file this run created or edited against Invariants 1–3. Run `npx oxlint` (design lint) and fix every error. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
+Re-read every file this run created or edited against Invariants 1–3. Run `npx oxlint` (design lint) and fix every error. Run `node scripts/vd-doctor.mjs` and fix every error; it checks the setup (registry URL, theme tokens, fonts, lint, dependency versions) and installed VD files that differ from the registry. Without the script, install it with `npx shadcn@latest add @vital-design/vd-doctor`. Run the production build before the test suite: it validates generated imports, Tailwind compilation, and strictly-typed i18n keys for new copy that unit tests may not load. Then update any tests whose contracts moved.
 
 **Done when**: each invariant holds, the production build succeeds, and the test suite passes.
 
 ## Pointers
 
-- Recipes and registry ids: [composition-guide.md](./composition-guide.md)
+- Recipes and registry ids: [references/composition-guide.md](./references/composition-guide.md)
 - Starter app: `https://vittal.design/docs/getting-started/starter-react`
 - Catalog: `https://vittal.design/llms.txt`
 - Registry manifest: `https://vittal.design/r/registry.json`

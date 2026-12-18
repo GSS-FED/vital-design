@@ -46,7 +46,7 @@ export function AutocompleteSubmitSearchExample() {
       }}
     >
       <Autocomplete<Tag> items={tags} name="query" submitOnItemClick>
-        <label className="flex w-80 flex-col gap-1 font-sans text-sm leading-5 text-grayscale-opacity-800">
+        <label className="flex w-80 flex-col gap-1 font-sans text-body leading-5 text-grayscale-opacity-800">
           Search and submit
           <AutocompleteInputGroup>
             <AutocompleteIcon />
@@ -65,7 +65,7 @@ export function AutocompleteSubmitSearchExample() {
       </Autocomplete>
       <Button type="submit">Submit</Button>
       {query !== null ? (
-        <p className="text-sm text-grayscale-opacity-600">
+        <p className="text-body text-grayscale-opacity-600">
           Submitted: {query}
         </p>
       ) : null}

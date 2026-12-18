@@ -142,7 +142,7 @@ function NavUser() {
                   'ease-(--motion-easing-in)',
                   'hover:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                   'active:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'data-popup-open:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
+                  'aria-[haspopup=menu]:aria-expanded:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]',
                   'data-[state=open]:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                 )}
               />

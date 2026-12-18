@@ -26,9 +26,11 @@ Follow Host in [use-vital-design](../use-vital-design/SKILL.md), then install th
 npx shadcn@latest add https://vittal.design/r/vital-design-base.json
 ```
 
+Then run `node scripts/vd-doctor.mjs` (the base installs it) and fix its errors before the first screen: it checks the registry URL, theme tokens, fonts, lint setup, and dependency versions, and flags the legacy `@fed/vital-design` package and other UI libraries still installed.
+
 Files the app already has, such as its own `.oxlintrc.json`, are left alone; add `"jsPlugins": ["@shadcn/lint"]` and `"extends": ["./vital-design.lint.json"]` to it yourself. Do not change any screen in this step. Commit it on its own. Remove the old framework's stylesheet only when every screen that needs it has moved; until then both load.
 
-From Bootstrap, also read [from-bootstrap.md](./from-bootstrap.md) for forms and tests.
+From Bootstrap, also read [references/from-bootstrap.md](./references/from-bootstrap.md) for forms and tests.
 
 ## 2. Change in layers
 
@@ -50,7 +52,7 @@ Always in this order. Do not start a layer until the one before it passes the ch
 ### L2
 
 - One kind of component per step and per commit.
-- Keep behavior: events, disabled states, ARIA, keyboard, and test selectors (`data-testid`, roles). Update tests whose contract moved; see the table in [from-bootstrap.md](./from-bootstrap.md).
+- Keep behavior: events, disabled states, ARIA, keyboard, and test selectors (`data-testid`, roles). Update tests whose contract moved; see the table in [references/from-bootstrap.md](./references/from-bootstrap.md).
 - Check "Compiles but renders wrong" in use-vital-design for every component you add.
 - Do not edit files in `src/components/ui/`, `src/components/icons/`, or `src/blocks/`. To change a VD block's content, copy it into the app's own folder; to adjust a component's style, scope it from outside with `data-slot`.
 
@@ -62,7 +64,7 @@ Always in this order. Do not start a layer until the one before it passes the ch
 
 ## 3. Every step
 
-1. Run the app's checks and `npx oxlint`. Nothing that passed at baseline may fail.
+1. Run the app's checks, `npx oxlint`, and `node scripts/vd-doctor.mjs`. Nothing that passed at baseline may fail.
 2. Screenshot the same screens at 390, 768, and 1440 and compare with the baseline. A visual change the step did not intend means fix or `git revert` that step.
 3. One commit per step, naming the layer and what changed, for example `style(orders): L1 colors to tokens`.
 

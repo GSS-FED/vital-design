@@ -16,9 +16,9 @@ export function SliderMinMaxExample() {
           <SliderTrack>
             <SliderIndicator />
           </SliderTrack>
-          <SliderThumb />
+          <SliderThumb aria-label="Temperature" />
         </SliderControl>
-        <div className="mt-2 flex justify-between font-sans text-sm text-grayscale-opacity-600">
+        <div className="mt-2 flex justify-between font-sans text-body text-grayscale-opacity-600">
           <span>-40</span>
           <span>40</span>
         </div>

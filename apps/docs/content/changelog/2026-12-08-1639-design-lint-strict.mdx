@@ -1,0 +1,9 @@
+---
+title: Design lint checks hardcoded colors and default font sizes
+---
+
+#### Design lint
+
+- Re-install `@vital-design/vital-design-lint`. The policy now also catches `bg-white` and `text-black`, colors and gradients written as arbitrary values (`text-[#232332]`), and Tailwind's default font sizes (`text-sm`). These are warnings for now, so CI keeps passing; each one names the token to use. A later release makes them errors, so fix them before then.
+- The install adds `vital-design.lint.mjs` next to `vital-design.lint.json`. Keep both; the policy loads the new rules from it.
+- Projects that copied `check-ui.mjs` from vittal-design-rules can remove it: the lint now checks the same classes. Colors in `style` and in plain JS values are no longer checked.

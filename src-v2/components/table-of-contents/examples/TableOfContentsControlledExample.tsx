@@ -29,7 +29,7 @@ export function TableOfContentsControlledExample() {
 
   return (
     <div className="flex min-h-100 items-start gap-8">
-      <ul className="space-y-2 text-sm text-grayscale-opacity-700">
+      <ul className="space-y-2 text-body text-grayscale-opacity-700">
         {items
           .filter((item) => item.level !== 3)
           .map((item) => (

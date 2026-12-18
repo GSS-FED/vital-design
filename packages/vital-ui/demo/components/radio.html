@@ -114,6 +114,20 @@
           </label>
         </div>
       </section>
+
+      <section class="cg-case">
+        <h2>原生 input</h2>
+        <p>沒有 runtime 時，用 <code>&lt;input type="radio" data-slot="radio"&gt;</code>，同一組用同一個 <code>name</code>。樣式看 <code>:checked</code> 和 <code>:disabled</code>；input 裡放不了 <code>radio-indicator</code>，白點直接畫在 input 上。</p>
+        <div data-slot="field" style="width: 320px">
+          <span data-slot="field-label" id="cg-radio-native">寄送頻率</span>
+          <div data-slot="radio-group" role="radiogroup" aria-labelledby="cg-radio-native">
+            <label data-slot="choice"><input type="radio" data-slot="radio" name="cg-radio-native" value="now" checked /> 即時</label>
+            <label data-slot="choice"><input type="radio" data-slot="radio" name="cg-radio-native" value="daily" /> 每日摘要</label>
+            <label data-slot="choice"><input type="radio" data-slot="radio" name="cg-radio-native" value="weekly" disabled /> 每週摘要</label>
+          </div>
+        </div>
+        <label data-slot="choice"><input type="radio" data-slot="radio" name="cg-radio-native-off" checked disabled /> 已選、停用</label>
+      </section>
     </main>
     <script type="module" src="./gallery.ts"></script>
   </body>

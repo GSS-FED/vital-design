@@ -11,7 +11,9 @@
     "predev": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && pnpm markdown:build",
     "prebuild": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && pnpm markdown:build",
     "dev": "next dev",
-    "lint": "oxlint --type-aware --max-warnings 0",
+    "codegen": "pnpm previews:sources && pnpm vital-ui:build && pnpm changelog:build && fumadocs-mdx",
+    "lint": "pnpm codegen && oxlint --type-aware --max-warnings 0",
+    "typecheck": "pnpm codegen && tsc --noEmit",
     "build": "next build && node scripts/set-html-lang.mjs",
     "start": "next start"
   },
@@ -34,12 +36,12 @@
     "remark-mdx": "^3.1.1",
     "shiki": "^4.0.2",
     "unist-util-visit": "^5.1.0",
-    "yaml": "^2.5.1"
+    "yaml": "^2.8.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^20",
+    "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "mdast-util-mdx-jsx": "^3.2.0",

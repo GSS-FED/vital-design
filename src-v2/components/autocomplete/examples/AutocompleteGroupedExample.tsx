@@ -32,7 +32,7 @@ const groups: TagGroup[] = [
 export function AutocompleteGroupedExample() {
   return (
     <Autocomplete<TagGroup> items={groups} openOnInputClick>
-      <label className="flex w-80 flex-col gap-1 font-sans text-sm leading-5 text-grayscale-opacity-800">
+      <label className="flex w-80 flex-col gap-1 font-sans text-body leading-5 text-grayscale-opacity-800">
         Search grouped tags
         <AutocompleteInputGroup>
           <AutocompleteIcon />

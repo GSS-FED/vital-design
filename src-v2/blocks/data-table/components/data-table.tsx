@@ -755,7 +755,7 @@ export function DataTable<TData extends { id: string }>({
           'table-fixed border-separate border-spacing-0',
           isResizing && '[&_*]:cursor-col-resize',
         )}
-        containerClassName="max-h-[560px] overflow-auto"
+        containerClassName="isolate max-h-[560px] overflow-auto"
         style={{
           width: table.getTotalSize(),
           minWidth: '100%',

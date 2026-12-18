@@ -52,7 +52,7 @@ export function TableStripedExample() {
     <div className="flex flex-col gap-8">
       {variants.map(({ label, striped }) => (
         <div key={label} className="flex flex-col gap-2">
-          <p className="text-sm text-grayscale-opacity-600">
+          <p className="text-body text-grayscale-opacity-600">
             {label}
           </p>
           <Table striped={striped}>
@@ -83,7 +83,7 @@ export function TableStripedExample() {
       ))}
 
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-grayscale-opacity-600">
+        <p className="text-body text-grayscale-opacity-600">
           Custom colors: [--table-stripe] / [--table-row-hover]
         </p>
         <Table

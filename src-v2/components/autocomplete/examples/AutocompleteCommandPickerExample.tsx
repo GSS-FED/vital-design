@@ -42,7 +42,7 @@ export function AutocompleteCommandPickerExample() {
         </AutocompleteContent>
       </Autocomplete>
       {lastCommand ? (
-        <p className="text-sm text-grayscale-opacity-600">
+        <p className="text-body text-grayscale-opacity-600">
           Ran: {lastCommand}
         </p>
       ) : null}

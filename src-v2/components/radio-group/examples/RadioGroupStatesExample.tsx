@@ -21,7 +21,7 @@ const states = [
 
 export function RadioGroupStatesExample() {
   return (
-    <div className="grid w-fit grid-cols-[auto_15rem] items-start gap-x-6 gap-y-3 text-sm text-grayscale-opacity-700">
+    <div className="grid w-fit grid-cols-[auto_15rem] items-start gap-x-6 gap-y-3 text-body text-grayscale-opacity-700">
       {states.map(({ label, checked, invalid, disabled, text }) => {
         const id = `radio-state-${label.toLowerCase().replace(/\W+/g, '-')}`;
 

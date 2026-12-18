@@ -1,4 +1,5 @@
 @import './icons.css';
+@import './native-select.css';
 
 @layer components {
   [data-slot='select-label'] {

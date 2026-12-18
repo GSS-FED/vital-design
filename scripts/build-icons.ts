@@ -81,6 +81,7 @@ const DEPRECATED_ALIASES: Record<string, string> = {
   CaretDownIcon: 'CaretDownSolidIcon',
   CaretUpIcon: 'CaretUpSolidIcon',
   InfoIcon: 'CircleInfoIcon',
+  SquareArrowOutUpRightIcon: 'ArrowUpRightFromSquareIcon',
 };
 
 async function writeAliases(): Promise<string[]> {

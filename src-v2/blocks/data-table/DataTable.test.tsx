@@ -82,6 +82,18 @@ function getRow(index: number) {
 }
 
 describe('DataTable', () => {
+  it('keeps its z-index layers inside the scroll container', () => {
+    // The sticky header, add row and resize handles use z-10 to z-30. Without
+    // their own stacking context they draw over fixed headers and open menus
+    // on the host page.
+    renderTable();
+
+    // The scroll container has no role or label; the table's parent is it.
+    // oxlint-disable-next-line testing-library/no-node-access
+    const container = screen.getByRole('table').parentElement;
+    expect(container).toHaveClass('isolate');
+  });
+
   it('shows a status tag and an avatar group overflow count', () => {
     renderTable();
 

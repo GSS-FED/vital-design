@@ -42,6 +42,20 @@ export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
+      // Measure the registry line (src-v2) only, and list every source file in
+      // it, so a file no test loads shows up at 0% instead of dropping out.
+      include: ['src-v2/**/*.{ts,tsx}'],
+      exclude: [
+        'src-v2/**/*.test.*',
+        'src-v2/**/*.vrt.test.*',
+        'src-v2/**/examples/**',
+        'src-v2/icons/**',
+        'src-v2/vitest-setup.ts',
+      ],
+      thresholds: {
+        lines: 85,
+        branches: 78,
+      },
     },
     projects: [
       {

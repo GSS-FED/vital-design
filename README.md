@@ -6,6 +6,8 @@
 
 ### 前置條件
 
+使用 Vite 範本建立新專案時，需要 Node.js `^20.19.0 || >=22.12.0`。既有專案請確認建置工具與 shadcn CLI 的 Node.js 版本需求。
+
 **1. 初始化 shadcn**（若尚未初始化）
 
 ```sh
@@ -46,7 +48,8 @@ npx shadcn@latest add @vital-design/button
 | 指令                              | 行為                                                                 |
 | :-------------------------------- | :------------------------------------------------------------------- |
 | `pnpm install`                    | 安裝相依套件                                                         |
-| `pnpm run dev`                    | 開啟 v1（`src/`）的 Storybook（port 6006）；v2 範例在文件站          |
+| `pnpm run dev`                    | 啟動文件站開發伺服器（同 `pnpm docs:dev`，port 3000）                |
+| `pnpm run storybook:dev`          | 開啟 v1（`src/`）的 Storybook（port 6006）                           |
 | `pnpm run build`                  | 編譯、打包到 `dist` 資料夾                                           |
 | `pnpm run lint`                   | 以 Oxlint 檢查程式碼                                                 |
 | `pnpm run format`                 | 以 Prettier 整理程式碼                                               |

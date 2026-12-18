@@ -1,5 +1,7 @@
 @layer ui-sdk, theme, base, components, utilities;
 
+@import './icons.css';
+
 @layer components {
   /* Figma Search_bar, built from @ui-sdk InputGroup + Input + InputClear.
      data-variant on the input-group picks the Figma Status:

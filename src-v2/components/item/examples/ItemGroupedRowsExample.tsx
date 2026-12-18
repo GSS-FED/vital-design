@@ -36,7 +36,7 @@ export function ItemGroupedRowsExample() {
         <Fragment key={name}>
           <Item size="list">
             <ItemMedia variant="image">
-              <span className="grid size-full place-content-center rounded-full bg-grayscale-opacity-100 text-xs text-grayscale-opacity-700">
+              <span className="grid size-full place-content-center rounded-full bg-grayscale-opacity-100 text-caption-2 text-grayscale-opacity-700">
                 {initials}
               </span>
             </ItemMedia>

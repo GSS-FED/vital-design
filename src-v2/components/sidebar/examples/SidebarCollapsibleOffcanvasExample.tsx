@@ -245,7 +245,7 @@ export function SidebarCollapsibleOffcanvasExample() {
         <SidebarInset>
           <header className="flex h-12 items-center gap-2 border-b border-sidebar-border px-4">
             <SidebarTrigger />
-            <span className="text-sm text-sidebar-foreground">
+            <span className="text-body text-sidebar-foreground">
               Dashboard
             </span>
           </header>

@@ -311,7 +311,7 @@ export default function Button({
 ### 常用指令
 
 ```bash
-pnpm run dev        # 啟動 Storybook (port 6006)
+pnpm run storybook:dev  # 啟動 Storybook (port 6006)
 pnpm run lint       # ESLint 檢查
 pnpm run test       # 執行測試
 pnpm run build      # 建置元件庫

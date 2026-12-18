@@ -359,7 +359,7 @@
       "name": "vital-design-base",
       "type": "registry:base",
       "title": "Vittal Design Base",
-      "description": "One-command setup for Vittal Design: installs theme, utils, icons, and the design lint policy. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json",
+      "description": "One-command setup for Vittal Design: installs theme, utils, icons, fonts, the design lint policy, agent skills, and vd-doctor. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json",
       "extends": "none",
       "config": {
         "style": "base-nova",
@@ -388,7 +388,8 @@
         "@vital-design/vital-design-lint",
         "@vital-design/font-roboto",
         "@vital-design/font-noto-sans-tc",
-        "@vital-design/vital-design-skills"
+        "@vital-design/vital-design-skills",
+        "@vital-design/vd-doctor"
       ]
     },
     {
@@ -403,8 +404,8 @@
           "type": "registry:file"
         },
         {
-          "path": "skills/use-vital-design/composition-guide.md",
-          "target": "~/.agents/skills/use-vital-design/composition-guide.md",
+          "path": "skills/use-vital-design/references/composition-guide.md",
+          "target": "~/.agents/skills/use-vital-design/references/composition-guide.md",
           "type": "registry:file"
         },
         {
@@ -426,8 +427,8 @@
           "type": "registry:file"
         },
         {
-          "path": "skills/migrate-to-vital-design/from-bootstrap.md",
-          "target": "~/.agents/skills/migrate-to-vital-design/from-bootstrap.md",
+          "path": "skills/migrate-to-vital-design/references/from-bootstrap.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/references/from-bootstrap.md",
           "type": "registry:file"
         }
       ]
@@ -468,7 +469,7 @@
       "name": "vital-design-lint",
       "type": "registry:file",
       "title": "Vital Design Lint",
-      "description": "Design system lint policy for @shadcn/lint (Oxlint): theme tokens only, no unknown Tailwind classes",
+      "description": "Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes",
       "devDependencies": [
         "@shadcn/lint",
         "oxlint"
@@ -477,6 +478,24 @@
         {
           "path": "vital-design.lint.json",
           "target": "~/vital-design.lint.json",
+          "type": "registry:file"
+        },
+        {
+          "path": "vital-design.lint.mjs",
+          "target": "~/vital-design.lint.mjs",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "vd-doctor",
+      "type": "registry:file",
+      "title": "vd-doctor",
+      "description": "Checks that a project is set up the way the registry expects: registry URL, theme tokens, fonts, design lint and CI, agent skills, dependency versions, renamed icons, workarounds newer VD made unnecessary, and installed files that differ from the registry. Run node scripts/vd-doctor.mjs; no dependencies.",
+      "files": [
+        {
+          "path": "registry/vd-doctor.mjs",
+          "target": "~/scripts/vd-doctor.mjs",
           "type": "registry:file"
         }
       ]
@@ -1149,12 +1168,17 @@
     {
       "name": "icon-square-arrow-out-up-right",
       "type": "registry:ui",
-      "title": "Square Arrow Out Up Right Icon",
-      "description": "Square Arrow Out Up Right Icon component",
+      "title": "Square Arrow Out Up Right Icon (deprecated)",
+      "description": "Square Arrow Out Up Right Icon (deprecated) component",
       "files": [
         {
           "path": "src-v2/icons/SquareArrowOutUpRightIcon.tsx",
           "target": "src/components/icons/SquareArrowOutUpRightIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
+          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1725,6 +1749,11 @@
           "type": "registry:ui"
         },
         {
+          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
+          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src-v2/icons/ThumbtackIcon.tsx",
           "target": "src/components/icons/ThumbtackIcon.tsx",
           "type": "registry:ui"
@@ -1742,11 +1771,6 @@
         {
           "path": "src-v2/icons/ArrowRightLongIcon.tsx",
           "target": "src/components/icons/ArrowRightLongIcon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src-v2/icons/ArrowUpRightFromSquareIcon.tsx",
-          "target": "src/components/icons/ArrowUpRightFromSquareIcon.tsx",
           "type": "registry:ui"
         },
         {
@@ -3612,6 +3636,7 @@
         "@vital-design/font-roboto",
         "@vital-design/font-noto-sans-tc",
         "@vital-design/vital-design-skills",
+        "@vital-design/vd-doctor",
         "@vital-design/starter-react"
       ]
     }

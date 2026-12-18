@@ -89,8 +89,11 @@ function DefaultBrand() {
   );
 }
 
-const headerActionButtonClass =
-  'size-8 overflow-visible rounded-md p-0! [&_[data-icon]]:size-5!';
+const headerActionButtonClass = cn(
+  'size-8 overflow-visible rounded-md p-0! [&_[data-icon]]:size-5!',
+  'hover:not-disabled:not-data-[disabled]:before:bg-grayscale-opacity-200',
+  'hover:not-disabled:not-data-[disabled]:text-grayscale-700',
+);
 
 function HeaderActions() {
   return (
@@ -145,7 +148,7 @@ function NavUser() {
                   'ease-(--motion-easing-in)',
                   'hover:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                   'active:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
-                  'data-popup-open:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
+                  'aria-[haspopup=menu]:aria-expanded:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]',
                   'data-[state=open]:bg-[color-mix(in_srgb,var(--primary-700)_10%,transparent)]!',
                 )}
               />

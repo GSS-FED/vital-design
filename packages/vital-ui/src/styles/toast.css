@@ -1,5 +1,7 @@
 @layer ui-sdk, theme, base, components, utilities;
 
+@import './icons.css';
+
 @layer components {
   /* Figma Toast: result feedback, top center, gone after 5s (the SDK's
      default duration). 32px high, radius 4, white 14/20/500 text on the

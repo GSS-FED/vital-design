@@ -62,13 +62,39 @@ before_script:
   - npm i -g pnpm@${PNPM_VERSION}
   - pnpm install --frozen-lockfile
 
+# Type check, lint, and unit tests. tsc -b needs visual/fixtures/manifest.json,
+# which is gitignored and written by visual:prepare.
 test-job:
   stage: test
   script:
+    - pnpm run visual:prepare
+    - pnpm exec tsc -b --pretty false
+    - pnpm run lint
     - pnpm run test
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
+
+# Docs app: Oxlint (with apps/docs/.oxlintrc.json) and tsc. Both scripts first
+# run codegen, which writes the gitignored files the docs import
+# (previews/__sources__.ts, contract/__data__.ts, .source).
+docs-check-job:
+  stage: test
+  script:
+    - pnpm docs:lint
+    - pnpm docs:typecheck
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - apps/docs/**/*
+        - src-v2/**/*
+        - registry/**/*
+        - tokens/**/*
+        - packages/vital-ui/**/*
+        - package.json
+        - pnpm-lock.yaml
+        - .gitlab/.gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main"'
 
 # Experimental @fed/vital-ui: browser tests that render the same screens
 # with plain HTML and each @ui-sdk runtime, compare their computed styles, and
@@ -177,6 +203,10 @@ visual-diff:
       - visual-report/
     reports:
       junit: visual-junit.xml
+  # Kept on purpose. The baseline is always the target branch, and there is no
+  # way to accept a new baseline inside an MR, so an MR that changes visuals on
+  # purpose would always fail here and could never merge (the project requires
+  # a successful pipeline). Reviewers read the report instead.
   allow_failure: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -338,6 +368,7 @@ registry-smoke-job:
   stage: registry-validate
   needs: []
   script:
+    - &registry-ca export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}"
     - pnpm run registry:smoke
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -348,3 +379,18 @@ registry-smoke-job:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes: *registry-changes
       allow_failure: true
+
+# Build registry assets with the repository toolchain, then run the consumer
+# install, build and doctor checks on each minimum supported Node release.
+registry-min-node-job:
+  stage: registry-validate
+  needs: []
+  parallel:
+    matrix:
+      - CONSUMER_NODE: ["20.19.0", "22.12.0"]
+  script:
+    - *registry-ca
+    - pnpm run registry:build
+    - npm exec --yes --package="node@${CONSUMER_NODE}" -- node --import tsx scripts/smoke-registry.ts
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'

@@ -66,7 +66,6 @@ import { PlusIcon } from '@/icons/PlusIcon';
 import { ShieldCheckIcon } from '@/icons/ShieldCheckIcon';
 import { SidebarIcon } from '@/icons/SidebarIcon';
 import { SpinnerIcon } from '@/icons/SpinnerIcon';
-import { SquareArrowOutUpRightIcon } from '@/icons/SquareArrowOutUpRightIcon';
 import { ThumbtackIcon } from '@/icons/ThumbtackIcon';
 import { ThumbtackSolidIcon } from '@/icons/ThumbtackSolidIcon';
 import { UserIcon } from '@/icons/UserIcon';
@@ -154,10 +153,6 @@ const icons: IconEntry[] = [
   { name: 'ShieldCheckIcon', Icon: ShieldCheckIcon },
   { name: 'SidebarIcon', Icon: SidebarIcon },
   { name: 'SpinnerIcon', Icon: SpinnerIcon },
-  {
-    name: 'SquareArrowOutUpRightIcon',
-    Icon: SquareArrowOutUpRightIcon,
-  },
   { name: 'ThumbtackIcon', Icon: ThumbtackIcon },
   { name: 'ThumbtackSolidIcon', Icon: ThumbtackSolidIcon },
   { name: 'UserIcon', Icon: UserIcon },

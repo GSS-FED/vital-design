@@ -18,7 +18,7 @@ type Ghost = {
   maxSize: number;
 };
 
-function pointerClientX(
+export function pointerClientX(
   event: globalThis.MouseEvent | globalThis.TouchEvent,
 ) {
   if ('touches' in event) {
@@ -31,7 +31,7 @@ function pointerClientX(
   return event.clientX;
 }
 
-function clampedGhostWidth(ghost: Ghost, clientX: number) {
+export function clampedGhostWidth(ghost: Ghost, clientX: number) {
   return Math.min(
     Math.max(ghost.size + clientX - ghost.startX, ghost.minSize),
     ghost.maxSize,

@@ -18,6 +18,7 @@ const rangeStep = (length: number, step: number) => {
 };
 
 type TimeColumnProps = {
+  label: string;
   values: number[];
   selected: number;
   disabled?: boolean;
@@ -28,6 +29,7 @@ type TimeColumnProps = {
 };
 
 function TimeColumn({
+  label,
   values,
   selected,
   disabled,
@@ -63,6 +65,7 @@ function TimeColumn({
       ref={listRef}
       data-slot="time-picker-column"
       role="listbox"
+      aria-label={label}
       aria-disabled={disabled || undefined}
       className={cn(
         'box-border h-full w-14 snap-y snap-proximity overflow-y-auto text-sm leading-5',
@@ -120,6 +123,20 @@ export type TimePickerProps = Omit<
   minuteStep?: number;
   secondStep?: number;
   disabled?: boolean;
+  /** Accessible names for the hour, minute, and second listboxes. */
+  labels?: Partial<TimePickerLabels>;
+};
+
+export type TimePickerLabels = {
+  hours: string;
+  minutes: string;
+  seconds: string;
+};
+
+const defaultLabels: TimePickerLabels = {
+  hours: 'Hours',
+  minutes: 'Minutes',
+  seconds: 'Seconds',
 };
 
 const TimePicker = function TimePicker({
@@ -130,6 +147,7 @@ const TimePicker = function TimePicker({
   minuteStep = 1,
   secondStep = 1,
   disabled,
+  labels,
   className,
   ref,
   ...props
@@ -167,12 +185,14 @@ const TimePicker = function TimePicker({
       {...props}
     >
       <TimeColumn
+        label={labels?.hours ?? defaultLabels.hours}
         values={hours}
         selected={currentHours}
         disabled={disabled}
         onSelect={(h) => emit(h, currentMinutes, currentSeconds)}
       />
       <TimeColumn
+        label={labels?.minutes ?? defaultLabels.minutes}
         values={minutes}
         selected={currentMinutes}
         disabled={disabled}
@@ -180,6 +200,7 @@ const TimePicker = function TimePicker({
       />
       {showSeconds ? (
         <TimeColumn
+          label={labels?.seconds ?? defaultLabels.seconds}
           values={seconds}
           selected={currentSeconds}
           disabled={disabled}

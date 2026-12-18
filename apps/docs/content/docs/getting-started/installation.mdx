@@ -5,13 +5,13 @@ description: Install Vittal Design in your React project.
 
 ## Prerequisites
 
-- Node.js 18+
+- New Vite projects require Node.js `^20.19.0 || >=22.12.0`. For existing projects, check the Node.js requirements of your build tools and the shadcn CLI.
 - React 19
 - Tailwind CSS 4
 
 ## Start a new project
 
-One command creates a Vite + React project with Vittal Design set up: the theme, `cn`, icons, the Roboto and Noto Sans TC variable fonts, and the [design lint](/docs/getting-started/design-lint) (`vital-design.lint.json` and `.oxlintrc.json`, so `npx oxlint` works right away), plus the `use-vital-design` and `upgrade-vital-design` agent skills in `.agents/skills/`. It also declares the `@vital-design` registry in `components.json`.
+One command creates a Vite + React project with Vittal Design set up: the theme, `cn`, icons, the Roboto and Noto Sans TC variable fonts, and the [design lint](/docs/getting-started/design-lint) (`vital-design.lint.json` and `.oxlintrc.json`, so `npx oxlint` works right away), plus the `use-vital-design` and `upgrade-vital-design` agent skills in `.agents/skills/` and [`vd-doctor`](/docs/getting-started/vd-doctor), which checks the setup. It also declares the `@vital-design` registry in `components.json`.
 
 ```bash
 npx shadcn@latest init --template vite --name my-app \

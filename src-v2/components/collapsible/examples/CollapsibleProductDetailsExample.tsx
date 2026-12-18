@@ -15,7 +15,9 @@ export function CollapsibleProductDetailsExample() {
         <div className="font-medium text-grayscale-opacity-900">
           Vittal Design Hoodie
         </div>
-        <div className="text-sm text-grayscale-opacity-600">$48</div>
+        <div className="text-body text-grayscale-opacity-600">
+          $48
+        </div>
       </div>
       <Collapsible className="space-y-2">
         <CollapsibleTrigger

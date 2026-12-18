@@ -29,6 +29,10 @@ component must remember a selected option as component state, use
 
 Label it with `Field` and `FieldLabel`, and pair the label's `htmlFor`
 with the `AutocompleteInput` `id`. Add `field` from the registry too.
+`AutocompleteTrigger` and `AutocompleteClear` supply “Open options” and
+“Clear input” only when they render their default icons. Custom text
+becomes the button’s accessible name. Use `aria-label` or `aria-labelledby`
+to localise the default names or to name a custom icon-only button.
 
 ## Modes
 

@@ -36,7 +36,7 @@ const states = [
 
 export function ComboboxStatesExample() {
   return (
-    <div className="grid w-fit grid-cols-[auto_15rem] items-center gap-x-6 gap-y-3 text-sm text-grayscale-opacity-700">
+    <div className="grid w-fit grid-cols-[auto_15rem] items-center gap-x-6 gap-y-3 text-body text-grayscale-opacity-700">
       {states.map(({ label, props }) => (
         <div key={label} className="contents">
           <span>{label}</span>

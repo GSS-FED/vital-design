@@ -1,8 +1,10 @@
 'use client';
 
+import { Field } from '@/components/field/Field';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   SelectItemCheckbox,
   SelectItemText,
@@ -20,13 +22,14 @@ export function SelectMultipleExample() {
   const [values, setValues] = useState<string[]>([]);
 
   return (
-    <div className="w-60">
+    <Field className="w-60">
       <Select
         multiple
         items={frameworks}
         value={values}
         onValueChange={setValues}
       >
+        <SelectFieldLabel>Frameworks</SelectFieldLabel>
         <SelectTrigger placeholder="Select options" />
         <SelectContent>
           {frameworks.map((item) => (
@@ -37,6 +40,6 @@ export function SelectMultipleExample() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

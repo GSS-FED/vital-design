@@ -10,7 +10,7 @@ const states = [
 
 export function ChipStatesExample() {
   return (
-    <div className="grid grid-cols-[auto_auto_auto] items-center justify-items-start gap-x-6 gap-y-3 text-sm text-grayscale-opacity-700">
+    <div className="grid grid-cols-[auto_auto_auto] items-center justify-items-start gap-x-6 gap-y-3 text-body text-grayscale-opacity-700">
       {states.map(({ label, selected }) => (
         <div key={label} className="contents">
           <span>{label}</span>

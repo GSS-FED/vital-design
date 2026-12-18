@@ -95,6 +95,25 @@
           專案封存後仍保留所有檔案與留言，成員可以檢視但不能修改；需要時可以由管理員還原。
         </label>
       </section>
+
+      <section class="cg-case">
+        <h2>原生 input</h2>
+        <p>沒有 runtime 時，用 <code>&lt;input type="checkbox" data-slot="checkbox"&gt;</code>，樣式看 <code>:checked</code>、<code>:indeterminate</code>（用 JS 設 <code>indeterminate</code>）和 <code>:disabled</code>。input 裡放不了 <code>checkbox-indicator</code>，勾和橫線直接畫在 input 上。</p>
+        <div class="cg-matrix" style="--cg-cols: 3">
+          <span></span><span class="cg-label">沒勾</span><span class="cg-label">勾選</span><span class="cg-label">部分勾選</span>
+          <span class="cg-label">可用</span>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" /> 寄信</label>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" checked /> 寄信</label>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" data-indeterminate /> 全部專案</label>
+          <span class="cg-label">停用</span>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" disabled /> 寄信</label>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" checked disabled /> 寄信</label>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" data-indeterminate disabled /> 全部專案</label>
+          <span class="cg-label">錯誤</span>
+          <label data-slot="choice"><input type="checkbox" data-slot="checkbox" aria-invalid="true" /> 我同意服務條款</label>
+          <span></span><span></span>
+        </div>
+      </section>
     </main>
     <script type="module" src="./gallery.ts"></script>
   </body>

@@ -27,7 +27,7 @@ function PositionScene({ position }: { position: ToastPosition }) {
   return (
     <ToastProvider toastManager={toast} position={position}>
       <div className="flex min-h-35 flex-col gap-3 rounded border border-grayscale-opacity-200 bg-background p-4">
-        <p className="font-sans text-xs text-grayscale-opacity-600">
+        <p className="font-sans text-caption-2 text-grayscale-opacity-600">
           position: {position}
         </p>
         <Button

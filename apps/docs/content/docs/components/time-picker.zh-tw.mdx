@@ -20,6 +20,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `TimePicker` 接受 `Date`，也送出 `Date`。只會改時、分、秒；`value` 的日期部分會保留。
 
+三個 listbox 預設使用英文無障礙名稱「Hours」、「Minutes」與「Seconds」。請用 `labels` 在地化。
+
 ## 只顯示時與分 [#hours-and-minutes-only]
 
 <ComponentPreview name="TimePickerHoursMinutesOnlyExample">
@@ -75,13 +77,14 @@ const [value, setValue] = useState<Date>();
 
 ## Props [#props]
 
-| Prop            | Type                    | Default | 說明                                                                 |
-| --------------- | ----------------------- | ------- | -------------------------------------------------------------------- |
-| `value`         | `Date`                  | —       | 目前時間。只呈現時／分／秒；送出時保留日期部分。                     |
-| `onValueChange` | `(value: Date) => void` | —       | 以帶有所選時間的新 `Date` 呼叫。日期部分沿用 `value`，否則設為今天。 |
-| `showSeconds`   | `boolean`               | `true`  | `false` 時隱藏秒欄。                                                 |
-| `hourStep`      | `number`                | `1`     | 小時值的間隔（例如 `2` → `0, 2, 4, …, 22`）。                        |
-| `minuteStep`    | `number`                | `1`     | 分鐘值的間隔。                                                       |
-| `secondStep`    | `number`                | `1`     | 秒值的間隔。                                                         |
-| `disabled`      | `boolean`               | `false` | 停用所有互動。                                                       |
-| `className`     | `string`                | —       | root 上的額外 class。用來覆寫高度（例如 `h-60`）。                   |
+| Prop            | Type                                                           | Default      | 說明                                                                 |
+| --------------- | -------------------------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| `value`         | `Date`                                                         | —            | 目前時間。只呈現時／分／秒；送出時保留日期部分。                     |
+| `onValueChange` | `(value: Date) => void`                                        | —            | 以帶有所選時間的新 `Date` 呼叫。日期部分沿用 `value`，否則設為今天。 |
+| `showSeconds`   | `boolean`                                                      | `true`       | `false` 時隱藏秒欄。                                                 |
+| `hourStep`      | `number`                                                       | `1`          | 小時值的間隔（例如 `2` → `0, 2, 4, …, 22`）。                        |
+| `minuteStep`    | `number`                                                       | `1`          | 分鐘值的間隔。                                                       |
+| `secondStep`    | `number`                                                       | `1`          | 秒值的間隔。                                                         |
+| `disabled`      | `boolean`                                                      | `false`      | 停用所有互動。                                                       |
+| `labels`        | `Partial<{ hours: string; minutes: string; seconds: string }>` | 英文欄位名稱 | 每個 listbox 的無障礙名稱。                                          |
+| `className`     | `string`                                                       | —            | root 上的額外 class。用來覆寫高度（例如 `h-60`）。                   |

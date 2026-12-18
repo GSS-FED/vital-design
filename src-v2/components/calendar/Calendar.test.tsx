@@ -1,9 +1,11 @@
 import {
+  act,
   fireEvent,
   queryByAttribute,
   render,
   screen,
 } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Calendar } from './Calendar';
 
@@ -146,6 +148,26 @@ describe('Calendar', () => {
     expect(arg?.getMonth()).toBe(5);
   });
 
+  it('clamps previous year jumps to startMonth', () => {
+    const onMonthChange = vi.fn<(value: Date) => void>();
+    render(
+      <Calendar
+        mode="single"
+        defaultMonth={FIXED}
+        startMonth={new Date(2023, 6)}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /previous year/i }),
+    );
+
+    const arg = onMonthChange.mock.calls[0]?.[0];
+    expect(arg?.getFullYear()).toBe(2023);
+    expect(arg?.getMonth()).toBe(6);
+  });
+
   it('renders custom month and year dropdown triggers in dropdown caption layout', () => {
     render(
       <Calendar
@@ -177,5 +199,94 @@ describe('Calendar', () => {
     expect(
       screen.getByRole('button', { name: /january 5/i }),
     ).toBeDisabled();
+  });
+
+  it('selects a month from the dropdown and closes it', async () => {
+    const user = userEvent.setup();
+    const onMonthChange = vi.fn<(value: Date) => void>();
+    render(
+      <Calendar
+        mode="single"
+        defaultMonth={FIXED}
+        captionLayout="dropdown"
+        startMonth={new Date(2020, 0)}
+        endMonth={new Date(2030, 11)}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: /choose the month/i }),
+    );
+    await user.click(screen.getByRole('button', { name: 'March' }));
+
+    const arg = onMonthChange.mock.calls[0]?.[0];
+    expect(arg?.getFullYear()).toBe(2024);
+    expect(arg?.getMonth()).toBe(2);
+    expect(
+      screen.getByRole('button', { name: /choose the month/i }),
+    ).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('selects a year and centers the selected year in the open list', async () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(
+      (callback) => {
+        frames.push(callback);
+        return frames.length;
+      },
+    );
+    const user = userEvent.setup();
+    const onMonthChange = vi.fn<(value: Date) => void>();
+    render(
+      <Calendar
+        mode="single"
+        defaultMonth={FIXED}
+        captionLayout="dropdown"
+        startMonth={new Date(2020, 0)}
+        endMonth={new Date(2030, 11)}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: /choose the year/i }),
+    );
+    act(() => {
+      frames.shift()?.(0);
+      frames.shift()?.(0);
+    });
+    await user.click(screen.getByRole('button', { name: '2026' }));
+
+    const arg = onMonthChange.mock.calls[0]?.[0];
+    expect(arg?.getFullYear()).toBe(2026);
+    expect(arg?.getMonth()).toBe(0);
+  });
+
+  it('renders week numbers and range modifiers', () => {
+    render(
+      <Calendar
+        mode="range"
+        defaultMonth={FIXED}
+        showWeekNumber
+        selected={{
+          from: new Date(2024, 0, 15),
+          to: new Date(2024, 0, 17),
+        }}
+      />,
+    );
+
+    expect(screen.getAllByRole('rowheader').length).toBeGreaterThan(
+      0,
+    );
+    expect(
+      screen.getByRole('button', { name: /january 15/i }),
+    ).toHaveAttribute('data-range-start', 'true');
+    expect(
+      screen.getByRole('button', { name: /january 16/i }),
+    ).toHaveAttribute('data-range-middle', 'true');
+    expect(
+      screen.getByRole('button', { name: /january 17/i }),
+    ).toHaveAttribute('data-range-end', 'true');
   });
 });

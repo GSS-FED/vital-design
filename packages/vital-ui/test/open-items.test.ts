@@ -26,12 +26,12 @@ test('normalizes the rules repo remote', () => {
   expect(normalizeRepoUrl(`${RULES_REPO}.git`)).toBe(RULES_REPO);
   expect(
     normalizeRepoUrl(
-      'git@git.gss.com.tw:wendy_lee/vittal-design-rules.git',
+      'git@git.gss.com.tw:FED/vittal-design-rules.git',
     ),
   ).toBe(RULES_REPO);
   expect(
     normalizeRepoUrl(
-      'ssh://git@git.gss.com.tw/wendy_lee/vittal-design-rules.git',
+      'ssh://git@git.gss.com.tw/FED/vittal-design-rules.git',
     ),
   ).toBe(RULES_REPO);
 });

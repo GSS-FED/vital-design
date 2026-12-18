@@ -10,7 +10,8 @@
 ```bash
 # 元件庫
 pnpm install               # 安裝依賴
-pnpm run dev               # v1（src/）的 Storybook (port 6006)；v2 用 docs:dev 或 fixtures:dev
+pnpm run dev               # 文件站 dev server（同 docs:dev，port 3000）
+pnpm run storybook:dev     # v1（src/）的 Storybook (port 6006)；v2 也可用 fixtures:dev
 pnpm run build             # 建置元件庫
 pnpm run test              # 執行測試
 pnpm run test:coverage     # 計算測試覆蓋率
@@ -33,7 +34,8 @@ pnpm run registry:smoke    # 用 npm 最新版把整個 registry 裝進新專案
 
 # 文件站（apps/docs/）
 pnpm docs:dev              # Fumadocs dev server (port 3000)
-pnpm docs:lint             # 檢查 docs app 的 Oxlint 與 Next.js 規則（apps/docs/.oxlintrc.json）
+pnpm docs:lint             # 檢查 docs app 的 Oxlint 與 Next.js 規則（apps/docs/.oxlintrc.json）；先跑 codegen 產生 gitignore 的檔，CI 的 docs-check-job
+pnpm docs:typecheck        # docs app 的 tsc --noEmit（同樣先跑 codegen）；CI 的 docs-check-job
 pnpm docs:build            # 建置文件站靜態頁面（含 registry JSON → /r）
 pnpm docs:start            # 啟動生產環境文件站
 pnpm changelog:new <slug>  # 新增一則 changelog（en + zh-TW 兩個檔）
@@ -95,6 +97,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 - `src-v2/styles/` - 全域 CSS（`globals.css`）
 - 路徑別名：`@/` → `src-v2/`
 - `skills/` - 對外發佈給 consumer 專案 agent 的 skill（`use-vital-design` 開新專案、安裝與組合，`upgrade-vital-design` 把已安裝的 VD 升到 registry 目前版本，`migrate-to-vital-design` 把既有 app 分層改成 VD）；前兩個以 registry item `vital-design-skills` 發佈（`vital-design-base`、`vital-design-app` preset 會一起裝到 `.agents/skills/`），`migrate-to-vital-design` 是獨立的 registry item，preset 不裝，與 `.agents/skills/` 的 repo 內部維護 skill 分開；版型與文案規則不寫在這裡，由 vittal-design-rules 的 skill 負責
+- `registry/vd-doctor.mjs` - vd-doctor 原始檔（registry item `vd-doctor`，preset 裝成使用端的 `scripts/vd-doctor.mjs`）。純 JS、不能有依賴，檢查寫成 pack（`name`、`applies`、`checks`），`--pack` 可載入外部的 pack。`registry:smoke` 對 preset 新專案跑它，要 0 error、0 warning；改檢查項目時同步更新文件 `getting-started/vd-doctor`
 - `tokens/` - Design token 定義（Style Dictionary v5，三層結構）
   - `tokens/primitive/` - raw values（colors, typography, radius）
   - `tokens/semantic/` - intent-based（shadows, gradients, color aliases）
@@ -111,7 +114,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 - `apps/docs/components/vital-components.ts` - `'use client'` barrel，MDX 頁面可直接 import 元件做靜態 preview（無需 state 時使用）
 - `apps/docs/content/docs/` - MDX 文件內容（changelog.mdx 由 `content/changelog/` 產生、components/、blocks/、getting-started/、design-tokens/、registry/）
 - `apps/docs/content/changelog/` - 文件站 changelog（只寫給元件庫使用者，規則見「AI 行為指引」）。一則一對檔：`YYYY-MM-DD-HHmm-<slug>.mdx` + `.zh-tw.mdx`，用 `pnpm changelog:new <slug>` 建立；frontmatter 只有 `title`。頁面依檔名的月份分組（`## Month YYYY`），組內每則是 `### title`、依檔名時間新的在上；內文的小標從 `####` 開始。`apps/docs/scripts/changelog.mts` 在 docs dev/build 前把它們組成 `content/docs/changelog.mdx` 與 `changelog.zh-tw.mdx`（gitignore，勿手改），缺任一語言就 build 失敗。這樣每個 MR 只新增檔案，不會在頁首互相衝突。不要接 semantic-release 或 npm 版號
-- `apps/docs/content/docs/experimental/` - 實驗性的 `@fed/vital-ui`（`packages/vital-ui`）文件，和 registry 是不同路線：`design-system`（CSS contract、給 agent 的檔案）與 `ui-sdk`（其中一種 runtime）。另有展示頁 `/zh-tw/showcase`（`app/zh-tw/showcase/`、`components/vd-showcase/`，不在 sidebar、`noindex`），在瀏覽器裡現場比對 `demo/showcase/` 各場景在四種 runtime 的 computed style。套件的 `demo/components/` 是一個元件一頁的 plain HTML 參考頁（`support.yaml` 的 `figmaLinks` 放 Figma 連結），打開時和 `test/components.test.ts` 都檢查 data-* 值合法、宣告的 slot 與值都有展示，並把樣式記成 `test/__snapshots__/components/*.txt`；輸出在 `/vital-ui/demo/components/`，orb 裡由 `.amp/services.yaml` 的 `contract` 服務開 portal。`pnpm vital-ui:build`（docs dev/build 前自動跑）建置套件的 `demo/` 成 iframe 用的靜態頁、複製 `llms.txt`／`support.yaml` 到 `public/vital-ui/`（設計規則不複製，只記在 `rules.lock.yaml` 釘住的 commit），並產生 `components/contract/__data__.ts`（都 gitignore）。不加 changelog
+- `apps/docs/content/docs/experimental/` - 實驗性的 `@fed/vital-ui`（`packages/vital-ui`）文件，和 registry 是不同路線：`design-system`（CSS contract、給 agent 的檔案）與 `ui-sdk`（其中一種 runtime）。另有展示頁 `/zh-tw/showcase`（`app/zh-tw/showcase/`、`components/vd-showcase/`，不在 sidebar、`noindex`），在瀏覽器裡現場比對 `demo/showcase/` 各場景在四種 runtime 的 computed style。套件的 `demo/components/` 是一個元件一頁的 plain HTML 參考頁（`support.yaml` 的 `figmaLinks` 放 Figma 連結），打開時和 `test/components.test.ts` 都檢查 data-_ 值合法、宣告的 slot 與值都有展示，並把樣式記成 `test/**snapshots**/components/_.txt`；輸出在 `/vital-ui/demo/components/`，orb 裡由 `.amp/services.yaml`的`contract` 服務開 portal。`pnpm vital-ui:build`（docs dev/build 前自動跑）建置套件的 `demo/`成 iframe 用的靜態頁、複製`llms.txt`／`support.yaml`到`public/vital-ui/`（設計規則不複製，只記在 `rules.lock.yaml`釘住的 commit），並產生`components/contract/**data**.ts`（都 gitignore）。不加 changelog
 - `apps/docs/lib/docs-page.tsx` - en 與 zh-tw 文件路由共用的頁面元件與 metadata（Next.js 的 page 檔只能 export Next.js 定義的欄位，所以不放在 `app/` 裡）
 - `apps/docs/source.config.ts` - Fumadocs MDX 設定（rehype-pretty-code）
 - `apps/docs/app/api/search/route.ts` - Orama 全文搜尋 API
@@ -132,11 +135,11 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 
 ### 分支策略
 
-| 分支      | 說明                                      | 合併規則                                |
-| --------- | ----------------------------------------- | --------------------------------------- |
-| `main`    | 文件站生產，受保護                        | 接受來自支援分支的 MR，合併後不刪除     |
-| `develop` | 舊整合分支，受保護；不部署 vittal.design  | 新工作不再使用                          |
-| 支援分支  | 功能/修復開發                             | 從 `main` 建立，MR 合併回 `main` 後刪除 |
+| 分支      | 說明                                     | 合併規則                                |
+| --------- | ---------------------------------------- | --------------------------------------- |
+| `main`    | 文件站生產，受保護                       | 接受來自支援分支的 MR，合併後不刪除     |
+| `develop` | 舊整合分支，受保護；不部署 vittal.design | 新工作不再使用                          |
+| 支援分支  | 功能/修復開發                            | 從 `main` 建立，MR 合併回 `main` 後刪除 |
 
 ### 支援分支命名規則
 
@@ -154,7 +157,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 
 - `public/r/` - 自動產生，勿手動編輯
 - `registry.json` - 自動產生，勿手動編輯（由 `registry/*.ts` 產生）
-- `vital-design.lint.json` - 對外發佈的設計系統 lint policy（registry item `vital-design-lint`）；只放 rules，路徑與 repo 專用設定放 `.oxlintrc.shadcn.json`。修改即改變 consumer 行為
+- `vital-design.lint.json` - 對外發佈的設計系統 lint policy（registry item `vital-design-lint`，連同 `vital-design.lint.mjs`：`@shadcn/lint` 沒有選項可做的 `vital-design/*` 規則）；只放 rules 與使用端 VD 資料夾（`components/ui`、`icons`、`blocks`）的 overrides，repo 的路徑與設定放 `.oxlintrc.shadcn.json`。修改即改變 consumer 行為
 - `registry/` - TypeScript source，新增/修改元件的 registry 定義於此，修改後執行 `registry:build`
 
 ### AI 行為指引
