@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-noto-sans-tc",
+  "title": "Noto Sans TC (variable)",
+  "description": "Loads Noto Sans TC as a variable font for --font-sans",
+  "type": "registry:font",
+  "font": {
+    "family": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+    "provider": "google",
+    "import": "Noto_Sans_TC",
+    "variable": "--font-sans",
+    "subsets": [
+      "chinese-traditional"
+    ],
+    "dependency": "@fontsource-variable/noto-sans-tc"
+  }
+}

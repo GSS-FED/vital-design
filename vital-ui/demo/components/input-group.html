@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>input-group：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="input-group">
+    <main class="cg-page">
+      <style>
+        .cg-group-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 280px);
+          gap: 24px;
+          align-items: start;
+        }
+      </style>
+
+      <section class="cg-case">
+        <h2>前綴圖示、後綴操作、單位</h2>
+        <p>前綴圖示是 <code>input-group-addon</code>（只是提示，不能點）；後綴操作放在 <code>data-align="inline-end"</code> 的 addon 裡，是有 aria-label 的 text icon-md 按鈕。幣別或單位用 <code>input-group-text</code>，可放前或後。圖示 20px，離邊 8。</p>
+        <div class="cg-group-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-email">公司信箱</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <span data-slot="input-group-addon">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.65 4.65h10.7a1.5 1.5 0 0 1 1.5 1.5v7.7a1.5 1.5 0 0 1-1.5 1.5H4.65a1.5 1.5 0 0 1-1.5-1.5v-7.7a1.5 1.5 0 0 1 1.5-1.5ZM3.5 5.75 10 10.6l6.5-4.85" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <input data-slot="input" id="cg-group-email" type="email" value="jiaying.lin@vittal.design" />
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-url">個人頁面</label>
+            <div data-slot="input-group" role="group" data-filled data-readonly>
+              <input data-slot="input" id="cg-group-url" readonly value="vittal.design/u/jiaying" />
+              <span data-slot="input-group-addon" data-align="inline-end">
+                <button data-slot="button" type="button" data-variant="text" data-size="icon-md" aria-label="複製連結"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M8.65 7.15h6.7a1.5 1.5 0 0 1 1.5 1.5v6.7a1.5 1.5 0 0 1-1.5 1.5h-6.7a1.5 1.5 0 0 1-1.5-1.5v-6.7a1.5 1.5 0 0 1 1.5-1.5ZM12.85 7.15v-2.5a1.5 1.5 0 0 0-1.5-1.5h-6.7a1.5 1.5 0 0 0-1.5 1.5v6.7a1.5 1.5 0 0 0 1.5 1.5h2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              </span>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-password">密碼</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <span data-slot="input-group-addon">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.15 8.65v-2a3.85 3.85 0 0 1 7.7 0v2M5.15 8.65h9.7a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9.7a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <input data-slot="input" id="cg-group-password" type="password" value="vittal-2027" />
+              <span data-slot="input-group-addon" data-align="inline-end">
+                <button data-slot="button" type="button" data-variant="text" data-size="icon-md" aria-label="顯示密碼"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><path d="M2.65 10s2.7-5.35 7.35-5.35S17.35 10 17.35 10 14.65 15.35 10 15.35 2.65 10 2.65 10Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><circle cx="10" cy="10" r="2.35" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
+              </span>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-allowance">每月交通補助</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <input data-slot="input" id="cg-group-allowance" inputmode="numeric" value="2000" />
+              <span data-slot="input-group-text">元</span>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-price">單價</label>
+            <div data-slot="input-group" role="group">
+              <span data-slot="input-group-text">NT$</span>
+              <input data-slot="input" id="cg-group-price" inputmode="decimal" placeholder="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>清除鈕</h2>
+        <p>空的 <code>input-clear</code> 會畫出圈 ✕，欄位有字時（<code>data-filled</code>）才顯示；後面接著後綴操作時兩者相隔 8。空白欄位的清除鈕是隱藏的。</p>
+        <div class="cg-group-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-clear-empty">空白（清除鈕隱藏）</label>
+            <div data-slot="input-group" role="group">
+              <input data-slot="input" id="cg-group-clear-empty" placeholder="輸入負責人" />
+              <button data-slot="input-clear" type="button" aria-label="清除負責人"></button>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-clear-filled">有字</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <input data-slot="input" id="cg-group-clear-filled" value="林佳穎" />
+              <button data-slot="input-clear" type="button" aria-label="清除負責人" data-filled></button>
+            </div>
+          </div>
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-clear-action">有字加後綴操作</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <input data-slot="input" id="cg-group-clear-action" value="王大明" />
+              <button data-slot="input-clear" type="button" aria-label="清除審核者" data-filled></button>
+              <span data-slot="input-group-addon" data-align="inline-end">
+                <button data-slot="button" type="button" data-variant="text" data-size="icon-md" aria-label="從成員選擇"><svg viewBox="0 0 20 20" aria-hidden="true" data-icon="inline-start"><circle cx="10" cy="7" r="3.35" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M3.65 16.35c.7-3 3.2-4.7 6.35-4.7s5.65 1.7 6.35 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>字數</h2>
+        <p><code>input-count</code> 放在 field 裡、控制項後面；有 <code>field-description</code> 時說明在前、字數在後，同一列左右排。超過上限時字數加 <code>data-invalid</code>、field 也標無效，外框跟著變紅。</p>
+        <div class="cg-group-grid">
+          <div data-slot="field">
+            <label data-slot="field-label" for="cg-group-nickname">暱稱</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <input data-slot="input" id="cg-group-nickname" value="林小穎" aria-describedby="cg-group-nickname-description" />
+            </div>
+            <p data-slot="field-description" id="cg-group-nickname-description">顯示在留言與提及中。</p>
+            <div data-slot="input-count">3/20</div>
+          </div>
+          <div data-slot="field" data-invalid>
+            <label data-slot="field-label" for="cg-group-status">狀態訊息</label>
+            <div data-slot="input-group" role="group" data-filled>
+              <input data-slot="input" id="cg-group-status" value="本週出差，訊息會晚點回覆，急事請直接撥我的手機" aria-invalid="true" data-invalid />
+              <button data-slot="input-clear" type="button" aria-label="清除狀態訊息" data-filled></button>
+            </div>
+            <div data-slot="input-count" data-invalid>23/20</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>停用</h2>
+        <p>input 加 <code>disabled</code>：底色變灰，圖示和單位變淡。</p>
+        <div class="cg-group-grid">
+          <div data-slot="field" data-disabled>
+            <label data-slot="field-label" for="cg-group-disabled-email">公司信箱</label>
+            <div data-slot="input-group" role="group" data-disabled data-filled>
+              <span data-slot="input-group-addon">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.65 4.65h10.7a1.5 1.5 0 0 1 1.5 1.5v7.7a1.5 1.5 0 0 1-1.5 1.5H4.65a1.5 1.5 0 0 1-1.5-1.5v-7.7a1.5 1.5 0 0 1 1.5-1.5ZM3.5 5.75 10 10.6l6.5-4.85" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <input data-slot="input" id="cg-group-disabled-email" type="email" disabled data-disabled value="jiaying.lin@vittal.design" />
+            </div>
+          </div>
+          <div data-slot="field" data-disabled>
+            <label data-slot="field-label" for="cg-group-disabled-allowance">每月交通補助</label>
+            <div data-slot="input-group" role="group" data-disabled data-filled>
+              <input data-slot="input" id="cg-group-disabled-allowance" disabled data-disabled value="2000" />
+              <span data-slot="input-group-text">元</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dialog：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="dialog">
+    <!-- Open dialogs, drawn in the page: gallery.css (.cg-overlay) puts each
+         backdrop and panel in a box instead of over the window. -->
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>小（small，360）</h2>
+        <p>訊息或一兩個欄位。</p>
+        <div class="cg-overlay" style="height: 240px">
+          <div data-slot="dialog-backdrop" data-open></div>
+          <div role="dialog" aria-modal="true" aria-label="封存專案" data-slot="dialog-content" data-size="small" data-open>
+            <div data-slot="dialog-header">
+              <h2 data-slot="dialog-title">封存專案</h2>
+            </div>
+            <div data-slot="dialog-body">
+              確定要封存「官網改版」嗎？封存後成員仍可檢視。
+            </div>
+            <div data-slot="dialog-footer">
+              <button type="button" data-slot="button" data-theme="default">取消</button>
+              <button type="button" data-slot="button" data-theme="primary">儲存</button>
+            </div>
+            <button type="button" data-slot="dialog-close" aria-label="關閉"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>中（預設，600）</h2>
+        <p>表單。省略 <code>data-size</code>。</p>
+        <div class="cg-overlay" style="height: 300px">
+          <div data-slot="dialog-backdrop" data-open></div>
+          <div role="dialog" aria-modal="true" aria-label="編輯專案" data-slot="dialog-content" data-open>
+            <div data-slot="dialog-header">
+              <h2 data-slot="dialog-title">編輯專案</h2>
+              <p data-slot="dialog-description">可以之後在專案設定裡修改。</p>
+            </div>
+            <div data-slot="dialog-body">
+              <div data-slot="field">
+                <label data-slot="field-label" for="cg-dialog-name-1">專案名稱</label>
+                <input id="cg-dialog-name-1" data-slot="input" data-filled value="官網改版" />
+              </div>
+            </div>
+            <div data-slot="dialog-footer">
+              <button type="button" data-slot="button" data-theme="default">取消</button>
+              <button type="button" data-slot="button" data-theme="primary">儲存</button>
+            </div>
+            <button type="button" data-slot="dialog-close" aria-label="關閉"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>大（large，800）</h2>
+        <p>長表單，或表單加小表格。</p>
+        <div class="cg-overlay" style="height: 260px">
+          <div data-slot="dialog-backdrop" data-open></div>
+          <div role="dialog" aria-modal="true" aria-label="編輯專案" data-slot="dialog-content" data-size="large" data-open>
+            <div data-slot="dialog-header">
+              <h2 data-slot="dialog-title">編輯專案</h2>
+            </div>
+            <div data-slot="dialog-body">
+              <div data-slot="field">
+                <label data-slot="field-label" for="cg-dialog-name-2">專案名稱</label>
+                <input id="cg-dialog-name-2" data-slot="input" data-filled value="官網改版" />
+              </div>
+            </div>
+            <div data-slot="dialog-footer">
+              <button type="button" data-slot="button" data-theme="default">取消</button>
+              <button type="button" data-slot="button" data-theme="primary">儲存</button>
+            </div>
+            <button type="button" data-slot="dialog-close" aria-label="關閉"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>最大（max，1200）</h2>
+        <p>多步驟或兩欄；視窗不夠寬時縮到距左右各 40px。這裡比頁面內容寬，框內可以左右捲動。</p>
+        <div class="cg-overlay" style="height: 260px">
+          <div data-slot="dialog-backdrop" data-open></div>
+          <div role="dialog" aria-modal="true" aria-label="編輯專案" data-slot="dialog-content" data-size="max" data-open>
+            <div data-slot="dialog-header">
+              <h2 data-slot="dialog-title">編輯專案</h2>
+            </div>
+            <div data-slot="dialog-body">
+              <div data-slot="field">
+                <label data-slot="field-label" for="cg-dialog-name-3">專案名稱</label>
+                <input id="cg-dialog-name-3" data-slot="input" data-filled value="官網改版" />
+              </div>
+            </div>
+            <div data-slot="dialog-footer">
+              <button type="button" data-slot="button" data-theme="default">取消</button>
+              <button type="button" data-slot="button" data-theme="primary">儲存</button>
+            </div>
+            <button type="button" data-slot="dialog-close" aria-label="關閉"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>沒有 footer</h2>
+        <p>只看資訊時可以不放按鈕，用右上角的 ✕ 關閉（<code>dialog-close</code> 放在 <code>dialog-content</code> 最後，空的時候畫出 ✕）。</p>
+        <div class="cg-overlay" style="height: 200px">
+          <div data-slot="dialog-backdrop" data-open></div>
+          <div role="dialog" aria-modal="true" aria-label="專案資訊" data-slot="dialog-content" data-size="small" data-open>
+            <div data-slot="dialog-header">
+              <h2 data-slot="dialog-title">專案資訊</h2>
+            </div>
+            <div data-slot="dialog-body">
+              建立者：王大明<br />建立時間：2026/03/18
+            </div>
+            <button type="button" data-slot="dialog-close" aria-label="關閉"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-roboto",
+  "title": "Roboto (variable)",
+  "description": "Loads Roboto as a variable font for --font-sans",
+  "type": "registry:font",
+  "font": {
+    "family": "'Roboto Variable', 'Noto Sans TC Variable', Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+    "provider": "google",
+    "import": "Roboto",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/roboto"
+  }
+}

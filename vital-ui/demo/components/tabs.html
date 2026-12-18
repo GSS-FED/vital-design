@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tabs：Vital UI</title>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="/vital-ui/demo/assets/gallery-Ber4kBit.js"></script>
+    <link rel="stylesheet" crossorigin href="/vital-ui/demo/assets/gallery-CFDvgEaR.css">
+  </head>
+  <body data-component="tabs">
+    <main class="cg-page">
+      <section class="cg-case">
+        <h2>底線（預設）</h2>
+        <p>省略 <code>data-variant</code>。選中的分頁有 <code>data-selected</code>、<code>aria-selected="true"</code>，文字 primary、底下 3px 底線；停用的分頁 disabled 並有 <code>data-disabled</code>，半透明。分頁可以帶 badge。hover 文字變 primary，要用滑鼠看。</p>
+        <div data-slot="tabs">
+          <div data-slot="tabs-list" role="tablist" aria-label="設定分類">
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected>個人資料</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">通知<span data-slot="badge" data-size="md">3</span></button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">偏好</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" disabled data-disabled>帳單</button>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel">管理你的姓名、大頭貼與聯絡方式。</div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>共用滑動指示條</h2>
+        <p>放了 <code>tabs-indicator</code> 時，各分頁自己的底線會隱藏，改由指示條畫；@ui-sdk 用 <code>--active-tab-left</code>、<code>--active-tab-width</code> 定位它。這裡手寫這兩個值，對齊第二個分頁。</p>
+        <div data-slot="tabs">
+          <div data-slot="tabs-list" role="tablist" aria-label="專案檢視">
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">總覽</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected>工作項目</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">成員</button>
+            <span data-slot="tabs-indicator" aria-hidden="true" style="--active-tab-left: 64px; --active-tab-width: 72px"></span>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel">12 個進行中的工作項目。</div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>卡片樣式</h2>
+        <p>tabs-list 加 <code>data-bordered</code>（Figma Card style）：上、左留 12px，底下一條灰線，分頁文字 400。</p>
+        <div data-slot="tabs">
+          <div data-slot="tabs-list" role="tablist" aria-label="設定分類" data-bordered>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected>個人資料</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">通知<span data-slot="badge" data-size="md">3</span></button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">偏好</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" disabled data-disabled>帳單</button>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel">管理你的姓名、大頭貼與聯絡方式。</div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>直向</h2>
+        <p>直向只用卡片樣式（<code>data-bordered</code>）。tabs、tabs-list、tabs-tab、tabs-panel 都有 <code>data-orientation="vertical"</code>：清單寬 148、右邊一條灰線，選中的分頁右側畫直線。</p>
+        <div data-slot="tabs" data-orientation="vertical">
+          <div data-slot="tabs-list" role="tablist" aria-label="設定分類" aria-orientation="vertical" data-orientation="vertical" data-bordered>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-orientation="vertical">個人資料</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected data-orientation="vertical">通知<span data-slot="badge" data-size="md">3</span></button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-orientation="vertical">偏好</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" disabled data-disabled data-orientation="vertical">帳單</button>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel" data-orientation="vertical">選擇要用 Email、App 推播或兩者都收到通知。</div>
+        </div>
+      </section>
+
+      <section class="cg-case">
+        <h2>膠囊（pill）</h2>
+        <p>tabs 加 <code>data-variant="pill"</code>（Figma secondary tabs）：14px 文字，選中的分頁淺藍底、primary 文字；hover 灰底要用滑鼠看。</p>
+        <div data-slot="tabs" data-variant="pill">
+          <div data-slot="tabs-list" role="tablist" aria-label="狀態">
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="true" data-selected>全部</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">進行中<span data-slot="badge" data-size="md">12</span></button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1">已完成</button>
+            <button data-slot="tabs-tab" role="tab" type="button" aria-selected="false" tabindex="-1" disabled data-disabled>已封存</button>
+          </div>
+          <div data-slot="tabs-panel" role="tabpanel">共 28 個專案。</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
