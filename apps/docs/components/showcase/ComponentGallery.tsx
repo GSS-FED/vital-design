@@ -120,6 +120,7 @@ import {
   ToolbarSeparator,
 } from '@/components/toolbar/Toolbar';
 import { AngleDownIcon } from '@/icons/AngleDownIcon';
+import { AngleRightIcon } from '@/icons/AngleRightIcon';
 import { BellIcon } from '@/icons/BellIcon';
 import { CalendarDaysIcon } from '@/icons/CalendarDaysIcon';
 import { CheckIcon } from '@/icons/CheckIcon';
@@ -790,7 +791,7 @@ export function ComponentGallery({
   base?: string;
 }) {
   return (
-    <div className="not-prose my-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="not-prose my-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
       {items.map((slug) => {
         if (!(slug in previews)) {
           throw new Error(
@@ -800,19 +801,20 @@ export function ComponentGallery({
         return (
           <div
             key={slug}
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow hover:border-grayscale-opacity-300 hover:shadow-(--shadow-base) has-[a:focus-visible]:border-primary has-[a:focus-visible]:shadow-(--shadow-focus-ring-primary)"
+            className="group/gallery relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background motion-safe:transition-[border-color,box-shadow] dark:border-grayscale-300 hover:border-primary-200 dark:hover:border-primary-300 hover:shadow-(--shadow-base) has-[a:focus-visible]:border-primary has-[a:focus-visible]:shadow-(--shadow-focus-ring-primary)"
           >
             <div
               inert
-              className="flex h-44 items-center justify-center overflow-hidden bg-muted p-4"
+              className="flex min-h-32 flex-auto items-center justify-center bg-grayscale-100 px-3 py-4 sm:min-h-36"
             >
               {previews[slug]}
             </div>
             <a
               href={`${base}/${slug}`}
-              className="border-t border-border px-4 py-3 text-sm font-medium text-foreground outline-none after:absolute after:inset-0 group-hover:text-primary"
+              className="flex min-h-12 items-center justify-between gap-2 border-t border-border px-4 py-2 text-(length:--docs-text-body) font-medium text-foreground dark:text-grayscale-800 outline-none after:absolute after:inset-0 group-hover/gallery:text-primary-600 focus-visible:text-primary-600 dark:group-hover/gallery:text-primary-700 dark:focus-visible:text-primary-700"
             >
               {titleFor(slug)}
+              <AngleRightIcon className="size-4 text-grayscale-600 motion-safe:transition-transform motion-safe:group-hover/gallery:translate-x-0.5 motion-safe:group-focus-within/gallery:translate-x-0.5 group-hover/gallery:text-primary-600 group-focus-within/gallery:text-primary-600" />
             </a>
           </div>
         );
