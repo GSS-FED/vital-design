@@ -134,3 +134,54 @@
     font-weight: var(--font-weight-medium);
   }
 }
+
+@layer utilities {
+  .docs-search > div {
+    max-block-size: min(460px, 100dvh - 6rem);
+    overscroll-behavior: contain;
+    padding: 0.375rem;
+  }
+
+  .docs-search [data-result] {
+    flex-shrink: 0;
+    min-block-size: 2.75rem;
+    border-radius: var(--radius-md);
+    color: var(--docs-fg);
+
+    &[aria-selected='true'] {
+      background-color: var(--sidebar-accent);
+    }
+
+    & > p {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: var(--docs-leading-compact);
+    }
+
+    &[data-result='page'] > p {
+      font-size: var(--docs-text-body);
+      font-weight: var(--font-weight-semibold);
+      color: var(--foreground);
+    }
+
+    &[data-result='text'] > p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      color: var(--docs-fg);
+    }
+
+    & mark {
+      padding: 0.0625rem 0.125rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-50);
+      color: var(--primary-600);
+      box-decoration-break: clone;
+    }
+
+    &[aria-selected='true'] mark {
+      background-color: var(--primary-100);
+      color: var(--primary-700);
+    }
+  }
+}
