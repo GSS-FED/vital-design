@@ -3,6 +3,7 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useState } from 'react';
+import { DocsCodeBlock } from '~/components/docs/DocsCodeBlock';
 import { CopySourceButton } from '~/components/preview/CopySourceButton';
 import { demoSources } from './__data__';
 
@@ -15,7 +16,7 @@ const frameworks = [
 type Framework = (typeof frameworks)[number]['value'];
 
 const tabClass =
-  'cursor-pointer rounded-md px-3 py-1 font-medium text-grayscale-700 outline-none transition-colors hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm';
+  'cursor-pointer rounded-md max-sm:min-h-11 px-3 py-1 font-medium text-grayscale-700 focus-visible:outline-2 focus-visible:outline-primary-700 focus-visible:-outline-offset-2 transition-colors hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm';
 
 const codeClass =
   'overflow-auto bg-grayscale-100 p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent';
@@ -41,7 +42,7 @@ export function ContractScreen() {
         value={framework}
         onValueChange={(value) => setFramework(value as Framework)}
       >
-        <BaseTabs.List className="inline-flex w-fit items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-body">
+        <BaseTabs.List className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-body">
           {frameworks.map(({ value, label }) => (
             <BaseTabs.Tab
               key={value}
@@ -55,7 +56,7 @@ export function ContractScreen() {
       </BaseTabs.Root>
 
       <div className="overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background">
-        <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-4 py-2 text-caption-2 text-grayscale-700">
+        <div className="flex items-center justify-between gap-2 max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:[overflow-wrap:anywhere] border-b border-grayscale-opacity-200 px-4 py-2 text-caption-2 text-grayscale-700">
           <code>{binding}</code>
           <code>{source.file}</code>
         </div>
@@ -70,7 +71,9 @@ export function ContractScreen() {
           className="block h-[22rem] w-full border-0 border-b border-grayscale-opacity-200"
         />
         <div className="relative">
-          <CopySourceButton source={source.source} />
+          <div className="max-sm:flex max-sm:justify-end max-sm:border-b max-sm:border-border max-sm:p-1">
+            <CopySourceButton source={source.source} />
+          </div>
           <div
             className={`max-h-[28rem] ${codeClass}`}
             dangerouslySetInnerHTML={{ __html: source.html }}
@@ -87,14 +90,13 @@ export function ContractSource({
 }: {
   file: keyof typeof demoSources;
 }) {
-  const { source, html } = demoSources[file];
+  const { source, html, file: title } = demoSources[file];
   return (
-    <div className="not-prose relative my-6 overflow-hidden rounded-xl border border-grayscale-opacity-200">
-      <CopySourceButton source={source} />
+    <DocsCodeBlock title={title} source={source}>
       <div
-        className={codeClass}
+        className="[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:bg-transparent [&_code]:flex [&_code]:flex-col"
         dangerouslySetInnerHTML={{ __html: html }}
       />
-    </div>
+    </DocsCodeBlock>
   );
 }

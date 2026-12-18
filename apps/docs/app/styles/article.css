@@ -213,22 +213,6 @@
         }
       }
     }
-
-    & > figure.shiki {
-      border-radius: var(--radius-md);
-      background-color: var(--docs-bg-subtle);
-      box-shadow: none;
-
-      & pre {
-        font-size: var(--text-caption-1);
-        line-height: var(--docs-leading-code);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--sidebar-accent-foreground);
-        outline-offset: 2px;
-      }
-    }
   }
 
   /* Keep the two setup links together, ahead of the prerequisites. */

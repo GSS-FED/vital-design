@@ -6,6 +6,7 @@
 @import 'fumadocs-ui/css/preset.css';
 @import './styles/base.css';
 @import './styles/article.css';
+@import './styles/code.css';
 @import './styles/tables.css';
 @import './styles/navigation.css';
 

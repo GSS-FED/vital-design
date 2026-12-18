@@ -1,3 +1,4 @@
+import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import rehypePrettyCode from 'rehype-pretty-code';
 import type { Options } from 'rehype-pretty-code';
@@ -77,6 +78,18 @@ export const docs = defineDocs({
 
 export default defineConfig({
   mdxOptions: {
+    rehypeCodeOptions: {
+      ...rehypeCodeDefaultOptions,
+      transformers: [
+        ...(rehypeCodeDefaultOptions.transformers ?? []),
+        {
+          name: 'docs:code-language',
+          pre(node) {
+            node.properties['data-language'] = this.options.lang;
+          },
+        },
+      ],
+    },
     rehypePlugins: [
       [rehypePrettyCode, prettyCodeOptions],
       rehypeCodeAnnotation,
