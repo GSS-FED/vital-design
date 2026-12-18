@@ -179,6 +179,10 @@ Vittal Design 用 Base UI 的 `render` prop，不用 Radix 的 `asChild`：
 
 在 `onClick` 裡呼叫 `event.preventDefault()`，觸發器就不會切換。
 
+### 選單按鈕外觀 [#menu-button-appearance]
+
+`SidebarMenuButton` 與 `SidebarMenuSubButton` 傳 `appearance="cloud"` 會變成 cloud sidebar 的樣子：灰色文字、淺灰 hover，作用中的項目用主色文字表示，不填底色。cloud sidebar 系列 block 另外在選單項目上加一條邊緣標示。預設是 `appearance="default"`，兩個按鈕都會把值寫到 `data-appearance`。
+
 ### 根元素 [#root-element]
 
 `Sidebar` 渲染成 `<div>`。傳 `render={<aside />}` 或 `render={<nav aria-label="…" />}` 讓面板成為 landmark。行動版的面板是 Sheet 對話框，會忽略 `render`。

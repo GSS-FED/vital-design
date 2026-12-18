@@ -333,6 +333,44 @@ describe('Sidebar', () => {
     ).not.toHaveClass('bg-grayscale-600');
   });
 
+  it('renders the cloud appearance on menu and sub-menu buttons', () => {
+    render(
+      <SidebarProvider>
+        <SidebarMenuButton appearance="cloud" isActive>
+          Cloud
+        </SidebarMenuButton>
+        <SidebarMenuButton>Plain</SidebarMenuButton>
+        <SidebarMenuSubButton appearance="cloud">
+          Cloud sub
+        </SidebarMenuSubButton>
+        <SidebarMenuSubButton>Plain sub</SidebarMenuSubButton>
+      </SidebarProvider>,
+    );
+
+    for (const name of ['Cloud', 'Cloud sub']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('data-appearance', 'cloud');
+      expect(button).toHaveClass(
+        'text-grayscale-700',
+        'hover:bg-grayscale-opacity-200',
+        'data-[active=true]:bg-transparent',
+        'data-[active=true]:text-primary-500',
+      );
+      // The cloud look replaces the default fills instead of stacking.
+      expect(button).not.toHaveClass(
+        'hover:bg-grayscale-200',
+        'data-[active=true]:bg-grayscale-200',
+      );
+    }
+
+    for (const name of ['Plain', 'Plain sub']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('data-appearance', 'default');
+      expect(button).toHaveClass('hover:bg-grayscale-200');
+      expect(button).not.toHaveClass('text-grayscale-700');
+    }
+  });
+
   it('renders SidebarMenuButton outside a provider', () => {
     render(
       <SidebarMenuButton tooltip="Home">Home</SidebarMenuButton>,

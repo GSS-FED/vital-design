@@ -179,6 +179,10 @@ Pass `appearance="floating"` for the dark tab that sticks out of the panel's edg
 
 Call `event.preventDefault()` in `onClick` to stop the trigger from toggling.
 
+### Menu button appearance
+
+`SidebarMenuButton` and `SidebarMenuSubButton` take `appearance="cloud"` for the cloud sidebar look: grey text, a light grey hover, and an active item shown by primary text instead of a filled background. The cloud sidebar blocks pair it with an edge rail on the menu item. The default is `appearance="default"`, and both buttons write the value to `data-appearance`.
+
 ### Root element
 
 `Sidebar` renders a `<div>`. Pass `render={<aside />}` or `render={<nav aria-label="…" />}` to give the panel a landmark. On mobile the panel is a Sheet dialog and `render` is ignored.
