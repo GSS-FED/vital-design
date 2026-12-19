@@ -811,10 +811,10 @@ export function ComponentGallery({
             </div>
             <a
               href={`${base}/${slug}`}
-              className="flex min-h-12 items-center justify-between gap-2 border-t border-border px-4 py-2 text-(length:--docs-text-body) font-medium text-foreground dark:text-grayscale-800 outline-none after:absolute after:inset-0 group-hover/gallery:text-primary-600 focus-visible:text-primary-600 dark:group-hover/gallery:text-primary-700 dark:focus-visible:text-primary-700"
+              className="flex min-h-12 items-center justify-between gap-2 border-t border-border px-4 py-2 text-(length:--docs-text-body) font-medium text-foreground dark:text-grayscale-800 outline-none after:absolute after:inset-0 group-hover/gallery:text-(color:--docs-fg-link) focus-visible:text-(color:--docs-fg-link)"
             >
               {titleFor(slug)}
-              <AngleRightIcon className="size-4 text-grayscale-600 motion-safe:transition-transform motion-safe:group-hover/gallery:translate-x-0.5 motion-safe:group-focus-within/gallery:translate-x-0.5 group-hover/gallery:text-primary-600 group-focus-within/gallery:text-primary-600" />
+              <AngleRightIcon className="size-4 text-grayscale-600 motion-safe:transition-transform motion-safe:group-hover/gallery:translate-x-0.5 motion-safe:group-focus-within/gallery:translate-x-0.5 group-hover/gallery:text-(color:--docs-fg-link) group-focus-within/gallery:text-(color:--docs-fg-link)" />
             </a>
           </div>
         );

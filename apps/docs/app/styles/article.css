@@ -18,7 +18,6 @@
     }
   }
 
-  .docs-article-header > h1,
   #nd-page > article > .prose > h2 {
     font-family: var(--font-roboto-semibold), var(--docs-font-sans);
     font-weight: var(--font-weight-semibold);
@@ -67,7 +66,9 @@
 
     & > h1 {
       margin: 0;
+      font-family: var(--docs-font-sans);
       font-size: var(--docs-text-title);
+      font-weight: var(--font-weight-bold);
       letter-spacing: var(--tracking-tight);
       line-height: var(--docs-leading-title);
       text-wrap: balance;
@@ -148,8 +149,20 @@
       color: var(--docs-fg-list);
     }
 
-    & > :is(ul, ol) > li + li {
-      margin-block-start: 0.625rem;
+    & > :is(ul, ol),
+    & > blockquote > ul {
+      & > li + li {
+        margin-block-start: 0.75rem;
+      }
+
+      /* Prevent block margins from overriding the gap between items. */
+      & > li + li > :is(p, figure, div, pre):first-child {
+        margin-block-start: 0;
+      }
+
+      & > li:not(:last-child) > :is(p, figure, div, pre):last-child {
+        margin-block-end: 0;
+      }
     }
 
     & > :is(h2, h3) {
@@ -170,11 +183,27 @@
 
     & > h3 {
       font-size: var(--text-h2);
+    }
+
+    & > :is(h3, h4) {
       font-weight: var(--font-weight-medium);
     }
 
-    & > :is(p, ul, ol, blockquote, [data-docs-callout]) a {
+    &
+      a[href]:not(
+        .not-prose *,
+        [data-card],
+        [data-card] *,
+        h2 *,
+        h3 *,
+        h4 *,
+        h5 *,
+        h6 *
+      ) {
       color: var(--docs-fg-link);
+    }
+
+    & > :is(p, ul, ol, blockquote, [data-docs-callout]) a {
       font-weight: var(--font-weight-medium);
       text-decoration-thickness: from-font;
       text-underline-position: from-font;
@@ -193,10 +222,15 @@
     }
 
     & > :is(blockquote, [data-docs-callout]) {
-      border-inline-start: 2px solid var(--docs-callout-border);
-      border-radius: 0.5rem;
+      border: 1px solid
+        color-mix(
+          in srgb,
+          var(--docs-callout-border) 32%,
+          var(--background)
+        );
+      border-radius: 0.75rem;
+      padding: 1rem clamp(1rem, 3vw, 1.25rem);
       background-color: var(--docs-callout-bg);
-      padding: 1rem 1.25rem;
       color: var(--docs-fg);
       font-style: normal;
       font-weight: var(--font-weight-normal);
@@ -221,36 +255,79 @@
       }
     }
 
-    /* Keep Fumadocs icons, with one accent line shared by all notes. */
+    & > blockquote > p,
+    & > [data-docs-callout] .prose-no-margin > p {
+      text-wrap: pretty;
+    }
+
+    & > blockquote > p:is(:first-child, p + p) > strong:first-child,
+    & > [data-docs-callout] > div > p:first-child {
+      color: var(--foreground);
+      font-family: var(--font-roboto-semibold), var(--docs-font-sans);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--docs-leading-compact);
+    }
+
+    & > blockquote {
+      & > p {
+        margin-block: 0;
+      }
+
+      & > p:is(:first-child, p + p) > strong:first-child {
+        display: block;
+        margin-block-end: 0.25rem;
+      }
+
+      & > p + p {
+        margin-block-start: 0.875rem;
+        border-block-start: 1px solid var(--border);
+        padding-block-start: 0.875rem;
+      }
+    }
+
     & > [data-docs-callout] {
-      border-width: 0;
-      border-inline-start-width: 2px;
+      gap: 0.75rem;
       box-shadow: none;
 
       & > [role='none'] {
         display: none;
       }
 
-      & > svg {
-        flex-shrink: 0;
-        margin-block-start: 0.175rem;
-      }
-
       & .prose-no-margin {
         color: inherit;
+      }
+
+      &[data-docs-callout='info'] > svg {
+        color: var(--docs-fg-link);
+        fill: none;
       }
 
       &:is(
           [data-docs-callout='warn'],
           [data-docs-callout='warning']
         ) {
-        border-inline-start-color: var(--warning);
+        border-color: color-mix(
+          in srgb,
+          var(--warning) 27%,
+          var(--background)
+        );
         background-color: var(--docs-warning-bg);
 
         & > svg {
           color: var(--warning-700);
           fill: none;
         }
+      }
+
+      & > svg {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0.1875rem 0 0;
+      }
+
+      & > div:last-child {
+        gap: 0.25rem;
       }
     }
   }

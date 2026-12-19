@@ -25,7 +25,7 @@
     --color-fd-muted-foreground: var(--grayscale-700);
     --docs-fg: var(--grayscale-800);
     --docs-fg-list: var(--docs-fg);
-    --docs-fg-link: var(--primary-700);
+    --docs-fg-link: var(--primary-600);
     --docs-fg-code: var(--docs-fg);
     --docs-bg-code: var(--grayscale-opacity-150);
     --docs-bg-subtle: var(--grayscale-100);
@@ -49,6 +49,7 @@
   }
 
   .dark {
+    --docs-fg-link: var(--primary-700);
     --docs-bg-code: var(--grayscale-300);
     --docs-sidebar-hover: var(--grayscale-200);
   }
