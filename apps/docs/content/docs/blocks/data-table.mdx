@@ -110,6 +110,21 @@ This block is built on the following Vittal Design primitives:
 - `CaretDownSolidIcon`, `CaretUpSolidIcon`, `CheckSolidIcon`, `AngleDownIcon`, `XmarkIcon`, `EllipsisIcon`, `PlusIcon`
 - [`@tanstack/react-table`](https://tanstack.com/table/v8) for table state
 
+## Props
+
+Each row in `DataTable` needs a unique string `id`. The required props are `data`, `columns`, and `rowLabel`.
+
+| Prop             | Type                                | Default  | Description                                                       |
+| ---------------- | ----------------------------------- | -------- | ----------------------------------------------------------------- |
+| `data`           | `readonly TData[]`                  | —        | Initial rows, copied once when the table mounts.                  |
+| `columns`        | `ColumnDef<TData>[]`                | —        | Data columns. The table adds selection and actions automatically. |
+| `rowLabel`       | `(row: TData) => string`            | —        | Provides an accessible name for each row's checkbox.              |
+| `groupingConfig` | `GroupingConfig`                    | `{}`     | Fields, labels, and order in the grouping menu.                   |
+| `grouping`       | `readonly string[]`                 | `[]`     | Initial grouping keys, outermost first.                           |
+| `itemName`       | `string`                            | `'項目'` | Name of a row in action labels, such as “task”.                   |
+| `createRow`      | `(values: Partial<TData>) => TData` | —        | Builds a row from group values. Omit to hide the add action.      |
+| `className`      | `string`                            | —        | CSS class for the outer card.                                     |
+
 ## Files
 
 | File                           | Description                                                     |
