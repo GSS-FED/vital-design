@@ -23,13 +23,13 @@ async function initOrama(locale?: string) {
   const { create } = await import('@orama/orama');
 
   if (locale === 'zh-tw') {
-    const { createTokenizer } = await import(
-      '@orama/tokenizers/mandarin'
+    const { createDocsTokenizer } = await import(
+      '~/lib/search-tokenizer'
     );
     return create({
       schema: { _: 'string' },
       components: {
-        tokenizer: createTokenizer(),
+        tokenizer: createDocsTokenizer(),
       },
     });
   }
