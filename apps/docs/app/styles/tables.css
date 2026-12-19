@@ -1,14 +1,14 @@
 @layer utilities {
   #nd-page > article > .prose {
     /* Stack API rows according to available space between the sidebars. */
-    &
-      > div:has(
-        > table > thead th[data-api-column]:nth-last-child(n + 3)
-      ) {
+    & > div:has(> table > thead th[data-api-column]) {
       container: docs-props / inline-size;
     }
 
-    & > div > table {
+    & > div > table,
+    & > :is(ul, ol) > li > div > table {
+      font-size: var(--text-body);
+
       .dark & {
         border-color: var(--grayscale-300);
 
@@ -34,12 +34,13 @@
     > article
     > .prose
     > div
-    > table:has(> thead th[data-api-column]:nth-last-child(n + 3)) {
-    table-layout: fixed;
+    > table:has(> thead th[data-api-column]) {
+    /* Allow longer prop names to borrow room from short type columns. */
+    table-layout: auto;
 
     & :is(th, td) {
       border-inline: 0;
-      padding: 0.875rem 0.75rem;
+      padding: 0.75rem;
       overflow-wrap: anywhere;
     }
 
@@ -50,29 +51,33 @@
     }
 
     & th:first-child {
-      width: 12.75rem;
+      width: 22%;
     }
 
     /* Type and default stay aligned when Tabs adds a leading Part column. */
-    & th:nth-last-child(3):not(:first-child) {
-      width: 31%;
+    & th[data-api-column='type'] {
+      width: 30%;
     }
 
-    & th:nth-last-child(2) {
-      width: 15%;
+    & th[data-api-column='default'] {
+      width: 14%;
     }
 
-    & th:nth-child(2):nth-last-child(2) {
+    &:not(:has(th[data-api-column='default']))
+      :is(
+        th[data-api-column='type'],
+        th[data-api-column='signature']
+      ) {
       width: 36%;
     }
 
-    &:has(th[data-api-column]:nth-child(2)) {
+    &:has(th[data-api-column='part']) {
       & th:first-child,
-      & th:nth-child(2) {
+      & th[data-api-column='prop'] {
         width: 19%;
       }
 
-      & th:nth-child(3) {
+      & th[data-api-column='type'] {
         width: 23%;
       }
     }
@@ -81,8 +86,24 @@
       color: var(--docs-fg);
     }
 
-    & td:first-child {
+    & td:first-child code {
+      display: inline-block;
+      max-width: min(14rem, 28cqi);
+      overflow-wrap: break-word;
       font-weight: var(--font-weight-medium);
+    }
+
+    /* Keep quoted defaults together without letting long expressions take over. */
+    @container docs-props (width >= 640px) {
+      & td[data-api-column='default'] code {
+        display: inline-block;
+        max-width: min(10rem, 20cqi);
+        overflow-wrap: break-word;
+      }
+    }
+
+    & td[data-api-column='default']:not(:has(*)) {
+      color: var(--grayscale-700);
     }
 
     & td code {
@@ -137,55 +158,44 @@
       }
 
       & td:first-child code {
+        max-width: 100%;
+        overflow-wrap: anywhere;
         font-size: var(--docs-text-body);
       }
 
-      & td:last-child {
+      & td[data-api-column='description'] {
         grid-row: 2;
         margin-bottom: 0.25rem;
       }
 
-      & td:not(:first-child, :last-child) {
+      & td:not(:first-child, [data-api-column='description']) {
         position: relative;
-        padding-inline-start: 3.5rem;
+        padding-inline-start: 4.25rem;
+        /* Leave room for the cloned inline-code padding at a line break. */
+        padding-inline-end: 0.375rem;
 
         &::before {
           position: absolute;
           inset-inline-start: 0;
           color: var(--grayscale-700);
           font-size: var(--text-caption-1);
-          content: 'Type';
+          content: attr(data-api-label);
         }
       }
 
-      &:lang(zh) td:not(:first-child, :last-child)::before {
-        content: '型別';
+      &:has(th[data-api-column='part']) {
+        & td[data-api-column='prop'] {
+          grid-row: 2;
+        }
+        & td[data-api-column='description'] {
+          grid-row: 3;
+        }
       }
 
-      & td:nth-last-child(2):nth-child(n + 3)::before {
-        content: 'Default';
-      }
-
-      &:lang(zh) td:nth-last-child(2):nth-child(n + 3)::before {
-        content: '預設值';
-      }
-
-      &:has(th[data-api-column]:nth-child(2))
-        td:nth-child(2)::before {
-        content: 'Prop';
-      }
-
-      &:has(th[data-api-column='method']) td:nth-child(2) {
+      & td[data-api-column='signature'] {
         padding-inline-start: 4.5rem;
-        &::before {
-          content: 'Signature';
-        }
-      }
-
-      &:lang(zh):has(th[data-api-column='method']) td:nth-child(2) {
-        padding-inline-start: 3.5rem;
-        &::before {
-          content: '簽章';
+        &:lang(zh) {
+          padding-inline-start: 3.5rem;
         }
       }
     }

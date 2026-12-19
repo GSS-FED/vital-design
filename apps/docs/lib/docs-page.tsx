@@ -71,29 +71,6 @@ function DocsApiCode({ children, ...props }: ComponentProps<'code'>) {
   return <code {...props}>{children}</code>;
 }
 
-function DocsTableHeader({
-  children,
-  ...props
-}: ComponentProps<'th'>) {
-  const apiColumn =
-    typeof children === 'string'
-      ? {
-          Prop: 'prop',
-          Field: 'field',
-          欄位: 'field',
-          Option: 'option',
-          選項: 'option',
-          Method: 'method',
-          方法: 'method',
-        }[children]
-      : undefined;
-  return (
-    <th scope="col" {...props} data-api-column={apiColumn}>
-      {children}
-    </th>
-  );
-}
-
 function DocsCallout(props: ComponentProps<typeof Callout>) {
   return (
     <Callout {...props} data-docs-callout={props.type ?? 'info'} />
@@ -205,7 +182,9 @@ export async function DocsContentPage({
             ...defaultMdxComponents,
             pre: MdxPre,
             code: DocsApiCode,
-            th: DocsTableHeader,
+            th: (props: ComponentProps<'th'>) => (
+              <th scope="col" {...props} />
+            ),
             Callout: DocsCallout,
             Step,
             Steps,

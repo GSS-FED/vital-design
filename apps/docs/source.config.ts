@@ -1,5 +1,6 @@
 import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import type { Root } from 'mdast';
 import rehypePrettyCode from 'rehype-pretty-code';
 import type { Options } from 'rehype-pretty-code';
 import { visit } from 'unist-util-visit';
@@ -72,12 +73,71 @@ function rehypeCodeAnnotation() {
   };
 }
 
+// Keep narrow cards in sync with the actual localized Markdown headings.
+const columnRoles = new Map([
+  ['Part', 'part'],
+  ['Prop', 'prop'],
+  ['Field', 'field'],
+  ['欄位', 'field'],
+  ['Method', 'method'],
+  ['方法', 'method'],
+  ['Option', 'option'],
+  ['選項', 'option'],
+  ['Type', 'type'],
+  ['型別', 'type'],
+  ['Default', 'default'],
+  ['預設值', 'default'],
+  ['Description', 'description'],
+  ['說明', 'description'],
+  ['Signature', 'signature'],
+  ['簽章', 'signature'],
+]);
+
+function remarkApiTables() {
+  return (tree: Root) => {
+    visit(tree, 'table', (table) => {
+      const headers = table.children[0].children.map((cell) => {
+        const label = cell.children
+          .map((child) => ('value' in child ? child.value : ''))
+          .join('')
+          .trim();
+        return { label, role: columnRoles.get(label) };
+      });
+      if (
+        headers.length < 3 ||
+        !headers.some(
+          ({ role }) =>
+            role === 'prop' ||
+            role === 'field' ||
+            role === 'method' ||
+            role === 'option',
+        )
+      )
+        return;
+
+      for (const row of table.children) {
+        row.children.forEach((cell, index) => {
+          const header = headers[index];
+          if (!header) return;
+          const data = (cell.data ??= {});
+          data.hProperties = {
+            ...data.hProperties,
+            'data-api-column': header.role ?? 'other',
+            'data-api-label': header.label,
+          };
+        });
+      }
+    });
+  };
+}
+
 export const docs = defineDocs({
   dir: 'content/docs',
 });
 
 export default defineConfig({
   mdxOptions: {
+    remarkPlugins: [remarkApiTables],
     rehypeCodeOptions: {
       ...rehypeCodeDefaultOptions,
       transformers: [
