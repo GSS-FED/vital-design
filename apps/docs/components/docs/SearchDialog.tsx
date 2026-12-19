@@ -12,10 +12,12 @@ import {
   SearchDialogList,
   SearchDialogListItem,
   SearchDialogOverlay,
+  type SearchItemType,
   type SharedProps,
+  useSearchList,
 } from 'fumadocs-ui/components/dialog/search';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useMemo } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 async function initOrama(locale?: string) {
   const { create } = await import('@orama/orama');
@@ -56,60 +58,179 @@ function prioritizeTitle(results: SortedResult[], search: string) {
   ];
 }
 
+// Fumadocs owns selection and scrolling. Mirror the selected option for
+// assistive technology while DOM focus stays on the input.
+function SearchOption({
+  item,
+  onClick,
+  onActive,
+}: {
+  item: SearchItemType;
+  onClick: () => void;
+  onActive: (id: string) => void;
+}) {
+  const { active } = useSearchList();
+  const id = useId();
+  useEffect(() => {
+    if (active === item.id) onActive(id);
+  }, [active, item.id, id, onActive]);
+  return (
+    <SearchDialogListItem
+      id={id}
+      role="option"
+      aria-selected={active === item.id}
+      tabIndex={-1}
+      item={item}
+      onClick={onClick}
+      onMouseDown={(event) => event.preventDefault()}
+      data-result={item.type}
+      renderHighlights={(parts) =>
+        parts.map((part, index) =>
+          part.styles?.highlight ? (
+            <mark key={index}>{part.content}</mark>
+          ) : (
+            part.content
+          ),
+        )
+      }
+    />
+  );
+}
+
 export function DocsSearchDialog({
   open,
   onOpenChange,
 }: SharedProps) {
   const { locale, text } = useI18n();
-  const { search, setSearch, query } = useDocsSearch({
+  const listId = useId();
+  const [activeId, setActiveId] = useState<string>();
+  const trigger = useRef<HTMLElement | null>(null);
+  const pointerTrigger = useRef<HTMLElement | null>(null);
+
+  // Fumadocs opens the same dialog from its toolbar buttons and shortcut.
+  // Capture the button even in browsers that don't focus it on click.
+  useEffect(() => {
+    function rememberTrigger(event: MouseEvent) {
+      pointerTrigger.current =
+        event.detail > 0 && event.target instanceof Element
+          ? event.target.closest<HTMLElement>(
+              '[data-search], [data-search-full]',
+            )
+          : null;
+    }
+    document.addEventListener('click', rememberTrigger, true);
+    return () =>
+      document.removeEventListener('click', rememberTrigger, true);
+  }, []);
+
+  const zh = locale === 'zh-tw';
+  // Track the submitted term separately so a previous selection cannot be
+  // opened during the debounce window or while Orama is still searching.
+  const [search, setSearch] = useState('');
+  const {
+    search: submitted,
+    setSearch: submit,
+    query,
+  } = useDocsSearch({
+    delayMs: 0,
     type: 'static',
     locale,
     initOrama,
   });
+  useEffect(() => {
+    if (search === submitted) return;
+    const timer = window.setTimeout(() => submit(search), 100);
+    return () => window.clearTimeout(timer);
+  }, [search, submitted, submit]);
+
+  const pending = submitted !== search || query.isLoading;
   const items = useMemo<SortedResult[] | null>(() => {
-    if (query.data === 'empty' || query.data === undefined)
+    if (
+      pending ||
+      query.error ||
+      query.data === 'empty' ||
+      query.data === undefined
+    )
       return null;
     return prioritizeTitle(query.data, search);
-  }, [query.data, search]);
+  }, [pending, query.data, query.error, search]);
+
+  const count = items?.length ?? 0;
+  const resultsLabel = zh ? '搜尋結果' : 'Search results';
 
   return (
     <SearchDialog
       search={search}
       onSearchChange={setSearch}
-      isLoading={query.isLoading}
+      isLoading={pending}
       open={open}
       onOpenChange={onOpenChange}
     >
       <SearchDialogOverlay />
-      <SearchDialogContent className="md:top-[max(1rem,calc(50%_-_250px))]">
+      <SearchDialogContent
+        className="docs-search-dialog outline-none md:top-[max(1rem,calc(50%_-_250px))]"
+        onOpenAutoFocus={(event) => {
+          if (
+            pointerTrigger.current &&
+            event.target instanceof HTMLElement
+          ) {
+            trigger.current = pointerTrigger.current;
+            pointerTrigger.current = null;
+            event.preventDefault();
+            event.target.focus({ preventScroll: true });
+            return;
+          }
+          trigger.current =
+            document.activeElement instanceof HTMLElement
+              ? document.activeElement
+              : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          if (trigger.current?.isConnected) {
+            event.preventDefault();
+            trigger.current.focus({ preventScroll: true });
+          }
+        }}
+      >
         <SearchDialogHeader className="pointer-coarse:py-1.5 max-sm:py-1.5">
-          <SearchDialogIcon />
-          <SearchDialogInput aria-label={text.search} />
+          <SearchDialogIcon aria-hidden="true" />
+          <SearchDialogInput
+            aria-label={text.search}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={count > 0}
+            aria-controls={count ? listId : undefined}
+            aria-activedescendant={count ? activeId : undefined}
+          />
+          <span role="status" className="sr-only">
+            {items
+              ? count
+                ? zh
+                  ? `找到 ${count} 筆結果`
+                  : `${count} ${count === 1 ? 'result' : 'results'}`
+                : text.searchNoResult
+              : ''}
+          </span>
           <SearchDialogClose
+            onKeyDown={(event) => {
+              // The default list handles Enter on window, even on the close button.
+              if (
+                ['Enter', 'ArrowUp', 'ArrowDown'].includes(event.key)
+              )
+                event.stopPropagation();
+            }}
             className="max-sm:min-h-11 max-sm:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
-            aria-label={
-              locale === 'zh-tw' ? '關閉搜尋' : 'Close search'
-            }
+            aria-label={zh ? 'ESC 關閉搜尋' : 'ESC Close search'}
           />
         </SearchDialogHeader>
         <SearchDialogList
+          id={listId}
+          role={count ? 'listbox' : undefined}
+          aria-label={count ? resultsLabel : undefined}
           className="docs-search"
           items={items}
-          Item={({ item, onClick }) => (
-            <SearchDialogListItem
-              item={item}
-              onClick={onClick}
-              data-result={item.type}
-              renderHighlights={(parts) =>
-                parts.map((part, index) =>
-                  part.styles?.highlight ? (
-                    <mark key={index}>{part.content}</mark>
-                  ) : (
-                    part.content
-                  ),
-                )
-              }
-            />
+          Item={(props) => (
+            <SearchOption {...props} onActive={setActiveId} />
           )}
         />
       </SearchDialogContent>
