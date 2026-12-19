@@ -173,13 +173,19 @@ function transformJsx(node: JsxElement): RootContent[] {
 
   // Links to static files are written as <a> so Next.js doesn't route them.
   if (name === 'a') {
+    const url = stringAttr(node, 'href');
+    const children = transformChildren(
+      node.children as RootContent[],
+    );
+    // A bare anchor at the root makes remark serialize the entire page
+    // as inline content, losing the breaks around code blocks and tables.
+    if (!url) return children;
+
     return [
       {
         type: 'link',
-        url: stringAttr(node, 'href') ?? '',
-        children: transformChildren(
-          node.children as RootContent[],
-        ) as never[],
+        url,
+        children: children as never[],
       },
     ];
   }
