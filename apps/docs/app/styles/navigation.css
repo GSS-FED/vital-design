@@ -104,12 +104,8 @@
 
       &[data-active='true'] {
         --docs-sidebar-highlight: var(--sidebar-accent);
-        color: var(--primary-600);
+        color: var(--docs-fg-link);
         font-weight: var(--font-weight-medium);
-
-        .dark & {
-          color: var(--sidebar-accent-foreground);
-        }
       }
 
       &:focus-visible {
@@ -138,7 +134,7 @@
   }
 
   #nd-page #nd-toc a[data-active='true'] {
-    color: var(--primary-700);
+    color: var(--docs-fg-link);
     font-weight: var(--font-weight-medium);
   }
 }
@@ -183,13 +179,18 @@
       padding: 0.0625rem 0.125rem;
       border-radius: var(--radius-sm);
       background-color: var(--primary-50);
-      color: var(--primary-600);
+      color: var(--docs-fg-link);
       box-decoration-break: clone;
     }
 
     &[aria-selected='true'] mark {
       background-color: var(--primary-100);
-      color: var(--primary-700);
+      /* Keep small text readable against the stronger selected tint. */
+      color: color-mix(
+        in srgb,
+        var(--docs-fg-link) 75%,
+        var(--primary-700)
+      );
     }
   }
 }

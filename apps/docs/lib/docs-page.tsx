@@ -19,6 +19,7 @@ import { notFound } from 'next/navigation';
 import type { ComponentProps, FC } from 'react';
 import { MdxPre } from '~/components/docs/MdxPre';
 import { MobileTableOfContents } from '~/components/docs/MobileTableOfContents';
+import { PageNavigation } from '~/components/docs/PageNavigation';
 import { TitleActions } from '~/components/docs/TitleActions';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
 import { type DocsLocale } from '~/lib/i18n';
@@ -87,7 +88,7 @@ function DocsTableHeader({
         }[children]
       : undefined;
   return (
-    <th {...props} data-api-column={apiColumn}>
+    <th scope="col" {...props} data-api-column={apiColumn}>
       {children}
     </th>
   );
@@ -144,8 +145,15 @@ export async function DocsContentPage({
 
   const data = page.data as unknown as CompiledPageData;
   const MDX = data.body;
+  // The sidebar also links to a static text file. Only paginate docs pages.
+  const tree = source.getPageTree(locale);
   const neighbours = findNeighbour(
-    source.getPageTree(locale),
+    {
+      ...tree,
+      children: tree.children.filter(
+        (node) => node.type !== 'page' || node.url !== '/llms.txt',
+      ),
+    },
     page.url,
   );
   const translated = locale === 'en' || hasZhTranslation(slug);
@@ -154,6 +162,8 @@ export async function DocsContentPage({
   return (
     <DocsPage
       article={{
+        id: 'docs-content',
+        tabIndex: -1,
         lang: translated && locale === 'zh-tw' ? 'zh-TW' : 'en',
         className:
           slugPath === 'getting-started/installation'
@@ -169,7 +179,11 @@ export async function DocsContentPage({
       }
       tableOfContentPopover={{ component: <MobileTableOfContents /> }}
       full={data.full}
-      footer={{ items: neighbours }}
+      footer={{
+        component: (
+          <PageNavigation neighbours={neighbours} locale={locale} />
+        ),
+      }}
     >
       {!translated ? (
         <Callout title="尚未翻譯">
