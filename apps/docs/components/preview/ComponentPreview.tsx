@@ -5,7 +5,7 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import type { ReactNode } from 'react';
 import { previewSources } from '~/components/previews/__sources__';
-import { CopySourceButton } from './CopySourceButton';
+import { PreviewToolbar } from './PreviewToolbar';
 
 type Align = 'center' | 'start' | 'stretch';
 
@@ -14,9 +14,6 @@ const alignClass: Record<Align, string> = {
   start: 'items-start justify-start flex-col',
   stretch: 'items-stretch justify-stretch flex-col',
 };
-
-const tabClass =
-  'relative min-h-11 docs-toolbar-tab cursor-pointer px-2 text-body font-medium text-grayscale-700 hover:text-foreground data-[active]:text-primary-700 data-[active]:after:absolute data-[active]:after:inset-x-2 data-[active]:after:bottom-0 data-[active]:after:h-0.5 data-[active]:after:bg-primary';
 
 type ComponentPreviewProps = {
   children: ReactNode;
@@ -63,30 +60,24 @@ export function ComponentPreview({
   const frameClass =
     'not-prose group/preview my-6 overflow-hidden rounded-lg border border-border bg-background';
 
-  if (!entry) {
+  if (!name || !entry) {
     return <div className={frameClass}>{preview}</div>;
   }
 
   return (
     <BaseTabs.Root className={frameClass} defaultValue="preview">
-      <div className="flex items-center justify-between border-b border-border px-2 sm:px-3">
-        <BaseTabs.List
-          aria-label={name}
-          className="inline-flex items-center gap-1"
-        >
-          <BaseTabs.Tab value="preview" className={tabClass}>
-            {isZh ? '預覽' : 'Preview'}
-          </BaseTabs.Tab>
-          <BaseTabs.Tab value="code" className={tabClass}>
-            {isZh ? '程式碼' : 'Code'}
-          </BaseTabs.Tab>
-        </BaseTabs.List>
-        <CopySourceButton inline source={entry.source} />
-      </div>
+      <PreviewToolbar
+        label={name}
+        tabs={[
+          { value: 'preview', label: isZh ? '預覽' : 'Preview' },
+          { value: 'code', label: isZh ? '程式碼' : 'Code' },
+        ]}
+        source={entry.source}
+      />
       <BaseTabs.Panel value="preview">{preview}</BaseTabs.Panel>
       <BaseTabs.Panel value="code">
         <div
-          className="max-h-[28rem] overflow-auto bg-(--docs-bg-subtle) p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent"
+          className="docs-source max-h-[28rem] overflow-auto bg-(--docs-bg-subtle) p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent"
           dangerouslySetInnerHTML={{ __html: entry.html }}
         />
       </BaseTabs.Panel>

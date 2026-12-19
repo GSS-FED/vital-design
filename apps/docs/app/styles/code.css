@@ -21,11 +21,6 @@
     }
 
     & figure.docs-code {
-      &:focus-visible {
-        outline: 2px solid var(--sidebar-accent-foreground);
-        outline-offset: 2px;
-      }
-
       & > div:has(> figcaption) {
         min-height: 2.75rem;
         @media (width >= 40rem) {
@@ -55,10 +50,6 @@
     & .docs-command {
       & [role='tab'] {
         padding-inline: clamp(0.25rem, 1.5vw, 0.75rem);
-
-        &[data-active] {
-          box-shadow: inset 0 -2px var(--primary-500);
-        }
       }
 
       & > pre {
@@ -68,7 +59,7 @@
         color: var(--docs-fg);
         &::before {
           content: '$';
-          color: var(--primary-700);
+          color: var(--docs-fg-link);
           user-select: none;
         }
       }
@@ -76,9 +67,9 @@
   }
 }
 
-/* Fumadocs loads Shiki outside the cascade layers. Keep its hues while
-   improving contrast only in the standalone examples. */
-#nd-page figure.docs-code .line > span {
+/* Fumadocs loads Shiki outside the cascade layers. Scope contrast
+   adjustments to the code views, never the rendered examples. */
+#nd-page :is(figure.docs-code, .docs-source) .line > span {
   color: color-mix(
     in srgb,
     var(--shiki-light) 75%,
@@ -86,6 +77,6 @@
   );
 
   .dark & {
-    color: color-mix(in srgb, var(--shiki-dark) 80%, var(--docs-fg));
+    color: color-mix(in srgb, var(--shiki-dark) 65%, var(--docs-fg));
   }
 }

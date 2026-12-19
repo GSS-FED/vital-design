@@ -5,6 +5,14 @@ import { CodeBlock } from 'fumadocs-ui/components/codeblock';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import type { ComponentProps } from 'react';
 import { CopySourceButton } from '../preview/CopySourceButton';
+import { scrollableCode } from './scrollableCode';
+
+function codeViewport(figure: HTMLElement | null) {
+  if (figure)
+    return scrollableCode(
+      figure.querySelector('.fd-scroll-container'),
+    );
+}
 
 function languageLabel(language: string, isZh: boolean) {
   switch (language) {
@@ -43,10 +51,12 @@ export function DocsCodeBlock({
   return (
     <CodeBlock
       {...props}
+      tabIndex={undefined}
+      ref={codeViewport}
       title={title ?? languageLabel(language, locale === 'zh-tw')}
       className={cn('docs-code', className)}
       allowCopy={false}
-      Actions={() => <CopySourceButton inline source={source} />}
+      Actions={() => <CopySourceButton source={source} />}
     >
       {children}
     </CodeBlock>
