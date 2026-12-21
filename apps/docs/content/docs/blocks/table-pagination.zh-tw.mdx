@@ -42,6 +42,7 @@ export function OrdersFooter() {
       total={91}
       onPageChange={setPage}
       onPageSizeChange={(nextPageSize) => {
+        // [!code highlight:2]
         setPageSize(nextPageSize);
         setPage(1);
       }}

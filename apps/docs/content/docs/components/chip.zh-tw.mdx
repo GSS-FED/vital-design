@@ -42,6 +42,7 @@ Chip 用在列表上方，一組至少兩個篩選選項。外層用 `flex flex-
 
 ```tsx
 const filters = ['All', 'Active', 'Inactive', 'Pending'];
+// [!code highlight:1]
 const [selected, setSelected] = useState('All');
 
 <div

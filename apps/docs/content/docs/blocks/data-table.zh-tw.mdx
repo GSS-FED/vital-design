@@ -78,6 +78,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
          <DataTableColumnHeader column={column} title="姓名" />
        ),
        meta: { label: '姓名', searchable: true },
+       // [!code highlight:1]
        enableHiding: false,
        cell: ({ row }) => row.original.name,
      },

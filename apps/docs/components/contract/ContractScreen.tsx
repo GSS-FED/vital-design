@@ -4,6 +4,7 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useState } from 'react';
 import { DocsCodeBlock } from '~/components/docs/DocsCodeBlock';
+import { scrollableCode } from '~/components/docs/scrollableCode';
 import { PreviewToolbar } from '~/components/preview/PreviewToolbar';
 import { demoSources } from './__data__';
 
@@ -35,6 +36,7 @@ export function ContractScreen() {
 
   return (
     <BaseTabs.Root
+      data-docs-tabs=""
       className="not-prose my-6 overflow-hidden rounded-lg border border-border bg-background"
       value={framework}
       onValueChange={(value) => setFramework(value as Framework)}
@@ -45,7 +47,7 @@ export function ContractScreen() {
         tabs={frameworks}
         source={source.source}
       />
-      <BaseTabs.Panel value={framework}>
+      <BaseTabs.Panel key={framework} value={framework}>
         <div className="flex items-center justify-between gap-2 max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:[overflow-wrap:anywhere] border-b border-grayscale-opacity-200 px-4 py-2 text-caption-2 text-grayscale-700">
           <code>{binding}</code>
           <code>{source.file}</code>
@@ -62,6 +64,7 @@ export function ContractScreen() {
         />
         <div
           className={`docs-source max-h-[28rem] ${codeClass}`}
+          ref={scrollableCode}
           dangerouslySetInnerHTML={{ __html: source.html }}
         />
       </BaseTabs.Panel>

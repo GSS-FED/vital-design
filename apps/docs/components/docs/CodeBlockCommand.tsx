@@ -85,6 +85,7 @@ export function CodeBlockCommand({
 
   return (
     <BaseTabs.Root
+      data-docs-tabs=""
       className="docs-command not-prose my-4 overflow-hidden border border-border"
       value={active}
       onValueChange={(v) => select(v as Manager)}
@@ -109,6 +110,7 @@ export function CodeBlockCommand({
         <CopySourceButton key={active} source={value} />
       </div>
       <BaseTabs.Panel
+        key={active}
         value={active}
         render={<pre />}
         tabIndex={undefined}

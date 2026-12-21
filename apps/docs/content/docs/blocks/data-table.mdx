@@ -78,6 +78,7 @@ The block is meant to be copied and changed. `data-table.tsx` is generic; the re
          <DataTableColumnHeader column={column} title="姓名" />
        ),
        meta: { label: '姓名', searchable: true },
+       // [!code highlight:1]
        enableHiding: false,
        cell: ({ row }) => row.original.name,
      },

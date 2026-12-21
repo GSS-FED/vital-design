@@ -80,3 +80,82 @@
     color: color-mix(in srgb, var(--shiki-dark) 65%, var(--docs-fg));
   }
 }
+
+#nd-page > article > .prose {
+  & [data-scroll-hint] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      inset: auto 10px 5px;
+      height: 3px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(var(--grayscale-500) 0 0)
+        var(--thumb-position) 0 / var(--thumb-width) 100% no-repeat
+        var(--grayscale-opacity-200);
+      opacity: 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 120ms ease-out;
+      }
+    }
+
+    &:is(:hover, :has([data-scrolling], :focus-visible))::after {
+      opacity: 1;
+    }
+  }
+
+  & .docs-source pre {
+    line-height: var(--docs-leading-code);
+  }
+
+  & figure.docs-code .line.highlighted {
+    background-color: color-mix(
+      in srgb,
+      var(--docs-fg-link) 7%,
+      transparent
+    );
+    border-inline-start-color: var(--docs-fg-link);
+  }
+
+  & :is(figure.docs-code, .docs-command, .docs-source) ::selection {
+    background-color: color-mix(
+      in srgb,
+      var(--docs-fg-link) 21%,
+      transparent
+    );
+  }
+
+  &
+    :is(
+      figure.docs-code .fd-scroll-container,
+      .docs-command > pre,
+      .docs-source
+    ):is([data-more-left], [data-more-right]) {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:is(:hover, :focus-visible, [data-scrolling]) {
+      scrollbar-color: var(--grayscale-500)
+        var(--grayscale-opacity-200);
+    }
+
+    @media (forced-colors: none) {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-left, 0px),
+        black calc(100% - var(--fade-right, 0px)),
+        transparent
+      );
+      &[data-more-left] {
+        --fade-left: 30px;
+      }
+      &[data-more-right] {
+        --fade-right: 30px;
+      }
+    }
+  }
+}
