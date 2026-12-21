@@ -58,7 +58,10 @@
 
       /* Keep both copy actions on one row when only the labels fit. */
       @media (width < 22rem) {
-        & > .title-actions:has(> button + button) > button > svg {
+        &
+          > .title-actions:has(> button ~ button)
+          > button
+          :is(svg, [data-copy-spacer]) {
           display: none;
         }
       }
@@ -103,6 +106,34 @@
           outline: 2px solid var(--primary-700);
           outline-offset: 2px;
         }
+      }
+    }
+  }
+
+  .docs-article-header[data-compact] {
+    padding-block: clamp(1rem, 1.75vw, 1.5rem) 1rem;
+
+    & > p {
+      max-inline-size: 72ch;
+      text-wrap: balance;
+      margin-block: 0.75rem;
+    }
+
+    & > .title-actions > button {
+      padding-inline: 0.625rem;
+      background-color: color-mix(
+        in srgb,
+        var(--background) 70%,
+        transparent
+      );
+      border-color: var(--grayscale-opacity-200);
+
+      @media (width < 40rem) {
+        padding-inline: 0.5rem;
+      }
+
+      @media (width >= 40rem) and (pointer: fine) {
+        min-block-size: 2.25rem;
       }
     }
   }
@@ -329,6 +360,38 @@
       & > div:last-child {
         gap: 0.25rem;
       }
+    }
+  }
+
+  /* Group headings with their text, without reaching into live examples. */
+  #nd-page > article > .prose.docs-reading {
+    & > :is(p, ul, ol) {
+      line-height: 1.8;
+      margin-block: 1rem 1.25rem;
+    }
+
+    & > h2 {
+      margin-block-end: 1.25rem;
+    }
+
+    & > h2:not(:first-child) {
+      margin-block-start: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    & > :is(h3, h4) {
+      margin-block-end: 0.75rem;
+    }
+
+    & > :not(h2) + h3 {
+      margin-block-start: 2.25rem;
+    }
+
+    & > :is(h3, h4) + :is(p, ul, ol) {
+      margin-block-start: 0.75rem;
+    }
+
+    & > p:has(+ :is(.docs-command, figure)) {
+      margin-block-end: 1rem;
     }
   }
 

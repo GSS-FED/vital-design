@@ -136,6 +136,11 @@ export async function DocsContentPage({
   const translated = locale === 'en' || hasZhTranslation(slug);
   const registryUrl = registryUrlFor(slug);
   const slugPath = slug?.join('/') ?? '';
+  const compactHeader = [
+    'components',
+    'components/button',
+    'getting-started/installation',
+  ].includes(slugPath);
   return (
     <DocsPage
       article={{
@@ -167,7 +172,10 @@ export async function DocsContentPage({
           此頁尚無繁體中文，以下為英文原文。
         </Callout>
       ) : null}
-      <header className="docs-article-header">
+      <header
+        className="docs-article-header"
+        data-compact={compactHeader || undefined}
+      >
         <DocsTitle>{data.title}</DocsTitle>
         <DocsDescription>{data.description}</DocsDescription>
         <TitleActions
@@ -176,7 +184,7 @@ export async function DocsContentPage({
           locale={locale}
         />
       </header>
-      <DocsBody>
+      <DocsBody className="docs-reading">
         <MDX
           components={{
             ...defaultMdxComponents,

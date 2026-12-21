@@ -1,5 +1,6 @@
 'use client';
 
+import { CheckSolidIcon } from '@/icons/CheckSolidIcon';
 import { CircleXmarkIcon } from '@/icons/CircleXmarkIcon';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
@@ -91,17 +92,22 @@ export function CopyButton({
             : announcement
         }
       >
-        {status === 'failed' ? (
-          <CircleXmarkIcon className={iconSize} />
-        ) : (
-          (children ?? <CopyIcon className={iconSize} />)
-        )}
         <span className="grid" aria-hidden="true">
-          {/* Reserve the longer label so adjacent controls never move. */}
-          <span className="invisible col-start-1 row-start-1">
+          {/* Reserve the longer label plus the icon and gap. */}
+          <span className="invisible col-start-1 row-start-1 inline-flex items-center gap-1.5">
+            <span data-copy-spacer="" className={iconSize} />
             {source ? text.copied : label}
           </span>
-          <span className="col-start-1 row-start-1">{value}</span>
+          <span className="col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5">
+            {status === 'failed' ? (
+              <CircleXmarkIcon className={iconSize} />
+            ) : status === 'copied' ? (
+              <CheckSolidIcon className={iconSize} />
+            ) : (
+              (children ?? <CopyIcon className={iconSize} />)
+            )}
+            {value}
+          </span>
         </span>
       </button>
       <span className="sr-only" role="status">
