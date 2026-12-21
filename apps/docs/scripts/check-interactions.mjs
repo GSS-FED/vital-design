@@ -177,4 +177,100 @@ for (const prefix of ['', '/zh-tw']) {
         assert.equal(label, JSON.stringify(header), slug);
     }
   });
+
+  test(
+    locale + ' typography hydration and mobile tables',
+    async (t) => {
+      const page = await openPage(t, {
+        viewport: { width: 390, height: 844 },
+      });
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.addInitScript(() =>
+        localStorage.setItem('theme', 'dark'),
+      );
+      await page.goto(docs + '/design-tokens/typography');
+      const npm = page
+        .locator('.docs-command')
+        .first()
+        .getByRole('tab', { name: 'npm', exact: true });
+      await npm.click();
+      await npm.and(page.locator('[aria-selected=true]')).waitFor();
+      const sample = page
+        .locator('.docs-reading .not-prose:has(.text-h1)')
+        .first();
+      assert.equal(
+        await sample.evaluate((el) =>
+          el.classList.contains('bg-background'),
+        ),
+        true,
+      );
+      const reference = page.locator('table[data-reference]').first();
+      const label = await reference
+        .locator('th')
+        .nth(1)
+        .textContent();
+      assert.ok(label);
+      assert.equal(
+        await reference
+          .locator('tbody td')
+          .nth(1)
+          .getAttribute('data-column-label'),
+        label,
+      );
+      await page.goto(docs + '/getting-started/migration-guide');
+      const toggle = page.locator('.docs-mapping button').first();
+      const row = page.locator('.docs-mapping tr[hidden]').first();
+      assert.equal(
+        await row.getAttribute('id'),
+        await toggle.getAttribute('aria-controls'),
+      );
+      await toggle.press('Enter');
+      const detail = page
+        .locator('.docs-mapping td[colspan]')
+        .first();
+      await detail.waitFor();
+      assert.match(
+        await detail.innerText(),
+        /src-v2\/components\/avatar/,
+      );
+      await toggle.press('Space');
+      await detail.waitFor({ state: 'hidden' });
+      assert.deepEqual(errors, []);
+    },
+  );
+
+  test(
+    locale + ' narrow copy controls and highlighted code',
+    async (t) => {
+      const page = await openPage(t, {
+        viewport: { width: 320, height: 844 },
+        permissions: ['clipboard-read', 'clipboard-write'],
+      });
+      await page.goto(docs + '/components/button');
+      await page.evaluate(() => document.fonts.ready);
+      const positions = await page
+        .locator('.title-actions button')
+        .evaluateAll((buttons) =>
+          buttons.map((button) => button.offsetTop),
+        );
+      assert.equal(positions.length, 2);
+      assert.equal(positions[0], positions[1]);
+      const figure = page
+        .locator('figure.docs-code:has(.highlighted)')
+        .first();
+      await figure.locator('button[data-copy-state]').click();
+      await figure.locator('[data-copy-state=copied]').waitFor();
+      const code = await page.evaluate(() =>
+        navigator.clipboard.readText(),
+      );
+      assert.match(code, /contentClassName/);
+      assert.doesNotMatch(code, /\[!code highlight/);
+      const markdown = await page.request.get(
+        docs + '/components/button.md',
+      );
+      assert.ok(markdown.ok());
+      assert.doesNotMatch(await markdown.text(), /\[!code highlight/);
+    },
+  );
 }
