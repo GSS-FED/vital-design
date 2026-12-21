@@ -51,9 +51,43 @@
     }
   }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #nd-docs-layout [data-docs-hover]::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0 auto auto 0;
+      width: var(--hover-width);
+      height: var(--hover-height);
+      transform: translate(var(--hover-x), var(--hover-y));
+      background-color: var(--docs-sidebar-hover);
+      border-radius: var(--radius-md);
+      transition:
+        transform 190ms cubic-bezier(0.2, 0.78, 0.22, 1),
+        width 190ms ease-out,
+        height 190ms ease-out;
+    }
+  }
+
   #nd-docs-layout :is(#nd-sidebar, #nd-sidebar-mobile) {
     .dark & {
       --sidebar-foreground: var(--docs-fg);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      [data-radix-scroll-area-viewport] {
+        position: relative;
+        isolation: isolate;
+
+        &[data-docs-hover]
+          :is(a[data-active], button[aria-expanded][data-state]):not(
+            [data-active='true']
+          ):hover::after {
+          background-color: transparent;
+          transition: none;
+        }
+      }
     }
 
     /* Keep the theme switch pill concentric with its circular indicator. */
@@ -133,13 +167,86 @@
     }
   }
 
-  #nd-page #nd-toc a[data-active='true'] {
-    color: var(--docs-fg-link);
-    font-weight: var(--font-weight-medium);
+  #nd-page #nd-toc {
+    & a[data-active] {
+      &[data-active='true'] {
+        color: var(--docs-fg-link);
+        font-weight: var(--font-weight-medium);
+      }
+
+      @media (hover: hover) {
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+          content: '';
+          position: absolute;
+          z-index: -1;
+          pointer-events: none;
+          inset: 2px 0 2px 5px;
+          border-radius: var(--radius-md);
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: background-color 120ms ease-out;
+          }
+        }
+
+        &:first-child::before {
+          top: -4px;
+        }
+
+        &:last-child::before {
+          bottom: -4px;
+        }
+
+        &[data-active='false']:hover::before {
+          background-color: var(--docs-sidebar-hover);
+        }
+      }
+    }
+
+    & [data-docs-hover] {
+      isolation: isolate;
+
+      /* Scrolling can activate the link under a stationary pointer. */
+      &:has(a[data-active='true']:hover)::before {
+        visibility: hidden;
+      }
+
+      & a[data-active='false']:hover::before {
+        background-color: transparent;
+        transition: none;
+      }
+    }
+
+    /* Fumadocs calculates the indicator's position and height. */
+    & [role='none'] {
+      width: 2px;
+      border-radius: var(--radius-sm);
+      background-color: var(--docs-fg-link);
+      transition: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          top 190ms cubic-bezier(0.2, 0.78, 0.22, 1),
+          height 190ms ease-out;
+      }
+    }
   }
 }
 
 @layer utilities {
+  @supports (backdrop-filter: blur(8px)) {
+    .docs-search-dialog {
+      background-color: color-mix(
+        in srgb,
+        var(--color-fd-popover) 93%,
+        transparent
+      );
+      backdrop-filter: blur(8px);
+    }
+  }
+
   .docs-search > div {
     max-block-size: min(460px, 100dvh - 6rem);
     overscroll-behavior: contain;

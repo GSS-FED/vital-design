@@ -3,6 +3,7 @@
 import { useMediaQuery } from 'fumadocs-core/utils/use-media-query';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useSidebar } from 'fumadocs-ui/provider';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 // Fumadocs owns these controls. Keep DOM-dependent selectors together.
@@ -39,12 +40,84 @@ function trackCurrentPage(sidebar: HTMLElement) {
   return () => observer.disconnect();
 }
 
+// Anchor one highlight to the scrollable content so it moves with the list.
+function trackHover(
+  viewport: HTMLElement,
+  highlight: '::before' | '::after',
+) {
+  const motion = window.matchMedia(
+    '(hover: hover) and (prefers-reduced-motion: no-preference)',
+  );
+  let current: HTMLElement | null = null;
+  function clear() {
+    current = null;
+    viewport.removeAttribute('data-docs-hover');
+  }
+  function move(event: PointerEvent) {
+    if (!motion.matches || event.pointerType === 'touch') return;
+    const item =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>(
+            'a[data-active], button[aria-expanded][data-state]',
+          )
+        : null;
+    if (!item || item.dataset.active === 'true') return clear();
+    if (item === current) return;
+    current = item;
+    const bounds = item.getBoundingClientRect();
+    const parent = viewport.getBoundingClientRect();
+    // Match each link's static hover box, including the shorter first
+    // and last links in the table of contents.
+    const box = getComputedStyle(item, highlight);
+    const left = parseFloat(box.left) || 0;
+    const top = parseFloat(box.top) || 0;
+    const bottom = parseFloat(box.bottom) || 0;
+    viewport.style.setProperty(
+      '--hover-x',
+      bounds.left - parent.left + left + 'px',
+    );
+    viewport.style.setProperty(
+      '--hover-y',
+      bounds.top - parent.top + viewport.scrollTop + top + 'px',
+    );
+    viewport.style.setProperty(
+      '--hover-width',
+      bounds.width - left + 'px',
+    );
+    viewport.style.setProperty(
+      '--hover-height',
+      bounds.height - top - bottom + 'px',
+    );
+    viewport.setAttribute('data-docs-hover', '');
+  }
+  viewport.addEventListener('pointerover', move);
+  viewport.addEventListener('pointerleave', clear);
+  viewport.addEventListener('click', clear);
+  motion.addEventListener('change', clear);
+  return () => {
+    clear();
+    viewport.removeEventListener('pointerover', move);
+    viewport.removeEventListener('pointerleave', clear);
+    viewport.removeEventListener('click', clear);
+    motion.removeEventListener('change', clear);
+  };
+}
+
 export function DocsNavigation() {
   const { locale, text } = useI18n();
   const zh = locale === 'zh-tw';
   const { open, setOpen, collapsed } = useSidebar();
   const mobile = useMediaQuery('(width < 768px)');
   const skip = useRef<HTMLAnchorElement>(null);
+
+  const pathname = usePathname();
+  useEffect(() => {
+    // The TOC scroll container is replaced on navigation.
+    const viewport = document.querySelector<HTMLElement>(
+      '#nd-toc [role="none"]',
+    )?.parentElement;
+    if (viewport) return trackHover(viewport, '::before');
+  }, [pathname]);
 
   // Fumadocs renders these controls internally without label props.
   useEffect(() => {
@@ -99,7 +172,16 @@ export function DocsNavigation() {
         text.chooseLanguage + ' ' + language.textContent,
       );
     }
-    if (sidebar) return trackCurrentPage(sidebar);
+    if (!sidebar) return;
+    const stopTracking = trackCurrentPage(sidebar);
+    const viewport = sidebar.querySelector<HTMLElement>(
+      '[data-radix-scroll-area-viewport]',
+    );
+    const stopHover = viewport && trackHover(viewport, '::after');
+    return () => {
+      stopTracking();
+      stopHover?.();
+    };
   }, [mobile, open, text, zh]);
 
   // Move keyboard focus to the visible counterpart when collapsing or expanding.
