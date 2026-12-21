@@ -214,7 +214,16 @@ for (const prefix of ['', '/zh-tw']) {
         );
       assert.ok(labels.length > 0, slug);
       for (const [header, label] of labels)
-        assert.equal(label, JSON.stringify(header), slug);
+        assert.equal(label, JSON.stringify(header) + ' / ""', slug);
+      if (slug === 'button') {
+        const type = page
+          .locator('tbody td[data-api-column=type]')
+          .first();
+        const value = await type.textContent();
+        assert.ok(
+          (await type.ariaSnapshot()).startsWith(`- cell "${value}"`),
+        );
+      }
     }
   });
 
@@ -259,6 +268,21 @@ for (const prefix of ['', '/zh-tw']) {
         label,
       );
       await page.goto(docs + '/getting-started/migration-guide');
+      const item = page
+        .locator('.docs-mapping tbody td:nth-child(2)')
+        .first();
+      assert.equal(
+        await item.evaluate((el) => {
+          if (!(el instanceof HTMLTableCellElement))
+            throw new Error('Expected a registry item cell');
+          return getComputedStyle(el, '::before').content;
+        }),
+        '"v1" / ""',
+      );
+      assert.match(
+        await item.ariaSnapshot(),
+        /^- cell "@vital-design\/avatar"/,
+      );
       const toggle = page.locator('.docs-mapping button').first();
       const row = page.locator('.docs-mapping tr[hidden]').first();
       assert.equal(

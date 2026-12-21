@@ -185,7 +185,8 @@
           flex: none;
           color: var(--grayscale-700);
           font-size: var(--text-caption-1);
-          content: attr(data-api-label);
+          /* The column header already names the cell for screen readers. */
+          content: attr(data-api-label) / '';
         }
 
         /* Mixed prose and multiple code spans need normal inline flow. */
@@ -300,7 +301,7 @@
         border: 0;
       }
       & .docs-mapping td:not([colspan]):nth-child(2)::before {
-        content: 'v1';
+        content: 'v1' / '';
         color: var(--grayscale-700);
         margin-right: 0.5rem;
         font-size: var(--text-caption-1);
