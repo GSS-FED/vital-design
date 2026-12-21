@@ -1,12 +1,12 @@
 ---
 name: use-vital-design
-description: 'Starts React projects on and composes UI from the Vital Design (Vittal Design) v2 registry (@vital-design on vittal.design). Use when creating a new Vital Design project, adding @vital-design components or blocks, or building screens or forms with Vital Design primitives. Do not use for moving an app from another UI library (use migrate-to-vital-design), upgrading an existing install (use upgrade-vital-design), or authoring components inside the @fed/vital-design source repository.'
+description: 'Starts React projects on and composes UI from the Vittal Design v2 registry (@vital-design on vittal.design). Use when creating a new Vittal Design project, adding @vital-design components or blocks, or building screens or forms with Vittal Design primitives. Do not use for moving an app from another UI library (use migrate-to-vital-design), upgrading an existing install (use upgrade-vital-design), or authoring components inside the @fed/vital-design source repository.'
 allowed-tools: Read, Write, Edit, Bash
 ---
 
-# Use Vital Design
+# Use Vittal Design
 
-Guide for assembling Vital Design in a **consumer** app (copied registry components, not the library source tree). This is the main skill; pick the workflow first:
+Guide for assembling Vittal Design in a **consumer** app (copied registry components, not the library source tree). This is the main skill; pick the workflow first:
 
 | The task                                                                                                                                      | Use                                                                                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ The icon set is small (a few dozen glyphs), so list what is published before map
 curl -s https://vittal.design/r/registry.json | python3 -c "import json,sys; print(' '.join(i['name'] for i in json.load(sys.stdin)['items']))"
 ```
 
-Map each old glyph to a listed name (dismiss is `icon-xmark`, reveal is `icon-eye` / `icon-eye-slash`). A glyph with no match becomes a text label or CSS shape inside the Vital component.
+Map each old glyph to a listed name (dismiss is `icon-xmark`, reveal is `icon-eye` / `icon-eye-slash`). A glyph with no match becomes a text label or CSS shape inside the Vittal Design component.
 
 **Done when**: recipe is named and every required primitive and icon is listed.
 
@@ -233,7 +233,7 @@ If a registry-owned `src/lib/utils.ts` is what blocks a non-interactive add, rer
 
 After `add`, re-read every generated import. If generated code names a missing icon path, provision that icon from the registry, correct the import to its consumer path, and report the registry mismatch upstream.
 
-A registry add can append Vital's `@theme inline` token definitions after existing CSS, so an earlier `@apply bg-grayscale-…` fails because Tailwind has not yet seen that utility. Keep token-dependent `@apply` after the tokens, or use the CSS variable in early global rules (`background: var(--grayscale-100)`).
+A registry add can append Vittal Design's `@theme inline` token definitions after existing CSS, so an earlier `@apply bg-grayscale-…` fails because Tailwind has not yet seen that utility. Keep token-dependent `@apply` after the tokens, or use the CSS variable in early global rules (`background: var(--grayscale-100)`).
 
 **Done when**: every listed primitive file exists in the consumer tree.
 

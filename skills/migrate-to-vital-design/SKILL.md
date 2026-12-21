@@ -1,10 +1,10 @@
 ---
 name: migrate-to-vital-design
-description: "Moves an existing app onto Vital Design (Vittal Design) v2 from the @vital-design registry: from Bootstrap, another UI library, the legacy @fed/vital-design npm package (styled-components), or the app's own components. Changes the app in small, separately committed steps (L1 style values, L2 components, L3 layout) and keeps its tests passing. Use when asked to adopt, introduce, or switch to Vital Design / VD in an app that already has screens, including Bootstrap apps. Do not use for a new project or a single new screen (use use-vital-design) or for an app that already installed VD from the registry and only needs newer files (use upgrade-vital-design)."
+description: "Moves an existing app onto Vittal Design v2 from the @vital-design registry: from Bootstrap, another UI library, the legacy @fed/vital-design npm package (styled-components), or the app's own components. Changes the app in small, separately committed steps (L1 style values, L2 components, L3 layout) and keeps its tests passing. Use when asked to adopt, introduce, or switch to Vittal Design / VD in an app that already has screens, including Bootstrap apps. Do not use for a new project or a single new screen (use use-vital-design) or for an app that already installed VD from the registry and only needs newer files (use upgrade-vital-design)."
 allowed-tools: Read, Write, Edit, Bash
 ---
 
-# Migrate to Vital Design
+# Migrate to Vittal Design
 
 An existing app has its own conventions, tests, and code other people depend on. Do not redo whole pages in one go: change it in layers, one small commit at a time, and check each step. Component installs and APIs are in [use-vital-design](../use-vital-design/SKILL.md); what the screens should look like comes from the vittal-design-rules skill (layouts, button hierarchy, copy). When the rules skill finds a screen that does not follow the rules, this skill is how you change it.
 
