@@ -1,4 +1,4 @@
-# Hand-written. The Vital UI contract: data-slot + data-* -> style. Components listed here must follow it; anything else may be generated freely but must be styled with Vital Design tokens. Keep in step with src/styles/*.css.
+# Hand-written. The Vital UI contract: data-slot + data-* -> style. Components listed here must follow it; anything else may be generated freely but must be styled with Vittal Design tokens. Keep in step with src/styles/*.css.
 version: 1
 uiSdk: ^0.1.0-beta.23
 setup:
@@ -64,7 +64,7 @@ foundation:
     caption-2: '--text-caption-2 (12/16), weight 400 or 500: labels, notes'
   spacing: 'Multiples of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.'
   icons:
-    # Vital Design's own icon set (Font Awesome Regular style, 20px grid). Use its names; don't draw icons yourself.
+    # Vittal Design's own icon set (Font Awesome Regular style, 20px grid). Use its names; don't draw icons yourself.
     use: 'With icons.css loaded: <span data-slot="icon" data-name="bell" aria-hidden="true"></span>, any name from the icon component below. Hosted styles/<component>.css only defines the --vd-icon-* variables that component uses; load icons.css for custom icon use. In a single HTML page that can''t load images from another host, inline <svg> from icons/<name>.svg instead. React registry projects use the src-v2 icon components (BellIcon); bundlers can use icons.json (IconifyJSON, prefix vd).'
     color: fill or stroke currentColor, so the parent's color token applies
     size: 18px inside md buttons and inputs, 20px inside lg buttons, list rows and input-group addons, 16px inside tags

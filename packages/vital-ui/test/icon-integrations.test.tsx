@@ -1,7 +1,7 @@
 /// <reference types="unplugin-icons/types/react" />
 
 /*
- * The two bundler recipes for Vital Design icons, run for real: the Iconify
+ * The two bundler recipes for Vittal Design icons, run for real: the Iconify
  * Tailwind 4 plugin reading icons.json (test/icons-tailwind.css), and
  * unplugin-icons loading @fed/vital-ui/icons.json as React components
  * (vitest.config.ts). Each must draw the same artwork as

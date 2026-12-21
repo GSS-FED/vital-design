@@ -143,7 +143,7 @@ const checkedAttrs = (checked: DataTableCheckedState) => ({
 const RESIZE_STEP = 16;
 
 /**
- * Vital Design Grid (data-table) primitive built on `@ui-sdk/core`.
+ * Vittal Design Grid (data-table) primitive built on `@ui-sdk/core`.
  *
  * The parts write the contract's own slots, so the Grid styles
  * (styles/data-table.css) apply unchanged: `table[data-variant="grid"]`,

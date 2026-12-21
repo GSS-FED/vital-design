@@ -1,4 +1,4 @@
-// How a Svelte consumer binds Vital Design's own primitive: the contract ships
+// How a Svelte consumer binds Vittal Design's own primitive: the contract ships
 // the primitive and the styles; the framework binding comes from @ui-sdk.
 import { splitButton } from '@fed/vital-ui/primitives';
 import { createParts } from '@ui-sdk/svelte/primitive';

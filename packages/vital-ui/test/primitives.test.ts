@@ -1,5 +1,5 @@
 /*
- * Vital Design's primitives on their own, with @ui-sdk/core/testing: no
+ * Vittal Design's primitives on their own, with @ui-sdk/core/testing: no
  * framework, markup whose tags are the primitive's slots. `mount` records
  * every change with its reason and input source, and `checkDirection`
  * compares the arrow keys in left-to-right and right-to-left text.
