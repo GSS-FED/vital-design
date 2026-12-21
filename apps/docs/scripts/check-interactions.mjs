@@ -70,6 +70,46 @@ for (const prefix of ['', '/zh-tw']) {
     await page.waitForURL(/\/components\/tabs\/?$/);
   });
 
+  test(locale + ' retry a failed search index', async (t) => {
+    const page = await openPage(t);
+    let requests = 0;
+    await page.route('**/api/search*', (route) => {
+      requests++;
+      return requests === 1
+        ? route.fulfill({ status: 503 })
+        : route.continue();
+    });
+    await page.goto(docs + '/components/button');
+    await page.locator('#nd-sidebar [aria-current=page]').waitFor();
+    await page.keyboard.press('Control+k');
+    const input = page.locator('.docs-search-dialog input');
+    await input.fill('tabs');
+    const error = page.locator('.docs-search-dialog [role=alert]');
+    await error.waitFor();
+    assert.equal(
+      await page.locator('.docs-search [role=option]').count(),
+      0,
+    );
+    await page
+      .getByRole('button', { name: prefix ? '重試' : 'Retry' })
+      .press('Enter');
+    await page
+      .locator('.docs-search [aria-selected=true]')
+      .filter({ hasText: /Tabs$/ })
+      .waitFor();
+    assert.equal(await error.count(), 0);
+    assert.equal(await input.inputValue(), 'tabs');
+    assert.ok(
+      await input.evaluate((el) => el === document.activeElement),
+    );
+    await input.fill('button');
+    await page
+      .locator('.docs-search [aria-selected=true]')
+      .filter({ hasText: /Button$/ })
+      .waitFor();
+    assert.equal(requests, 2);
+  });
+
   test(locale + ' command selection and clipboard', async (t) => {
     const page = await openPage(t, {
       permissions: ['clipboard-read', 'clipboard-write'],

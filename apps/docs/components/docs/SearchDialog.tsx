@@ -97,12 +97,18 @@ function SearchOption({
   );
 }
 
+// Fumadocs caches even rejected index promises by URL. Keep the latest
+// retry URL across dialog remounts so the recovered index stays reusable.
+let indexAttempt = 0;
+
 export function DocsSearchDialog({
   open,
   onOpenChange,
 }: SharedProps) {
   const { locale, text } = useI18n();
   const listId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [attempt, setAttempt] = useState(() => indexAttempt);
   const [activeId, setActiveId] = useState<string>();
   const trigger = useRef<HTMLElement | null>(null);
   const pointerTrigger = useRef<HTMLElement | null>(null);
@@ -134,6 +140,7 @@ export function DocsSearchDialog({
   } = useDocsSearch({
     delayMs: 0,
     type: 'static',
+    from: attempt ? `/api/search?retry=${attempt}` : '/api/search',
     locale,
     initOrama,
   });
@@ -195,6 +202,7 @@ export function DocsSearchDialog({
         <SearchDialogHeader className="pointer-coarse:py-1.5 max-sm:py-1.5">
           <SearchDialogIcon aria-hidden="true" />
           <SearchDialogInput
+            ref={input}
             aria-label={text.search}
             role="combobox"
             aria-autocomplete="list"
@@ -223,6 +231,25 @@ export function DocsSearchDialog({
             aria-label={zh ? 'ESC 關閉搜尋' : 'ESC Close search'}
           />
         </SearchDialogHeader>
+        {!pending && query.error && (
+          <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2 text-sm text-foreground">
+            <span role="alert">
+              {zh
+                ? '無法載入搜尋結果。'
+                : 'Could not load search results.'}
+            </span>
+            <button
+              type="button"
+              className="min-h-11 shrink-0 rounded-md px-3 font-medium text-(color:--docs-fg-link) hover:bg-fd-accent"
+              onClick={() => {
+                input.current?.focus();
+                setAttempt(++indexAttempt);
+              }}
+            >
+              {zh ? '重試' : 'Retry'}
+            </button>
+          </div>
+        )}
         <SearchDialogList
           id={listId}
           role={count ? 'listbox' : undefined}
