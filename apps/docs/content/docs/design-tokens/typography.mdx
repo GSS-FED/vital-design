@@ -39,9 +39,9 @@ Next.js, where `next/font` does not match these family names.
 ```
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="font-sans text-base text-foreground">
-    Vittal Design 元件庫 — Roboto, 你好, 1234567890
-  </p>
+  <div className="font-sans text-base text-foreground">
+        Vittal Design 元件庫 — Roboto, 你好, 1234567890
+  </div>
 </div>
 
 ## Type Scale
@@ -60,42 +60,24 @@ separately with a `font-*` utility, as listed below.
 | `text-caption-2` | Caption 2   | 12 / 16                 | `font-normal`                  | Labels, metadata, badges            |
 
 <div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-h1 font-bold text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-h1
-    </span>
-    Customer list
-  </p>
-  <p className="text-h2 font-medium text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-h2
-    </span>
-    Basic information
-  </p>
-  <p className="text-h3 font-medium text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-h3
-    </span>
-    Contact person
-  </p>
-  <p className="text-body font-normal text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-body
-    </span>
-    Orders placed in the last 30 days.
-  </p>
-  <p className="text-caption-1 font-normal text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-caption-1
-    </span>
-    Updated 5 minutes ago
-  </p>
-  <p className="text-caption-2 font-normal text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      text-caption-2
-    </span>
-    ID 20261130
-  </p>
+  <div className="text-h1 font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h1</span> Customer list
+  </div>
+  <div className="text-h2 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h2</span> Basic information
+  </div>
+  <div className="text-h3 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h3</span> Contact person
+  </div>
+  <div className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-body</span> Orders placed in the last 30 days.
+  </div>
+  <div className="text-caption-1 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-caption-1</span> Updated 5 minutes ago
+  </div>
+  <div className="text-caption-2 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-caption-2</span> ID 20261130
+  </div>
 </div>
 
 ```html
@@ -122,24 +104,15 @@ UI text uses Regular and Medium. Bold is only for the page title
 (`text-h1`). There is no SemiBold in the design.
 
 <div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-body font-normal text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      font-normal
-    </span>
-    Regular — body text, captions
-  </p>
-  <p className="text-body font-medium text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      font-medium
-    </span>
-    Medium — section titles, emphasized text
-  </p>
-  <p className="text-body font-bold text-foreground">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">
-      font-bold
-    </span>
-    Bold — page title only
-  </p>
+  <div className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-normal</span> Regular — body text, captions
+  </div>
+  <div className="text-body font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-medium</span> Medium — section titles, emphasized text
+  </div>
+  <div className="text-body font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-bold</span> Bold — page title only
+  </div>
 </div>
 
 ```html
@@ -165,21 +138,21 @@ a grayscale step directly when you need exact contrast control.
 | On accent bg     | `text-(--primary-foreground)` | —                            |
 
 <div className="not-prose my-4 grid gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-opacity-900">
+  <div className="text-base text-grayscale-opacity-900">
     Primary — grayscale-opacity-900
-  </p>
-  <p className="text-base text-grayscale-opacity-800">
+  </div>
+  <div className="text-base text-grayscale-opacity-800">
     Body — grayscale-opacity-800
-  </p>
-  <p className="text-base text-grayscale-opacity-700">
+  </div>
+  <div className="text-base text-grayscale-opacity-700">
     Secondary — grayscale-opacity-700
-  </p>
-  <p className="text-base text-grayscale-opacity-600">
+  </div>
+  <div className="text-base text-grayscale-opacity-600">
     Muted — grayscale-opacity-600
-  </p>
-  <p className="text-base text-grayscale-opacity-400">
+  </div>
+  <div className="text-base text-grayscale-opacity-400">
     Placeholder — grayscale-opacity-400
-  </p>
+  </div>
 </div>
 
 ## Inline Elements
@@ -187,23 +160,15 @@ a grayscale step directly when you need exact contrast control.
 ### Code
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-800">
-    Use{' '}
-    <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
-      var(--primary-500)
-    </code>{' '}
-    inside CSS or the matching Tailwind utility in markup.
-  </p>
+  <div className="text-base text-grayscale-800">
+    Use <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">var(--primary-500)</code> inside CSS or the matching Tailwind utility in markup.
+  </div>
 </div>
 
 ### Link
 
 <div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
-  <p className="text-base text-grayscale-800">
-    Read the{' '}
-    <a className="text-primary-500 underline underline-offset-4 hover:text-primary-600">
-      tailwind setup guide
-    </a>{' '}
-    before scaffolding a new app.
-  </p>
+  <div className="text-base text-grayscale-800">
+    Read the <a href="/docs/getting-started/tailwind-setup" className="text-primary-500 underline underline-offset-4 hover:text-primary-600">tailwind setup guide</a> before scaffolding a new app.
+  </div>
 </div>
