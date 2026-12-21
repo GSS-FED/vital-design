@@ -135,9 +135,9 @@ export function Showcase() {
           </span>
         </h1>
         <p className="mx-auto mb-7 max-w-2xl text-lg text-grayscale-700">
-          Vital Design 是從 Figma 與設計規則整理出的 contract：
+          Vittal Design 是從 Figma 與設計規則整理出的 contract：
           <code>data-slot</code> + <code>data-*</code> →
-          樣式。任何東西只要輸出這些屬性，看起來就是 Vital
+          樣式。任何東西只要輸出這些屬性，看起來就是 Vittal
           Design；這一頁會在你的瀏覽器裡現場驗證。
         </p>
         <div className="flex justify-center gap-2">
@@ -331,7 +331,7 @@ export function Showcase() {
           href="/zh-tw/docs/experimental/design-system"
           className="rounded-2xl border border-grayscale-opacity-200 p-4 hover:bg-grayscale-opacity-100"
         >
-          <b className="mb-1 block">Vital Design 設計系統（CSS）→</b>
+          <b className="mb-1 block">Vittal Design 設計系統（CSS）→</b>
           <span className="text-sm text-grayscale-700">
             Tokens、data-slot contract、support.yaml、設計規則 與
             llms.txt。不綁任何 runtime。
@@ -341,7 +341,7 @@ export function Showcase() {
           href="/zh-tw/docs/experimental/ui-sdk"
           className="rounded-2xl border border-grayscale-opacity-200 p-4 hover:bg-grayscale-opacity-100"
         >
-          <b className="mb-1 block">Vital Design + ui-sdk →</b>
+          <b className="mb-1 block">Vittal Design + ui-sdk →</b>
           <span className="text-sm text-grayscale-700">
             其中一種 runtime：React、Svelte、Web Components 的
             binding，以及 SplitButton primitive。

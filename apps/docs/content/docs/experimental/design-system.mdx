@@ -1,6 +1,6 @@
 ---
-title: Vital Design system (CSS)
-description: Experimental. Vital Design as a CSS contract any runtime can render, plus the files that describe it to agents.
+title: Vittal Design System (CSS)
+description: Experimental. Vittal Design as a CSS contract any runtime can render, plus the files that describe it to agents.
 ---
 
 import { ContractTable } from '~/components/contract/ContractTable';
@@ -8,10 +8,10 @@ import { ContractTable } from '~/components/contract/ContractTable';
 <Callout type="warn" title="Experimental">
   `@fed/vital-ui` isn't published yet, and its API may change. For
   React apps, the [registry](/docs/registry) is the supported way to
-  use Vital Design.
+  use Vittal Design.
 </Callout>
 
-Vital Design (VD) is a contract: **`data-slot` + `data-*` → style**. Load two CSS files, and any element that carries the attributes looks like Vital Design. The CSS doesn't depend on a runtime, so the markup can come from plain HTML, Base UI, Radix, your own components, an agent, or [`@ui-sdk`](/docs/experimental/ui-sdk).
+Vittal Design (VD) is a contract: **`data-slot` + `data-*` → style**. Load two CSS files, and any element that carries the attributes looks like Vittal Design. The CSS doesn't depend on a runtime, so the markup can come from plain HTML, Base UI, Radix, your own components, an agent, or [`@ui-sdk`](/docs/experimental/ui-sdk).
 
 - **Tokens** (`tokens.css`): colors, radii, shadows and the font, with a dark value for each.
 - **Styles** (`styles.css`): every component in the contract, keyed on `data-slot` and `data-*`.
@@ -22,7 +22,7 @@ Vital Design (VD) is a contract: **`data-slot` + `data-*` → style**. Load two 
 
 The rest of this site documents the registry: React components built on Base UI, copied into your project. This section is a separate, experimental route to the same design.
 
-|                  | Registry                                                             | Vital Design system                                                                                       |
+|                  | Registry                                                             | Vittal Design System                                                                                       |
 | ---------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Status           | Supported                                                            | Experimental, not published                                                                               |
 | Runtime          | React 19 and Base UI                                                 | Any: whatever renders the attributes                                                                      |

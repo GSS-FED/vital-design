@@ -1,6 +1,6 @@
 ---
-title: Vital Design 設計系統（CSS）
-description: 透過共用的 CSS 規格，讓不同框架呈現一致的 Vital Design 樣式。本頁也介紹 AI 助理可讀取的規格檔。
+title: Vittal Design 設計系統（CSS）
+description: 透過共用的 CSS 規格，讓不同框架呈現一致的 Vittal Design 樣式。本頁也介紹 AI 助理可讀取的規格檔。
 ---
 
 import { ContractTable } from '~/components/contract/ContractTable';
@@ -10,7 +10,7 @@ import { ContractTable } from '~/components/contract/ContractTable';
   專案請使用目前正式支援的 [registry](/zh-tw/docs/registry) 安裝元件。
 </Callout>
 
-Vital Design（VD）透過 **`data-slot` 和 `data-*` 屬性**決定元素的樣式。載入兩個 CSS 檔案後，只要 HTML 元素帶有對應的屬性，就能套用相同的樣式。你可以直接撰寫 HTML，也可以用 Base UI、Radix、自訂元件、AI 助理或 [`@ui-sdk`](/zh-tw/docs/experimental/ui-sdk) 產生 HTML。
+Vittal Design（VD）透過 **`data-slot` 和 `data-*` 屬性**決定元素的樣式。載入兩個 CSS 檔案後，只要 HTML 元素帶有對應的屬性，就能套用相同的樣式。你可以直接撰寫 HTML，也可以用 Base UI、Radix、自訂元件、AI 助理或 [`@ui-sdk`](/zh-tw/docs/experimental/ui-sdk) 產生 HTML。
 
 - **Tokens**（`tokens.css`）：顏色、圓角、陰影與字型，每個都有暗色值。
 - **樣式**（`styles.css`）：contract 裡每個元件，依 `data-slot` 與 `data-*` 套用。
@@ -21,7 +21,7 @@ Vital Design（VD）透過 **`data-slot` 和 `data-*` 屬性**決定元素的樣
 
 透過 registry 安裝時，會將以 Base UI 建立的 React 元件原始碼複製到專案中。這裡介紹的實驗性做法則是直接載入 CSS，讓不同框架共用同一套樣式。
 
-|          | Registry                                              | Vital Design 設計系統                                                                 |
+|          | Registry                                              | Vittal Design 設計系統                                                                 |
 | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 狀態     | 正式支援                                              | 實驗性，尚未發佈                                                                      |
 | Runtime  | React 19 與 Base UI                                   | 不限，只要能產生帶有指定屬性的 HTML 即可                                              |

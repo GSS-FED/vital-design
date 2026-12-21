@@ -17,7 +17,7 @@
     --docs-tracking-section: -0.02em;
   }
 
-  /* Fumadocs already maps its colors to Vital Design via shadcn.css.
+  /* Fumadocs already maps its colors to Vittal Design via shadcn.css.
      Keep only docs-specific choices here, scoped to the current theme. */
   :root,
   .dark {

@@ -4,12 +4,12 @@ import { Input } from '@/components/input/input/Input';
 
 const states = [
   { label: 'Placeholder', props: {} },
-  { label: 'Filled', props: { defaultValue: 'Vital Design' } },
+  { label: 'Filled', props: { defaultValue: 'Vittal Design' } },
   { label: 'Disabled', props: { disabled: true } },
   { label: 'Invalid', props: { 'aria-invalid': true } },
   {
     label: 'Read-only',
-    props: { defaultValue: 'Vital Design', readOnly: true },
+    props: { defaultValue: 'Vittal Design', readOnly: true },
   },
 ];
 

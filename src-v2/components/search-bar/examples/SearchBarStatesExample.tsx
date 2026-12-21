@@ -4,7 +4,7 @@ import { SearchBar } from '@/components/search-bar/SearchBar';
 
 const states = [
   { label: 'Placeholder', props: {} },
-  { label: 'Filled', props: { defaultValue: 'Vital Design' } },
+  { label: 'Filled', props: { defaultValue: 'Vittal Design' } },
   {
     label: 'Long value',
     props: {
