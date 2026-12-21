@@ -240,7 +240,7 @@ export function DocsSearchDialog({
             </span>
             <button
               type="button"
-              className="min-h-11 shrink-0 rounded-md px-3 font-medium text-(color:--docs-fg-link) hover:bg-fd-accent"
+              className="min-h-11 shrink-0 rounded-md px-3 font-medium text-(color:--docs-fg-link) hover:bg-accent"
               onClick={() => {
                 input.current?.focus();
                 setAttempt(++indexAttempt);
