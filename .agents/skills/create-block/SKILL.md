@@ -1,12 +1,12 @@
 ---
 name: create-block
-description: "Creates a composite UI block or page section in src-v2/blocks/ by composing multiple Vital Design v2 primitives. Use when asked to create a composite block or section (e.g. '我想要一個導覽列', '幫我做一個篩選區', 'build a navbar', 'create a filter bar', 'make a page header', '/create-block')."
+description: "Creates a composite UI block or page section in src-v2/blocks/ by composing multiple Vittal Design v2 primitives. Use when asked to create a composite block or section (e.g. '我想要一個導覽列', '幫我做一個篩選區', 'build a navbar', 'create a filter bar', 'make a page header', '/create-block')."
 allowed-tools: Read, Write, Edit, Bash
 ---
 
 # 建立 Block（複合元件區塊）
 
-給定自然語言描述的 UI block 或頁面區塊，自動生成符合 Vital Design 規範的複合元件。
+給定自然語言描述的 UI block 或頁面區塊，自動生成符合 Vittal Design 規範的複合元件。
 
 ## 執行步驟
 
