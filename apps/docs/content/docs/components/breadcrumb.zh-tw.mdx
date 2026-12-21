@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="BreadcrumbExample">
+<ComponentPreview name="BreadcrumbExample" compact>
   <BreadcrumbExample />
 </ComponentPreview>
 
@@ -49,7 +49,7 @@ import { Link } from 'react-router-dom';
 
 路徑很深時，用 `BreadcrumbEllipsis` 取代隱藏的層級。
 
-<ComponentPreview name="BreadcrumbCollapsedExample">
+<ComponentPreview name="BreadcrumbCollapsedExample" compact>
   <BreadcrumbCollapsedExample />
 </ComponentPreview>
 
@@ -59,7 +59,7 @@ import { Link } from 'react-router-dom';
 
 觸發按鈕用 `BreadcrumbLink` 搭配 `render={<button type="button" />}` 渲染，沿用連結的顏色、hover 與 focus 樣式。`BreadcrumbEllipsis` 只會念出「More」，所以觸發按鈕要有說明用途的名稱。每個被收起的層級用連結渲染。
 
-<ComponentPreview name="BreadcrumbDropdownExample">
+<ComponentPreview name="BreadcrumbDropdownExample" compact>
   <BreadcrumbDropdownExample />
 </ComponentPreview>
 

@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="PopoverExample">
+<ComponentPreview name="PopoverExample" compact>
   <PopoverExample />
 </ComponentPreview>
 
@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `PopoverContent` 接受 `side`（`top` | `right` | `bottom` | `left`）、`align`（`start` | `center` | `end`）與 `sideOffset` 來定位。預設是 `align='start'`、`sideOffset=4`。
 
-<ComponentPreview name="PopoverSidePlacementExample">
+<ComponentPreview name="PopoverSidePlacementExample" compact>
   <PopoverSidePlacementExample />
 </ComponentPreview>
 
@@ -41,7 +41,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 彈出層可以放任何內容。把 `PopoverTitle`、`PopoverDescription` 和自己的標記組在一起，做成個人資料卡之類的摘要。
 
-<ComponentPreview name="PopoverRichContentExample">
+<ComponentPreview name="PopoverRichContentExample" compact>
   <PopoverRichContentExample />
 </ComponentPreview>
 
@@ -49,7 +49,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 一個 `Popover` root 可以服務多個觸發器。每個 `PopoverTrigger` 傳一個 `payload`，再用 root 傳給函式 children 的 `payload` 渲染內容。彈出層會移到開啟它的那個觸發器旁。
 
-<ComponentPreview name="PopoverMultipleTriggersExample">
+<ComponentPreview name="PopoverMultipleTriggersExample" compact>
   <PopoverMultipleTriggersExample />
 </ComponentPreview>
 

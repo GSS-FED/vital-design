@@ -18,7 +18,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="ToastExample">
+<ComponentPreview name="ToastExample" compact>
   <ToastExample />
 </ComponentPreview>
 
@@ -94,7 +94,7 @@ create a second manager with `createToastManager` and nest a second
 `ToastProvider` for it. Each provider/manager pair is a separate
 channel — pick whichever you want at the call site.
 
-<ComponentPreview name="ToastTwoChannelsExample">
+<ComponentPreview name="ToastTwoChannelsExample" compact>
   <ToastTwoChannelsExample />
 </ComponentPreview>
 
@@ -140,7 +140,7 @@ on a white-on-coloured layout. The `subtle` variant flips to a white
 surface with a tinted icon — matches the "notification" pattern in the
 design system.
 
-<ComponentPreview name="ToastSubtleTopRightExample">
+<ComponentPreview name="ToastSubtleTopRightExample" compact>
   <ToastSubtleTopRightExample />
 </ComponentPreview>
 
@@ -151,7 +151,7 @@ and `timeout: 0`. Give it a `data.cancelProps` button, which replaces
 the close X, so the user can cancel the operation, then `update` the
 toast on completion.
 
-<ComponentPreview name="ToastLoadingExample">
+<ComponentPreview name="ToastLoadingExample" compact>
   <ToastLoadingExample />
 </ComponentPreview>
 
@@ -160,7 +160,7 @@ toast on completion.
 Pass any icon node through `data.icon`; the renderer drops it into
 the icon slot before the title.
 
-<ComponentPreview name="ToastWithIconExample">
+<ComponentPreview name="ToastWithIconExample" compact>
   <ToastWithIconExample />
 </ComponentPreview>
 
@@ -168,7 +168,7 @@ the icon slot before the title.
 
 Add a second line of context with `description`.
 
-<ComponentPreview name="ToastWithDescriptionExample">
+<ComponentPreview name="ToastWithDescriptionExample" compact>
   <ToastWithDescriptionExample />
 </ComponentPreview>
 
@@ -177,7 +177,7 @@ Add a second line of context with `description`.
 `actionProps` is forwarded to the action button. Use it for an "Undo"
 or other recovery affordance.
 
-<ComponentPreview name="ToastWithActionExample">
+<ComponentPreview name="ToastWithActionExample" compact>
   <ToastWithActionExample />
 </ComponentPreview>
 
@@ -186,7 +186,7 @@ or other recovery affordance.
 `promise` swaps a single toast through loading, success, and error
 states based on a promise.
 
-<ComponentPreview name="ToastPromiseFlowExample">
+<ComponentPreview name="ToastPromiseFlowExample" compact>
   <ToastPromiseFlowExample />
 </ComponentPreview>
 
@@ -196,7 +196,7 @@ Toasts in one viewport stack. Hover or focus the stack to expand it.
 When more than `limit` toasts (default `3`) are open, the oldest one is
 removed.
 
-<ComponentPreview name="ToastStackedExample">
+<ComponentPreview name="ToastStackedExample" compact>
   <ToastStackedExample />
 </ComponentPreview>
 
@@ -206,7 +206,7 @@ For tooltip-style feedback anchored to a specific element (e.g.,
 "Copied!" near a button), use `anchoredToastManager` and wrap with
 `AnchoredToastProvider`. Pass `positionerProps.anchor` per call.
 
-<ComponentPreview name="ToastAnchoredExample">
+<ComponentPreview name="ToastAnchoredExample" compact>
   <ToastAnchoredExample />
 </ComponentPreview>
 

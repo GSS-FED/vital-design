@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="PaginationExample">
+<ComponentPreview name="PaginationExample" compact>
   <PaginationExample />
 </ComponentPreview>
 
@@ -29,7 +29,7 @@ registry 會一併安裝主題、工具函式和 Pagination 用到的五個圖�
 
 用 `Pagination` 建立導覽區域，在 `PaginationContent` 清單中為每個控制項加上 `PaginationItem`。`PaginationLink` 預設會產生 `<a>` 元素。在目前頁碼上設定 `isActive`，即可加上 `aria-current="page"`。
 
-<ComponentPreview name="PaginationLinksExample">
+<ComponentPreview name="PaginationLinksExample" compact>
   <PaginationLinksExample />
 </ComponentPreview>
 
@@ -45,7 +45,7 @@ Pagination 不會計算頁碼範圍、載入資料或記錄目前頁碼。請在
 
 範例每組顯示五個頁碼。在同一組內切換頁面時，顯示的頁碼範圍不會改變。當兩側都有省略號時，第一頁和最後一頁的頁碼分別列在兩側的選單中，也可以按圖示按鈕直接跳到第一頁或最後一頁。頁碼達三位數時，按鈕會自動加寬。
 
-<ComponentPreview name="PaginationMorePagesExample">
+<ComponentPreview name="PaginationMorePagesExample" compact>
   <PaginationMorePagesExample />
 </ComponentPreview>
 

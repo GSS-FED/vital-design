@@ -12,7 +12,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="InputGroupExample">
+<ComponentPreview name="InputGroupExample" compact>
   <InputGroupExample />
 </ComponentPreview>
 
@@ -34,7 +34,7 @@ npx shadcn@latest add @vital-design/input-group
 
 協定、單位或幣別這類固定的前綴與後綴，用 `InputGroupText`。
 
-<ComponentPreview name="InputGroupWithTextExample">
+<ComponentPreview name="InputGroupWithTextExample" compact>
   <InputGroupWithTextExample />
 </ComponentPreview>
 
@@ -56,7 +56,10 @@ npx shadcn@latest add @vital-design/input-group
 
 在 `InputGroupInput` 加 `disabled` 停用控制項，外框與 addon 會跟著變；值不合法時在控制項加 `aria-invalid`。
 
-<ComponentPreview name="InputGroupStatesExample">
+<ComponentPreview
+  name="InputGroupStatesExample"
+  className="docs-form-states"
+>
   <InputGroupStatesExample />
 </ComponentPreview>
 

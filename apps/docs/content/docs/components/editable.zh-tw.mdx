@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="EditableExample">
+<ComponentPreview name="EditableExample" compact>
   <EditableExample />
 </ComponentPreview>
 
@@ -39,7 +39,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 值是空的時，`EditableDisplay` 會顯示 `placeholder` 文字並帶可見的框線，讓可編輯的提示維持可見。傳 `disabled` 會完全不能編輯；傳 `readOnly` 時顯示仍像可互動，但點擊不會進入編輯。
 
-<ComponentPreview name="EditableStatesExample">
+<ComponentPreview
+  name="EditableStatesExample"
+  className="docs-form-states"
+>
   <EditableStatesExample />
 </ComponentPreview>
 

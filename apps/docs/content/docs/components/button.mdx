@@ -17,7 +17,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="ButtonExample">
+<ComponentPreview name="ButtonExample" compact>
   <ButtonExample />
 </ComponentPreview>
 
@@ -59,7 +59,7 @@ menus where the surrounding chrome provides the affordance.
 
 ### Sizes
 
-<ComponentPreview name="ButtonSizesExample">
+<ComponentPreview name="ButtonSizesExample" compact>
   <ButtonSizesExample />
 </ComponentPreview>
 
@@ -68,7 +68,7 @@ menus where the surrounding chrome provides the affordance.
 Use `data-icon="inline-start"` or `data-icon="inline-end"` on child icons.
 Install or import the icon or spinner separately from the button.
 
-<ComponentPreview name="ButtonWithIconsExample">
+<ComponentPreview name="ButtonWithIconsExample" compact>
   <ButtonWithIconsExample />
 </ComponentPreview>
 
@@ -77,7 +77,7 @@ Install or import the icon or spinner separately from the button.
 For icon-only buttons, use `size="icon-md"` or `size="icon-lg"` and give the
 button an `aria-label`.
 
-<ComponentPreview name="ButtonIconOnlyExample">
+<ComponentPreview name="ButtonIconOnlyExample" compact>
   <ButtonIconOnlyExample />
 </ComponentPreview>
 
@@ -85,7 +85,7 @@ button an `aria-label`.
 
 Render a spinner as a child icon and disable the button while work is in flight.
 
-<ComponentPreview name="ButtonLoadingWithSpinnerExample">
+<ComponentPreview name="ButtonLoadingWithSpinnerExample" compact>
   <ButtonLoadingWithSpinnerExample />
 </ComponentPreview>
 
@@ -107,7 +107,7 @@ screen readers announce it as a link and `getByRole('link')` finds it.
 Do not use `<Button nativeButton={false} render={<a />}>` for links: Base UI
 adds `role="button"` to every non-`<button>` element.
 
-<ComponentPreview name="ButtonLinkExample">
+<ComponentPreview name="ButtonLinkExample" compact>
   <ButtonLinkExample />
 </ComponentPreview>
 

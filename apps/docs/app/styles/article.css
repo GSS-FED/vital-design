@@ -426,3 +426,44 @@
     }
   }
 }
+
+@layer utilities {
+  /* Stack the example labels only when both columns no longer fit. */
+  @media (width < 640px) {
+    .docs-form-states {
+      container: form-states / inline-size;
+    }
+
+    @container form-states (width < 25rem) {
+      .docs-form-states > .grid {
+        width: min(100%, 18rem);
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+
+        &:has([data-slot='search-bar']) {
+          max-width: 17.5rem;
+        }
+
+        /* Select renders labels and triggers as siblings without row wrappers. */
+        &:has(> [data-slot='select-field-label']) {
+          max-width: 12.5rem;
+          row-gap: 0.375rem;
+
+          & > [data-slot='select-field-label']:not(:first-child) {
+            margin-block-start: 0.625rem;
+          }
+        }
+
+        & > .contents {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.375rem;
+        }
+
+        & > .contents > span:first-child {
+          padding-block: 0;
+        }
+      }
+    }
+  }
+}

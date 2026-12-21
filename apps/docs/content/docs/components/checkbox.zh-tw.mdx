@@ -10,7 +10,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="CheckboxExample">
+<ComponentPreview name="CheckboxExample" compact>
   <CheckboxExample />
 </ComponentPreview>
 
@@ -22,7 +22,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 用 `aria-invalid` 標示無效的 checkbox。在 `Field` 加上 `data-disabled`，checkbox 停用時標籤才會一起變淡。
 
-<ComponentPreview name="CheckboxStatesExample">
+<ComponentPreview
+  name="CheckboxStatesExample"
+  className="docs-form-states"
+>
   <CheckboxStatesExample />
 </ComponentPreview>
 

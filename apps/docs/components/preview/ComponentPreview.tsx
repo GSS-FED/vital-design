@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import type { ReactNode } from 'react';
+import { scrollableCode } from '~/components/docs/scrollableCode';
 import { previewSources } from '~/components/previews/__sources__';
 import { PreviewToolbar } from './PreviewToolbar';
 
@@ -26,6 +27,9 @@ type ComponentPreviewProps = {
   align?: Align;
   /** Legacy: when false, align="start". */
   centered?: boolean;
+  /** Reduce empty space around short examples without limiting wrapped content. */
+  compact?: boolean;
+  mobilePreview?: 'sidebar' | 'cloud-sidebar';
   /** Tailwind class for the preview panel min-height. */
   minHeight?: string;
 };
@@ -36,7 +40,11 @@ export function ComponentPreview({
   name,
   align,
   centered = true,
-  minHeight = 'min-h-36 sm:min-h-44',
+  compact = false,
+  mobilePreview,
+  minHeight = compact
+    ? 'min-h-24 sm:min-h-30'
+    : 'min-h-36 sm:min-h-44',
 }: ComponentPreviewProps) {
   const resolvedAlign: Align =
     align ?? (centered ? 'center' : 'start');
@@ -49,6 +57,8 @@ export function ComponentPreview({
         'flex flex-wrap gap-4 max-xl:relative max-xl:overflow-x-auto max-xl:overscroll-x-contain',
         resolvedAlign === 'start' ? 'p-2 sm:p-4' : 'p-4 sm:p-8',
         minHeight,
+        mobilePreview === 'sidebar' && 'max-md:[&>div]:h-24',
+        mobilePreview === 'cloud-sidebar' && 'max-md:[&>div]:h-76',
         alignClass[resolvedAlign],
         className,
       )}
@@ -65,7 +75,11 @@ export function ComponentPreview({
   }
 
   return (
-    <BaseTabs.Root className={frameClass} defaultValue="preview">
+    <BaseTabs.Root
+      data-docs-tabs=""
+      className={frameClass}
+      defaultValue="preview"
+    >
       <PreviewToolbar
         label={name}
         tabs={[
@@ -78,6 +92,7 @@ export function ComponentPreview({
       <BaseTabs.Panel value="code">
         <div
           className="docs-source max-h-[28rem] overflow-auto bg-(--docs-bg-subtle) p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent"
+          ref={scrollableCode}
           dangerouslySetInnerHTML={{ __html: entry.html }}
         />
       </BaseTabs.Panel>

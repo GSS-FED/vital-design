@@ -17,7 +17,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="ButtonExample">
+<ComponentPreview name="ButtonExample" compact>
   <ButtonExample />
 </ComponentPreview>
 
@@ -55,7 +55,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### 尺寸 [#sizes]
 
-<ComponentPreview name="ButtonSizesExample">
+<ComponentPreview name="ButtonSizesExample" compact>
   <ButtonSizesExample />
 </ComponentPreview>
 
@@ -63,7 +63,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 圖示和載入指示器需另行安裝或匯入。將圖示放在按鈕內，並依照它在文字前後的位置，設定 `data-icon="inline-start"` 或 `data-icon="inline-end"`。
 
-<ComponentPreview name="ButtonWithIconsExample">
+<ComponentPreview name="ButtonWithIconsExample" compact>
   <ButtonWithIconsExample />
 </ComponentPreview>
 
@@ -71,7 +71,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 只有圖示的按鈕用 `size="icon-md"` 或 `size="icon-lg"`，並加上 `aria-label`。
 
-<ComponentPreview name="ButtonIconOnlyExample">
+<ComponentPreview name="ButtonIconOnlyExample" compact>
   <ButtonIconOnlyExample />
 </ComponentPreview>
 
@@ -79,7 +79,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 操作尚未完成時，在按鈕內顯示載入指示器，並停用按鈕。
 
-<ComponentPreview name="ButtonLoadingWithSpinnerExample">
+<ComponentPreview name="ButtonLoadingWithSpinnerExample" compact>
   <ButtonLoadingWithSpinnerExample />
 </ComponentPreview>
 
@@ -97,7 +97,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 不要用 `<Button nativeButton={false} render={<a />}>` 做連結：Base UI 會給每個非 `<button>` 元素加上 `role="button"`。
 
-<ComponentPreview name="ButtonLinkExample">
+<ComponentPreview name="ButtonLinkExample" compact>
   <ButtonLinkExample />
 </ComponentPreview>
 
