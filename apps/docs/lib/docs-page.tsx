@@ -16,8 +16,15 @@ import {
 } from 'fumadocs-ui/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import type { ComponentProps, FC } from 'react';
+import {
+  Children,
+  type ComponentProps,
+  type FC,
+  type ReactNode,
+  isValidElement,
+} from 'react';
 import { MdxPre } from '~/components/docs/MdxPre';
+import { MigrationRow } from '~/components/docs/MigrationRow';
 import { MobileTableOfContents } from '~/components/docs/MobileTableOfContents';
 import { PageNavigation } from '~/components/docs/PageNavigation';
 import { TitleActions } from '~/components/docs/TitleActions';
@@ -36,6 +43,83 @@ interface CompiledPageData {
   body: FC<any>;
   toc: TableOfContents;
   full?: boolean;
+}
+
+// Read the original MDX cells without changing the downloadable Markdown.
+function tableChildren(node: ReactNode) {
+  return Children.toArray(node).filter(
+    isValidElement<{ children: ReactNode }>,
+  );
+}
+
+function MigrationTable({
+  locale,
+  ...props
+}: ComponentProps<'table'> & { locale: DocsLocale }) {
+  const [head, body] = tableChildren(props.children);
+  const header = tableChildren(head?.props.children)[0];
+  const labels = tableChildren(header?.props.children).map(
+    (cell) => cell.props.children,
+  );
+  const rows = tableChildren(body?.props.children).map((row) =>
+    tableChildren(row.props.children).map(
+      (cell) => cell.props.children,
+    ),
+  );
+  if (
+    labels.length !== 5 ||
+    !rows.length ||
+    rows.some((row) => row.length !== 5)
+  ) {
+    return <defaultMdxComponents.table {...props} />;
+  }
+  return (
+    <defaultMdxComponents.table {...props} className="docs-mapping">
+      <thead>
+        <tr>
+          {[0, 2, 4].map((index) => (
+            <th scope="col" key={index}>
+              {labels[index]}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((cells, index) => (
+          <MigrationRow
+            key={index}
+            cells={cells}
+            labels={labels}
+            filesLabel={locale === 'en' ? 'Source files' : '原始檔'}
+          />
+        ))}
+      </tbody>
+    </defaultMdxComponents.table>
+  );
+}
+
+// Let long paths wrap at directory boundaries without changing copied text.
+function GuideCode({ children, ...props }: ComponentProps<'code'>) {
+  if (
+    typeof children !== 'string' ||
+    !/^src(-v2)?\//.test(children)
+  ) {
+    return <DocsApiCode {...props}>{children}</DocsApiCode>;
+  }
+  return (
+    <code {...props}>
+      {children.split('/').map((part, index) => (
+        <span key={index}>
+          {index > 0 && (
+            <>
+              /<wbr />
+            </>
+          )}
+          {part}
+        </span>
+      ))}
+    </code>
+  );
 }
 
 // Keep string literals intact and let long generic types wrap before
@@ -188,8 +272,38 @@ export async function DocsContentPage({
         <MDX
           components={{
             ...defaultMdxComponents,
-            pre: MdxPre,
             code: DocsApiCode,
+            ...(slugPath === 'getting-started/migration-guide' && {
+              code: GuideCode,
+              table: (props: ComponentProps<'table'>) => (
+                <MigrationTable {...props} locale={locale} />
+              ),
+            }),
+            ...(slugPath === 'getting-started/starter-react' && {
+              code: GuideCode,
+              table: (props: ComponentProps<'table'>) => (
+                <defaultMdxComponents.table
+                  {...props}
+                  className="docs-starter-files"
+                />
+              ),
+            }),
+            pre: MdxPre,
+            td: (
+              props: ComponentProps<'td'> & {
+                'data-api-column'?: string;
+              },
+            ) => (
+              <td
+                {...props}
+                data-empty-default={
+                  (props['data-api-column'] === 'default' &&
+                    (props.children === '—' ||
+                      props.children === '-')) ||
+                  undefined
+                }
+              />
+            ),
             th: (props: ComponentProps<'th'>) => (
               <th scope="col" {...props} />
             ),
