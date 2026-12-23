@@ -1,0 +1,545 @@
+{
+  "alert.css": {
+    "includes": [],
+    "mentions": [
+      "alert",
+      "alert-action",
+      "alert-description",
+      "alert-title",
+      "icon"
+    ]
+  },
+  "avatar.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "avatar",
+      "avatar-fallback",
+      "avatar-group",
+      "avatar-group-count",
+      "avatar-image"
+    ]
+  },
+  "badge.css": {
+    "includes": [],
+    "mentions": [
+      "badge"
+    ]
+  },
+  "breadcrumb.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "breadcrumb",
+      "breadcrumb-ellipsis",
+      "breadcrumb-item",
+      "breadcrumb-link",
+      "breadcrumb-list",
+      "breadcrumb-page",
+      "breadcrumb-separator",
+      "menu-trigger"
+    ]
+  },
+  "button-group.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "button",
+      "button-group",
+      "button-group-separator"
+    ]
+  },
+  "button.css": {
+    "includes": [],
+    "mentions": [
+      "button",
+      "button-content",
+      "link-button",
+      "link-button-content"
+    ]
+  },
+  "card.css": {
+    "includes": [],
+    "mentions": [
+      "card",
+      "card-action",
+      "card-content",
+      "card-description",
+      "card-footer",
+      "card-header",
+      "card-title"
+    ]
+  },
+  "checkbox.css": {
+    "includes": [
+      "choice.css",
+      "icons.css"
+    ],
+    "mentions": [
+      "checkbox",
+      "checkbox-group",
+      "checkbox-indicator",
+      "choice",
+      "icon",
+      "radio"
+    ]
+  },
+  "chips.css": {
+    "includes": [],
+    "mentions": [
+      "icon",
+      "toggle",
+      "toggle-group",
+      "toggle-icon"
+    ]
+  },
+  "choice.css": {
+    "includes": [],
+    "mentions": [
+      "checkbox",
+      "choice",
+      "radio"
+    ]
+  },
+  "combobox.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "autocomplete-clear",
+      "autocomplete-content",
+      "autocomplete-empty",
+      "autocomplete-input",
+      "autocomplete-input-group",
+      "autocomplete-item",
+      "autocomplete-item-text",
+      "autocomplete-list",
+      "autocomplete-status",
+      "autocomplete-trigger",
+      "combobox-clear",
+      "combobox-content",
+      "combobox-empty",
+      "combobox-input",
+      "combobox-input-group",
+      "combobox-item",
+      "combobox-item-indicator",
+      "combobox-item-text",
+      "combobox-list",
+      "combobox-search-bar",
+      "combobox-status",
+      "combobox-trigger",
+      "combobox-value",
+      "icon"
+    ]
+  },
+  "data-table.css": {
+    "includes": [
+      "icons.css",
+      "table.css"
+    ],
+    "mentions": [
+      "button",
+      "checkbox",
+      "data-table-add-row",
+      "data-table-column-header",
+      "data-table-group-row",
+      "data-table-resize-handle",
+      "editable-display",
+      "editable-input",
+      "popover-edit-trigger",
+      "table",
+      "table-body",
+      "table-cell",
+      "table-container",
+      "table-head",
+      "table-row"
+    ]
+  },
+  "date-picker.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "calendar",
+      "calendar-day",
+      "calendar-grid",
+      "calendar-header",
+      "calendar-heading",
+      "calendar-months",
+      "calendar-nav",
+      "calendar-next",
+      "calendar-next-year",
+      "calendar-previous",
+      "calendar-previous-year",
+      "calendar-weekday",
+      "date-picker-clear",
+      "date-picker-content",
+      "date-picker-field",
+      "date-picker-input",
+      "date-picker-preset",
+      "date-picker-presets",
+      "date-picker-separator",
+      "date-picker-trigger",
+      "time-input",
+      "time-input-segment",
+      "time-picker",
+      "time-picker-column",
+      "time-picker-item"
+    ]
+  },
+  "dialog.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "alert-dialog-backdrop",
+      "alert-dialog-close",
+      "alert-dialog-content",
+      "alert-dialog-description",
+      "alert-dialog-title",
+      "dialog-backdrop",
+      "dialog-body",
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title"
+    ]
+  },
+  "field.css": {
+    "includes": [],
+    "mentions": [
+      "field",
+      "field-content",
+      "field-description",
+      "field-error",
+      "field-group",
+      "field-label",
+      "field-legend",
+      "field-set",
+      "field-title"
+    ]
+  },
+  "icons.css": {
+    "includes": [],
+    "mentions": []
+  },
+  "input-group.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "button",
+      "field",
+      "field-description",
+      "icon",
+      "input",
+      "input-clear",
+      "input-count",
+      "input-group",
+      "input-group-addon",
+      "input-group-text"
+    ]
+  },
+  "input.css": {
+    "includes": [],
+    "mentions": [
+      "input"
+    ]
+  },
+  "menu.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "icon",
+      "menu-content",
+      "menu-group-label",
+      "menu-item",
+      "menu-separator",
+      "menu-shortcut",
+      "menu-trigger"
+    ]
+  },
+  "native-select.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "native-select",
+      "native-select-wrapper"
+    ]
+  },
+  "number-input.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "number-input",
+      "number-input-control",
+      "number-input-decrement",
+      "number-input-group",
+      "number-input-increment"
+    ]
+  },
+  "pagination.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "icon",
+      "menu-trigger",
+      "pagination",
+      "pagination-ellipsis",
+      "pagination-first",
+      "pagination-item",
+      "pagination-last",
+      "pagination-link",
+      "pagination-list",
+      "pagination-next",
+      "pagination-previous"
+    ]
+  },
+  "popover.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "popover-arrow",
+      "popover-close",
+      "popover-content",
+      "popover-description",
+      "popover-title"
+    ]
+  },
+  "progress.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "progress",
+      "progress-indicator",
+      "progress-label",
+      "progress-track",
+      "progress-value"
+    ]
+  },
+  "radio.css": {
+    "includes": [
+      "choice.css"
+    ],
+    "mentions": [
+      "checkbox",
+      "choice",
+      "radio",
+      "radio-group",
+      "radio-indicator"
+    ]
+  },
+  "search-bar.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "button",
+      "input",
+      "input-clear",
+      "input-group"
+    ]
+  },
+  "segmented.css": {
+    "includes": [],
+    "mentions": [
+      "segmented-control",
+      "segmented-control-indicator",
+      "segmented-control-item"
+    ]
+  },
+  "select.css": {
+    "includes": [
+      "icons.css",
+      "native-select.css"
+    ],
+    "mentions": [
+      "icon",
+      "native-select",
+      "native-select-wrapper",
+      "select-content",
+      "select-item",
+      "select-item-indicator",
+      "select-item-text",
+      "select-label",
+      "select-list",
+      "select-separator",
+      "select-trigger",
+      "select-value"
+    ]
+  },
+  "separator.css": {
+    "includes": [],
+    "mentions": [
+      "separator"
+    ]
+  },
+  "sheet.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "drawer-backdrop",
+      "drawer-close",
+      "drawer-content",
+      "drawer-description",
+      "drawer-title",
+      "drawer-viewport",
+      "sheet-body",
+      "sheet-footer",
+      "sheet-header"
+    ]
+  },
+  "skeleton.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "skeleton"
+    ]
+  },
+  "slider.css": {
+    "includes": [],
+    "mentions": [
+      "slider",
+      "slider-control",
+      "slider-indicator",
+      "slider-thumb",
+      "slider-track",
+      "slider-value"
+    ]
+  },
+  "spinner.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "button",
+      "field-description",
+      "link-button",
+      "spinner"
+    ]
+  },
+  "split-button.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "icon",
+      "split-button",
+      "split-button-action",
+      "split-button-separator",
+      "split-button-trigger"
+    ]
+  },
+  "switch.css": {
+    "includes": [],
+    "mentions": [
+      "switch",
+      "switch-thumb"
+    ]
+  },
+  "table-pagination.css": {
+    "includes": [],
+    "mentions": [
+      "input",
+      "select-trigger",
+      "table-pagination",
+      "table-pagination-jump",
+      "table-pagination-page-size",
+      "table-pagination-summary"
+    ]
+  },
+  "table.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "button",
+      "checkbox",
+      "table",
+      "table-body",
+      "table-cell",
+      "table-container",
+      "table-head",
+      "table-row"
+    ]
+  },
+  "tabs.css": {
+    "includes": [],
+    "mentions": [
+      "tabs",
+      "tabs-indicator",
+      "tabs-list",
+      "tabs-panel",
+      "tabs-tab"
+    ]
+  },
+  "tag.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "icon",
+      "tag",
+      "tag-action",
+      "tag-icon",
+      "tag-label",
+      "tag-remove"
+    ]
+  },
+  "textarea.css": {
+    "includes": [],
+    "mentions": [
+      "textarea"
+    ]
+  },
+  "toast.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "toast",
+      "toast-action",
+      "toast-close",
+      "toast-description",
+      "toast-icon",
+      "toast-list",
+      "toast-region",
+      "toast-title"
+    ]
+  },
+  "toolbar.css": {
+    "includes": [
+      "icons.css"
+    ],
+    "mentions": [
+      "icon",
+      "menu-trigger",
+      "toolbar",
+      "toolbar-button",
+      "toolbar-count",
+      "toolbar-group",
+      "toolbar-separator"
+    ]
+  },
+  "tooltip.css": {
+    "includes": [],
+    "mentions": [
+      "tooltip-arrow",
+      "tooltip-content",
+      "tooltip-shortcut"
+    ]
+  }
+}

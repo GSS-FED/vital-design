@@ -1,0 +1,1 @@
+function n(){if(window.parent===window)return;const t=window.parent.document.documentElement,e=()=>document.documentElement.classList.toggle("dark",t.classList.contains("dark"));e(),new MutationObserver(e).observe(t,{attributes:!0,attributeFilter:["class"]})}export{n as f};
