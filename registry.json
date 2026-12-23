@@ -427,6 +427,11 @@
           "type": "registry:file"
         },
         {
+          "path": "skills/migrate-to-vital-design/references/design-reference.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/references/design-reference.md",
+          "type": "registry:file"
+        },
+        {
           "path": "skills/migrate-to-vital-design/references/from-bootstrap.md",
           "target": "~/.agents/skills/migrate-to-vital-design/references/from-bootstrap.md",
           "type": "registry:file"
