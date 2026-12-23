@@ -42,9 +42,15 @@ export type SplitButtonApi = {
     open: boolean,
     details?: ChangeOptions<SplitButtonOpenChangeReason>,
   ) => boolean;
-  open: (details?: ChangeOptions<SplitButtonOpenChangeReason>) => boolean;
-  close: (details?: ChangeOptions<SplitButtonOpenChangeReason>) => boolean;
-  toggle: (details?: ChangeOptions<SplitButtonOpenChangeReason>) => boolean;
+  open: (
+    details?: ChangeOptions<SplitButtonOpenChangeReason>,
+  ) => boolean;
+  close: (
+    details?: ChangeOptions<SplitButtonOpenChangeReason>,
+  ) => boolean;
+  toggle: (
+    details?: ChangeOptions<SplitButtonOpenChangeReason>,
+  ) => boolean;
   triggerAction: (
     details?: ChangeOptions<SplitButtonActionReason>,
   ) => boolean;
@@ -93,7 +99,7 @@ function disabledButtonAttrs(state: SplitButtonState) {
 }
 
 /**
- * Vital Design SplitButton primitive built on `@ui-sdk/core`.
+ * Vittal Design SplitButton primitive built on `@ui-sdk/core`.
  *
  * Emits `data-slot="split-button"` (root), `split-button-action`,
  * `split-button-separator`, and `split-button-trigger`, sharing one state
@@ -155,7 +161,10 @@ export const splitButton = definePrimitive({
       if (store.get().disabled) {
         return false;
       }
-      return !dispatch(context, 'onAction', undefined, { reason, event });
+      return !dispatch(context, 'onAction', undefined, {
+        reason,
+        event,
+      });
     }
 
     return {

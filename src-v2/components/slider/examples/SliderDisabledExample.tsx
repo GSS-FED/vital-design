@@ -16,7 +16,7 @@ export function SliderDisabledExample() {
           <SliderTrack>
             <SliderIndicator />
           </SliderTrack>
-          <SliderThumb />
+          <SliderThumb aria-label="Volume" />
         </SliderControl>
       </Slider>
     </div>

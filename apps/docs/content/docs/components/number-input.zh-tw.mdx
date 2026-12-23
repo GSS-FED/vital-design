@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `min` 與 `max` 會限制來自增減按鈕、鍵盤與滾輪的值。`step` 控制每次按方向鍵的增量；按住 meta 或 Shift 時分別使用 `smallStep` 與 `largeStep`。
 
-<ComponentPreview name="NumberInputWithRangeExample">
+<ComponentPreview name="NumberInputWithRangeExample" compact>
   <NumberInputWithRangeExample />
 </ComponentPreview>
 
@@ -35,13 +35,16 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 在 `NumberInput` 上設定 `disabled` 會停用每個部件；設定 `readOnly` 時仍可聚焦，但不能改值。在 `NumberInputControl` 上設定 `aria-invalid`，套用錯誤框線樣式。
 
-<ComponentPreview name="NumberInputStatesExample">
+<ComponentPreview
+  name="NumberInputStatesExample"
+  className="docs-form-states"
+>
   <NumberInputStatesExample />
 </ComponentPreview>
 
 ## 小數 [#decimals]
 
-<ComponentPreview name="NumberInputDecimalsExample">
+<ComponentPreview name="NumberInputDecimalsExample" compact>
   <NumberInputDecimalsExample />
 </ComponentPreview>
 
@@ -49,7 +52,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 透過 `format` 傳入 `Intl.NumberFormatOptions`，以任何依語系的形式顯示數值。
 
-<ComponentPreview name="NumberInputFormattedCurrencyExample">
+<ComponentPreview name="NumberInputFormattedCurrencyExample" compact>
   <NumberInputFormattedCurrencyExample />
 </ComponentPreview>
 
@@ -67,7 +70,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `NumberInput` 是 root 元件，接受所有 Base UI [`NumberField.Root`](https://base-ui.com/react/components/number-field#root) prop。
 
-| Prop               | Type                                       | Default | 說明                       |
+| Prop               | 型別                                       | 預設值  | 說明                       |
 | ------------------ | ------------------------------------------ | ------- | -------------------------- |
 | `value`            | `number \| null`                           | —       | 受控數值                   |
 | `defaultValue`     | `number`                                   | —       | 非受控的初始值             |

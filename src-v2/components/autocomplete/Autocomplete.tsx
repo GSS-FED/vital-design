@@ -84,6 +84,7 @@ export type AutocompleteTriggerProps = ComponentPropsWithoutRef<
 >;
 
 const Trigger = function AutocompleteTrigger({
+  'aria-label': ariaLabel,
   children,
   className,
   ref,
@@ -95,6 +96,9 @@ const Trigger = function AutocompleteTrigger({
     <BaseAutocomplete.Trigger
       ref={ref}
       data-slot="autocomplete-trigger"
+      aria-label={
+        ariaLabel ?? (children == null ? 'Open options' : undefined)
+      }
       className={cn(
         'grid h-5 w-5 shrink-0 cursor-pointer place-content-center text-grayscale-opacity-700 outline-none transition-colors duration-200',
         'hover:text-grayscale-opacity-900 focus-visible:shadow-focus-primary',
@@ -151,6 +155,7 @@ export type AutocompleteClearProps = ComponentPropsWithoutRef<
 >;
 
 const Clear = function AutocompleteClear({
+  'aria-label': ariaLabel,
   children,
   className,
   ref,
@@ -162,6 +167,9 @@ const Clear = function AutocompleteClear({
     <BaseAutocomplete.Clear
       ref={ref}
       data-slot="autocomplete-clear"
+      aria-label={
+        ariaLabel ?? (children == null ? 'Clear input' : undefined)
+      }
       className={cn(
         'grid h-5 w-5 shrink-0 cursor-pointer place-content-center text-grayscale-opacity-900 outline-none',
         'hover:[&_svg>path]:fill-grayscale-opacity-700 hover:[&_svg>path]:transition-colors hover:[&_svg>path]:duration-200',

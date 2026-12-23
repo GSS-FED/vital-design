@@ -10,7 +10,6 @@ import {
   FieldLegend,
   FieldSeparator,
   FieldSet,
-  FieldTitle,
 } from '@/components/field/Field';
 import { Input } from '@/components/input/input/Input';
 
@@ -31,7 +30,9 @@ export function FieldGroupedExample() {
         <Field orientation="horizontal">
           <Checkbox id="field-public" />
           <FieldContent>
-            <FieldTitle>Public profile</FieldTitle>
+            <FieldLabel htmlFor="field-public">
+              Public profile
+            </FieldLabel>
             <FieldDescription>
               Show this profile in team directories.
             </FieldDescription>

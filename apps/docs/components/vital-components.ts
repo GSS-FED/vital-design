@@ -1,6 +1,6 @@
 'use client';
 
-// Re-exports from the Vital Design component library
+// Re-exports from the Vittal Design component library
 // Used in MDX docs pages for live previews
 
 // Atomic components

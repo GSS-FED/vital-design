@@ -395,8 +395,8 @@
     {
       "name": "vital-design-skills",
       "type": "registry:file",
-      "title": "Vital Design Skills",
-      "description": "Agent skills for apps on Vital Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.",
+      "title": "Vittal Design Skills",
+      "description": "Agent skills for apps on Vittal Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.",
       "files": [
         {
           "path": "skills/use-vital-design/SKILL.md",
@@ -418,12 +418,17 @@
     {
       "name": "migrate-to-vital-design",
       "type": "registry:file",
-      "title": "Migrate to Vital Design (skill)",
-      "description": "Agent skill that moves an existing app onto Vital Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.",
+      "title": "Migrate to Vittal Design (skill)",
+      "description": "Agent skill that moves an existing app onto Vittal Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.",
       "files": [
         {
           "path": "skills/migrate-to-vital-design/SKILL.md",
           "target": "~/.agents/skills/migrate-to-vital-design/SKILL.md",
+          "type": "registry:file"
+        },
+        {
+          "path": "skills/migrate-to-vital-design/references/design-reference.md",
+          "target": "~/.agents/skills/migrate-to-vital-design/references/design-reference.md",
           "type": "registry:file"
         },
         {
@@ -468,7 +473,7 @@
     {
       "name": "vital-design-lint",
       "type": "registry:file",
-      "title": "Vital Design Lint",
+      "title": "Vittal Design Lint",
       "description": "Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes",
       "devDependencies": [
         "@shadcn/lint",
@@ -3136,6 +3141,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3175,6 +3185,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3216,6 +3231,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3258,6 +3278,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3300,6 +3325,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -3341,6 +3371,11 @@
           "path": "src-v2/lib/cloud-image.ts",
           "target": "src/lib/cloud-image.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx",
+          "target": "src/blocks/sidebar-cloud/cloud-sidebar.tsx",
+          "type": "registry:component"
         }
       ]
     },

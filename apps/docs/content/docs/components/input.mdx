@@ -12,13 +12,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Input
 
-The base single-line input primitive.
-
 ### Preview
 
 <ComponentPreview name="InputExample">
   <InputExample />
 </ComponentPreview>
+
+The base single-line input primitive.
 
 ### Usage
 
@@ -34,7 +34,7 @@ the placeholder. Add `field` from the registry too.
 
 Set `appearance="ghost"` for a borderless input that shows its border on hover and focus, for example inline in a table or toolbar.
 
-<ComponentPreview name="InputGhostExample">
+<ComponentPreview name="InputGhostExample" compact>
   <InputGhostExample />
 </ComponentPreview>
 
@@ -42,7 +42,10 @@ Set `appearance="ghost"` for a borderless input that shows its border on hover a
 
 Use `disabled` to disable the input, `aria-invalid` to mark an invalid value, and `readOnly` for a value that can be selected but not edited.
 
-<ComponentPreview name="InputStatesExample">
+<ComponentPreview
+  name="InputStatesExample"
+  className="docs-form-states"
+>
   <InputStatesExample />
 </ComponentPreview>
 
@@ -77,11 +80,11 @@ npx shadcn@latest add @vital-design/password-input
 
 ### Preview
 
-Set `id` to connect a label, and `autoComplete` so password managers can fill the field. The example uses `Field` and `FieldLabel` from the `field` registry item.
-
 <ComponentPreview name="PasswordInputExample">
   <PasswordInputExample />
 </ComponentPreview>
+
+Set `id` to connect a label, and `autoComplete` so password managers can fill the field. The example uses `Field` and `FieldLabel` from the `field` registry item.
 
 ### PasswordInput Props
 

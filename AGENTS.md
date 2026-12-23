@@ -5,6 +5,13 @@
 - **`@fed/vital-design`**（根目錄）- 使用 TypeScript 和 Tailwind CSS 建構的 React 元件庫
 - **`@fed/vital-docs`**（`apps/docs/`）- 使用 Fumadocs 建構的元件文件站
 
+## 品牌命名
+
+- 正式品牌為 **Vittal Design**。雙 `t` 是刻意的品牌拼法，校對、翻譯或自動修正時都不得改成 `Vital Design`。
+- 中英文文件、介面、範例文字與產品描述一律使用 `Vittal Design`。設計系統全名為 `Vittal Design System`，中文寫作 `Vittal Design 設計系統`，縮寫為 `VD`。
+- 保留既有技術識別名稱與網址，包括 repo、套件、registry namespace、CLI、Skills、preset、import 路徑、程式碼識別字與章節錨點。例如 `@fed/vital-design`、`@vital-design/button`、`vital-design-app`、`use-vital-design`、`vitalThemeCssVars` 和 `https://vittal.design/r` 均維持原樣。
+- 擴充既有套件或工具時沿用原有命名空間。全新且獨立的專案或 repo 如需品牌前綴，使用 `vittal-design-*`。
+
 ## Commands
 
 ```bash

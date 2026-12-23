@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: 錨在觸發元素上的簡短提示，可控制箭頭與側邊。
+description: 當滑鼠移到元素上或元素取得焦點時顯示簡短提示，可設定顯示位置和箭頭。
 ---
 
 import { TooltipAlignmentsExample } from '@/components/tooltip/examples/TooltipAlignmentsExample';
@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="TooltipExample">
+<ComponentPreview name="TooltipExample" compact>
   <TooltipExample />
 </ComponentPreview>
 
@@ -30,7 +30,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 內容是 flex 橫列，可以在訊息旁加圖示，標出警告或狀態。
 
-<ComponentPreview name="TooltipWithIconExample">
+<ComponentPreview name="TooltipWithIconExample" compact>
   <TooltipWithIconExample />
 </ComponentPreview>
 
@@ -38,7 +38,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `side` 決定提示錨在 trigger 的哪一側。Base UI 會自動翻面，避免被裁切。
 
-<ComponentPreview name="TooltipSidePlacementExample">
+<ComponentPreview name="TooltipSidePlacementExample" compact>
   <TooltipSidePlacementExample />
 </ComponentPreview>
 
@@ -46,7 +46,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `align` 讓提示沿所選的側邊對齊。
 
-<ComponentPreview name="TooltipAlignmentsExample">
+<ComponentPreview name="TooltipAlignmentsExample" compact>
   <TooltipAlignmentsExample />
 </ComponentPreview>
 
@@ -54,7 +54,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 彈出層會在設定的最大寬度 `400px` 換行。
 
-<ComponentPreview name="TooltipLongContentExample">
+<ComponentPreview name="TooltipLongContentExample" compact>
   <TooltipLongContentExample />
 </ComponentPreview>
 
@@ -62,7 +62,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 錨在不需要尖角的自訂版面時，傳 `arrow={false}` 拿掉箭頭。
 
-<ComponentPreview name="TooltipWithoutArrowExample">
+<ComponentPreview name="TooltipWithoutArrowExample" compact>
   <TooltipWithoutArrowExample />
 </ComponentPreview>
 
@@ -74,7 +74,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 [`Tooltip.Root`](https://base-ui.com/react/components/tooltip#root)
 的所有 prop。
 
-| Prop                    | Type                             | Default  | 說明                   |
+| Prop                    | 型別                             | 預設值   | 說明                   |
 | ----------------------- | -------------------------------- | -------- | ---------------------- |
 | `defaultOpen`           | `boolean`                        | `false`  | 提示一開始是否開啟     |
 | `open`                  | `boolean`                        | —        | 受控的開啟狀態         |
@@ -85,17 +85,17 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### TooltipProvider
 
-| Prop         | Type     | Default | 說明                             |
-| ------------ | -------- | ------- | -------------------------------- |
-| `delay`      | `number` | `200`   | 開啟延遲（毫秒）                 |
-| `closeDelay` | `number` | `100`   | 關閉延遲（毫秒）                 |
-| `timeout`    | `number` | `400`   | 這段時間內，相鄰的提示會立刻開啟 |
+| Prop         | 型別     | 預設值 | 說明                             |
+| ------------ | -------- | ------ | -------------------------------- |
+| `delay`      | `number` | `200`  | 開啟延遲（毫秒）                 |
+| `closeDelay` | `number` | `100`  | 關閉延遲（毫秒）                 |
+| `timeout`    | `number` | `400`  | 這段時間內，相鄰的提示會立刻開啟 |
 
 ### TooltipContent
 
 `TooltipContent` 會把 children 用 portal 送出，以 Base UI 定位，並加上有樣式的彈出層與可選箭頭。
 
-| Prop                    | Type                                                                       | Default                       | 說明                                     |
+| Prop                    | 型別                                                                       | 預設值                        | 說明                                     |
 | ----------------------- | -------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------- |
 | `side`                  | `'top' \| 'right' \| 'bottom' \| 'left' \| 'inline-start' \| 'inline-end'` | `'top'`                       | 相對於 trigger 的側邊                    |
 | `sideOffset`            | `number`                                                                   | `8`                           | 與 trigger 的距離（px）                  |

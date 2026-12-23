@@ -26,6 +26,8 @@ Use it for 6–20 options. For 2–5 mutually exclusive options, use [RadioGroup
 
 Label it with `SelectFieldLabel` inside `Select`, before `SelectTrigger`, and wrap both in `Field`; add `field` from the registry too. `SelectFieldLabel` gives the trigger its accessible name, and clicking it focuses the trigger without opening the list. Do not point a `FieldLabel htmlFor` at the trigger: the browser passes the label click on to the trigger button, which opens the list. `SelectLabel` is a different part: the heading of a `SelectGroup` inside the list.
 
+Every example uses a visible `SelectFieldLabel`, which Base UI associates with the trigger. If a visible label is not possible, pass a specific, localised `aria-label` or `aria-labelledby` to `SelectTrigger`. There is no fallback accessible name: placeholder text is a value, not a label.
+
 ## Multiple
 
 <ComponentPreview name="SelectMultipleExample">
@@ -36,12 +38,12 @@ Use `Combobox` for searchable pickers, autocomplete, or removable chip values.
 
 ## When to Choose What
 
-| Need                                 | Use            |
-| ------------------------------------ | -------------- |
-| Flat single or multiple value picker | `Select`       |
-| Searchable picker or tag picker      | `Combobox`     |
+| Need                                 | Use                   |
+| ------------------------------------ | --------------------- |
+| Flat single or multiple value picker | `Select`              |
+| Searchable picker or tag picker      | `Combobox`            |
 | Hierarchical path picker             | `Command` + `Popover` |
-| Command menu with callbacks          | `DropdownMenu` |
+| Command menu with callbacks          | `DropdownMenu`        |
 
 ## Exports
 
@@ -82,7 +84,10 @@ Put an icon before `SelectItemText` in each item.
 
 Disable the whole select with `disabled` on `Select`, and mark an invalid value with `aria-invalid` on `SelectTrigger`. Long values truncate with an ellipsis.
 
-<ComponentPreview name="SelectStatesExample">
+<ComponentPreview
+  name="SelectStatesExample"
+  className="docs-form-states"
+>
   <SelectStatesExample />
 </ComponentPreview>
 
@@ -115,17 +120,19 @@ Disable the whole select with `disabled` on `Select`, and mark an invalid value 
 
 Accepts Base UI `Select.Label` props and renders a `<div>`. It must be inside `Select`.
 
-| Prop       | Type      | Default | Description                                      |
-| ---------- | --------- | ------- | ------------------------------------------------ |
-| `required` | `boolean` | `false` | Shows the required dot, like `FieldLabel`        |
+| Prop       | Type      | Default | Description                               |
+| ---------- | --------- | ------- | ----------------------------------------- |
+| `required` | `boolean` | `false` | Shows the required dot, like `FieldLabel` |
 
 In a `horizontal` `Field`, or a wide `responsive` one, it gets the same 100px label column as `FieldLabel`.
 
 ### SelectTrigger
 
-| Prop          | Type        | Default | Description                               |
-| ------------- | ----------- | ------- | ----------------------------------------- |
-| `placeholder` | `ReactNode` | `''`    | Placeholder text when nothing is selected |
+| Prop              | Type        | Default | Description                                  |
+| ----------------- | ----------- | ------- | -------------------------------------------- |
+| `placeholder`     | `ReactNode` | `''`    | Placeholder text when nothing is selected    |
+| `aria-label`      | `string`    | —       | Accessible name when no visible label exists |
+| `aria-labelledby` | `string`    | —       | IDs of elements that name the trigger        |
 
 ### SelectItem
 

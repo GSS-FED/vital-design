@@ -13,13 +13,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="SkeletonExample">
+<ComponentPreview name="SkeletonExample" compact>
   <SkeletonExample />
 </ComponentPreview>
 
 ## 頭像 [#avatar]
 
-<ComponentPreview name="SkeletonAvatarExample" align="start">
+<ComponentPreview name="SkeletonAvatarExample" align="start" compact>
   <SkeletonAvatarExample />
 </ComponentPreview>
 
@@ -49,8 +49,8 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 屬性 [#props]
 
-| Prop        | Type                    | Default | 說明                    |
-| ----------- | ----------------------- | ------- | ----------------------- |
-| `className` | `string`                | —       | 額外的 CSS class        |
-| `style`     | `CSSProperties`         | —       | 行內樣式                |
-| `...props`  | `ComponentProps<'div'>` | —       | 原生 `div` props 與事件 |
+| Prop        | 型別                    | 預設值 | 說明                    |
+| ----------- | ----------------------- | ------ | ----------------------- |
+| `className` | `string`                | —      | 額外的 CSS class        |
+| `style`     | `CSSProperties`         | —      | 行內樣式                |
+| `...props`  | `ComponentProps<'div'>` | —      | 原生 `div` props 與事件 |

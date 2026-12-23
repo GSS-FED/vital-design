@@ -1,10 +1,10 @@
 ---
 name: migrate-to-vital-design
-description: "Moves an existing app onto Vital Design (Vittal Design) v2 from the @vital-design registry: from Bootstrap, another UI library, the legacy @fed/vital-design npm package (styled-components), or the app's own components. Changes the app in small, separately committed steps (L1 style values, L2 components, L3 layout) and keeps its tests passing. Use when asked to adopt, introduce, or switch to Vital Design / VD in an app that already has screens, including Bootstrap apps. Do not use for a new project or a single new screen (use use-vital-design) or for an app that already installed VD from the registry and only needs newer files (use upgrade-vital-design)."
+description: "Moves an existing app onto Vittal Design v2 from the @vital-design registry: from Bootstrap, another UI library, the legacy @fed/vital-design npm package (styled-components), or the app's own components. Changes the app in small, separately committed steps (L1 style values, L2 components, L3 layout) and keeps its tests passing. Use when asked to adopt, introduce, or switch to Vittal Design / VD in an app that already has screens, including Bootstrap apps. Do not use for a new project or a single new screen (use use-vital-design) or for an app that already installed VD from the registry and only needs newer files (use upgrade-vital-design)."
 allowed-tools: Read, Write, Edit, Bash
 ---
 
-# Migrate to Vital Design
+# Migrate to Vittal Design
 
 An existing app has its own conventions, tests, and code other people depend on. Do not redo whole pages in one go: change it in layers, one small commit at a time, and check each step. Component installs and APIs are in [use-vital-design](../use-vital-design/SKILL.md); what the screens should look like comes from the vittal-design-rules skill (layouts, button hierarchy, copy). When the rules skill finds a screen that does not follow the rules, this skill is how you change it.
 
@@ -14,7 +14,7 @@ An existing app has its own conventions, tests, and code other people depend on.
 2. **Read the app's own rules**: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, `CONTRIBUTING.md`. Note the styling approach (CSS Modules, Tailwind, CSS-in-JS), whether copy goes through i18n, the icon library, the checks CI runs, and the commit format.
 3. **Ask what is off limits for now**: for example a shell another team owns or a runtime the host embeds. These stay untouched in this migration; note them in the app's `AGENTS.md` with the reason.
 4. **Start clean on a branch** (`git status` clean, for example `chore/vd-migrate-<area>`). Do not work on the default branch and do not push unless the owner says so.
-5. **Record a baseline**: run the app's checks and note failures that already exist. Take screenshots of the screens in scope at 390, 768, and 1440 wide.
+5. **Record a baseline**: run the app's checks and note failures that already exist. Take screenshots of the screens in scope at 390, 768, and 1440 wide. When there is a design screenshot or working example, also follow [references/design-reference.md](./references/design-reference.md) and record the differences.
 
 ## 1. Set up VD (L3: confirm first)
 
@@ -65,9 +65,9 @@ Always in this order. Do not start a layer until the one before it passes the ch
 ## 3. Every step
 
 1. Run the app's checks, `npx oxlint`, and `node scripts/vd-doctor.mjs`. Nothing that passed at baseline may fail.
-2. Screenshot the same screens at 390, 768, and 1440 and compare with the baseline. A visual change the step did not intend means fix or `git revert` that step.
+2. Screenshot the same screens at 390, 768, and 1440 and compare with the baseline. A visual change the step did not intend means fix or `git revert` that step. With a design reference, compare against it too, as in [references/design-reference.md](./references/design-reference.md).
 3. One commit per step, naming the layer and what changed, for example `style(orders): L1 colors to tokens`.
 
 ## 4. Hand off
 
-In the merge request list each step with its commit, the checks, before and after screenshots, what you left for a designer to decide, what you did not touch (off-limits areas, out of scope, tests that already failed), and the suggested next step.
+In the merge request list each step with its commit, the checks, before and after screenshots, the differences still open against the design reference, what you left for a designer to decide, what you did not touch (off-limits areas, out of scope, tests that already failed), and the suggested next step.

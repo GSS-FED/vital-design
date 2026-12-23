@@ -368,6 +368,7 @@ registry-smoke-job:
   stage: registry-validate
   needs: []
   script:
+    - &registry-ca export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}"
     - pnpm run registry:smoke
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -378,3 +379,18 @@ registry-smoke-job:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes: *registry-changes
       allow_failure: true
+
+# Build registry assets with the repository toolchain, then run the consumer
+# install, build and doctor checks on each minimum supported Node release.
+registry-min-node-job:
+  stage: registry-validate
+  needs: []
+  parallel:
+    matrix:
+      - CONSUMER_NODE: ["20.19.0", "22.12.0"]
+  script:
+    - *registry-ca
+    - pnpm run registry:build
+    - npm exec --yes --package="node@${CONSUMER_NODE}" -- node --import tsx scripts/smoke-registry.ts
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'

@@ -3,6 +3,7 @@
 import { RootProvider } from 'fumadocs-ui/provider';
 import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode } from 'react';
+import { CommandProvider } from '~/components/docs/CodeBlockCommand';
 import { DocsSearchDialog } from '~/components/docs/SearchDialog';
 import { type DocsLocale } from '~/lib/i18n';
 import { i18nUi } from '~/lib/i18n-ui';
@@ -38,7 +39,7 @@ export function DocsProviders({
         enableSystem: false,
       }}
     >
-      {children}
+      <CommandProvider>{children}</CommandProvider>
     </RootProvider>
   );
 }

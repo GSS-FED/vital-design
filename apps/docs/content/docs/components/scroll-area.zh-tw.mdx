@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: 可捲動的視埠，邊緣淡出可選。
+description: 可自訂捲軸的捲動區域，支援邊緣淡出效果。
 ---
 
 import { ScrollAreaFadeEdgesExample } from '@/components/scroll-area/examples/ScrollAreaFadeEdgesExample';
@@ -23,7 +23,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Select 組合 [#select-composition]
 
-`ScrollArea` 沒有做進選擇器 primitive。某個表面需要邊緣淡出或自訂捲軸時，再自己組合。
+選擇器預設未內建 `ScrollArea`。需要邊緣淡出或自訂捲軸時，可在選項清單外加上 `ScrollArea`。
 
 ```tsx
 <SelectContent
@@ -60,7 +60,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 屬性 [#props]
 
-| Prop        | Type                          | Default | 說明                         |
+| Prop        | 型別                          | 預設值  | 說明                         |
 | ----------- | ----------------------------- | ------- | ---------------------------- |
 | `fadeEdges` | `boolean`                     | `false` | 套上 CSS 邊緣淡出遮罩        |
 | `fadeSize`  | `number \| string`            | `40`    | 每一邊的淡出大小             |

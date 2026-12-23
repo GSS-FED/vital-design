@@ -6,7 +6,7 @@
 // vd-doctor: checks that Vittal Design is set up the way the registry
 // expects. Lint checks source lines; this checks the project: settings,
 // versions, installed files, and workarounds newer VD made unnecessary.
-// No dependencies, Node 18+.
+// Runs on Node 18+ without dependencies and checks the Vite preset’s Node range.
 //
 //   node scripts/vd-doctor.mjs [--json] [--verbose] [--offline] [--pack <file>]... [--url <page>]
 //
@@ -362,7 +362,7 @@ const common = {
               {
                 severity: 'info',
                 message:
-                  'Agents in this project do not have the Vital Design skills',
+                  'Agents in this project do not have the Vittal Design skills',
                 fix: install('vital-design-skills'),
               },
             ],
@@ -799,6 +799,40 @@ const react = {
 
 // ---------- run ----------
 const results = [];
+const [nodeMajor, nodeMinor] = process.versions.node
+  .split('.')
+  .map(Number);
+const supportedNode =
+  !process.versions.node.includes('-') &&
+  ((nodeMajor === 20 && nodeMinor >= 19) ||
+    (nodeMajor === 22 && nodeMinor >= 12) ||
+    nodeMajor >= 23);
+if (!supportedNode) {
+  const range = '^20.19.0 || >=22.12.0';
+  // Only enforce a known requirement of a direct dependency. Catalogs,
+  // aliases and mixed ranges may resolve to an older toolchain.
+  const requiresRange = (name, majors) => {
+    const spec = ctx.deps[name];
+    if (!spec) return false;
+    const engine = readJson(`node_modules/${name}/package.json`)
+      ?.engines?.node;
+    if (engine) return engine === range;
+    const match = /^[~^]?(\d+)(?:\.(?:\d+|x)){0,2}$/.exec(spec);
+    return !!match && majors.includes(Number(match[1]));
+  };
+  const required =
+    requiresRange('vite', [7, 8]) ||
+    requiresRange('@vitejs/plugin-react', [5, 6]);
+  results.push({
+    id: 'common/node-version',
+    severity: required ? 'error' : 'warn',
+    message: `Node ${process.versions.node} is outside the ${required ? 'Vite toolchain' : 'Vite preset'} range (${range})`,
+    fix: required
+      ? `Upgrade Node to ${range}`
+      : 'Check the Node requirements of your project and CLI before using the Vite preset',
+  });
+}
+
 // Check packs from outside VD (for example the design rules' own pack) use
 // the same shape as the built-in ones.
 const external = await Promise.all(
@@ -813,7 +847,7 @@ if (!ctx.usesVd)
     id: 'common/uses-vd',
     severity: 'info',
     message:
-      'This project does not use Vittal Design yet, so the setup checks were skipped',
+      'This project does not use Vittal Design yet, so the VD-specific checks were skipped',
     fix: 'Start with the migrate-to-vital-design skill',
   });
 for (const pack of [common, react, ...external]) {

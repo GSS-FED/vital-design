@@ -1,4 +1,4 @@
-// How a React consumer binds Vital Design's Grid primitive: Vital UI ships
+// How a React consumer binds Vittal Design's Grid primitive: Vital UI ships
 // the primitive and the styles; the framework binding comes from @ui-sdk.
 import { dataTable } from '@fed/vital-ui/primitives';
 import {
