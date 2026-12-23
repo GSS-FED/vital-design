@@ -1,5 +1,5 @@
 /*
- * Vital Design's own primitives, built on @ui-sdk/core.
+ * Vittal Design's own primitives, built on @ui-sdk/core.
  *
  * Standard components come from the consumer's own @ui-sdk/<framework>
  * package; this entry only holds behavior that @ui-sdk does not have.

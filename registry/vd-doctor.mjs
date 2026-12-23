@@ -362,7 +362,7 @@ const common = {
               {
                 severity: 'info',
                 message:
-                  'Agents in this project do not have the Vital Design skills',
+                  'Agents in this project do not have the Vittal Design skills',
                 fix: install('vital-design-skills'),
               },
             ],

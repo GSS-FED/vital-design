@@ -1,4 +1,4 @@
-// How a Svelte consumer binds Vital Design's Grid primitive: Vital UI ships
+// How a Svelte consumer binds Vittal Design's Grid primitive: Vital UI ships
 // the primitive and the styles; the framework binding comes from @ui-sdk.
 // Cells and controls are keyed by row and column, so they are small
 // components of their own (data-table-svelte/).

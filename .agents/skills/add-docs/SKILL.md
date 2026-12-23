@@ -1,6 +1,6 @@
 ---
 name: add-docs
-description: "Creates or updates a Fumadocs documentation page, docs example files (also used as visual-regression screenshots), navigation metadata, and (only when the library itself changes) a changelog entry for a Vital Design component or block. Use when asked to write or add documentation for a component or block, or to add or change an example on an existing docs page (e.g. '幫 Button 補文件', 'add docs for X', 'write docs page for X', '建立 Switch 的 docs 頁面', '幫 X 加一個範例', '/add-docs <name>'). Do not use for creating the component itself — use new-component or create-block instead."
+description: "Creates or updates a Fumadocs documentation page, docs example files (also used as visual-regression screenshots), navigation metadata, and (only when the library itself changes) a changelog entry for a Vittal Design component or block. Use when asked to write or add documentation for a component or block, or to add or change an example on an existing docs page (e.g. '幫 Button 補文件', 'add docs for X', 'write docs page for X', '建立 Switch 的 docs 頁面', '幫 X 加一個範例', '/add-docs <name>'). Do not use for creating the component itself — use new-component or create-block instead."
 allowed-tools: Read, Write, Edit, Bash
 ---
 

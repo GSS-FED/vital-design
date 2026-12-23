@@ -10,7 +10,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="ChipExample">
+<ComponentPreview name="ChipExample" compact>
   <ChipExample />
 </ComponentPreview>
 
@@ -24,7 +24,7 @@ Use chips as a group of at least two filter options above a list. Wrap them in `
 
 Pass an icon to `icon` to render it before the label.
 
-<ComponentPreview name="ChipIconExample">
+<ComponentPreview name="ChipIconExample" compact>
   <ChipIconExample />
 </ComponentPreview>
 
@@ -42,6 +42,7 @@ The preview lets users select several chips. To make the chips mutually exclusiv
 
 ```tsx
 const filters = ['All', 'Active', 'Inactive', 'Pending'];
+// [!code highlight:1]
 const [selected, setSelected] = useState('All');
 
 <div

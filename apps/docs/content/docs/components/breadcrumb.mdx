@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="BreadcrumbExample">
+<ComponentPreview name="BreadcrumbExample" compact>
   <BreadcrumbExample />
 </ComponentPreview>
 
@@ -49,7 +49,7 @@ If both are set and they differ, the nav's `size` controls the type. The list ke
 
 Use `BreadcrumbEllipsis` in place of the levels you hide on a deep path.
 
-<ComponentPreview name="BreadcrumbCollapsedExample">
+<ComponentPreview name="BreadcrumbCollapsedExample" compact>
   <BreadcrumbCollapsedExample />
 </ComponentPreview>
 
@@ -59,7 +59,7 @@ Put `BreadcrumbEllipsis` inside a [`DropdownMenu`](/docs/components/dropdown-men
 
 Render the trigger as a `BreadcrumbLink` with `render={<button type="button" />}`, so it keeps the link's color, hover, and focus styles. `BreadcrumbEllipsis` only announces "More", so give the trigger a name that says what it opens. Render each hidden level as a link.
 
-<ComponentPreview name="BreadcrumbDropdownExample">
+<ComponentPreview name="BreadcrumbDropdownExample" compact>
   <BreadcrumbDropdownExample />
 </ComponentPreview>
 

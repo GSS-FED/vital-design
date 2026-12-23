@@ -174,7 +174,7 @@
     }
   }
 
-  /* An empty DialogClose draws Vital Design's xmark. AlertDialog has none:
+  /* An empty DialogClose draws Vittal Design's xmark. AlertDialog has none:
      it must be answered with its footer buttons (vd-rules feedback.md). */
   [data-slot='dialog-close'] {
     &:empty::after {

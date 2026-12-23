@@ -12,7 +12,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="InputGroupExample">
+<ComponentPreview name="InputGroupExample" compact>
   <InputGroupExample />
 </ComponentPreview>
 
@@ -28,13 +28,13 @@ npx shadcn@latest add @vital-design/input-group
 
 `InputGroup` 為一個控制項（`InputGroupInput` 或 `InputGroupTextarea`）畫出框線，以及焦點、停用與無效狀態。圖示、文字與按鈕放在 `InputGroupAddon`；點 addon 裡按鈕以外的地方會讓控制項取得焦點。
 
-要自己組輸入框版面時用它。[SearchBar](/zh-tw/docs/components/search-bar) 與 [PasswordInput](/zh-tw/docs/components/input#password-input) 是建立在 `InputGroup` 上的現成 wrapper，合用時直接用它們。
+需要自訂輸入框配置時，可使用 `InputGroup`。若只需要搜尋或輸入密碼，可直接使用以它為基礎的 [SearchBar](/zh-tw/docs/components/search-bar) 或 [PasswordInput](/zh-tw/docs/components/input#passwordinput)。
 
 ## 搭配文字 [#with-text]
 
 協定、單位或幣別這類固定的前綴與後綴，用 `InputGroupText`。
 
-<ComponentPreview name="InputGroupWithTextExample">
+<ComponentPreview name="InputGroupWithTextExample" compact>
   <InputGroupWithTextExample />
 </ComponentPreview>
 
@@ -56,7 +56,10 @@ npx shadcn@latest add @vital-design/input-group
 
 在 `InputGroupInput` 加 `disabled` 停用控制項，外框與 addon 會跟著變；值不合法時在控制項加 `aria-invalid`。
 
-<ComponentPreview name="InputGroupStatesExample">
+<ComponentPreview
+  name="InputGroupStatesExample"
+  className="docs-form-states"
+>
   <InputGroupStatesExample />
 </ComponentPreview>
 
@@ -75,13 +78,13 @@ npx shadcn@latest add @vital-design/input-group
 
 ### InputGroupAddon
 
-| Prop    | Type                                                             | Default          | 說明                     |
+| Prop    | 型別                                                             | 預設值           | 說明                     |
 | ------- | ---------------------------------------------------------------- | ---------------- | ------------------------ |
 | `align` | `'inline-start' \| 'inline-end' \| 'block-start' \| 'block-end'` | `'inline-start'` | addon 在控制項周圍的位置 |
 
 ### InputGroupButton
 
-| Prop   | Type                                     | Default    | 說明                            |
+| Prop   | 型別                                     | 預設值     | 說明                            |
 | ------ | ---------------------------------------- | ---------- | ------------------------------- |
 | `size` | `'xs' \| 'sm' \| 'icon-xs' \| 'icon-sm'` | `'xs'`     | 按鈕尺寸；只有圖示時用 `icon-*` |
 | `type` | `'button' \| 'submit' \| 'reset'`        | `'button'` | 原生 button type                |

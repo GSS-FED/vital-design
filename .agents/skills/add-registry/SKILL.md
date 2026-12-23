@@ -1,6 +1,6 @@
 ---
 name: add-registry
-description: "Adds a Vital Design v2 component, block, or hook to registry/*.ts and builds the shadcn registry output (registry.json and public/r/*.json). Use ONLY when explicitly asked to add an item to the registry (e.g. '/add-registry <name>', '把 <name> 加入 registry', 'add <name> to registry'). Do not trigger automatically without explicit user instruction."
+description: "Adds a Vittal Design v2 component, block, or hook to registry/*.ts and builds the shadcn registry output (registry.json and public/r/*.json). Use ONLY when explicitly asked to add an item to the registry (e.g. '/add-registry <name>', '把 <name> 加入 registry', 'add <name> to registry'). Do not trigger automatically without explicit user instruction."
 allowed-tools: Read, Write, Edit, Bash
 ---
 
