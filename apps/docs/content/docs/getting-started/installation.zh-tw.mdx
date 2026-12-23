@@ -25,9 +25,19 @@ preset 會加上主題、`cn`、圖示，以及 Roboto 與 Noto Sans TC 的可�
 
 [設計 Lint](/zh-tw/docs/getting-started/design-lint)設定（`vital-design.lint.json` 與 `.oxlintrc.json`）已包含在 preset 裡，可以直接執行 `npx oxlint`。preset 也會將 `use-vital-design` 和 `upgrade-vital-design` 裝到 `.agents/skills/`，並加入 [`vd-doctor`](/zh-tw/docs/getting-started/vd-doctor) 供你檢查設定。
 
-若想從符合 vd-rules 版型規範的範例專案開始，請參考 [React Starter](/zh-tw/docs/getting-started/starter-react)。
+以下指令僅適用於使用 `vital-design-base` 建立的新專案。若使用 `vital-design-app`，請依照 [React Starter](/zh-tw/docs/getting-started/starter-react) 的說明操作。
 
-shadcn 範本會建立 `src/components/ui/button.tsx`，並在範例 `App.tsx` 中引用它。安裝 `@vital-design/button` 前，請先刪除 `src/components/ui/button.tsx`。它與 Vittal Design 的 `Button.tsx` 只有檔名大小寫不同，可能導致 TypeScript 編譯錯誤，或在不區分大小寫的檔案系統上覆寫檔案。
+shadcn 範本會建立 `src/components/ui/button.tsx`，並在範例 `App.tsx` 中引用它。刪除範本的 button、安裝 `@vital-design/button`，再把範例 import 改成和 Vittal Design 的 `Button.tsx` 相同大小寫。初始化完成後執行：
+
+```bash
+cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
+```
+
+兩個 Button 檔名只有大小寫不同，可能導致 TypeScript 編譯錯誤，或在不區分大小寫的檔案系統上覆寫檔案。
 
 把 `npx oxlint` 加進 `lint` script 與 CI，見[設計 Lint](/zh-tw/docs/getting-started/design-lint)。
 

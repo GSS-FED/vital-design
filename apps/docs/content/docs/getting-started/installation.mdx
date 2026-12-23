@@ -25,9 +25,19 @@ The preset adds the theme, `cn`, icons, and the Roboto and Noto Sans TC variable
 
 For tooling, it includes the [design lint](/docs/getting-started/design-lint) config (`vital-design.lint.json` and `.oxlintrc.json`) so you can run `npx oxlint` right away. It also installs `use-vital-design` and `upgrade-vital-design` in `.agents/skills/`, plus [`vd-doctor`](/docs/getting-started/vd-doctor) to check your setup.
 
-To start with a sample app that follows the vd-rules layouts, see [React Starter](/docs/getting-started/starter-react).
+The following commands apply only to new projects created with `vital-design-base`. If you used `vital-design-app`, follow the [React Starter](/docs/getting-started/starter-react) instructions instead.
 
-The shadcn template creates `src/components/ui/button.tsx` and imports it in the sample `App.tsx`. Delete `src/components/ui/button.tsx` before installing `@vital-design/button`. Its filename differs from Vittal Design's `Button.tsx` only in case, which can cause TypeScript errors or overwrite a file on case-insensitive file systems.
+The shadcn template creates `src/components/ui/button.tsx` and imports it in the sample `App.tsx`. Delete the template button, install `@vital-design/button`, and update the sample import to match Vittal Design's `Button.tsx` casing. Run these commands after the initializer finishes:
+
+```bash
+cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
+```
+
+The two Button filenames differ only in case, which can cause TypeScript errors or overwrite a file on case-insensitive file systems.
 
 Add `npx oxlint` to your `lint` script and CI; see [Design Lint](/docs/getting-started/design-lint).
 

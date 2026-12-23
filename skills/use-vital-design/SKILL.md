@@ -52,11 +52,15 @@ Starting from nothing, create the project with the preset instead of building th
 
 ```bash
 npx shadcn@latest init --template vite --name my-app \
-  --preset https://vittal.design/r/vital-design-base.json
-rm my-app/src/components/ui/button.tsx
+  --preset https://vittal.design/r/vital-design-base.json &&
+  cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
 ```
 
-The `rm` removes the template's own `button.tsx`, which differs from VD's `Button.tsx` only in case and fails `tsc`. This preset does not install VD's Button, so the file is only the template's.
+Run this sequence only for a new `vital-design-base` project. It replaces the template's `button.tsx` with VD's `Button.tsx` and updates the demo import in `src/App.tsx` to match the filename exactly. Run `npm run build` from `my-app` to verify the setup.
 
 For a product app that already follows the rules layouts, use the `vital-design-app` preset instead (`vital-design-base` plus `starter-react`): shell, list, detail, form, settings, and error pages, plus `PageHeader`, `StatusTag`, `EmptyState`, and similar product components in `src/components/`. Those are the app's own code; edit them.
 
