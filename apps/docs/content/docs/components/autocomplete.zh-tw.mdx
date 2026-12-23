@@ -56,7 +56,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 Autocomplete 的建議可以觸發 `onClick`。適合自由輸入的指令搜尋，輸入文字仍是主要狀態。完整的命令面板或階層選擇器，請用 `Command`。
 
-<ComponentPreview name="AutocompleteCommandPickerExample">
+<ComponentPreview name="AutocompleteCommandPickerExample" compact>
   <AutocompleteCommandPickerExample />
 </ComponentPreview>
 
@@ -78,7 +78,10 @@ Autocomplete 的建議可以觸發 `onClick`。適合自由輸入的指令搜尋
 
 ## 狀態 [#states]
 
-<ComponentPreview name="AutocompleteStatesExample">
+<ComponentPreview
+  name="AutocompleteStatesExample"
+  className="docs-form-states"
+>
   <AutocompleteStatesExample />
 </ComponentPreview>
 
@@ -86,7 +89,7 @@ Autocomplete 的建議可以觸發 `onClick`。適合自由輸入的指令搜尋
 
 ### Autocomplete
 
-| Prop                | Type                                     | Default  | 說明                         |
+| Prop                | 型別                                     | 預設值   | 說明                         |
 | ------------------- | ---------------------------------------- | -------- | ---------------------------- |
 | `items`             | `readonly Item[] \| grouped items`       | —        | render function 使用的建議   |
 | `value`             | `string`                                 | —        | 受控的輸入值                 |
@@ -103,7 +106,7 @@ Autocomplete 的建議可以觸發 `onClick`。適合自由輸入的指令搜尋
 
 `AutocompleteContent` 是 Portal + Positioner + Popup 的組合。定位 props 會轉給 Positioner；`portalContainer` 與 `keepMounted` 會轉給 Portal。
 
-| Prop                    | Type                                                   | Default                        | 說明                                     |
+| Prop                    | 型別                                                   | 預設值                         | 說明                                     |
 | ----------------------- | ------------------------------------------------------ | ------------------------------ | ---------------------------------------- |
 | `align`                 | `'start' \| 'center' \| 'end'`                         | `'start'`                      | 相對錨點的對齊                           |
 | `alignOffset`           | `number`                                               | `0`                            | 沿對齊軸的偏移                           |

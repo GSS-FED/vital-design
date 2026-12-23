@@ -1,13 +1,13 @@
 ---
 title: Toast
-description: 依狀態上色的通知，可從應用任何地方以命令式送出。
+description: 可在應用程式的任何位置呼叫函式顯示通知，並以顏色區分狀態。
 ---
 
 import { ToastAnchoredExample } from '@/components/toast/examples/ToastAnchoredExample';
+import { ToastExample } from '@/components/toast/examples/ToastExample';
 import { ToastLoadingExample } from '@/components/toast/examples/ToastLoadingExample';
 import { ToastPositionsExample } from '@/components/toast/examples/ToastPositionsExample';
 import { ToastPromiseFlowExample } from '@/components/toast/examples/ToastPromiseFlowExample';
-import { ToastExample } from '@/components/toast/examples/ToastExample';
 import { ToastStackedExample } from '@/components/toast/examples/ToastStackedExample';
 import { ToastSubtleTopRightExample } from '@/components/toast/examples/ToastSubtleTopRightExample';
 import { ToastTwoChannelsExample } from '@/components/toast/examples/ToastTwoChannelsExample';
@@ -18,7 +18,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="ToastExample">
+<ComponentPreview name="ToastExample" compact>
   <ToastExample />
 </ComponentPreview>
 
@@ -76,7 +76,7 @@ function SaveButton() {
 
 要把一部分 toast 送到一個角落、另一部分送到不同角落，用 `createToastManager` 建立第二個 manager，並為它巢狀第二個 `ToastProvider`。每一組 provider／manager 是獨立通道。呼叫處選要用哪一條。
 
-<ComponentPreview name="ToastTwoChannelsExample">
+<ComponentPreview name="ToastTwoChannelsExample" compact>
   <ToastTwoChannelsExample />
 </ComponentPreview>
 
@@ -119,7 +119,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 `solid` 變體（預設）用狀態色填滿 toast，彩色底、白字。`subtle` 變體改成白底，圖示帶色調，對應設計系統裡的 notification 模式。
 
-<ComponentPreview name="ToastSubtleTopRightExample">
+<ComponentPreview name="ToastSubtleTopRightExample" compact>
   <ToastSubtleTopRightExample />
 </ComponentPreview>
 
@@ -127,7 +127,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 耗時操作時，送出 `type: 'loading'` 且 `timeout: 0` 的 toast。加上 `data.cancelProps` 按鈕（取代關閉的 X），讓使用者可以取消操作，完成後再 `update` 這則 toast。
 
-<ComponentPreview name="ToastLoadingExample">
+<ComponentPreview name="ToastLoadingExample" compact>
   <ToastLoadingExample />
 </ComponentPreview>
 
@@ -135,7 +135,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 透過 `data.icon` 傳入任何圖示節點；渲染時會把它放進標題前方的圖示 slot。
 
-<ComponentPreview name="ToastWithIconExample">
+<ComponentPreview name="ToastWithIconExample" compact>
   <ToastWithIconExample />
 </ComponentPreview>
 
@@ -143,7 +143,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 用 `description` 加第二行脈絡。
 
-<ComponentPreview name="ToastWithDescriptionExample">
+<ComponentPreview name="ToastWithDescriptionExample" compact>
   <ToastWithDescriptionExample />
 </ComponentPreview>
 
@@ -151,7 +151,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 `actionProps` 會轉給動作按鈕。用來做「復原」或其他補救操作。
 
-<ComponentPreview name="ToastWithActionExample">
+<ComponentPreview name="ToastWithActionExample" compact>
   <ToastWithActionExample />
 </ComponentPreview>
 
@@ -159,7 +159,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 `promise` 會依一個 promise，把同一則 toast 依序換成載入、成功與錯誤。
 
-<ComponentPreview name="ToastPromiseFlowExample">
+<ComponentPreview name="ToastPromiseFlowExample" compact>
   <ToastPromiseFlowExample />
 </ComponentPreview>
 
@@ -167,7 +167,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 同一個 viewport 的 toast 會疊在一起。滑鼠移上去或 focus 時展開。開著的 toast 超過 `limit`（預設 `3`）時，最舊的那則會被移除。
 
-<ComponentPreview name="ToastStackedExample">
+<ComponentPreview name="ToastStackedExample" compact>
   <ToastStackedExample />
 </ComponentPreview>
 
@@ -175,7 +175,7 @@ errorToast.add({ type: 'error', title: 'Connection lost' });
 
 要在特定元素旁做類似 tooltip 的回饋（例如按鈕附近的 "Copied!"），用 `anchoredToastManager`，並用 `AnchoredToastProvider` 包起來。每次呼叫傳入 `positionerProps.anchor`。
 
-<ComponentPreview name="ToastAnchoredExample">
+<ComponentPreview name="ToastAnchoredExample" compact>
   <ToastAnchoredExample />
 </ComponentPreview>
 
@@ -208,6 +208,7 @@ function CopyButton() {
           type: 'success',
           title: 'Copied!',
           positionerProps: {
+            // [!code highlight:1]
             anchor: ref.current,
             side: 'top',
             sideOffset: 8,
@@ -225,15 +226,15 @@ function CopyButton() {
 
 ### ToastProvider
 
-| Prop           | Type                                                                                              | Default          | 說明                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------- |
-| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'top-center'`   | toast viewport 的錨點                                                      |
-| `variant`      | `'solid' \| 'subtle'`                                                                             | `'solid'`        | 實心的狀態色表面，或 subtle 白底                                           |
-| `closable`     | `boolean`                                                                                         | `true`           | 渲染關閉的 X 按鈕                                                          |
-| `className`    | `string`                                                                                          | —                | viewport 的額外 class                                                      |
-| `toastManager` | `ToastManager`                                                                                    | `toastManager`   | 覆寫預設 singleton。傳入 `createToastManager` 的自訂 manager，開第二條通道 |
-| `timeout`      | `number`                                                                                          | `4000`           | 預設自動關閉的毫秒數（`0` 保持開啟）。有 `actionProps` 的 toast 停留 6000 ms，`error` 不自動關閉，除非自己設 `timeout`                                       |
-| `limit`        | `number`                                                                                          | `3`              | 同時顯示的 toast 上限                                                      |
+| Prop           | 型別                                                                                              | 預設值         | 說明                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `position`     | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'top-center'` | toast viewport 的錨點                                                                                                  |
+| `variant`      | `'solid' \| 'subtle'`                                                                             | `'solid'`      | 實心的狀態色表面，或 subtle 白底                                                                                       |
+| `closable`     | `boolean`                                                                                         | `true`         | 渲染關閉的 X 按鈕                                                                                                      |
+| `className`    | `string`                                                                                          | —              | viewport 的額外 class                                                                                                  |
+| `toastManager` | `ToastManager`                                                                                    | `toastManager` | 覆寫預設 singleton。傳入 `createToastManager` 的自訂 manager，開第二條通道                                             |
+| `timeout`      | `number`                                                                                          | `4000`         | 預設自動關閉的毫秒數（`0` 保持開啟）。有 `actionProps` 的 toast 停留 6000 ms，`error` 不自動關閉，除非自己設 `timeout` |
+| `limit`        | `number`                                                                                          | `3`            | 同時顯示的 toast 上限                                                                                                  |
 
 ### AnchoredToastProvider
 
@@ -252,19 +253,19 @@ function CopyButton() {
 
 ### 新增選項 [#add-options]
 
-| 選項               | Type                                                       | 說明                                                      |
-| ------------------ | ---------------------------------------------------------- | --------------------------------------------------------- |
-| `id`               | `string`                                                   | 穩定 id。再用相同 id 呼叫 `add` 會就地更新                |
-| `type`             | `'success' \| 'warning' \| 'error' \| 'info' \| 'loading'` | 狀態顏色                                                  |
-| `title`            | `ReactNode`                                                | 主要訊息                                                  |
-| `description`      | `ReactNode`                                                | 標題後面的次要文字                                        |
-| `timeout`          | `number`                                                   | 覆寫預設：4000 ms，有 `actionProps` 時 6000 ms，`error` 不自動關閉（`0` 保持開啟）                  |
-| `priority`         | `'low' \| 'high'`                                          | ARIA live region 的 politeness                            |
-| `actionProps`      | `ButtonHTMLAttributes`                                     | 動作按鈕的 props                                          |
-| `positionerProps`  | `{ anchor, side, ... }`                                    | 錨定 toast 用：要錨定的元素（傳給 `Toast.Positioner`）    |
-| `data.icon`        | `ReactNode`                                                | 標題前方的圖示                                            |
-| `data.cancelProps` | `ButtonHTMLAttributes`                                     | 取消按鈕。有設定時，或在 loading toast 上，會取代關閉的 X |
-| `onClose`          | `() => void`                                               | toast 關閉時呼叫                                          |
+| 選項               | 型別                                                       | 說明                                                                               |
+| ------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `id`               | `string`                                                   | 穩定 id。再用相同 id 呼叫 `add` 會就地更新                                         |
+| `type`             | `'success' \| 'warning' \| 'error' \| 'info' \| 'loading'` | 狀態顏色                                                                           |
+| `title`            | `ReactNode`                                                | 主要訊息                                                                           |
+| `description`      | `ReactNode`                                                | 標題後面的次要文字                                                                 |
+| `timeout`          | `number`                                                   | 覆寫預設：4000 ms，有 `actionProps` 時 6000 ms，`error` 不自動關閉（`0` 保持開啟） |
+| `priority`         | `'low' \| 'high'`                                          | ARIA live region 的 politeness                                                     |
+| `actionProps`      | `ButtonHTMLAttributes`                                     | 動作按鈕的 props                                                                   |
+| `positionerProps`  | `{ anchor, side, ... }`                                    | 錨定 toast 用：要錨定的元素（傳給 `Toast.Positioner`）                             |
+| `data.icon`        | `ReactNode`                                                | 標題前方的圖示                                                                     |
+| `data.cancelProps` | `ButtonHTMLAttributes`                                     | 取消按鈕。有設定時，或在 loading toast 上，會取代關閉的 X                          |
+| `onClose`          | `() => void`                                               | toast 關閉時呼叫                                                                   |
 
 ### createToastManager
 

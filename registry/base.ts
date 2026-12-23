@@ -433,9 +433,9 @@ export const base = [
   {
     name: 'vital-design-skills',
     type: 'registry:file',
-    title: 'Vital Design Skills',
+    title: 'Vittal Design Skills',
     description:
-      'Agent skills for apps on Vital Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.',
+      'Agent skills for apps on Vittal Design: use-vital-design (start a project, install and compose components) and upgrade-vital-design (bring installed files up to the registry). Installs into .agents/skills/.',
     files: [
       'use-vital-design/SKILL.md',
       'use-vital-design/references/composition-guide.md',
@@ -451,9 +451,9 @@ export const base = [
   {
     name: 'migrate-to-vital-design',
     type: 'registry:file',
-    title: 'Migrate to Vital Design (skill)',
+    title: 'Migrate to Vittal Design (skill)',
     description:
-      'Agent skill that moves an existing app onto Vital Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.',
+      'Agent skill that moves an existing app onto Vittal Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.',
     files: [
       'SKILL.md',
       'references/design-reference.md',
@@ -494,7 +494,7 @@ export const base = [
   {
     name: 'vital-design-lint',
     type: 'registry:file',
-    title: 'Vital Design Lint',
+    title: 'Vittal Design Lint',
     description:
       'Design system lint policy for @shadcn/lint (Oxlint): theme tokens and the VD type scale only, no unknown Tailwind classes',
     devDependencies: ['@shadcn/lint', 'oxlint'],

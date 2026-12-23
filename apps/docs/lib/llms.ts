@@ -219,7 +219,7 @@ export function buildLlmsIndex(): string {
         '- [Item JSON Endpoint](/r/button.json): Pattern `/r/{name}.json` returning exact TypeScript source, prop types, variants, and `registryDependencies` for any item.',
         '- [Base Bundle](/r/vital-design-base.json): (`@vital-design/vital-design-base`) One-command setup installing `vital-theme`, `utils`, and `vital-icons`.',
         '- [Theme Tokens](/r/vital-theme.json): (`@vital-design/vital-theme`) CSS variables and Tailwind v4 `@theme` tokens.',
-        '- [Design Lint Policy](/r/vital-design-lint.json): (`@vital-design/vital-design-lint`) Oxlint + `@shadcn/lint` policy enforcing Vital Design theme tokens.',
+        '- [Design Lint Policy](/r/vital-design-lint.json): (`@vital-design/vital-design-lint`) Oxlint + `@shadcn/lint` policy enforcing Vittal Design theme tokens.',
         '- [Hooks — useDebounceValue](/r/use-debounce-value.json): (`@vital-design/use-debounce-value`) Debounce value hook with configurable delay.',
         '- [Hooks — useIsMobile](/r/use-is-mobile.json): (`@vital-design/use-is-mobile`) Viewport mobile breakpoint (768px) hook.',
       );
@@ -251,7 +251,7 @@ export function buildLlmsIndex(): string {
     '  - Selection split: `Select` = flat single/multi value picker (pass `items={{ label, value }[]}` so the closed trigger renders labels), `Combobox` = searchable value picker, `Autocomplete` = free-form text input with suggestions, `tree-select` block (`Command` + `Popover`) = hierarchical path picker, `Command` = command palette, `DropdownMenu` = action menu (closes on pick).',
     "  - `Checkbox` uses `checked: boolean`, `indeterminate: boolean`, and `onCheckedChange: (checked: boolean) => void` (never pass `'indeterminate'` to `checked`).",
     '  - `PasswordInput` and `SearchBar` pass `(value: string)` to `onChange`; `Input` and `Textarea` pass the DOM change event; `NumberInput` uses `value: number | null` and `onValueChange`.',
-    '- **Tokens & styling**: Use Vital Design token utilities (`bg-primary-500`, `text-grayscale-opacity-900`, `border-grayscale-opacity-200`) merged with `cn()`. Target internal parts via `data-slot`.',
+    '- **Tokens & styling**: Use Vittal Design token utilities (`bg-primary-500`, `text-grayscale-opacity-900`, `border-grayscale-opacity-200`) merged with `cn()`. Target internal parts via `data-slot`.',
     '',
   ];
 

@@ -12,7 +12,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="SheetExample">
+<ComponentPreview name="SheetExample" compact>
   <SheetExample />
 </ComponentPreview>
 
@@ -26,7 +26,7 @@ For a side panel that shows the details of a record, pass `modal={false}` and `d
 
 The `side` prop on `SheetContent` controls which edge the sheet slides in from.
 
-<ComponentPreview name="SheetSidesExample">
+<ComponentPreview name="SheetSidesExample" compact>
   <SheetSidesExample />
 </ComponentPreview>
 
@@ -34,7 +34,7 @@ The `side` prop on `SheetContent` controls which edge the sheet slides in from.
 
 Pass `modal={false}` on the `Sheet` root to drop the backdrop and keep the page interactive. Use this for filters, inspectors, or any panel that should coexist with the main content.
 
-<ComponentPreview name="SheetNonModalDockedPanelExample">
+<ComponentPreview name="SheetNonModalDockedPanelExample" compact>
   <SheetNonModalDockedPanelExample />
 </ComponentPreview>
 
@@ -44,7 +44,7 @@ The overlay rendering is tied to `modal` automatically — when the sheet is non
 
 Keep the default modal sheet for a short task that the user finishes or cancels before going back to the page, such as an edit form. The backdrop dims the page and focus stays inside the sheet.
 
-<ComponentPreview name="SheetModalFormExample">
+<ComponentPreview name="SheetModalFormExample" compact>
   <SheetModalFormExample />
 </ComponentPreview>
 
@@ -52,7 +52,7 @@ Keep the default modal sheet for a short task that the user finishes or cancels 
 
 Pass `showCloseButton={false}` on `SheetContent` to drop the corner close button when the flow needs an explicit footer action to finish.
 
-<ComponentPreview name="SheetHiddenCloseButtonExample">
+<ComponentPreview name="SheetHiddenCloseButtonExample" compact>
   <SheetHiddenCloseButtonExample />
 </ComponentPreview>
 

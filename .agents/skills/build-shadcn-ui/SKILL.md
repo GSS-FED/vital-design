@@ -1,11 +1,11 @@
 ---
 name: build-shadcn-ui
-description: "Builds, refactors, or reviews Vital Design src-v2 components to match the library's shadcn-style architecture: Base UI wrappers, compound components, React 19 ref props, data-slot contracts, CvaProps variant types, registry-ready imports, Tailwind v4 tokens, and docs/stories/tests."
+description: "Builds, refactors, or reviews Vittal Design src-v2 components to match the library's shadcn-style architecture: Base UI wrappers, compound components, React 19 ref props, data-slot contracts, CvaProps variant types, registry-ready imports, Tailwind v4 tokens, and docs/stories/tests."
 ---
 
 # Build Shadcn UI
 
-Build Vital Design components as registry-ready primitives first. Prefer thin, composable wrappers over product-specific widgets.
+Build Vittal Design components as registry-ready primitives first. Prefer thin, composable wrappers over product-specific widgets.
 
 ## Workflow
 
@@ -81,5 +81,5 @@ pnpm run build
 
 ## Final
 
-Build like shadcn. Ship like Vital.
-meaning: copyable, composable, boring API; but default UI, density, tokens, and presets feel like Vital Design.
+Build like shadcn. Ship like Vittal Design.
+meaning: copyable, composable, boring API; but default UI, density, tokens, and presets feel like Vittal Design.

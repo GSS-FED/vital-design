@@ -27,13 +27,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 使用陣列值，並為每個值渲染一個滑塊。
 
-<ComponentPreview name="SliderRangeExample">
+<ComponentPreview name="SliderRangeExample" compact>
   <SliderRangeExample />
 </ComponentPreview>
 
 ## 停用 [#disabled]
 
-<ComponentPreview name="SliderDisabledExample">
+<ComponentPreview name="SliderDisabledExample" compact>
   <SliderDisabledExample />
 </ComponentPreview>
 
@@ -41,7 +41,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 步進值會在軌道上畫出刻度點。
 
-<ComponentPreview name="SliderStepExample">
+<ComponentPreview name="SliderStepExample" compact>
   <SliderStepExample />
 </ComponentPreview>
 
@@ -63,7 +63,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `Slider` 是 root 元件。
 
-| Prop                    | Type                                       | Default        | 說明                         |
+| Prop                    | 型別                                       | 預設值         | 說明                         |
 | ----------------------- | ------------------------------------------ | -------------- | ---------------------------- |
 | `defaultValue`          | `number \| readonly number[]`              | —              | 非受控的初始值               |
 | `value`                 | `number \| readonly number[]`              | —              | 受控值                       |
@@ -84,7 +84,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### SliderThumb
 
-| Prop               | Type                                       | Default          | 說明                        |
+| Prop               | 型別                                       | 預設值           | 說明                        |
 | ------------------ | ------------------------------------------ | ---------------- | --------------------------- |
 | `index`            | `number`                                   | `0`              | 範圍 slider 的滑塊索引      |
 | `aria-label`       | `string`                                   | —                | input 的無障礙標籤          |

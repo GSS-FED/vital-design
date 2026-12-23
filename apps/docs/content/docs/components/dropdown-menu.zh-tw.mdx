@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="DropdownMenuExample">
+<ComponentPreview name="DropdownMenuExample" compact>
   <DropdownMenuExample />
 </ComponentPreview>
 
@@ -27,13 +27,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 何時使用 [#when-to-use]
 
-| 需求                                     | 使用                  |
-| ---------------------------------------- | --------------------- |
-| **動作選單**，每一項觸發 callback        | **`DropdownMenu`**    |
-| 平面值選擇器                             | `Select`              |
-| 可搜尋的值選擇器或標籤選擇器             | `Combobox`            |
-| 階層路徑選擇器                           | `Command` + `Popover` |
-| 任意內容的浮動面板                       | `Popover`             |
+| 需求                              | 使用                  |
+| --------------------------------- | --------------------- |
+| **動作選單**，每一項觸發 callback | **`DropdownMenu`**    |
+| 平面值選擇器                      | `Select`              |
+| 可搜尋的值選擇器或標籤選擇器      | `Combobox`            |
+| 階層路徑選擇器                    | `Command` + `Popover` |
+| 任意內容的浮動面板                | `Popover`             |
 
 關鍵差別：`DropdownMenu` 的項目是**指令**（每一項觸發副作用），不是值。沒有值綁定，一般項目也沒有選取狀態，選取後預設會關閉選單。
 
@@ -43,7 +43,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 在文字前放圖示，並加上 `data-icon="inline-start"`。
 
-<ComponentPreview name="DropdownMenuWithIconsExample">
+<ComponentPreview name="DropdownMenuWithIconsExample" compact>
   <DropdownMenuWithIconsExample />
 </ComponentPreview>
 
@@ -51,11 +51,11 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 切換型項目用 `DropdownMenuCheckboxItem` 與 `DropdownMenuRadioItem`。左側會顯示指示器，選取後保持開啟，方便一次切換多個項目。
 
-<ComponentPreview name="DropdownMenuWithCheckboxItemsExample">
+<ComponentPreview name="DropdownMenuWithCheckboxItemsExample" compact>
   <DropdownMenuWithCheckboxItemsExample />
 </ComponentPreview>
 
-<ComponentPreview name="DropdownMenuWithRadioGroupExample">
+<ComponentPreview name="DropdownMenuWithRadioGroupExample" compact>
   <DropdownMenuWithRadioGroupExample />
 </ComponentPreview>
 
@@ -63,7 +63,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 把巢狀項目包在 `DropdownMenuSub` 裡，搭配 `DropdownMenuSubTrigger` 與 `DropdownMenuSubContent`。子選單預設在懸停與按右方向鍵時開啟。
 
-<ComponentPreview name="DropdownMenuWithSubmenuExample">
+<ComponentPreview name="DropdownMenuWithSubmenuExample" compact>
   <DropdownMenuWithSubmenuExample />
 </ComponentPreview>
 
@@ -71,9 +71,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 把 `<DropdownMenuTrigger />` 傳給 `SplitButton` 的 `splitRender`。只有箭頭會開啟選單，主要按鈕維持自己的動作。`align="end"` 讓選單和 SplitButton 的右緣對齊。
 
-不要把整個 `SplitButton` 傳給 `DropdownMenuTrigger` 的 `render`。這樣主要按鈕也會開啟選單，選單位置也會跑掉。
+不要把整個 `SplitButton` 傳給 `DropdownMenuTrigger` 的 `render`。這樣主要按鈕也會開啟選單，選單也可能無法對齊觸發按鈕。
 
-<ComponentPreview name="DropdownMenuWithSplitButtonTriggerExample">
+<ComponentPreview name="DropdownMenuWithSplitButtonTriggerExample" compact>
   <DropdownMenuWithSplitButtonTriggerExample />
 </ComponentPreview>
 
@@ -85,7 +85,7 @@ SplitButton 的主題、尺寸與 props 請看 [SplitButton](/zh-tw/docs/compone
 
 `DropdownMenuContent`（以及 `DropdownMenuSubContent`）是 Portal + Positioner + Popup 的組合。定位 props 會轉給 Positioner；popup 接受一般的 Base UI Menu Popup props。
 
-| Prop                    | Type                                                   | Default                               | 說明                                     |
+| Prop                    | 型別                                                   | 預設值                                | 說明                                     |
 | ----------------------- | ------------------------------------------------------ | ------------------------------------- | ---------------------------------------- |
 | `align`                 | `'start' \| 'center' \| 'end'`                         | `'start'`                             | 相對錨點的對齊                           |
 | `alignOffset`           | `number`                                               | -                                     | 沿對齊軸的偏移                           |
@@ -104,35 +104,35 @@ SplitButton 的主題、尺寸與 props 請看 [SplitButton](/zh-tw/docs/compone
 | `portalContainer`       | `HTMLElement \| ShadowRoot \| RefObject \| null`       | -                                     | 自訂 portal 容器（預設 `document.body`） |
 | `keepMounted`           | `boolean`                                              | `false`                               | 關閉時仍把彈出層留在 DOM                 |
 
-選單必須留在 CSS scope 根節點內時，用 `portalContainer`。樣式寫在 scope 選擇器底下時，popup 被 portal 到 `document.body` 就套不到。body portal 弄壞堆疊或裁切時也有用（Dialog、transform、全螢幕、Shadow DOM）。
+若浮動面板需要套用特定容器內的 CSS，請用 `portalContainer` 指定該容器。預設情況下，面板會掛載到 `document.body`，因此容器內的樣式規則不會生效。若在對話框、全螢幕模式、Shadow DOM 或套用了 transform 的元素中遇到堆疊或裁切問題，也可以指定掛載位置。
 
 使用子選單時，`DropdownMenuContent` 與 `DropdownMenuSubContent` 要傳**同一個**容器，主選單與巢狀選單才會共用一個 portal 環境。
 
 ### DropdownMenuItem
 
-| Prop       | Type                         | Default     | 說明                                             |
-| ---------- | ---------------------------- | ----------- | ------------------------------------------------ |
-| `variant`  | `'default' \| 'destructive'` | `'default'` | `destructive` 以紅字顯示刪除等危險動作           |
-| `disabled` | `boolean`                    | `false`     | 不可選取，文字變淡                               |
-| `onClick`  | `(event) => void`            | -           | 選取項目時觸發                                   |
+| Prop       | 型別                         | 預設值      | 說明                                   |
+| ---------- | ---------------------------- | ----------- | -------------------------------------- |
+| `variant`  | `'default' \| 'destructive'` | `'default'` | `destructive` 以紅字顯示刪除等危險動作 |
+| `disabled` | `boolean`                    | `false`     | 不可選取，文字變淡                     |
+| `onClick`  | `(event) => void`            | -           | 選取項目時觸發                         |
 
 危險項目放在最後，前面加 `DropdownMenuSeparator`。項目裡的圖示跟著文字一起變紅。
 
 ## 匯出 [#exports]
 
-| 匯出                       | 說明                                              |
-| -------------------------- | ------------------------------------------------- |
-| `DropdownMenu`             | Root；管理開啟狀態                                |
-| `DropdownMenuTrigger`      | render prop 觸發器 slot，接受任何元素             |
+| 匯出                       | 說明                                                       |
+| -------------------------- | ---------------------------------------------------------- |
+| `DropdownMenu`             | Root；管理開啟狀態                                         |
+| `DropdownMenuTrigger`      | render prop 觸發器 slot，接受任何元素                      |
 | `DropdownMenuContent`      | Portal + Positioner + Popup 的組合；支援 `portalContainer` |
-| `DropdownMenuItem`         | 動作列；觸發 `onClick`，預設關閉選單              |
-| `DropdownMenuCheckboxItem` | 可切換的項目，內建指示器                          |
-| `DropdownMenuRadioGroup`   | 單選群組容器                                      |
-| `DropdownMenuRadioItem`    | 互斥項目，內建指示器                              |
-| `DropdownMenuLabel`        | 群組內的區段標籤                                  |
-| `DropdownMenuSeparator`    | 水平分隔線                                        |
-| `DropdownMenuGroup`        | 相關項目的群組容器                                |
-| `DropdownMenuSub`          | 子選單 root                                       |
-| `DropdownMenuSubTrigger`   | 子選單觸發列，內建朝右的 chevron 指示器           |
-| `DropdownMenuSubContent`   | 子選單內容組合；支援 `portalContainer`            |
-| `DropdownMenuPortal`       | Portal 目標（很少直接使用）                       |
+| `DropdownMenuItem`         | 動作列；觸發 `onClick`，預設關閉選單                       |
+| `DropdownMenuCheckboxItem` | 可切換的項目，內建指示器                                   |
+| `DropdownMenuRadioGroup`   | 單選群組容器                                               |
+| `DropdownMenuRadioItem`    | 互斥項目，內建指示器                                       |
+| `DropdownMenuLabel`        | 群組內的區段標籤                                           |
+| `DropdownMenuSeparator`    | 水平分隔線                                                 |
+| `DropdownMenuGroup`        | 相關項目的群組容器                                         |
+| `DropdownMenuSub`          | 子選單 root                                                |
+| `DropdownMenuSubTrigger`   | 子選單觸發列，內建朝右的 chevron 指示器                    |
+| `DropdownMenuSubContent`   | 子選單內容組合；支援 `portalContainer`                     |
+| `DropdownMenuPortal`       | Portal 目標（很少直接使用）                                |

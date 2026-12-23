@@ -12,25 +12,25 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Input
 
-單行輸入的基礎 primitive。
-
 ### 預覽 [#preview]
 
 <ComponentPreview name="InputExample">
   <InputExample />
 </ComponentPreview>
 
+用於輸入單行文字的基礎元件。
+
 ### 用法 [#usage]
 
-`Input` 建立在 Base UI 的 input primitive 上。受控更新優先用 `onValueChange`；`onChange`、`name`、`type`、`disabled`、`aria-invalid` 這類原生 input props 仍會傳進去。
+`Input` 建立在 Base UI 的 input primitive 上。以受控方式更新輸入值時，建議使用 `onValueChange`；`onChange`、`name`、`type`、`disabled`、`aria-invalid` 等原生屬性與事件仍會傳給輸入框。
 
-在表單裡，把輸入框放進 `Field`，搭配 `htmlFor` 對到輸入框 `id` 的 `FieldLabel`；說明文字寫在 `FieldDescription`，不要寫在 placeholder。也要從 registry 加入 `field`。
+在表單中使用時，請先從 registry 安裝 `field`。將輸入框放在 `Field` 內，並讓 `FieldLabel` 的 `htmlFor` 與輸入框的 `id` 相同。需要持續顯示的說明請放在 `FieldDescription`，避免使用者輸入後就看不到提示。
 
 ### 無邊框 [#ghost]
 
 設定 `appearance="ghost"` 得到平時沒有框線、hover 與 focus 時才顯示框線的輸入框，例如放在表格或工具列裡。
 
-<ComponentPreview name="InputGhostExample">
+<ComponentPreview name="InputGhostExample" compact>
   <InputGhostExample />
 </ComponentPreview>
 
@@ -38,13 +38,16 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 用 `disabled` 停用輸入，用 `aria-invalid` 標示值不合法，`readOnly` 則讓值可以選取但不能編輯。
 
-<ComponentPreview name="InputStatesExample">
+<ComponentPreview
+  name="InputStatesExample"
+  className="docs-form-states"
+>
   <InputStatesExample />
 </ComponentPreview>
 
 ### Input 屬性 [#input-props]
 
-| Prop            | Type                                   | Default   | 說明                      |
+| Prop            | 型別                                   | 預設值    | 說明                      |
 | --------------- | -------------------------------------- | --------- | ------------------------- |
 | `value`         | `string`                               | —         | 受控值                    |
 | `defaultValue`  | `string`                               | —         | 非受控的初始值            |
@@ -73,15 +76,15 @@ npx shadcn@latest add @vital-design/password-input
 
 ### 預覽 [#preview-1]
 
-設定 `id` 來連接 label，設定 `autoComplete` 讓密碼管理員可以填入。範例用到 `field` registry item 的 `Field` 與 `FieldLabel`。
-
 <ComponentPreview name="PasswordInputExample">
   <PasswordInputExample />
 </ComponentPreview>
 
+設定 `id` 來連接 label，設定 `autoComplete` 讓密碼管理員可以填入。範例用到 `field` registry item 的 `Field` 與 `FieldLabel`。
+
 ### PasswordInput 屬性 [#passwordinput-props]
 
-| Prop                | Type                      | Default           | 說明                      |
+| Prop                | 型別                      | 預設值            | 說明                      |
 | ------------------- | ------------------------- | ----------------- | ------------------------- |
 | `value`             | `string`                  | —                 | 受控值                    |
 | `defaultValue`      | `string`                  | —                 | 非受控的初始值            |
@@ -115,7 +118,7 @@ npx shadcn@latest add @vital-design/password-input
 
 ### Textarea 屬性 [#textarea-props]
 
-| Prop           | Type                                      | Default | 說明             |
+| Prop           | 型別                                      | 預設值  | 說明             |
 | -------------- | ----------------------------------------- | ------- | ---------------- |
 | `value`        | `string`                                  | —       | 受控值           |
 | `defaultValue` | `string`                                  | —       | 非受控的初始值   |
