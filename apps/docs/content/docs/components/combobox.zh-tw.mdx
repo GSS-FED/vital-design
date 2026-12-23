@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 加上 `multiple`，並用 `ComboboxTagsValue` 顯示已選的值。`maxDisplayCount` 會把其餘的收成一個 `+N` chip。
 
-<ComponentPreview name="ComboboxMultipleExample">
+<ComponentPreview name="ComboboxMultipleExample" compact>
   <ComboboxMultipleExample />
 </ComponentPreview>
 
@@ -35,13 +35,16 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 用既有的 parts 組出標籤選擇器：觸發器裡放唯讀標籤與 `ComboboxOverflowChip`，彈出層 header 放可移除的 `ComboboxChip` 與 `ComboboxInput`，底部放 `Button`。輸入框在彈出層裡，觸發器仍是定位錨點。
 
-<ComponentPreview name="ComboboxTagPickerWithFooterExample">
+<ComponentPreview name="ComboboxTagPickerWithFooterExample" compact>
   <ComboboxTagPickerWithFooterExample />
 </ComponentPreview>
 
 ## 狀態 [#states]
 
-<ComponentPreview name="ComboboxStatesExample">
+<ComponentPreview
+  name="ComboboxStatesExample"
+  className="docs-form-states"
+>
   <ComboboxStatesExample />
 </ComponentPreview>
 
@@ -99,7 +102,7 @@ combobox 清單的彈出層搜尋輸入。它渲染 `BaseCombobox.Input`，所�
 
 ### ComboboxContent
 
-| Prop                    | Type                                                   | Default                        | 說明                                     |
+| Prop                    | 型別                                                   | 預設值                         | 說明                                     |
 | ----------------------- | ------------------------------------------------------ | ------------------------------ | ---------------------------------------- |
 | `emptyText`             | `ReactNode`                                            | —                              | 空狀態內容                               |
 | `listClassName`         | `string`                                               | —                              | 清單元素的 class                         |

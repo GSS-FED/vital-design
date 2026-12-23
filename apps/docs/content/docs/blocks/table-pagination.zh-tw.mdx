@@ -19,9 +19,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 何時使用 [#when-to-use]
 
-表格頁尾要用 Vital 的單列排法時用這個 block：頁碼、跳頁、每頁筆數，以及目前範圍。列太窄時會隱藏跳頁和每頁筆數。頁碼與筆數範圍仍留在畫面上。
+若要在 Vittal Design 表格頁尾用同一列顯示頁碼、跳頁欄位、每頁筆數選單和目前顯示的資料範圍，可使用 Table Pagination。寬度不足時，只會顯示頁碼和資料範圍。
 
-[Pagination](/docs/components/pagination) 仍是零件。這個列不合適時，用那些零件自己組。
+若需要不同的頁尾配置，可用 [Pagination](/zh-tw/docs/components/pagination) 搭配其他元件自行組合。
 
 ## 用法 [#usage]
 
@@ -42,6 +42,7 @@ export function OrdersFooter() {
       total={91}
       onPageChange={setPage}
       onPageSizeChange={(nextPageSize) => {
+        // [!code highlight:2]
         setPageSize(nextPageSize);
         setPage(1);
       }}

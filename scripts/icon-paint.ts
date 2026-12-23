@@ -1,4 +1,4 @@
-// The paint rules every Vital Design icon goes through, whatever it is built
+// The paint rules every Vittal Design icon goes through, whatever it is built
 // into: the React components (scripts/build-icons.ts) and Vital UI's icon
 // files and CSS (packages/vital-ui/scripts/build-icons.ts). An svgo plugin.
 

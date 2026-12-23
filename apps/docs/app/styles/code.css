@@ -1,0 +1,161 @@
+@layer utilities {
+  #nd-page > article > .prose {
+    & :is(figure.docs-code, .docs-command) {
+      border-radius: var(--radius-md);
+      background-color: var(--docs-bg-subtle);
+      box-shadow: none;
+
+      .dark & {
+        border-color: var(--grayscale-300);
+      }
+
+      & pre {
+        font-size: var(--text-body);
+        line-height: var(--docs-leading-code);
+        tab-size: 2;
+      }
+
+      & .fd-scroll-container {
+        padding-block: 1rem;
+      }
+    }
+
+    & figure.docs-code {
+      & > div:has(> figcaption) {
+        min-height: 2.75rem;
+        @media (width >= 40rem) {
+          height: 2.75rem;
+        }
+        padding-inline: 1rem 0.5rem;
+        background-color: var(--background);
+
+        .dark & {
+          background-color: var(--grayscale-200);
+        }
+      }
+
+      & figcaption {
+        @media (width < 40rem) {
+          padding-block: 0.5rem;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        font-family: var(--font-mono);
+        font-size: var(--text-caption-1);
+        font-weight: var(--font-weight-medium);
+        color: var(--docs-fg);
+      }
+    }
+
+    & .docs-command {
+      & [role='tab'] {
+        padding-inline: clamp(0.25rem, 1.5vw, 0.75rem);
+      }
+
+      & > pre {
+        display: flex;
+        gap: 0.75rem;
+        padding: 1rem;
+        color: var(--docs-fg);
+        &::before {
+          content: '$';
+          color: var(--docs-fg-link);
+          user-select: none;
+        }
+      }
+    }
+  }
+}
+
+/* Fumadocs loads Shiki outside the cascade layers. Scope contrast
+   adjustments to the code views, never the rendered examples. */
+#nd-page :is(figure.docs-code, .docs-source) .line > span {
+  color: color-mix(
+    in srgb,
+    var(--shiki-light) 75%,
+    var(--foreground)
+  );
+
+  .dark & {
+    color: color-mix(in srgb, var(--shiki-dark) 65%, var(--docs-fg));
+  }
+}
+
+#nd-page > article > .prose {
+  & [data-scroll-hint] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      inset: auto 10px 5px;
+      height: 3px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(var(--grayscale-500) 0 0)
+        var(--thumb-position) 0 / var(--thumb-width) 100% no-repeat
+        var(--grayscale-opacity-200);
+      opacity: 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 120ms ease-out;
+      }
+    }
+
+    &:is(:hover, :has([data-scrolling], :focus-visible))::after {
+      opacity: 1;
+    }
+  }
+
+  & .docs-source pre {
+    line-height: var(--docs-leading-code);
+  }
+
+  & figure.docs-code .line.highlighted {
+    background-color: color-mix(
+      in srgb,
+      var(--docs-fg-link) 7%,
+      transparent
+    );
+    border-inline-start-color: var(--docs-fg-link);
+  }
+
+  & :is(figure.docs-code, .docs-command, .docs-source) ::selection {
+    background-color: color-mix(
+      in srgb,
+      var(--docs-fg-link) 21%,
+      transparent
+    );
+  }
+
+  &
+    :is(
+      figure.docs-code .fd-scroll-container,
+      .docs-command > pre,
+      .docs-source
+    ):is([data-more-left], [data-more-right]) {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:is(:hover, :focus-visible, [data-scrolling]) {
+      scrollbar-color: var(--grayscale-500)
+        var(--grayscale-opacity-200);
+    }
+
+    @media (forced-colors: none) {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-left, 0px),
+        black calc(100% - var(--fade-right, 0px)),
+        transparent
+      );
+      &[data-more-left] {
+        --fade-left: 30px;
+      }
+      &[data-more-right] {
+        --fade-right: 30px;
+      }
+    }
+  }
+}

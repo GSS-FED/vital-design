@@ -1,0 +1,7 @@
+---
+title: 雲朵側欄共用同一套外框；選單按鈕新增 appearance="cloud"
+---
+
+`SidebarMenuButton` 與 `SidebarMenuSubButton` 新增 `appearance="cloud"`，就是以前每個雲朵側欄 block 各自抄一長串 `className` 的那組選單外觀。兩者都會寫出 `data-appearance`。
+
+`sidebar-cloud-01`～`-06` 現在也會安裝 `src/blocks/sidebar-cloud/cloud-sidebar.tsx`，放它們共用的部分：霧面外框、header 與 footer 外殼、收合分頁，以及帶邊緣標示的選單項目。各自的 `app-sidebar.tsx` 只留品牌、導覽與範例資料。畫出來的側欄沒有改變。重新安裝 `sidebar` 與雲朵側欄 block 即可取得；舊的 `app-sidebar.tsx` 照常可用。

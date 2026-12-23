@@ -1,4 +1,6 @@
+import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import type { Root } from 'mdast';
 import rehypePrettyCode from 'rehype-pretty-code';
 import type { Options } from 'rehype-pretty-code';
 import { visit } from 'unist-util-visit';
@@ -71,12 +73,120 @@ function rehypeCodeAnnotation() {
   };
 }
 
+// Keep narrow cards in sync with the actual localized Markdown headings.
+const columnRoles = new Map([
+  ['Part', 'part'],
+  ['Prop', 'prop'],
+  ['Field', 'field'],
+  ['欄位', 'field'],
+  ['Method', 'method'],
+  ['方法', 'method'],
+  ['Option', 'option'],
+  ['選項', 'option'],
+  ['Type', 'type'],
+  ['型別', 'type'],
+  ['Default', 'default'],
+  ['預設值', 'default'],
+  ['Description', 'description'],
+  ['說明', 'description'],
+  ['Signature', 'signature'],
+  ['簽章', 'signature'],
+]);
+
+// Keep short lookup pairs side by side. For longer references the first
+// column names each entry, with the remaining headings repeated beside it.
+const compactPairs = new Set([
+  'Size',
+  '尺寸',
+  'Need',
+  '需求',
+  'Key',
+  '按鍵',
+  'Stack',
+  '技術棧',
+  'Variant',
+  'Old item',
+  '舊 item',
+  'Path',
+  '位置',
+]);
+
+function remarkDocsTables() {
+  return (tree: Root) => {
+    visit(tree, 'table', (table) => {
+      const headers = table.children[0].children.map((cell) => {
+        const label = cell.children
+          .map((child) => ('value' in child ? child.value : ''))
+          .join('')
+          .trim();
+        return { label, role: columnRoles.get(label) };
+      });
+      const api =
+        headers.length >= 3 &&
+        headers.some(
+          ({ role }) =>
+            role === 'prop' ||
+            role === 'field' ||
+            role === 'method' ||
+            role === 'option',
+        );
+      if (!api) {
+        const name = headers[0]?.label;
+        if (
+          headers.length < 2 ||
+          headers.slice(1).some(({ label }) => !label)
+        )
+          return;
+        if (headers.length === 2 && compactPairs.has(name)) return;
+        // The migration guide renders its own expandable five-column mapping.
+        if (headers.length === 5 && name.startsWith('v0 ')) return;
+
+        const data = (table.data ??= {});
+        data.hProperties = {
+          ...data.hProperties,
+          'data-reference': '',
+        };
+      }
+
+      for (const row of table.children) {
+        row.children.forEach((cell, index) => {
+          const header = headers[index];
+          if (!header) return;
+          const data = (cell.data ??= {});
+          data.hProperties = {
+            ...data.hProperties,
+            ...(api
+              ? {
+                  'data-api-column': header.role ?? 'other',
+                  'data-api-label': header.label,
+                }
+              : { 'data-column-label': header.label }),
+          };
+        });
+      }
+    });
+  };
+}
+
 export const docs = defineDocs({
   dir: 'content/docs',
 });
 
 export default defineConfig({
   mdxOptions: {
+    remarkPlugins: [remarkDocsTables],
+    rehypeCodeOptions: {
+      ...rehypeCodeDefaultOptions,
+      transformers: [
+        ...(rehypeCodeDefaultOptions.transformers ?? []),
+        {
+          name: 'docs:code-language',
+          pre(node) {
+            node.properties['data-language'] = this.options.lang;
+          },
+        },
+      ],
+    },
     rehypePlugins: [
       [rehypePrettyCode, prettyCodeOptions],
       rehypeCodeAnnotation,

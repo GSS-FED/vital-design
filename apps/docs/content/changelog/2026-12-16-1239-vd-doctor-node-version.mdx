@@ -1,0 +1,5 @@
+---
+title: vd-doctor checks the Node.js version
+---
+
+If Node.js falls outside the Vite preset range `^20.19.0 || >=22.12.0`, `vd-doctor` reports an error and exits with code 1 when the project directly depends on a version of Vite or `@vitejs/plugin-react` that requires this range. Otherwise, the version check only warns and does not fail CI.

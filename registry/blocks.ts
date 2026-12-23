@@ -17,6 +17,11 @@ const cloudSidebarFiles = (name: string) => [
     target: 'src/lib/cloud-image.ts',
     type: 'registry:lib' as const,
   },
+  {
+    path: 'src-v2/blocks/sidebar-cloud/components/cloud-sidebar.tsx',
+    target: 'src/blocks/sidebar-cloud/cloud-sidebar.tsx',
+    type: 'registry:component' as const,
+  },
 ];
 
 export const blocks: VitalRegistryItem[] = [

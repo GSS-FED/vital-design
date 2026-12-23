@@ -1,6 +1,6 @@
 ---
 title: Button
-description: 用 default、text、ghost 變體、多種主題與圖示觸發動作。
+description: 使用 Button 觸發操作，例如儲存表單或確認選擇。
 ---
 
 import { ButtonDefaultButtonExample } from '@/components/button/examples/ButtonDefaultButtonExample';
@@ -17,15 +17,15 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="ButtonExample">
+<ComponentPreview name="ButtonExample" compact>
   <ButtonExample />
 </ComponentPreview>
 
 ## 用法 [#usage]
 
-用 `variant` 決定強調程度，用 `theme` 決定顏色。圖示與 spinner 當成 children 放進去；文字按鈕的尺寸是 `md` 與 `lg`。
-
-除了頁首用 `lg`，其他地方都用 `md`。同一列的獨立按鈕用 `flex gap-2` 排列，最多一個 Primary，放在最後面。
+- **強調程度與顏色。** 用 `variant` 決定強調程度，用 `theme` 決定顏色。
+- **尺寸與圖示。** 一般按鈕用 `md`，頁首按鈕用 `lg`。圖示和載入指示器透過 `children` 傳入。
+- **按鈕排列。** 用 `flex gap-2` 排列同一列的獨立按鈕。每列最多放一個主要按鈕，並排在最後。
 
 ## 變體 [#variants]
 
@@ -45,7 +45,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <ButtonTextButtonExample />
 </ComponentPreview>
 
-### 幽靈 [#ghost]
+### Ghost 按鈕 [#ghost]
 
 `ghost` 變體是透明按鈕，hover 時才出現背景。用在 popover、toolbar 與 split-button 選單裡；周圍的外框已經表示它可以點。
 
@@ -55,15 +55,15 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### 尺寸 [#sizes]
 
-<ComponentPreview name="ButtonSizesExample">
+<ComponentPreview name="ButtonSizesExample" compact>
   <ButtonSizesExample />
 </ComponentPreview>
 
 ### 圖示 [#icons]
 
-子圖示用 `data-icon="inline-start"` 或 `data-icon="inline-end"`。圖示或 spinner 要另外安裝或引入，不要跟按鈕放在一起。
+圖示和載入指示器需另行安裝或匯入。將圖示放在按鈕內，並依照它在文字前後的位置，設定 `data-icon="inline-start"` 或 `data-icon="inline-end"`。
 
-<ComponentPreview name="ButtonWithIconsExample">
+<ComponentPreview name="ButtonWithIconsExample" compact>
   <ButtonWithIconsExample />
 </ComponentPreview>
 
@@ -71,15 +71,15 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 只有圖示的按鈕用 `size="icon-md"` 或 `size="icon-lg"`，並加上 `aria-label`。
 
-<ComponentPreview name="ButtonIconOnlyExample">
+<ComponentPreview name="ButtonIconOnlyExample" compact>
   <ButtonIconOnlyExample />
 </ComponentPreview>
 
 ### 載入狀態 [#loading-state]
 
-工作進行中時，把 spinner 當成子圖示，並停用按鈕。
+操作尚未完成時，在按鈕內顯示載入指示器，並停用按鈕。
 
-<ComponentPreview name="ButtonLoadingWithSpinnerExample">
+<ComponentPreview name="ButtonLoadingWithSpinnerExample" compact>
   <ButtonLoadingWithSpinnerExample />
 </ComponentPreview>
 
@@ -93,15 +93,15 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### 連結 [#link]
 
-導覽要長得像按鈕時，用 `LinkButton`。它渲染 `<a>`，變體、主題、尺寸與 `Button` 相同，並保留連結語意，所以螢幕閱讀器會把它報成連結，`getByRole('link')` 也能找到它。
+若要讓連結呈現按鈕外觀，請使用 `LinkButton`。它渲染 `<a>`，變體、主題、尺寸與 `Button` 相同，並保留連結語意，所以螢幕閱讀器會把它報成連結，`getByRole('link')` 也能找到它。
 
 不要用 `<Button nativeButton={false} render={<a />}>` 做連結：Base UI 會給每個非 `<button>` 元素加上 `role="button"`。
 
-<ComponentPreview name="ButtonLinkExample">
+<ComponentPreview name="ButtonLinkExample" compact>
   <ButtonLinkExample />
 </ComponentPreview>
 
-Router 連結把連結元素傳給 `render`：
+搭配路由套件時，將連結元件傳給 `render`。
 
 ```tsx
 import { LinkButton } from '@/components/ui/Button';
@@ -114,16 +114,16 @@ import Link from 'next/link';
 
 ### Button
 
-| Prop                    | Type                                                                                   | Default                                       | 說明                                     |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
-| `variant`               | `'default' \| 'text' \| 'ghost'`                                                       | `'default'`                                   | 視覺變體                                 |
-| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'primary'` for default, `'default'` for text | 色彩主題（`dangerous` 只適用 `default`） |
-| `size`                  | `'md' \| 'lg' \| 'icon-md' \| 'icon-lg'`                                               | `'md'`                                        | 按鈕尺寸                                 |
-| `focusableWhenDisabled` | `boolean`                                                                              | `false`                                       | 套用停用樣式時，按鈕仍可聚焦             |
-| `disabled`              | `boolean`                                                                              | `false`                                       | 原生 `disabled` 屬性                     |
-| `className`             | `string`                                                                               | —                                             | 加在 `<button>` 本身的 class             |
-| `contentClassName`      | `string`                                                                               | —                                             | 內層內容 wrapper 的 class（見下方）      |
-| `style`                 | `CSSProperties`                                                                        | —                                             | 行內樣式                                 |
+| Prop                    | 型別                                                                                   | 預設值      | 說明                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------- |
+| `variant`               | `'default' \| 'text' \| 'ghost'`                                                       | `'default'` | 視覺變體                                                 |
+| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'primary'` | 文字按鈕預設為 `'default'`。`'dangerous'` 僅限實心按鈕。 |
+| `size`                  | `'md' \| 'lg' \| 'icon-md' \| 'icon-lg'`                                               | `'md'`      | 按鈕尺寸                                                 |
+| `focusableWhenDisabled` | `boolean`                                                                              | `false`     | 套用停用樣式時，按鈕仍可聚焦                             |
+| `disabled`              | `boolean`                                                                              | `false`     | 原生 `disabled` 屬性                                     |
+| `className`             | `string`                                                                               | —           | 加在 `<button>` 本身的 class                             |
+| `contentClassName`      | `string`                                                                               | —           | 內層內容 wrapper 的 class（見下方）                      |
+| `style`                 | `CSSProperties`                                                                        | —           | 行內樣式                                                 |
 
 ### LinkButton
 
@@ -135,6 +135,7 @@ import Link from 'next/link';
 
 ```tsx
 // Icon on the left, count pushed to the right, label allowed to wrap
+// [!code highlight:1]
 <Button contentClassName="w-full justify-between whitespace-normal">
   <FlagIcon data-icon="inline-start" />
   Reported issues

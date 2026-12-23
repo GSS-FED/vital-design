@@ -12,7 +12,7 @@ import { AngleRightIcon } from '@/icons/AngleRightIcon';
 export function ItemLinkExample() {
   return (
     <Item
-      render={<a href="/docs" />}
+      render={<a href="/docs/getting-started/installation" />}
       variant="outline"
       className="w-96 max-w-full"
     >

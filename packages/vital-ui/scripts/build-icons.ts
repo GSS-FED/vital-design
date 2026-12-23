@@ -1,4 +1,4 @@
-// Builds Vital UI's icons from the Vital Design icon sources
+// Builds Vital UI's icons from the Vittal Design icon sources
 // (src-v2/icons/_source/{custom,fontawesome}/*.svg, exported from Figma), the
 // same files the React icons in src-v2 come from. Every SVG goes through the
 // same paint rules (scripts/icon-paint.ts): one colour, currentColor.
@@ -161,7 +161,7 @@ writeFileSync(
     {
       prefix: 'vd',
       info: {
-        name: 'Vital Design',
+        name: 'Vittal Design',
         total: icons.length,
         height: SIZE,
         palette: false,

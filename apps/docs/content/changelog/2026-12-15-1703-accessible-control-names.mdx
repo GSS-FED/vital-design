@@ -1,0 +1,5 @@
+---
+title: Accessible names for form controls
+---
+
+`AutocompleteTrigger` and `AutocompleteClear` now supply English accessible names only for their default icons. `TimePicker` columns also have default English names. Select examples now show visible labels. Slider examples add accessible names to thumbs without visible labels. `SelectFieldLabel`, `SliderLabel`, and outer Base UI field labels keep their native associations without generic fallbacks. Use explicit ARIA props when no visible label is possible. `TimePicker` adds optional `labels`, while slider range names and value text remain customisable through `getAriaLabel` and `getAriaValueText`.

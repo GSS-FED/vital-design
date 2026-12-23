@@ -29,6 +29,10 @@ component must remember a selected option as component state, use
 
 Label it with `Field` and `FieldLabel`, and pair the label's `htmlFor`
 with the `AutocompleteInput` `id`. Add `field` from the registry too.
+`AutocompleteTrigger` and `AutocompleteClear` supply “Open options” and
+“Clear input” only when they render their default icons. Custom text
+becomes the button’s accessible name. Use `aria-label` or `aria-labelledby`
+to localise the default names or to name a custom icon-only button.
 
 ## Modes
 
@@ -64,7 +68,7 @@ Autocomplete suggestions can fire `onClick`. This is useful for
 free-form command search where the input text remains the main state.
 For a full command palette or hierarchical picker, prefer `Command`.
 
-<ComponentPreview name="AutocompleteCommandPickerExample">
+<ComponentPreview name="AutocompleteCommandPickerExample" compact>
   <AutocompleteCommandPickerExample />
 </ComponentPreview>
 
@@ -88,7 +92,10 @@ Use `name` and `submitOnItemClick` for a single-field search form.
 
 ## States
 
-<ComponentPreview name="AutocompleteStatesExample">
+<ComponentPreview
+  name="AutocompleteStatesExample"
+  className="docs-form-states"
+>
   <AutocompleteStatesExample />
 </ComponentPreview>
 

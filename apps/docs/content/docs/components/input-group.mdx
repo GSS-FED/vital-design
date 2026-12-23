@@ -12,7 +12,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="InputGroupExample">
+<ComponentPreview name="InputGroupExample" compact>
   <InputGroupExample />
 </ComponentPreview>
 
@@ -28,13 +28,13 @@ npx shadcn@latest add @vital-design/input-group
 
 `InputGroup` draws the border, focus, disabled, and invalid states around one control (`InputGroupInput` or `InputGroupTextarea`). Put icons, text, and buttons in `InputGroupAddon`; clicking an addon outside a button focuses the control.
 
-Use it when you build your own input layout. [SearchBar](/docs/components/search-bar) and [PasswordInput](/docs/components/input#password-input) are preset wrappers built on `InputGroup`; use them when they fit.
+Use it when you build your own input layout. [SearchBar](/docs/components/search-bar) and [PasswordInput](/docs/components/input#passwordinput) are preset wrappers built on `InputGroup`; use them when they fit.
 
 ## With Text
 
 Use `InputGroupText` for static prefixes and suffixes such as a protocol, unit, or currency.
 
-<ComponentPreview name="InputGroupWithTextExample">
+<ComponentPreview name="InputGroupWithTextExample" compact>
   <InputGroupWithTextExample />
 </ComponentPreview>
 
@@ -56,7 +56,10 @@ Set `align="block-start"` or `align="block-end"` to place an addon above or belo
 
 Disable the control with `disabled` on `InputGroupInput`; the group and its addons follow. Mark an invalid value with `aria-invalid` on the control.
 
-<ComponentPreview name="InputGroupStatesExample">
+<ComponentPreview
+  name="InputGroupStatesExample"
+  className="docs-form-states"
+>
   <InputGroupStatesExample />
 </ComponentPreview>
 
