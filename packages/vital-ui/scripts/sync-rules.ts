@@ -91,7 +91,7 @@ writeFileSync(
               `sync-rules: missing summary for ${path}`,
             );
           }
-          return { path, about: summary };
+          return { path: blobPath(path), about: summary };
         }),
       },
       { lineWidth: 0 },
