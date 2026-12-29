@@ -1,0 +1,5 @@
+---
+title: vd-doctor reports more edits to installed files
+---
+
+`vd-files-drift` now reports changes such as replacing `||` with `|`, changing `f(a, b)` to `f(a)(b)`, or reversing the words in a label. Review these files with `node scripts/vd-doctor.mjs --verbose` before upgrading.

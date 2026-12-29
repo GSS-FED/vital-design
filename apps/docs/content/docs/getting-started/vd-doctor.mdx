@@ -68,6 +68,6 @@ If Node.js falls outside the Vite preset range `^20.19.0 || >=22.12.0`, `vd-doct
 
 If the project does not use Vittal Design yet, `vd-doctor` still checks Node.js and points you to the `migrate-to-vital-design` skill.
 
-`vd-files-drift` prints one line with the number of differing files; `--verbose` and `--json` list each file with its registry item, plus files in `ui/` and `icons/` that no item ships (removed from VD, or your own). It ignores formatting: a file reformatted by your Prettier config (quotes, semicolons, line breaks, Tailwind class order) is not a difference. Changed words, classes, operators, or prop order are.
+`vd-files-drift` prints one line with the number of differing files; `--verbose` and `--json` list each file with its registry item, plus files in `ui/` and `icons/` that no item ships (removed from VD, or your own). It ignores formatting such as quote style, semicolons, line breaks, and trailing commas. It also ignores class order in literal class lists such as `className="flex p-2"` and `cn("flex p-2")`. Changes to operators, function calls, classes, prop order, or word order in ordinary strings count as differences.
 
 The `upgrade-vital-design` skill starts from the `vd-files-drift` list. A file edited on purpose stays on that list; the skill keeps such edits and reapplies them after reinstalling.
