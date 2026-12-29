@@ -242,3 +242,84 @@ export const App = () => (
     );
   });
 });
+
+describe('vd-doctor renamed icons', () => {
+  const migrate =
+    'npx shadcn@latest add @vital-design/icon-xmark, update the imports, then delete CloseIcon.tsx';
+
+  function checkIcon(source: string, file = 'src/App.tsx') {
+    return run({
+      'components.json': componentsJson(
+        'https://vittal.design/r/{name}.json',
+      ),
+      'src/components/icons/CloseIcon.tsx':
+        'export const CloseIcon = () => null;',
+      [file]: source,
+    }).find((finding) => finding.id === 'react/renamed-icons');
+  }
+
+  it.each([
+    [
+      'double quotes',
+      'import { CloseIcon } from "@/components/icons/CloseIcon";',
+    ],
+    [
+      'single quotes',
+      "import { CloseIcon } from '@/components/icons/CloseIcon';",
+    ],
+    ['relative path', "import './components/icons/CloseIcon.tsx';"],
+    [
+      'dynamic import',
+      'const load = () => import(/* lazy */ `./components/icons/CloseIcon`);',
+    ],
+    [
+      're-export',
+      'export { CloseIcon } from "./components/icons/CloseIcon.js";',
+    ],
+  ])('counts %s before suggesting removal', (_, source) => {
+    expect(
+      checkIcon(source),
+      'Count module paths and migrate imports before deleting the icon',
+    ).toMatchObject({
+      message: 'CloseIcon was renamed to XmarkIcon (imported 1 time)',
+      fix: migrate,
+    });
+  });
+
+  it('counts each reference inside the icons directory', () => {
+    expect(
+      checkIcon(
+        "export * from './CloseIcon';\nconst load = () => import('./CloseIcon');",
+        'src/components/icons/index.mts',
+      ),
+    ).toMatchObject({
+      message:
+        'CloseIcon was renamed to XmarkIcon (imported 2 times)',
+      fix: migrate,
+    });
+  });
+
+  it.each([
+    ['no references', 'export const app = null;'],
+    [
+      'computed path',
+      'const load = (name) => import(`./components/icons/${name}`);',
+    ],
+    [
+      'comments and strings',
+      `// import '@/components/icons/CloseIcon'
+      /* export * from '@/components/icons/CloseIcon' */
+      const example = "import '@/components/icons/CloseIcon'";
+      import './other/icons/CloseIcon';`,
+    ],
+  ])('asks for manual review with %s', (_, source) => {
+    expect(
+      checkIcon(source),
+      'A missing literal match cannot prove the icon is unused',
+    ).toMatchObject({
+      message:
+        'CloseIcon was renamed to XmarkIcon (no direct imports found in scanned files)',
+      fix: 'Check for references manually before deleting CloseIcon.tsx',
+    });
+  });
+});

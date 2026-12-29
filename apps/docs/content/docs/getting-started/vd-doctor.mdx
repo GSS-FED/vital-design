@@ -55,7 +55,7 @@ If Node.js falls outside the Vite preset range `^20.19.0 || >=22.12.0`, `vd-doct
 | `fonts`              | Roboto or Noto Sans TC not loaded                                                                                             |
 | `design-lint`        | No `.oxlintrc.json` extending `vital-design.lint.json`, or CI that does not run the lint                                      |
 | `cn-text-sizes`      | A `cn` that does not know `text-h1` … `text-caption-2`                                                                        |
-| `renamed-icons`      | Icon files under their old names, such as `CloseIcon`                                                                         |
+| `renamed-icons`      | Icon files with old names. If the scan finds no direct imports, check references manually before deleting the file.           |
 | `template-button`    | The Vite template's `button.tsx` next to VD's `Button.tsx`                                                                    |
 | `legacy-workarounds` | Workarounds newer components made unnecessary, such as a `DialogClose` inside `DialogHeader` or a Toast `z-index` in your CSS |
 | `vd-files-drift`     | Installed VD files that differ from the registry: an older version, or edited in the project                                  |
