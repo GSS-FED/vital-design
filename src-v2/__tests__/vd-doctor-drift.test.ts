@@ -30,6 +30,34 @@ const changes = [
 describe('vd-doctor file comparison', () => {
   it.each([
     ...changes,
+    [
+      'Mixed grouping',
+      '{a && (<X/> || <Y/>)}',
+      '{a && <X/> || <Y/>}',
+    ],
+    ['JSX operator', '{a ?? (<X/>)}', '{a && (<X/>)}'],
+    [
+      'JSX call',
+      '{a && (<X v={f(a,b)}/>)}',
+      '{a && (<X v={f(a)(b)}/>)}',
+    ],
+    [
+      'JSX text',
+      'const x = (<X title="A B"/>);',
+      'const x = (<X title="B A"/>);',
+    ],
+    ['JSX space', '<p>A{" "}<B/></p>', '<p>A<B/></p>'],
+    [
+      'Continuation',
+      'const x = (<X/> || b)()',
+      'const x = <X/> || b()',
+    ],
+    ['Branch call', 'a ? b : (c || d)()', 'a ? b : c || d()'],
+    [
+      'Comma in initializer',
+      'const x = (<X/>, y=1);',
+      'const x = <X/>, y=1;',
+    ],
     ['Arguments', 'f(a,b)', 'f((a,b))'],
     ['Comma expression', 'run(() => (a,b))', 'run(() => a,b)'],
     ['Arrow body', '() => ({})', '() => {}'],
@@ -59,6 +87,32 @@ describe('vd-doctor file comparison', () => {
   });
 
   it.each([
+    [
+      'JSX fallback',
+      '{x ?? y ?? (<X data-id="a"/>)}',
+      '{x ?? y ?? <X data-id="a"/>}',
+    ],
+    ['JSX child', '{ok && (<X>{v}</X>)}', '{ok && <X>{v}</X>}'],
+    [
+      'JSX initializer',
+      'const x = (<col style={{width:f()}}/>); const y=1',
+      'const x = <col style={{width:f()}}/>; const y=1',
+    ],
+    [
+      'ASI initializer',
+      'const x = (<X/>); return x',
+      'const x = (<X/>)\nreturn x',
+    ],
+    [
+      'ASI branch',
+      'const x = a ? b : (c); return x',
+      'const x = a ? b : (c)\nreturn x',
+    ],
+    [
+      'Short branch',
+      'const x = a ? b : (c); return x',
+      'const x = a ? b : c\nreturn x',
+    ],
     [
       'formatting',
       '/* header */ f(\n  "A B", // label\n  a < b,\n);',

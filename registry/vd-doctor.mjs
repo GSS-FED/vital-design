@@ -399,11 +399,69 @@ function isClassList(tokens, scope, next) {
   );
 }
 
+// Recognize a single JSX element with simple names and no nested tags.
+// Skip balanced expression containers, but reject siblings and operators.
+function singleElement(parts, start, end) {
+  const name = parts[start + 1];
+  if (parts[start] !== '<' || !/^[a-zA-Z_$][\w$]*$/.test(name))
+    return false;
+  let body = false;
+  let depth = 0;
+  for (let i = start + 2; i < end; i++) {
+    const t = parts[i];
+    if (t === '{') depth++;
+    if (t === '}') {
+      if (!depth) return false;
+      depth--;
+      continue;
+    }
+    if (depth) continue;
+    if (t === '<')
+      return (
+        body &&
+        i + 4 === end &&
+        parts[i + 1] === '/' &&
+        parts[i + 2] === name &&
+        parts[i + 3] === '>'
+      );
+    if (t === '>') {
+      if (body) return false;
+      if (parts[i - 1] === '/') return i + 1 === end;
+      body = true;
+    } else if (!body && !/^(?:[\w$]+|[-=/]|['"].*)$/.test(t))
+      return false;
+  }
+  return false;
+}
+
 // Prettier wraps long return values and conditional branches. Only
 // unwrap a complete expression, never the arguments of a call.
-function optionalParens(scope, first, after) {
+function optionalParens(scope, first, parts, end) {
+  const { open } = scope;
+  const after = parts[end + 1];
   const before = scope.callee;
   if (scope.comma) return false;
+  const fallback = before === '?' && parts[open - 2] === '?';
+  if (
+    after === '}' &&
+    (fallback || before === '&&') &&
+    singleElement(parts, open + 1, end)
+  )
+    return true;
+  if (
+    [';', 'const', 'return', undefined].includes(after) &&
+    before === '=' &&
+    parts[open - 3] === 'const' &&
+    singleElement(parts, open + 1, end)
+  )
+    return true;
+  if (
+    [';', 'return', undefined].includes(after) &&
+    before === ':' &&
+    open + 2 === end &&
+    /^[a-zA-Z_$][\w$]*$/.test(first)
+  )
+    return true;
   return (
     (before === 'return' &&
       [undefined, ';', '}', 'return'].includes(after)) ||
@@ -440,6 +498,7 @@ export function normalize(source, imports = new Map()) {
     if (['(', '[', '{'].includes(token)) {
       scopes.push({
         start: tokens.length,
+        open: i,
         callee: token === '(' ? prev : null,
       });
     } else if ([')', ']', '}'].includes(token)) {
@@ -447,7 +506,7 @@ export function normalize(source, imports = new Map()) {
       if (
         token === ')' &&
         scope &&
-        (optionalParens(scope, tokens[scope.start + 1], next) ||
+        (optionalParens(scope, tokens[scope.start + 1], parts, i) ||
           // Prettier's arrowParens: 'avoid' omits (x) in x => ...
           (next === '=>' &&
             tokens.length === scope.start + 2 &&
