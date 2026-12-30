@@ -14,6 +14,7 @@ import {
 import type {
   ComponentPropsWithoutRef,
   ComponentRef,
+  KeyboardEvent,
   ReactNode,
   Ref,
 } from 'react';
@@ -39,6 +40,12 @@ function moveCaretToEnd(
 
   const end = node.value.length;
   node.setSelectionRange(end, end);
+}
+
+// Enter and Escape belong to the IME while it is composing. Safari reports
+// the key that ends composition with isComposing false but keyCode 229.
+function isImeKeyEvent(event: KeyboardEvent<HTMLElement>) {
+  return event.nativeEvent.isComposing || event.keyCode === 229;
 }
 
 type EditableContextValue = {
@@ -102,13 +109,16 @@ const Editable = function Editable({
     : internalValue;
 
   const [isEditing, setIsEditing] = useState(false);
-  const [stagedValue, setStagedValue] = useState(value);
+  // null until the user types, so an untouched field follows `value` and
+  // leaving it commits nothing.
+  const [draft, setStagedValue] = useState<string | null>(null);
+  const stagedValue = draft ?? value;
 
   const enterEdit = useCallback(() => {
     if (disabled || readOnly) return;
-    setStagedValue(value);
+    setStagedValue(null);
     setIsEditing(true);
-  }, [disabled, readOnly, value]);
+  }, [disabled, readOnly]);
 
   const commitAndExit = useCallback(() => {
     setIsEditing(false);
@@ -119,9 +129,9 @@ const Editable = function Editable({
   }, [stagedValue, value, isControlled, onCommit]);
 
   const cancelAndExit = useCallback(() => {
-    setStagedValue(value);
+    setStagedValue(null);
     setIsEditing(false);
-  }, [value]);
+  }, []);
 
   const ctx = useMemo<EditableContextValue>(
     () => ({
@@ -171,6 +181,7 @@ export type EditableDisplayProps = ComponentPropsWithoutRef<'button'>;
 const EditableDisplay = function EditableDisplay({
   className,
   children,
+  onClick,
   ref,
   ...props
 }: Omit<EditableDisplayProps, 'ref'> & {
@@ -195,7 +206,10 @@ const EditableDisplay = function EditableDisplay({
       type="button"
       data-slot="editable-display"
       disabled={disabled || readOnly}
-      onClick={enterEdit}
+      onClick={(event) => {
+        enterEdit();
+        onClick?.(event);
+      }}
       className={cn(
         'box-border inline-flex h-8 w-full min-w-0 items-center rounded border border-transparent bg-transparent px-2 py-1.5 text-left font-sans text-sm leading-5 text-grayscale-opacity-800 outline-none transition-[border-color,background-color,color] duration-200',
         'hover:border-grayscale-opacity-300 focus-visible:border-primary-500',
@@ -224,6 +238,7 @@ type InputElement = ComponentRef<typeof Input>;
 
 const EditableInput = function EditableInput({
   className,
+  onBlur,
   onKeyDown,
   ref,
   ...props
@@ -258,9 +273,14 @@ const EditableInput = function EditableInput({
       appearance="ghost"
       value={stagedValue}
       onChange={(event) => setStagedValue(event.target.value)}
-      onBlur={commitAndExit}
+      onBlur={(event) => {
+        commitAndExit();
+        onBlur?.(event);
+      }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') {
+        if (isImeKeyEvent(event)) {
+          // Leave the key to the IME.
+        } else if (event.key === 'Escape') {
           event.preventDefault();
           cancelAndExit();
         } else if (event.key === 'Enter') {
@@ -285,6 +305,7 @@ export type EditableTextareaProps = Omit<
 
 const EditableTextarea = function EditableTextarea({
   className,
+  onBlur,
   onKeyDown,
   ref,
   ...props
@@ -320,9 +341,12 @@ const EditableTextarea = function EditableTextarea({
       data-slot="editable-textarea"
       value={stagedValue}
       onChange={(event) => setStagedValue(event.target.value)}
-      onBlur={commitAndExit}
+      onBlur={(event) => {
+        commitAndExit();
+        onBlur?.(event);
+      }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && !isImeKeyEvent(event)) {
           event.preventDefault();
           cancelAndExit();
         }

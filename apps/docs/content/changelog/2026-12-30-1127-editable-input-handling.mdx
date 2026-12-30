@@ -1,0 +1,9 @@
+---
+title: 'Editable: IME input, updates while editing, event handlers'
+---
+
+- **`Editable`:** Enter and Escape pressed while an input method is composing (for example Chinese or Japanese) no longer commit or cancel.
+- **`Editable`:** leaving a field without typing no longer calls `onCommit`, and an untouched field now follows `value` when it changes during editing.
+- **`EditableDisplay` / `EditableInput` / `EditableTextarea`:** passing `onClick` or `onBlur` no longer replaces entering edit mode or committing; both run.
+- **`EditableDisplay` / `EditableInput` / `EditableTextarea`:** the internal action runs first, then your handler, so calling `preventDefault()` in your handler does not cancel editing or committing.
+- Reinstall `@vital-design/editable` to get the fix.

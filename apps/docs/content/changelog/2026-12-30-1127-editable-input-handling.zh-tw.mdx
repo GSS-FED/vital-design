@@ -1,0 +1,9 @@
+---
+title: 'Editable：輸入法、編輯中更新值與事件處理器'
+---
+
+- **`Editable`：** 輸入法（中文、日文等）組字中按 Enter、Escape，不再送出或取消。
+- **`Editable`：** 沒打字就離開欄位不再呼叫 `onCommit`；編輯中 `value` 改變時，還沒改過的欄位會跟著顯示新值。
+- **`EditableDisplay` / `EditableInput` / `EditableTextarea`：** 傳 `onClick` 或 `onBlur` 不再蓋掉進入編輯與送出，兩邊都會執行。
+- **`EditableDisplay` / `EditableInput` / `EditableTextarea`：** 先執行內部操作，再呼叫外部處理器，外部 `preventDefault()` 不會取消編輯或送出。
+- 重新安裝 `@vital-design/editable` 即可取得。
