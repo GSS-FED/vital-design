@@ -358,4 +358,25 @@ describe('Editable caller handlers', () => {
     expect(onCommit).toHaveBeenCalledWith('typed');
     expect(screen.getByRole('button')).toHaveTextContent('typed');
   });
+
+  it.each([
+    ['EditableInput', EditableInput],
+    ['EditableTextarea', EditableTextarea],
+  ])('commits once, before %s onBlur runs', (_, Field) => {
+    const calls: string[] = [];
+    render(
+      <Editable
+        defaultValue="old"
+        onCommit={(next) => calls.push(`commit:${next}`)}
+      >
+        <EditableDisplay />
+        <Field aria-label="name" onBlur={() => calls.push('blur')} />
+      </Editable>,
+    );
+    fireEvent.click(screen.getByText('old'));
+    const field = screen.getByRole('textbox', { name: 'name' });
+    fireEvent.change(field, { target: { value: 'typed' } });
+    fireEvent.blur(field);
+    expect(calls).toEqual(['commit:typed', 'blur']);
+  });
 });
