@@ -243,3 +243,119 @@ describe('Editable', () => {
     );
   });
 });
+
+function Synced({
+  value,
+  onCommit,
+}: {
+  value: string;
+  onCommit: (value: string) => void;
+}) {
+  return (
+    <Editable value={value} onCommit={onCommit}>
+      <EditableDisplay />
+      <EditableInput aria-label="name" />
+    </Editable>
+  );
+}
+
+describe('Editable value changes while editing', () => {
+  it('shows the new value and does not commit an untouched draft', () => {
+    const onCommit = vi.fn();
+    const { rerender } = render(
+      <Synced value="old" onCommit={onCommit} />,
+    );
+    fireEvent.click(screen.getByText('old'));
+    rerender(<Synced value="new" onCommit={onCommit} />);
+    const input = screen.getByRole('textbox', { name: 'name' });
+    expect(input).toHaveValue('new');
+    fireEvent.blur(input);
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(screen.getByRole('button')).toHaveTextContent('new');
+  });
+
+  it('keeps what the user typed', () => {
+    const onCommit = vi.fn();
+    const { rerender } = render(
+      <Synced value="old" onCommit={onCommit} />,
+    );
+    fireEvent.click(screen.getByText('old'));
+    const input = screen.getByRole('textbox', { name: 'name' });
+    fireEvent.change(input, { target: { value: 'typed' } });
+    rerender(<Synced value="new" onCommit={onCommit} />);
+    expect(input).toHaveValue('typed');
+    fireEvent.blur(input);
+    expect(onCommit).toHaveBeenCalledWith('typed');
+  });
+});
+
+describe.each([
+  ['EditableInput', EditableInput],
+  ['EditableTextarea', EditableTextarea],
+])('%s during IME composition', (_, Field) => {
+  it.each([
+    ['Enter', { isComposing: true }],
+    ['Enter', { keyCode: 229 }],
+    ['Escape', { isComposing: true }],
+    ['Escape', { keyCode: 229 }],
+  ])('leaves %s to the IME (%o)', (key, composing) => {
+    const onCommit = vi.fn();
+    const onKeyDown = vi.fn();
+    render(
+      <Editable defaultValue="old" onCommit={onCommit}>
+        <EditableDisplay />
+        <Field aria-label="name" onKeyDown={onKeyDown} />
+      </Editable>,
+    );
+    fireEvent.click(screen.getByText('old'));
+    const field = screen.getByRole('textbox', { name: 'name' });
+    fireEvent.change(field, { target: { value: 'typed' } });
+    const notPrevented = fireEvent.keyDown(field, {
+      key,
+      ...composing,
+    });
+    expect(notPrevented).toBe(true);
+    expect(field).toBeInTheDocument();
+    expect(field).toHaveValue('typed');
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Editable caller handlers', () => {
+  it('runs onClick and still enters edit mode', () => {
+    const onClick = vi.fn();
+    render(
+      <Editable defaultValue="old">
+        <EditableDisplay onClick={onClick} />
+        <EditableInput aria-label="name" />
+      </Editable>,
+    );
+    fireEvent.click(screen.getByText('old'));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(
+      screen.getByRole('textbox', { name: 'name' }),
+    ).toHaveFocus();
+  });
+
+  it.each([
+    ['EditableInput', EditableInput],
+    ['EditableTextarea', EditableTextarea],
+  ])('runs %s onBlur and still commits', (_, Field) => {
+    const onBlur = vi.fn();
+    const onCommit = vi.fn();
+    render(
+      <Editable defaultValue="old" onCommit={onCommit}>
+        <EditableDisplay />
+        <Field aria-label="name" onBlur={onBlur} />
+      </Editable>,
+    );
+    fireEvent.click(screen.getByText('old'));
+    const field = screen.getByRole('textbox', { name: 'name' });
+    fireEvent.change(field, { target: { value: 'typed' } });
+    fireEvent.blur(field);
+    expect(onBlur).toHaveBeenCalledOnce();
+    expect(onCommit).toHaveBeenCalledWith('typed');
+    expect(screen.getByRole('button')).toHaveTextContent('typed');
+  });
+});
