@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { ruleLinkPath } from './rules-index.ts';
 
 type Attribute = {
   on: string;
@@ -167,7 +168,13 @@ const RULE_GROUPS: [string, (path: string) => boolean][] = [
   ['Tokens and copy', (path) => !path.includes('/')],
 ];
 
-const ungrouped = rulesIndex.files.filter(
+// GitLab needs the actual blob path, while headings and labels use short names.
+const rules = rulesIndex.files.map(({ path, about }) => ({
+  path: ruleLinkPath(path) ?? path,
+  blob: path,
+  about,
+}));
+const ungrouped = rules.filter(
   ({ path }) => !RULE_GROUPS.some(([, matches]) => matches(path)),
 );
 if (ungrouped.length) {
@@ -246,11 +253,11 @@ The rules are written for the React registry. Read them for this contract like t
 ${RULE_GROUPS.map(
   ([heading, prefix]) =>
     `### ${heading}\n\n` +
-    rulesIndex.files
+    rules
       .filter(({ path }) => prefix(path))
       .map(
-        ({ path, about }) =>
-          `- [${path}](${rulesIndex.repo}/-/blob/${rulesIndex.commit}/${path})${about ? `: ${about}` : ''}`,
+        ({ path, blob, about }) =>
+          `- [${path}](${rulesIndex.repo}/-/blob/${rulesIndex.commit}/${blob})${about ? `: ${about}` : ''}`,
       )
       .join('\n'),
 ).join('\n\n')}
