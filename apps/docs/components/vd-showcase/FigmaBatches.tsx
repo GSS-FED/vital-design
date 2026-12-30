@@ -74,7 +74,7 @@ export function FigmaBatches() {
         <b className="text-[15px] font-medium">
           和 Figma 比，一批一批
         </b>
-        <span className="text-xs text-grayscale-opacity-500">
+        <span className="text-xs text-grayscale-700">
           {BATCHES.length} 批
         </span>
       </div>
@@ -84,20 +84,20 @@ export function FigmaBatches() {
             key={b.name}
             type="button"
             onClick={() => setSelected(index)}
-            className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end text-[11px] ${index === selected ? 'text-grayscale-opacity-900' : 'text-grayscale-opacity-600'}`}
+            className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end text-[11px] ${index === selected ? 'text-foreground' : 'text-grayscale-700'}`}
           >
             {value(b) || '–'}
             <i
               className={`block w-full rounded-t ${'mismatches' in b ? 'bg-destructive-500/80' : 'bg-primary-500/55'} ${index === selected ? 'ring-2 ring-grayscale-opacity-900/30' : ''}`}
               style={{ height: value(b) * 5 }}
             />
-            <small className="mt-1 text-grayscale-opacity-500">
+            <small className="mt-1 text-grayscale-700">
               {b.name}
             </small>
           </button>
         ))}
       </div>
-      <div className="mt-2 flex gap-3 text-[11px] text-grayscale-opacity-600">
+      <div className="mt-2 flex gap-3 text-[11px] text-grayscale-700">
         <span>
           <i className="mr-1 inline-block size-2 rounded-sm bg-destructive-500/80" />
           找到並修正的差異
@@ -107,8 +107,8 @@ export function FigmaBatches() {
           新元件寫進 CSS 的規格點
         </span>
       </div>
-      <p className="mt-3 mb-0 rounded-lg bg-grayscale-opacity-100 p-2.5 text-xs text-grayscale-opacity-700">
-        <b className="font-medium text-grayscale-opacity-900">
+      <p className="mt-3 mb-0 rounded-lg bg-grayscale-opacity-100 p-2.5 text-xs text-grayscale-700">
+        <b className="font-medium text-foreground">
           {batch.name === '試行' ? '試行' : `第 ${batch.name} 批`}：
           {batch.components}
         </b>

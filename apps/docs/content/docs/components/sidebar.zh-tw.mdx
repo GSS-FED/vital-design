@@ -12,6 +12,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
+<ComponentPreview name="SidebarExample" mobilePreview="sidebar">
+  <SidebarExample />
+</ComponentPreview>
+
 > **邊界**
 >
 > - **Primitive：** 結構與行為（收合、cookie、⌘B、行動版 Sheet），以及每個面板分支上對齊 shadcn 的 `data-slot` / `data-side` / `data-variant` / `data-state`，**再加上基本預設外觀**（灰階文字，以及 hover / active 填色——不是 shadcn 的 `sidebar-accent`）。沒有產品專用的裝飾，例如左側軌道條。
@@ -20,10 +24,6 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 > - **`SidebarProvider`** 用 `TooltipProvider delay={0}` 包住 children（與 shadcn 相同），所以 `SidebarInset` 底下的 tooltip 也會立刻打開。
 >
 > Header / Footer 的「sticky」是 **flex 釘住**：它們是 `SidebarContent` 的兄弟節點，不在它裡面。只有 `SidebarContent` 會捲動。
-
-<ComponentPreview name="SidebarExample">
-  <SidebarExample />
-</ComponentPreview>
 
 ## 安裝 [#installation]
 
@@ -106,7 +106,10 @@ export function AppLayout({
 
 用 `offcanvas` 時，觸發器會把整個面板移出畫面：
 
-<ComponentPreview name="SidebarCollapsibleOffcanvasExample">
+<ComponentPreview
+  name="SidebarCollapsibleOffcanvasExample"
+  mobilePreview="sidebar"
+>
   <SidebarCollapsibleOffcanvasExample />
 </ComponentPreview>
 
@@ -114,13 +117,16 @@ export function AppLayout({
 
 ### Inset
 
-<ComponentPreview name="SidebarInsetExample">
+<ComponentPreview name="SidebarInsetExample" mobilePreview="sidebar">
   <SidebarInsetExample />
 </ComponentPreview>
 
 ### Floating
 
-<ComponentPreview name="SidebarFloatingExample">
+<ComponentPreview
+  name="SidebarFloatingExample"
+  mobilePreview="sidebar"
+>
   <SidebarFloatingExample />
 </ComponentPreview>
 
@@ -128,7 +134,10 @@ export function AppLayout({
 
 設 `side="right"` 讓側邊欄停在右邊。把 `SidebarTrigger` 放在頁首的尾端，讓它靠近面板。
 
-<ComponentPreview name="SidebarRightSideExample">
+<ComponentPreview
+  name="SidebarRightSideExample"
+  mobilePreview="sidebar"
+>
   <SidebarRightSideExample />
 </ComponentPreview>
 
@@ -178,6 +187,10 @@ Vittal Design 用 Base UI 的 `render` prop，不用 Radix 的 `asChild`：
 傳 `appearance="floating"` 會變成從面板邊緣突出的深色分頁，cloud sidebar 系列 block 用的就是這個。圓角與偏移跟著側邊欄的 `side`；位置自己放（例如 `className="absolute bottom-4"`）。預設是 `appearance="default"`，觸發器會把值寫到 `data-appearance`。用 `render` 換上去的元素不吃 `appearance`，保留自己的外觀。
 
 在 `onClick` 裡呼叫 `event.preventDefault()`，觸發器就不會切換。
+
+### 選單按鈕外觀 [#menu-button-appearance]
+
+`SidebarMenuButton` 與 `SidebarMenuSubButton` 傳 `appearance="cloud"` 會變成 cloud sidebar 的樣子：灰色文字、淺灰 hover，作用中的項目用主色文字表示，不填底色。cloud sidebar 系列 block 另外在選單項目上加一條邊緣標示。預設是 `appearance="default"`，兩個按鈕都會把值寫到 `data-appearance`。
 
 ### 根元素 [#root-element]
 

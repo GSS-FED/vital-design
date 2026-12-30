@@ -11,7 +11,7 @@ import {
   ProgressValue,
 } from './Progress';
 
-it('renders the Base UI progress parts with Vital slots', () => {
+it('renders the Base UI progress parts with Vittal Design slots', () => {
   render(
     <ProgressRoot value={40} data-testid="progress">
       <div>

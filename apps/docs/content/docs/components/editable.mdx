@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="EditableExample">
+<ComponentPreview name="EditableExample" compact>
   <EditableExample />
 </ComponentPreview>
 
@@ -50,7 +50,10 @@ text with a visible border so the affordance stays visible. Pass
 `disabled` to block editing entirely, or `readOnly` to keep the
 display interactive-looking but ignore enter-edit clicks.
 
-<ComponentPreview name="EditableStatesExample">
+<ComponentPreview
+  name="EditableStatesExample"
+  className="docs-form-states"
+>
   <EditableStatesExample />
 </ComponentPreview>
 

@@ -33,7 +33,7 @@ describe('standalone per-component CSS imports', () => {
       </div>,
     );
 
-    // Vital Design --radius-lg (15px) wins over Tailwind default --radius-lg (0.5rem)
+    // Vittal Design --radius-lg (15px) wins over Tailwind default --radius-lg (0.5rem)
     const defaultBtn = getComputedStyle(
       screen.getByTestId('standalone-btn-default').element(),
     );
@@ -50,7 +50,9 @@ describe('standalone per-component CSS imports', () => {
     expect(btn.backgroundImage).toBe('none');
     expect(btn.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
 
-    const selectEl = screen.getByTestId('standalone-select').element();
+    const selectEl = screen
+      .getByTestId('standalone-select')
+      .element();
     const select = getComputedStyle(selectEl);
     expect(select.width).toBe('192px');
     expect(select.height).toBe('32px');

@@ -2,7 +2,9 @@ import { expect, test } from 'vitest';
 import {
   RULES_REPO,
   countOpenItems,
+  listRuleFiles,
   normalizeRepoUrl,
+  ruleBlobPath,
 } from '../scripts/rules-index';
 
 test('counts warning lines that are still open', () => {
@@ -34,4 +36,64 @@ test('normalizes the rules repo remote', () => {
       'ssh://git@git.gss.com.tw/FED/vittal-design-rules.git',
     ),
   ).toBe(RULES_REPO);
+});
+
+test('counts 待工程確認 as still open', () => {
+  const markdown = [
+    '⚠️ 待工程確認：紅色按鈕要叫 alarm 還是 danger。',
+    '工程確認並改好之前，照現有名稱寫。',
+  ].join('\n');
+  expect(countOpenItems(markdown)).toBe(1);
+});
+
+test('lists rule files through symlink targets', () => {
+  const tree = [
+    'README.md',
+    'components',
+    'patterns',
+    'tokens.md',
+    'content.md',
+    'skills/vittal-design-rules/references/tokens.md',
+    'skills/vittal-design-rules/references/content.md',
+    'skills/vittal-design-rules/references/core.md',
+    'skills/vittal-design-rules/references/components/button.md',
+    'skills/vittal-design-rules/references/components/api-pitfalls.md',
+    'skills/vittal-design-rules/references/components/gaps.md',
+    'skills/vittal-design-rules/references/patterns/list-page.md',
+    'skills/vittal-design-rules/scripts/doctor-pack.mjs',
+  ];
+  expect(listRuleFiles(tree)).toEqual([
+    'components/button.md',
+    'content.md',
+    'patterns/list-page.md',
+    'tokens.md',
+  ]);
+});
+
+test('still lists rule files stored at the public path', () => {
+  expect(
+    listRuleFiles([
+      'components/button.md',
+      'components/gaps.md',
+      'patterns/list-page.md',
+      'tokens.md',
+      'engineering.md',
+    ]),
+  ).toEqual([
+    'components/button.md',
+    'patterns/list-page.md',
+    'tokens.md',
+  ]);
+});
+
+test('reads a symlinked rule from its blob path', () => {
+  const tree = [
+    'skills/vittal-design-rules/references/components/button.md',
+  ];
+  expect(ruleBlobPath('components/button.md', tree)).toBe(
+    'skills/vittal-design-rules/references/components/button.md',
+  );
+  expect(
+    ruleBlobPath('components/button.md', ['components/button.md']),
+  ).toBe('components/button.md');
 });

@@ -271,8 +271,8 @@ export function ShowcaseLive({ children }: { children: ReactNode }) {
 const segment = (on: boolean) =>
   `cursor-pointer rounded-lg px-3 py-1 text-sm transition-colors ${
     on
-      ? 'bg-background font-medium text-grayscale-opacity-900 shadow-sm'
-      : 'text-grayscale-opacity-700 hover:text-grayscale-opacity-900'
+      ? 'bg-background font-medium text-foreground shadow-sm'
+      : 'text-grayscale-700 hover:text-foreground'
   }`;
 
 function RuntimeStatus({
@@ -284,14 +284,10 @@ function RuntimeStatus({
 }) {
   const result = useLive().results[scene];
   if (runtime === 'plain')
-    return (
-      <span className="text-grayscale-opacity-500">比對基準</span>
-    );
+    return <span className="text-grayscale-700">比對基準</span>;
   const compared = result?.runtimes[runtime];
   if (!compared)
-    return (
-      <span className="text-grayscale-opacity-500">比對中…</span>
-    );
+    return <span className="text-grayscale-700">比對中…</span>;
   return compared.differences.length === 0 ? (
     <span className="text-success-500">✓ 與純 HTML 一致</span>
   ) : (
@@ -334,11 +330,9 @@ function StageFrame({
   return (
     <div className="mx-auto w-fit max-w-full overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background">
       <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-3 py-1.5 text-xs">
-        <span className="text-grayscale-opacity-700">
-          <b className="font-medium text-grayscale-opacity-900">
-            {meta.name}
-          </b>{' '}
-          · {meta.sub}
+        <span className="text-grayscale-700">
+          <b className="font-medium text-foreground">{meta.name}</b> ·{' '}
+          {meta.sub}
         </span>
         <RuntimeStatus scene={scene} runtime={runtime} />
       </div>
@@ -453,12 +447,12 @@ export function RuntimeStage() {
         </div>
       </div>
       <aside className="border-t border-grayscale-opacity-200 p-4 text-sm lg:border-t-0 lg:border-l">
-        <p className="mb-2 text-xs text-grayscale-opacity-600">
+        <p className="mb-2 text-xs text-grayscale-700">
           這個場景用到（滑過會框出來）
         </p>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {inScene.length === 0 ? (
-            <span className="text-xs text-grayscale-opacity-500">
+            <span className="text-xs text-grayscale-700">
               載入中…
             </span>
           ) : (
@@ -477,7 +471,7 @@ export function RuntimeStage() {
         {SCENES.filter(({ id }) => id !== scene).map(
           ({ id, name }) => (
             <div key={id} className="mb-3">
-              <p className="mb-1.5 text-xs text-grayscale-opacity-600">
+              <p className="mb-1.5 text-xs text-grayscale-700">
                 {name}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -486,7 +480,7 @@ export function RuntimeStage() {
                     key={component}
                     type="button"
                     onClick={() => setScene(id)}
-                    className="cursor-pointer rounded-full border border-grayscale-opacity-200 px-2 py-0.5 text-xs text-grayscale-opacity-600 hover:text-grayscale-opacity-900"
+                    className="cursor-pointer rounded-full border border-grayscale-opacity-200 px-2 py-0.5 text-xs text-grayscale-700 hover:text-foreground"
                   >
                     {componentName[component]}
                   </button>
@@ -495,7 +489,7 @@ export function RuntimeStage() {
             </div>
           ),
         )}
-        <p className="mt-4 text-xs text-grayscale-opacity-600">
+        <p className="mt-4 text-xs text-grayscale-700">
           三個場景合計 {covered.size}／{contractComponents.length}{' '}
           個元件
         </p>
@@ -555,7 +549,7 @@ export function LiveVerification() {
       </div>
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="text-xs text-grayscale-opacity-600">
+          <tr className="text-xs text-grayscale-700">
             <th className="px-4 py-2 text-left font-medium">
               場景（部件數）
             </th>
@@ -632,9 +626,7 @@ function Stat({
       >
         {value}
       </b>
-      <span className="text-xs text-grayscale-opacity-600">
-        {label}
-      </span>
+      <span className="text-xs text-grayscale-700">{label}</span>
     </div>
   );
 }
@@ -659,7 +651,7 @@ function SceneRow({
         <td className="px-4 py-2.5">
           {open ? '▾' : '▸'} {name}（{result?.parts ?? '…'}）
         </td>
-        <td className="px-3 py-2.5 text-center text-grayscale-opacity-500">
+        <td className="px-3 py-2.5 text-center text-grayscale-700">
           基準
         </td>
         {COMPARED.map(({ id }) => {
@@ -669,7 +661,7 @@ function SceneRow({
               key={id}
               className={`px-3 py-2.5 text-center tabular-nums ${
                 !compared
-                  ? 'text-grayscale-opacity-400'
+                  ? 'text-grayscale-400'
                   : compared.differences.length
                     ? 'font-medium text-destructive-500'
                     : 'text-success-500'
@@ -703,7 +695,7 @@ function SceneRow({
               const differences =
                 result.runtimes[id]?.differences ?? [];
               return (
-                <p key={id} className="text-grayscale-opacity-700">
+                <p key={id} className="text-grayscale-700">
                   <b className="font-medium">{runtime}：</b>
                   {differences.length === 0
                     ? '全部一致'
@@ -777,7 +769,7 @@ export function AgentCheck({ src }: { src: string }) {
             </span>
           )
         ) : (
-          <span className="text-grayscale-opacity-500">檢查中…</span>
+          <span className="text-grayscale-700">檢查中…</span>
         )}
       </p>
     </div>

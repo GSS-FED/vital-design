@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 把圖示當作 children 傳入，並加上 `data-icon="inline-start"`。圖示要另外安裝或引入，不要跟 SplitButton 放在一起。
 
-<ComponentPreview name="SplitButtonWithIconExample">
+<ComponentPreview name="SplitButtonWithIconExample" compact>
   <SplitButtonWithIconExample />
 </ComponentPreview>
 
@@ -36,7 +36,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 箭頭的無障礙名稱預設是 `More options`。用 `splitLabel` 說明選單內容，或改成其他語言：
 
 ```tsx
-<SplitButton splitLabel="更多儲存選項" splitRender={<DropdownMenuTrigger />}>
+<SplitButton
+  splitLabel="更多儲存選項"
+  splitRender={<DropdownMenuTrigger />}
+>
   儲存
 </SplitButton>
 ```
@@ -45,7 +48,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 如果彈出的不是 `DropdownMenu`，可以用 `open` 和 `splitOnClick` 自行控制箭頭。`open` 會讓箭頭朝上，並把名稱切換成 `Expand options` 或 `Collapse options`。
 
-<ComponentPreview name="SplitButtonControlledChevronExample">
+<ComponentPreview name="SplitButtonControlledChevronExample" compact>
   <SplitButtonControlledChevronExample />
 </ComponentPreview>
 
@@ -61,7 +64,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `size="lg"` 會加上主題陰影；`size="md"` 是沒有陰影的精簡尺寸。
 
-<ComponentPreview name="SplitButtonSizesExample">
+<ComponentPreview name="SplitButtonSizesExample" compact>
   <SplitButtonSizesExample />
 </ComponentPreview>
 
@@ -75,14 +78,14 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 屬性 [#props]
 
-| Prop                    | Type                                                                                   | Default     | 說明                                           |
-| ----------------------- | -------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------- |
-| `open`                  | `boolean`                                                                              | —           | 讓箭頭呈現開啟狀態。搭配 `splitRender` 時不用設定 |
-| `splitRender`           | `ReactElement`                                                                         | —           | 把箭頭渲染成其他元素，通常是 `<DropdownMenuTrigger />` |
+| Prop                    | 型別                                                                                   | 預設值           | 說明                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| `open`                  | `boolean`                                                                              | —                | 讓箭頭呈現開啟狀態。搭配 `splitRender` 時不用設定                               |
+| `splitRender`           | `ReactElement`                                                                         | —                | 把箭頭渲染成其他元素，通常是 `<DropdownMenuTrigger />`                          |
 | `splitLabel`            | `string`                                                                               | `'More options'` | 箭頭的無障礙名稱。設定 `open` 時預設為 `'Expand options'`／`'Collapse options'` |
-| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'default'` | 色彩主題（與 `Button` 相同）                   |
-| `size`                  | `'md' \| 'lg'`                                                                         | `'md'`      | 按鈕尺寸                                       |
-| `onClick`               | `(e: MouseEvent) => void`                                                              | —           | 主要按鈕區域的處理函式                         |
-| `splitOnClick`          | `(e: MouseEvent) => void`                                                              | —           | 箭頭觸發的處理函式                             |
-| `focusableWhenDisabled` | `boolean`                                                                              | `false`     | 套用停用樣式時，按鈕仍可被鍵盤聚焦             |
-| `disabled`              | `boolean`                                                                              | `false`     | 停用整個按鈕                                   |
+| `theme`                 | `'primary' \| 'default' \| 'success' \| 'info' \| 'warning' \| 'alarm' \| 'dangerous'` | `'default'`      | 色彩主題（與 `Button` 相同）                                                    |
+| `size`                  | `'md' \| 'lg'`                                                                         | `'md'`           | 按鈕尺寸                                                                        |
+| `onClick`               | `(e: MouseEvent) => void`                                                              | —                | 主要按鈕區域的處理函式                                                          |
+| `splitOnClick`          | `(e: MouseEvent) => void`                                                              | —                | 箭頭觸發的處理函式                                                              |
+| `focusableWhenDisabled` | `boolean`                                                                              | `false`          | 套用停用樣式時，按鈕仍可被鍵盤聚焦                                              |
+| `disabled`              | `boolean`                                                                              | `false`          | 停用整個按鈕                                                                    |

@@ -1,8 +1,11 @@
 'use client';
 
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { useState } from 'react';
-import { CopySourceButton } from '~/components/preview/CopySourceButton';
+import { DocsCodeBlock } from '~/components/docs/DocsCodeBlock';
+import { scrollableCode } from '~/components/docs/scrollableCode';
+import { PreviewToolbar } from '~/components/preview/PreviewToolbar';
 import { demoSources } from './__data__';
 
 const frameworks = [
@@ -13,11 +16,8 @@ const frameworks = [
 
 type Framework = (typeof frameworks)[number]['value'];
 
-const tabClass =
-  'cursor-pointer rounded-md px-3 py-1 font-medium text-grayscale-opacity-700 outline-none transition-colors hover:text-grayscale-opacity-900 data-[active]:bg-background data-[active]:text-grayscale-opacity-900 data-[active]:shadow-sm';
-
 const codeClass =
-  'overflow-auto bg-grayscale-100 p-4 font-mono text-[13px] leading-6 [&_pre]:!m-0 [&_pre]:!bg-transparent';
+  'overflow-auto bg-(--docs-bg-subtle) p-4 font-mono text-caption-1 leading-(--docs-leading-code) [&_pre]:!m-0 [&_pre]:!bg-transparent';
 
 /**
  * The same screen in each framework: a live demo next to its source. The
@@ -27,6 +27,7 @@ const codeClass =
  * site's dark mode itself (demo/frame.ts).
  */
 export function ContractScreen() {
+  const { locale } = useI18n();
   const [framework, setFramework] = useState<Framework>('react');
   const source = demoSources[framework];
   const binding = frameworks.find(
@@ -34,44 +35,40 @@ export function ContractScreen() {
   )!.binding;
 
   return (
-    <div className="not-prose my-6 flex flex-col gap-2">
-      <BaseTabs.Root
-        value={framework}
-        onValueChange={(value) => setFramework(value as Framework)}
-      >
-        <BaseTabs.List className="inline-flex w-fit items-center gap-1 rounded-lg bg-grayscale-opacity-100 p-1 text-sm">
-          {frameworks.map(({ value, label }) => (
-            <BaseTabs.Tab
-              key={value}
-              value={value}
-              className={tabClass}
-            >
-              {label}
-            </BaseTabs.Tab>
-          ))}
-        </BaseTabs.List>
-      </BaseTabs.Root>
-
-      <div className="overflow-hidden rounded-xl border border-grayscale-opacity-200 bg-background">
-        <div className="flex items-center justify-between gap-2 border-b border-grayscale-opacity-200 px-4 py-2 text-xs text-grayscale-opacity-600">
+    <BaseTabs.Root
+      data-docs-tabs=""
+      className="not-prose my-6 overflow-hidden rounded-lg border border-border bg-background"
+      value={framework}
+      onValueChange={(value) => setFramework(value as Framework)}
+    >
+      <PreviewToolbar
+        sourceKey={framework}
+        label={locale === 'zh-tw' ? '前端框架' : 'Framework'}
+        tabs={frameworks}
+        source={source.source}
+      />
+      <BaseTabs.Panel key={framework} value={framework}>
+        <div className="flex items-center justify-between gap-2 max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:[overflow-wrap:anywhere] border-b border-grayscale-opacity-200 px-4 py-2 text-caption-2 text-grayscale-700">
           <code>{binding}</code>
           <code>{source.file}</code>
         </div>
         <iframe
           key={framework}
           src={`/vital-ui/demo/${framework}.html`}
-          title={`Notification settings rendered with ${binding}`}
+          title={
+            locale === 'zh-tw'
+              ? `使用 ${binding} 實作的通知設定`
+              : `Notification settings rendered with ${binding}`
+          }
           className="block h-[22rem] w-full border-0 border-b border-grayscale-opacity-200"
         />
-        <div className="relative">
-          <CopySourceButton source={source.source} />
-          <div
-            className={`max-h-[28rem] ${codeClass}`}
-            dangerouslySetInnerHTML={{ __html: source.html }}
-          />
-        </div>
-      </div>
-    </div>
+        <div
+          className={`docs-source max-h-[28rem] ${codeClass}`}
+          ref={scrollableCode}
+          dangerouslySetInnerHTML={{ __html: source.html }}
+        />
+      </BaseTabs.Panel>
+    </BaseTabs.Root>
   );
 }
 
@@ -81,14 +78,13 @@ export function ContractSource({
 }: {
   file: keyof typeof demoSources;
 }) {
-  const { source, html } = demoSources[file];
+  const { source, html, file: title } = demoSources[file];
   return (
-    <div className="not-prose relative my-6 overflow-hidden rounded-xl border border-grayscale-opacity-200">
-      <CopySourceButton source={source} />
+    <DocsCodeBlock title={title} source={source}>
       <div
-        className={codeClass}
+        className="[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:bg-transparent [&_code]:flex [&_code]:flex-col"
         dangerouslySetInnerHTML={{ __html: html }}
       />
-    </div>
+    </DocsCodeBlock>
   );
 }

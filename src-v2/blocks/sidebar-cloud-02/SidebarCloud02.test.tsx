@@ -11,6 +11,7 @@ import {
   queryByAttribute,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -91,6 +92,29 @@ describe('CloudSidebar 02', () => {
     expect(
       querySlot(document.body, 'sidebar-footer'),
     ).toBeInTheDocument();
+  });
+
+  it('keeps the translucent hover style when its tooltip opens', async () => {
+    const user = userEvent.setup();
+    renderCloud({
+      defaultOpen: false,
+      sidebar: { collapsible: 'icon' },
+    });
+
+    const inbox = screen.getByRole('button', { name: 'Inbox' });
+    await user.hover(inbox);
+
+    await waitFor(() => {
+      expect(
+        querySlot(document.body, 'tooltip-content'),
+      ).toHaveTextContent('Inbox');
+    });
+    expect(inbox).toHaveAttribute('data-popup-open');
+    expect(inbox).not.toHaveAttribute('aria-haspopup');
+    expect(inbox).toHaveClass('hover:bg-grayscale-opacity-200');
+    expect(inbox).not.toHaveClass(
+      'aria-[haspopup=menu]:aria-expanded:bg-grayscale-200',
+    );
   });
 
   it('mounts the cloud frost layer and imported background image', () => {

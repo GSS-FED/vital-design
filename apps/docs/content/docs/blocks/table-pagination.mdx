@@ -19,7 +19,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## When to use
 
-Use this block for the Vital table footer: page controls, a jump field, a page-size select, and the current range, in one row. When the row is too narrow, the jump field and the page-size select hide. The page controls and the range stay visible.
+Use this block for the Vittal Design table footer: page controls, a jump field, a page-size select, and the current range, in one row. When the row is too narrow, the jump field and the page-size select hide. The page controls and the range stay visible.
 
 [Pagination](/docs/components/pagination) stays the primitive. Build a different footer from those parts when this row does not fit.
 
@@ -42,6 +42,7 @@ export function OrdersFooter() {
       total={91}
       onPageChange={setPage}
       onPageSizeChange={(nextPageSize) => {
+        // [!code highlight:2]
         setPageSize(nextPageSize);
         setPage(1);
       }}

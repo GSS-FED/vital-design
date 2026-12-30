@@ -1,6 +1,6 @@
 # 建立 Block
 
-建立一個由多個 Vital Design 元件組成的複合 UI 區塊。
+建立一個由多個 Vittal Design 元件組成的複合 UI 區塊。
 
 ## 使用方式
 

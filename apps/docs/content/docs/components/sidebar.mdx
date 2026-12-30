@@ -12,6 +12,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
+<ComponentPreview name="SidebarExample" mobilePreview="sidebar">
+  <SidebarExample />
+</ComponentPreview>
+
 > **Boundary**
 >
 > - **Primitive:** structure + behavior (collapse, cookie, ⌘B, mobile sheet) and shadcn-aligned `data-slot` / `data-side` / `data-variant` / `data-state` on every panel branch, **plus a basic default skin** (grayscale text and hover/active fill — not shadcn `sidebar-accent`). No product-only decorations such as the rail left bar.
@@ -20,10 +24,6 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 > - **`SidebarProvider`** wraps children in `TooltipProvider delay={0}` (same as shadcn), so tooltips under `SidebarInset` also open immediately.
 >
 > Header / Footer “sticky” is **flex pin**: siblings of `SidebarContent`, not inside it. Only `SidebarContent` scrolls.
-
-<ComponentPreview name="SidebarExample">
-  <SidebarExample />
-</ComponentPreview>
 
 ## Installation
 
@@ -106,7 +106,10 @@ export function AppLayout({
 
 With `offcanvas`, the trigger slides the whole panel out of view:
 
-<ComponentPreview name="SidebarCollapsibleOffcanvasExample">
+<ComponentPreview
+  name="SidebarCollapsibleOffcanvasExample"
+  mobilePreview="sidebar"
+>
   <SidebarCollapsibleOffcanvasExample />
 </ComponentPreview>
 
@@ -114,13 +117,16 @@ With `offcanvas`, the trigger slides the whole panel out of view:
 
 ### Inset
 
-<ComponentPreview name="SidebarInsetExample">
+<ComponentPreview name="SidebarInsetExample" mobilePreview="sidebar">
   <SidebarInsetExample />
 </ComponentPreview>
 
 ### Floating
 
-<ComponentPreview name="SidebarFloatingExample">
+<ComponentPreview
+  name="SidebarFloatingExample"
+  mobilePreview="sidebar"
+>
   <SidebarFloatingExample />
 </ComponentPreview>
 
@@ -128,7 +134,10 @@ With `offcanvas`, the trigger slides the whole panel out of view:
 
 Set `side="right"` to dock the sidebar on the right. Put the `SidebarTrigger` at the end of the header so it sits next to the panel.
 
-<ComponentPreview name="SidebarRightSideExample">
+<ComponentPreview
+  name="SidebarRightSideExample"
+  mobilePreview="sidebar"
+>
   <SidebarRightSideExample />
 </ComponentPreview>
 
@@ -178,6 +187,10 @@ Applies to: `Sidebar`, `SidebarTrigger`, `SidebarGroupLabel`, `SidebarGroupActio
 Pass `appearance="floating"` for the dark tab that sticks out of the panel's edge, as in the cloud sidebar blocks. Its corners and offset follow the sidebar's `side`; position it yourself (for example `className="absolute bottom-4"`). The default is `appearance="default"`, and the trigger writes the value to `data-appearance`. A `render` element ignores `appearance` and keeps its own look.
 
 Call `event.preventDefault()` in `onClick` to stop the trigger from toggling.
+
+### Menu button appearance
+
+`SidebarMenuButton` and `SidebarMenuSubButton` take `appearance="cloud"` for the cloud sidebar look: grey text, a light grey hover, and an active item shown by primary text instead of a filled background. The cloud sidebar blocks pair it with an edge rail on the menu item. The default is `appearance="default"`, and both buttons write the value to `data-appearance`.
 
 ### Root element
 

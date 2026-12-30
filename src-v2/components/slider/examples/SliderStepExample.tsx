@@ -16,7 +16,7 @@ export function SliderStepExample() {
           <SliderTrack>
             <SliderIndicator />
           </SliderTrack>
-          <SliderThumb />
+          <SliderThumb aria-label="Amount" />
         </SliderControl>
       </Slider>
     </div>

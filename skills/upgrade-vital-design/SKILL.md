@@ -1,12 +1,12 @@
 ---
 name: upgrade-vital-design
-description: "Brings an app that already installed Vital Design (Vittal Design) v2 from the @vital-design registry up to the current registry: reinstalls components, icons, theme, and utils, keeps the app's own edits, replaces renamed or removed items, and checks the result against the previous version. Use when asked to update, upgrade, or sync Vital Design / VD in a consumer app, or when an app's copied VD files lag behind vittal.design. Do not use for a first install (use use-vital-design) or inside the @fed/vital-design source repository."
+description: "Brings an app that already installed Vittal Design v2 from the @vital-design registry up to the current registry: reinstalls components, icons, theme, and utils, keeps the app's own edits, replaces renamed or removed items, and checks the result against the previous version. Use when asked to update, upgrade, or sync Vittal Design / VD in a consumer app, or when an app's copied VD files lag behind vittal.design. Do not use for a first install (use use-vital-design) or inside the @fed/vital-design source repository."
 allowed-tools: Read, Write, Edit, Bash
 ---
 
-# Upgrade Vital Design
+# Upgrade Vittal Design
 
-A consumer app owns copies of the registry files, so it does not get Vital Design fixes until someone reinstalls them. This skill reinstalls everything the app already uses in one pass, then repairs what the reinstall breaks. Install and composition rules are in [use-vital-design](../use-vital-design/SKILL.md); this skill only covers bringing an existing install forward.
+A consumer app owns copies of the registry files, so it does not get Vittal Design fixes until someone reinstalls them. This skill reinstalls everything the app already uses in one pass, then repairs what the reinstall breaks. Install and composition rules are in [use-vital-design](../use-vital-design/SKILL.md); this skill only covers bringing an existing install forward.
 
 The upgrade rewrites dozens of files. Do it on its own branch, separate from feature work, and agree with the app's owner before you start.
 

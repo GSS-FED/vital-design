@@ -7,6 +7,13 @@ import './global.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vittal.design'),
+  icons: {
+    icon: {
+      url: '/icon.svg',
+      type: 'image/svg+xml',
+      sizes: 'any',
+    },
+  },
 };
 
 // 字型檔來自 apps/docs 自己依賴的 @fontsource/roboto，build 時不連 Google Fonts。
@@ -34,6 +41,15 @@ const roboto = localFont({
   variable: '--font-roboto',
 });
 
+// Keep the new weight local to headings so existing semibold UI stays unchanged.
+const robotoSemibold = localFont({
+  src: '../node_modules/@fontsource/roboto/files/roboto-latin-600-normal.woff2',
+  weight: '600',
+  display: 'swap',
+  adjustFontFallback: false,
+  variable: '--font-roboto-semibold',
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -44,7 +60,9 @@ export default function RootLayout({
       <head>
         <link rel="describedby" href="/llms.txt" />
       </head>
-      <body className={roboto.variable}>
+      <body
+        className={`${roboto.variable} ${robotoSemibold.variable}`}
+      >
         <HtmlLang />
         {children}
         {process.env.NODE_ENV === 'development' && <Agentation />}

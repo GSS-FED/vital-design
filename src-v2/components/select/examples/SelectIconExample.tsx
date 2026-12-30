@@ -1,8 +1,10 @@
 'use client';
 
+import { Field } from '@/components/field/Field';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   SelectItemCheck,
   SelectItemText,
@@ -23,8 +25,9 @@ export function SelectIconExample() {
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <div className="w-50">
+    <Field className="w-50">
       <Select items={channels} value={value} onValueChange={setValue}>
+        <SelectFieldLabel>Page</SelectFieldLabel>
         <SelectTrigger placeholder="Select a page" />
         <SelectContent>
           {channels.map((item) => (
@@ -36,6 +39,6 @@ export function SelectIconExample() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

@@ -1,7 +1,7 @@
 // Plain JS shipped to consumer projects with no dependencies, so AST nodes are
 // untyped and the type-aware no-unsafe-* rules flag every access.
 /* oxlint-disable typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access */
-// Oxlint rules for Vital Design that @shadcn/lint has no option for.
+// Oxlint rules for Vittal Design that @shadcn/lint has no option for.
 // vital-design.lint.json loads this file; install both with
 // npx shadcn@latest add @vital-design/vital-design-lint
 

@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="BadgeExample">
+<ComponentPreview name="BadgeExample" compact>
   <BadgeExample />
 </ComponentPreview>
 
@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 預設是 `lg`。`md` 是較小的膠囊。`sm` 渲染成空的圓點，不顯示 `children`。
 
-<ComponentPreview name="BadgeDotExample">
+<ComponentPreview name="BadgeDotExample" compact>
   <BadgeDotExample />
 </ComponentPreview>
 
@@ -35,13 +35,13 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `type="number"`（預設）用在數量。`type="text"` 會調整 padding 與字級，適合短字詞。
 
-<ComponentPreview name="BadgeTextExample">
+<ComponentPreview name="BadgeTextExample" compact>
   <BadgeTextExample />
 </ComponentPreview>
 
 ## 屬性 [#props]
 
-| Prop        | Type                                                             | Default     | 說明                        |
+| Prop        | 型別                                                             | 預設值      | 說明                        |
 | ----------- | ---------------------------------------------------------------- | ----------- | --------------------------- |
 | `variant`   | `'primary' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | `'primary'` | 色彩變體                    |
 | `size`      | `'sm' \| 'md' \| 'lg'`                                           | `'lg'`      | Badge 尺寸；`sm` 是空的圓點 |

@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="PopoverExample">
+<ComponentPreview name="PopoverExample" compact>
   <PopoverExample />
 </ComponentPreview>
 
@@ -27,7 +27,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `PopoverContent` 接受 `side`（`top` | `right` | `bottom` | `left`）、`align`（`start` | `center` | `end`）與 `sideOffset` 來定位。預設是 `align='start'`、`sideOffset=4`。
 
-<ComponentPreview name="PopoverSidePlacementExample">
+<ComponentPreview name="PopoverSidePlacementExample" compact>
   <PopoverSidePlacementExample />
 </ComponentPreview>
 
@@ -41,7 +41,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 彈出層可以放任何內容。把 `PopoverTitle`、`PopoverDescription` 和自己的標記組在一起，做成個人資料卡之類的摘要。
 
-<ComponentPreview name="PopoverRichContentExample">
+<ComponentPreview name="PopoverRichContentExample" compact>
   <PopoverRichContentExample />
 </ComponentPreview>
 
@@ -49,7 +49,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 一個 `Popover` root 可以服務多個觸發器。每個 `PopoverTrigger` 傳一個 `payload`，再用 root 傳給函式 children 的 `payload` 渲染內容。彈出層會移到開啟它的那個觸發器旁。
 
-<ComponentPreview name="PopoverMultipleTriggersExample">
+<ComponentPreview name="PopoverMultipleTriggersExample" compact>
   <PopoverMultipleTriggersExample />
 </ComponentPreview>
 
@@ -69,7 +69,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <PopoverPortalContainerExample />
 </ComponentPreview>
 
-popover 必須留在 CSS scope 根節點內時，用 `portalContainer`。樣式寫在 scope 選擇器底下時，彈出層被 portal 到 `document.body` 就套不到。body portal 弄壞堆疊或裁切時也有用（Dialog、transform、全螢幕、Shadow DOM）。
+若浮動面板需要套用特定容器內的 CSS，請用 `portalContainer` 指定該容器。預設情況下，面板會掛載到 `document.body`，因此容器內的樣式規則不會生效。若在對話框、全螢幕模式、Shadow DOM 或套用了 transform 的元素中遇到堆疊或裁切問題，也可以指定掛載位置。
 
 ## 何時使用 [#when-to-use]
 
@@ -89,7 +89,7 @@ popover 必須留在 CSS scope 根節點內時，用 `portalContainer`。樣式�
 
 `PopoverContent` 是 Portal + Positioner + Popup 的組合。定位 props 會轉給 Positioner；popup 接受一般的 Base UI Popover Popup props。
 
-| Prop                    | Type                                                   | Default                       | 說明                                     |
+| Prop                    | 型別                                                   | 預設值                        | 說明                                     |
 | ----------------------- | ------------------------------------------------------ | ----------------------------- | ---------------------------------------- |
 | `align`                 | `'start' \| 'center' \| 'end'`                         | `'start'`                     | 相對錨點的對齊                           |
 | `alignOffset`           | `number`                                               | -                             | 沿對齊軸的偏移                           |

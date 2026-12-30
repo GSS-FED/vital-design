@@ -11,7 +11,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="BreadcrumbExample">
+<ComponentPreview name="BreadcrumbExample" compact>
   <BreadcrumbExample />
 </ComponentPreview>
 
@@ -37,9 +37,9 @@ import { Link } from 'react-router-dom';
 
 `size` 設在 `Breadcrumb` 或 `BreadcrumbList`，不要兩邊都設。預設是 `sm`。
 
-`Breadcrumb` 的 `size` 寫在 nav 的 `data-size` 上，list 的字級跟著這個 nav。list 是直接子元素，或只包在 fragment 裡時，也可以把 `size` 設在 `BreadcrumbList`，nav 會抄過來。list 被別的元件包住時，nav 看不到那個 `size`：改設在 `Breadcrumb`，否則 nav 不寫 `data-size`，不會標成 `sm`。被包住的 list 仍用自己的 `size`。
+`Breadcrumb` 會把 `size` 寫入 `nav` 的 `data-size`，清單的字級也會跟著調整。若 `BreadcrumbList` 是直接子元件，或外層只有 React Fragment，也可以在清單上設定 `size`，`nav` 會沿用這個值。若清單外還包了其他元件，請直接在 `Breadcrumb` 上設定 `size`。否則 `nav` 無法讀取清單的 `size`，也不會將 `data-size` 設為預設值 `sm`，清單仍會套用自己的字級。
 
-兩邊都設而且不一樣時，字級跟 nav 的 `size`。list 自己的 `data-size` 保留。
+如果兩個元件的 `size` 設定不同，實際字級以 `nav` 為準，清單仍會保留自己的 `data-size`。
 
 <ComponentPreview name="BreadcrumbSizesExample">
   <BreadcrumbSizesExample />
@@ -49,7 +49,7 @@ import { Link } from 'react-router-dom';
 
 路徑很深時，用 `BreadcrumbEllipsis` 取代隱藏的層級。
 
-<ComponentPreview name="BreadcrumbCollapsedExample">
+<ComponentPreview name="BreadcrumbCollapsedExample" compact>
   <BreadcrumbCollapsedExample />
 </ComponentPreview>
 
@@ -59,7 +59,7 @@ import { Link } from 'react-router-dom';
 
 觸發按鈕用 `BreadcrumbLink` 搭配 `render={<button type="button" />}` 渲染，沿用連結的顏色、hover 與 focus 樣式。`BreadcrumbEllipsis` 只會念出「More」，所以觸發按鈕要有說明用途的名稱。每個被收起的層級用連結渲染。
 
-<ComponentPreview name="BreadcrumbDropdownExample">
+<ComponentPreview name="BreadcrumbDropdownExample" compact>
   <BreadcrumbDropdownExample />
 </ComponentPreview>
 

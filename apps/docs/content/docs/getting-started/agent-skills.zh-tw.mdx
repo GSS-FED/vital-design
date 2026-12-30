@@ -44,6 +44,12 @@ Layer 4：產品設計規範 Skill（vittal-design-rules repo → .agents/skills
 
 > `vital-design-base` preset 刻意不自動安裝 `vittal-design-rules`：元件庫本身是通用的，各產品可自主決定是否套用內部設計規範，並透過 `vittal-design-rules.json` 宣告產品例外，避免工具或 agent 盲目覆蓋產品既有風格。
 
+## 既有專案沒有用 React 時怎麼做？
+
+只要驗收畫面時，直接照[設計稿比對流程](https://git.gss.com.tw/FED/vital-design/-/blob/main/skills/migrate-to-vital-design/references/design-reference.md)操作。只裝 `vittal-design-rules` 的專案也適用。
+
+純 HTML、Razor 或其他非 React 專案要套用 VD 樣式時，請看 [HTML 遷移指南](https://git.gss.com.tw/FED/vital-design/-/blob/main/skills/migrate-to-vital-design/references/plain-html.md)。[實驗性 CSS 路線](/zh-tw/docs/experimental/design-system)不需要 bundler、registry 或 `vd-doctor`。兩條路線共用 `data-slot` 名稱，請勿在已使用 registry 元件的頁面載入這套 CSS。
+
 ## 統一的 Skill 目錄結構
 
 所有 skill 皆採相同的三段式結構（`SKILL.md` 入口、`references/` 參考文件、`scripts/` 可執行檢查腳本）：
@@ -59,7 +65,9 @@ Layer 4：產品設計規範 Skill（vittal-design-rules repo → .agents/skills
 ├── migrate-to-vital-design/        # 按需安裝
 │   ├── SKILL.md
 │   └── references/
-│       └── from-bootstrap.md
+│       ├── design-reference.md
+│       ├── from-bootstrap.md
+│       └── plain-html.md
 └── vittal-design-rules/            # 另由 vittal-design-rules 安裝
     ├── SKILL.md
     ├── references/                 # 設計師維護的純規格（core、content、tokens、components、patterns）

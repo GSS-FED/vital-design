@@ -11,11 +11,11 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 圖庫 [#gallery]
 
-所有圖示都是 inline SVG，並繼承 `currentColor`，所以會跟著容器的文字顏色。
-
 <ComponentPreview name="IconsGalleryExample" align="stretch">
   <IconsGalleryExample />
 </ComponentPreview>
+
+所有圖示都是 inline SVG，並繼承 `currentColor`，所以會跟著容器的文字顏色。
 
 ## 用法 [#usage]
 
@@ -110,7 +110,7 @@ import { XmarkIcon } from '@/icons/XmarkIcon';
 
 用 Tailwind 的 `size-*` utility 控制尺寸。每個圖示 SVG 會填滿 width / height 設定的容器。
 
-<ComponentPreview name="IconsSizesExample">
+<ComponentPreview name="IconsSizesExample" compact>
   <IconsSizesExample />
 </ComponentPreview>
 
@@ -118,7 +118,7 @@ import { XmarkIcon } from '@/icons/XmarkIcon';
 
 圖示繼承 `currentColor`，任何 Tailwind 文字顏色 utility 都適用。
 
-<ComponentPreview name="IconsColorsExample">
+<ComponentPreview name="IconsColorsExample" compact>
   <IconsColorsExample />
 </ComponentPreview>
 
@@ -126,7 +126,7 @@ import { XmarkIcon } from '@/icons/XmarkIcon';
 
 `SpinnerIcon` 渲染靜態圖形。需要旋轉時加上 Tailwind 的 `animate-spin`，或用 `Spinner` 做載入狀態。
 
-<ComponentPreview name="IconsSpinnerExample">
+<ComponentPreview name="IconsSpinnerExample" compact>
   <IconsSpinnerExample />
 </ComponentPreview>
 
@@ -134,7 +134,7 @@ import { XmarkIcon } from '@/icons/XmarkIcon';
 
 所有圖示都接受標準 SVG 屬性。尺寸與顏色通常用 Tailwind class 控制。
 
-| Prop          | Type                    | Default | 說明                     |
+| Prop          | 型別                    | 預設值  | 說明                     |
 | ------------- | ----------------------- | ------- | ------------------------ |
 | `className`   | `string`                | —       | 額外的 CSS class         |
 | `width`       | `number \| string`      | `'1em'` | SVG 寬度                 |

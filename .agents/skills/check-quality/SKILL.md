@@ -1,6 +1,6 @@
 ---
 name: check-quality
-description: "Runs the full Vital Design quality gate: TypeScript typecheck, Oxlint (repo, design lint, and docs), Vitest tests, registry validation, library and docs builds, and AI workflow doc consistency checks. Use when asked to check code quality, run tests, validate the registry, or verify everything works (e.g. '/check-quality', '有問題嗎', '幫我檢查品質', 'run quality checks', 'validate registry')."
+description: "Runs the full Vittal Design quality gate: TypeScript typecheck, Oxlint (repo, design lint, and docs), Vitest tests, registry validation, library and docs builds, and AI workflow doc consistency checks. Use when asked to check code quality, run tests, validate the registry, or verify everything works (e.g. '/check-quality', '有問題嗎', '幫我檢查品質', 'run quality checks', 'validate registry')."
 allowed-tools: Read, Write, Edit, Bash
 ---
 

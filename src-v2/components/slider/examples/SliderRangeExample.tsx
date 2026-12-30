@@ -26,8 +26,8 @@ export function SliderRangeExample() {
           <SliderTrack>
             <SliderIndicator />
           </SliderTrack>
-          <SliderThumb index={0} />
-          <SliderThumb index={1} />
+          <SliderThumb index={0} aria-label="Minimum value" />
+          <SliderThumb index={1} aria-label="Maximum value" />
         </SliderControl>
       </Slider>
     </div>

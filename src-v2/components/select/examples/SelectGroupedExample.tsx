@@ -1,8 +1,10 @@
 'use client';
 
+import { Field } from '@/components/field/Field';
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectItem,
   SelectItemCheck,
@@ -27,12 +29,13 @@ export function SelectGroupedExample() {
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <div className="w-50">
+    <Field className="w-50">
       <Select
         items={[...fruits, ...vegetables]}
         value={value}
         onValueChange={setValue}
       >
+        <SelectFieldLabel>Food</SelectFieldLabel>
         <SelectTrigger placeholder="Select food" />
         <SelectContent>
           <SelectGroup>
@@ -56,6 +59,6 @@ export function SelectGroupedExample() {
           </SelectGroup>
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

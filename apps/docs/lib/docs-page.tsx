@@ -16,8 +16,17 @@ import {
 } from 'fumadocs-ui/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import type { FC } from 'react';
+import {
+  Children,
+  type ComponentProps,
+  type FC,
+  type ReactNode,
+  isValidElement,
+} from 'react';
 import { MdxPre } from '~/components/docs/MdxPre';
+import { MigrationRow } from '~/components/docs/MigrationRow';
+import { MobileTableOfContents } from '~/components/docs/MobileTableOfContents';
+import { PageNavigation } from '~/components/docs/PageNavigation';
 import { TitleActions } from '~/components/docs/TitleActions';
 import { ComponentPreview } from '~/components/preview/ComponentPreview';
 import { type DocsLocale } from '~/lib/i18n';
@@ -34,6 +43,122 @@ interface CompiledPageData {
   body: FC<any>;
   toc: TableOfContents;
   full?: boolean;
+}
+
+// Read the original MDX cells without changing the downloadable Markdown.
+function tableChildren(node: ReactNode) {
+  return Children.toArray(node).filter(
+    isValidElement<{ children: ReactNode }>,
+  );
+}
+
+function MigrationTable({
+  locale,
+  ...props
+}: ComponentProps<'table'> & { locale: DocsLocale }) {
+  const [head, body] = tableChildren(props.children);
+  const header = tableChildren(head?.props.children)[0];
+  const labels = tableChildren(header?.props.children).map(
+    (cell) => cell.props.children,
+  );
+  const rows = tableChildren(body?.props.children).map((row) =>
+    tableChildren(row.props.children).map(
+      (cell) => cell.props.children,
+    ),
+  );
+  if (
+    labels.length !== 5 ||
+    !rows.length ||
+    rows.some((row) => row.length !== 5)
+  ) {
+    return <defaultMdxComponents.table {...props} />;
+  }
+  return (
+    <defaultMdxComponents.table {...props} className="docs-mapping">
+      <thead>
+        <tr>
+          {[0, 2, 4].map((index) => (
+            <th scope="col" key={index}>
+              {labels[index]}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((cells, index) => (
+          <MigrationRow
+            key={index}
+            cells={cells}
+            labels={labels}
+            filesLabel={locale === 'en' ? 'Source files' : '原始檔'}
+          />
+        ))}
+      </tbody>
+    </defaultMdxComponents.table>
+  );
+}
+
+// Let long paths wrap at directory boundaries without changing copied text.
+function GuideCode({ children, ...props }: ComponentProps<'code'>) {
+  if (
+    typeof children !== 'string' ||
+    !/^src(-v2)?\//.test(children)
+  ) {
+    return <DocsApiCode {...props}>{children}</DocsApiCode>;
+  }
+  return (
+    <code {...props}>
+      {children.split('/').map((part, index) => (
+        <span key={index}>
+          {index > 0 && (
+            <>
+              /<wbr />
+            </>
+          )}
+          {part}
+        </span>
+      ))}
+    </code>
+  );
+}
+
+// Keep string literals intact and let long generic types wrap before
+// their arguments without introducing spaces into copied code.
+function DocsApiCode({ children, ...props }: ComponentProps<'code'>) {
+  if (typeof children !== 'string')
+    return <code {...props}>{children}</code>;
+
+  const generic = /^(\w+)(<\w+>)$/.exec(children);
+  if (generic) {
+    return (
+      <code {...props}>
+        {generic[1]}
+        <wbr />
+        {generic[2]}
+      </code>
+    );
+  }
+
+  if (/^'[^']+'( \| '[^']+')+$/.test(children)) {
+    return (
+      <code {...props}>
+        {children.split(' | ').map((value, index) => (
+          <span key={value}>
+            {index > 0 && ' | '}
+            <span data-api-literal="">{value}</span>
+          </span>
+        ))}
+      </code>
+    );
+  }
+
+  return <code {...props}>{children}</code>;
+}
+
+function DocsCallout(props: ComponentProps<typeof Callout>) {
+  return (
+    <Callout {...props} data-docs-callout={props.type ?? 'info'} />
+  );
 }
 
 const REGISTRY_BASE_URL = 'https://vittal.design/r';
@@ -81,43 +206,108 @@ export async function DocsContentPage({
 
   const data = page.data as unknown as CompiledPageData;
   const MDX = data.body;
+  // The sidebar also links to a static text file. Only paginate docs pages.
+  const tree = source.getPageTree(locale);
   const neighbours = findNeighbour(
-    source.getPageTree(locale),
+    {
+      ...tree,
+      children: tree.children.filter(
+        (node) => node.type !== 'page' || node.url !== '/llms.txt',
+      ),
+    },
     page.url,
   );
   const translated = locale === 'en' || hasZhTranslation(slug);
   const registryUrl = registryUrlFor(slug);
-
+  const slugPath = slug?.join('/') ?? '';
+  const compactHeader = [
+    'components',
+    'components/button',
+    'getting-started/installation',
+  ].includes(slugPath);
   return (
     <DocsPage
+      article={{
+        id: 'docs-content',
+        tabIndex: -1,
+        lang: translated && locale === 'zh-tw' ? 'zh-TW' : 'en',
+        className:
+          slugPath === 'getting-started/installation'
+            ? 'docs-installation'
+            : undefined,
+      }}
       toc={
         // Changelog: list only months (##) and entries (###), not the
         // #### sections inside each entry.
-        slug?.join('/') === 'changelog'
+        slugPath === 'changelog'
           ? data.toc.filter((item) => item.depth <= 3)
           : data.toc
       }
+      tableOfContentPopover={{ component: <MobileTableOfContents /> }}
       full={data.full}
-      footer={{ items: neighbours }}
+      footer={{
+        component: (
+          <PageNavigation neighbours={neighbours} locale={locale} />
+        ),
+      }}
     >
       {!translated ? (
         <Callout title="尚未翻譯">
           此頁尚無繁體中文，以下為英文原文。
         </Callout>
       ) : null}
-      <DocsTitle>{data.title}</DocsTitle>
-      <DocsDescription>{data.description}</DocsDescription>
-      <TitleActions
-        markdownUrl={`${page.url}.md`}
-        registryUrl={registryUrl}
-        locale={locale}
-      />
-      <DocsBody>
+      <header
+        className="docs-article-header"
+        data-compact={compactHeader || undefined}
+      >
+        <DocsTitle>{data.title}</DocsTitle>
+        <DocsDescription>{data.description}</DocsDescription>
+        <TitleActions
+          markdownUrl={`${page.url}.md`}
+          registryUrl={registryUrl}
+          locale={locale}
+        />
+      </header>
+      <DocsBody className="docs-reading">
         <MDX
           components={{
             ...defaultMdxComponents,
+            code: DocsApiCode,
+            ...(slugPath === 'getting-started/migration-guide' && {
+              code: GuideCode,
+              table: (props: ComponentProps<'table'>) => (
+                <MigrationTable {...props} locale={locale} />
+              ),
+            }),
+            ...(slugPath === 'getting-started/starter-react' && {
+              code: GuideCode,
+              table: (props: ComponentProps<'table'>) => (
+                <defaultMdxComponents.table
+                  {...props}
+                  className="docs-starter-files"
+                />
+              ),
+            }),
             pre: MdxPre,
-            Callout,
+            td: (
+              props: ComponentProps<'td'> & {
+                'data-api-column'?: string;
+              },
+            ) => (
+              <td
+                {...props}
+                data-empty-default={
+                  (props['data-api-column'] === 'default' &&
+                    (props.children === '—' ||
+                      props.children === '-')) ||
+                  undefined
+                }
+              />
+            ),
+            th: (props: ComponentProps<'th'>) => (
+              <th scope="col" {...props} />
+            ),
+            Callout: DocsCallout,
             Step,
             Steps,
             Tab,

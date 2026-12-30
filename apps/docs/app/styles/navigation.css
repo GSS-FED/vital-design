@@ -1,0 +1,303 @@
+@layer utilities {
+  @media (width < 48rem) {
+    :root:has(#nd-tocnav) {
+      --fd-tocnav-height: 2.75rem;
+    }
+
+    #nd-tocnav a {
+      padding-block: 0.75rem;
+      min-block-size: 2.75rem;
+    }
+
+    #nd-sidebar-mobile
+      > div:first-child
+      > div:has([data-theme-toggle]) {
+      gap: 0.25rem;
+
+      & :is(a, button):not([data-theme-toggle]) {
+        min-block-size: 2.75rem;
+        min-inline-size: 2.75rem;
+        padding-inline: 0.25rem;
+      }
+
+      /* Expand the hit area without changing the pill or selected icon. */
+      & [data-theme-toggle] {
+        position: relative;
+        flex-shrink: 0;
+        &::before {
+          content: '';
+          position: absolute;
+          inset-inline: 0;
+          inset-block-start: 50%;
+          transform: translateY(-50%);
+          block-size: 2.75rem;
+        }
+      }
+    }
+
+    body:has(
+        #nd-sidebar-mobile
+          [aria-haspopup='dialog'][aria-expanded='true']
+      )
+      [data-radix-popper-content-wrapper]
+      [role='dialog']
+      > button {
+      min-block-size: 2.75rem;
+    }
+
+    #nd-subnav button {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #nd-docs-layout [data-docs-hover]::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0 auto auto 0;
+      width: var(--hover-width);
+      height: var(--hover-height);
+      transform: translate(var(--hover-x), var(--hover-y));
+      background-color: var(--docs-sidebar-hover);
+      border-radius: var(--radius-md);
+      transition:
+        transform 190ms cubic-bezier(0.2, 0.78, 0.22, 1),
+        width 190ms ease-out,
+        height 190ms ease-out;
+    }
+  }
+
+  #nd-docs-layout :is(#nd-sidebar, #nd-sidebar-mobile) {
+    .dark & {
+      --sidebar-foreground: var(--docs-fg);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      [data-radix-scroll-area-viewport] {
+        position: relative;
+        isolation: isolate;
+
+        &[data-docs-hover]
+          :is(a[data-active], button[aria-expanded][data-state]):not(
+            [data-active='true']
+          ):hover::after {
+          background-color: transparent;
+          transition: none;
+        }
+      }
+    }
+
+    /* Keep the theme switch pill concentric with its circular indicator. */
+    & :is(button, a) {
+      &:not([data-theme-toggle]) {
+        border-radius: var(--radius-md);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--docs-sidebar-hover);
+          color: var(--sidebar-foreground);
+        }
+      }
+    }
+
+    &
+      [data-radix-scroll-area-viewport]
+      :is(a[data-active], button[aria-expanded][data-state]) {
+      isolation: isolate;
+      background-color: transparent;
+
+      /* Clear the group guide, keeping the full end padding around the chevron. */
+      &::after {
+        position: absolute;
+        z-index: -1;
+        inset-block: 0.125rem;
+        inset-inline: max(
+            0px,
+            calc(var(--sidebar-item-offset) - 0.5rem)
+          )
+          0;
+        border-radius: inherit;
+        background-color: var(--docs-sidebar-highlight, transparent);
+        content: '';
+        pointer-events: none;
+      }
+
+      /* Standalone top-level links sit directly inside the viewport wrapper. */
+      &:where(
+          [aria-expanded],
+          :has(> [data-icon]),
+          [data-radix-scroll-area-viewport] > div > a
+        ) {
+        color: var(--sidebar-foreground);
+        font-weight: var(--font-weight-medium);
+      }
+
+      &[data-active='true'] {
+        --docs-sidebar-highlight: var(--sidebar-accent);
+        color: var(--docs-fg-link);
+        font-weight: var(--font-weight-medium);
+      }
+
+      &:focus-visible {
+        outline: none;
+        &::after {
+          outline: 2px solid var(--sidebar-accent-foreground);
+          outline-offset: -2px;
+        }
+      }
+
+      &:not([data-active='true']):is(:focus-visible, :active) {
+        --docs-sidebar-highlight: var(--docs-sidebar-hover);
+      }
+
+      @media (hover: hover) {
+        &:not([data-active='true']):hover {
+          --docs-sidebar-highlight: var(--docs-sidebar-hover);
+          color: var(--sidebar-foreground);
+        }
+      }
+
+      @media (pointer: coarse) {
+        min-block-size: 2.75rem;
+      }
+    }
+  }
+
+  #nd-page #nd-toc {
+    & a[data-active] {
+      &[data-active='true'] {
+        color: var(--docs-fg-link);
+        font-weight: var(--font-weight-medium);
+      }
+
+      @media (hover: hover) {
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+          content: '';
+          position: absolute;
+          z-index: -1;
+          pointer-events: none;
+          inset: 2px 0 2px 5px;
+          border-radius: var(--radius-md);
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: background-color 120ms ease-out;
+          }
+        }
+
+        &:first-child::before {
+          top: -4px;
+        }
+
+        &:last-child::before {
+          bottom: -4px;
+        }
+
+        &[data-active='false']:hover::before {
+          background-color: var(--docs-sidebar-hover);
+        }
+      }
+    }
+
+    & [data-docs-hover] {
+      isolation: isolate;
+
+      /* Scrolling can activate the link under a stationary pointer. */
+      &:has(a[data-active='true']:hover)::before {
+        visibility: hidden;
+      }
+
+      & a[data-active='false']:hover::before {
+        background-color: transparent;
+        transition: none;
+      }
+    }
+
+    /* Fumadocs calculates the indicator's position and height. */
+    & [role='none'] {
+      width: 2px;
+      border-radius: var(--radius-sm);
+      background-color: var(--docs-fg-link);
+      transition: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          top 190ms cubic-bezier(0.2, 0.78, 0.22, 1),
+          height 190ms ease-out;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  @supports (backdrop-filter: blur(8px)) {
+    .docs-search-dialog {
+      background-color: color-mix(
+        in srgb,
+        var(--color-fd-popover) 93%,
+        transparent
+      );
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .docs-search > div {
+    max-block-size: min(460px, 100dvh - 6rem);
+    overscroll-behavior: contain;
+    padding: 0.375rem;
+  }
+
+  .docs-search [data-result] {
+    flex-shrink: 0;
+    min-block-size: 2.75rem;
+    border-radius: var(--radius-md);
+    color: var(--docs-fg);
+
+    &[aria-selected='true'] {
+      background-color: var(--sidebar-accent);
+    }
+
+    & > p {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: var(--docs-leading-compact);
+    }
+
+    &[data-result='page'] > p {
+      font-size: var(--docs-text-body);
+      font-weight: var(--font-weight-semibold);
+      color: var(--foreground);
+    }
+
+    &[data-result='text'] > p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      color: var(--docs-fg);
+    }
+
+    & mark {
+      padding: 0.0625rem 0.125rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-50);
+      color: var(--docs-fg-link);
+      box-decoration-break: clone;
+    }
+
+    &[aria-selected='true'] mark {
+      background-color: var(--primary-100);
+      /* Keep small text readable against the stronger selected tint. */
+      color: color-mix(
+        in srgb,
+        var(--docs-fg-link) 75%,
+        var(--primary-700)
+      );
+    }
+  }
+}

@@ -147,7 +147,7 @@
       opacity: 0.4;
     }
 
-    /* Empty close button draws Vital Design's xmark icon, 22px in 24×24. */
+    /* Empty close button draws Vittal Design's xmark icon, 22px in 24×24. */
     &:empty {
       width: 24px;
     }

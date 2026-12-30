@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="TagExample">
+<ComponentPreview name="TagExample" compact>
   <TagExample />
 </ComponentPreview>
 
@@ -29,7 +29,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 傳入 `onClick` 時，標籤文字會渲染成按鈕，滑過時有覆蓋效果。
 
-<ComponentPreview name="TagClickableExample">
+<ComponentPreview name="TagClickableExample" compact>
   <TagClickableExample />
 </ComponentPreview>
 
@@ -37,7 +37,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 Tag 可以用 `removable` 與 `onRemove` 加上移除按鈕：
 
-<ComponentPreview name="TagRemovableExample">
+<ComponentPreview name="TagRemovableExample" compact>
   <TagRemovableExample />
 </ComponentPreview>
 
@@ -45,7 +45,7 @@ Tag 可以用 `removable` 與 `onRemove` 加上移除按鈕：
 
 `onClick` 與 `onRemove` 可以同時使用。點移除按鈕不會觸發 `onClick`。
 
-<ComponentPreview name="TagClickableAndRemovableExample">
+<ComponentPreview name="TagClickableAndRemovableExample" compact>
   <TagClickableAndRemovableExample />
 </ComponentPreview>
 
@@ -53,13 +53,13 @@ Tag 可以用 `removable` 與 `onRemove` 加上移除按鈕：
 
 `selected` 會畫出主色外框。搭配 `onClick` 時也會設定 `aria-pressed`，讓 tag 當成切換按鈕使用。
 
-<ComponentPreview name="TagSelectedExample">
+<ComponentPreview name="TagSelectedExample" compact>
   <TagSelectedExample />
 </ComponentPreview>
 
 ## 屬性 [#props]
 
-| Prop           | Type                                                                                                                            | Default     | 說明                                                   |
+| Prop           | 型別                                                                                                                            | 預設值      | 說明                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------ |
 | `children`     | `ReactNode`                                                                                                                     | —           | **必填。** Tag 內容                                    |
 | `color`        | `'default' \| 'teal' \| 'olive' \| 'brown' \| 'rose' \| 'indigo' \| 'blue' \| 'green' \| 'gold' \| 'red' \| 'purple' \| 'navy'` | `'default'` | Tag 顏色                                               |

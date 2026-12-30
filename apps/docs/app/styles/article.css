@@ -1,0 +1,469 @@
+@layer utilities {
+  [role='dialog'] .text-fd-popover-foreground\/80 {
+    color: var(--grayscale-800);
+  }
+
+  #nd-page > article > div:first-child > a:hover {
+    opacity: 1;
+    color: var(--grayscale-800);
+  }
+
+  /* Fumadocs breadcrumb above the title. */
+  #nd-page > article > div:first-child > .text-fd-primary {
+    color: var(--docs-fg-link);
+
+    @media (width < 40rem) {
+      padding-block: 0.75rem;
+      margin-block: -0.75rem;
+    }
+  }
+
+  #nd-page > article > .prose > h2 {
+    font-family: var(--font-roboto-semibold), var(--docs-font-sans);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .docs-article-header {
+    margin-block-end: 1rem;
+    padding-block: clamp(1.25rem, 2vw, 1.75rem);
+    padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: linear-gradient(
+      120deg,
+      var(--interactive-subtle),
+      var(--background) 90%
+    );
+
+    .dark & {
+      background: linear-gradient(
+        120deg,
+        var(--primary-100),
+        var(--primary-50) 55%,
+        var(--background)
+      );
+
+      & > p {
+        color: var(--docs-fg);
+      }
+    }
+
+    @media (width < 40rem) {
+      padding: 1rem;
+      overflow-wrap: anywhere;
+
+      & > p {
+        margin-block: 0.75rem 1rem;
+      }
+
+      /* Keep both copy actions on one row when only the labels fit. */
+      @media (width < 22rem) {
+        &
+          > .title-actions:has(> button ~ button)
+          > button
+          :is(svg, [data-copy-spacer]) {
+          display: none;
+        }
+      }
+    }
+
+    & > h1 {
+      margin: 0;
+      font-family: var(--docs-font-sans);
+      font-size: var(--docs-text-title);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--tracking-tight);
+      line-height: var(--docs-leading-title);
+      text-wrap: balance;
+    }
+
+    & > p {
+      max-inline-size: 46ch;
+      @media (width >= 40rem) {
+        margin-block: 1rem 1.5rem;
+      }
+
+      color: var(--grayscale-700);
+      font-size: var(--docs-text-description);
+      line-height: var(--docs-leading-compact);
+      text-wrap: pretty;
+    }
+
+    & > .title-actions {
+      margin-block: 0;
+
+      & > button {
+        min-block-size: 2.75rem;
+        padding-inline: 0.75rem;
+        box-shadow: none;
+        font-size: var(--text-caption-1);
+
+        @media (max-width: 639px) {
+          padding-inline: 0.5rem;
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--primary-700);
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+
+  .docs-article-header[data-compact] {
+    padding-block: clamp(1rem, 1.75vw, 1.5rem) 1rem;
+
+    & > p {
+      max-inline-size: 72ch;
+      text-wrap: balance;
+      margin-block: 0.75rem;
+    }
+
+    & > .title-actions > button {
+      padding-inline: 0.625rem;
+      background-color: color-mix(
+        in srgb,
+        var(--background) 70%,
+        transparent
+      );
+      border-color: var(--grayscale-opacity-200);
+
+      @media (width < 40rem) {
+        padding-inline: 0.5rem;
+      }
+
+      @media (width >= 40rem) and (pointer: fine) {
+        min-block-size: 2.25rem;
+      }
+    }
+  }
+
+  /* Target the prose without styling the example panels. */
+  #nd-page > article > .prose {
+    --tw-prose-body: var(--docs-fg);
+
+    & a:not([data-card], .not-prose *):hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    @media (width < 40rem) {
+      &
+        > :is(
+          h2,
+          h3,
+          h4,
+          p,
+          ul,
+          ol,
+          blockquote,
+          [data-docs-callout]
+        ) {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    & > :is(p, ul, ol, blockquote, [data-docs-callout]) {
+      font-size: var(--docs-text-body);
+      line-height: var(--docs-leading-body);
+    }
+
+    & > :is(p, ul, ol) {
+      margin-block: 1rem 1.5rem;
+    }
+
+    & > p {
+      color: var(--docs-fg);
+    }
+
+    & > :is(ul, ol) {
+      color: var(--docs-fg-list);
+    }
+
+    & > :is(ul, ol),
+    & > blockquote > ul {
+      & > li + li {
+        margin-block-start: 0.75rem;
+      }
+
+      /* Prevent block margins from overriding the gap between items. */
+      & > li + li > :is(p, figure, div, pre):first-child {
+        margin-block-start: 0;
+      }
+
+      & > li:not(:last-child) > :is(p, figure, div, pre):last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    & > :is(h2, h3) {
+      line-height: var(--docs-leading-heading);
+      text-wrap: balance;
+    }
+
+    & > h2 {
+      font-size: var(--docs-text-section);
+      letter-spacing: var(--docs-tracking-section);
+    }
+
+    & > h2:not(:first-child) {
+      margin-block-start: clamp(2rem, 4vw, 3rem);
+      border-block-start: 1px solid var(--border);
+      padding-block-start: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    & > h3 {
+      font-size: var(--text-h2);
+    }
+
+    & > :is(h3, h4) {
+      font-weight: var(--font-weight-medium);
+    }
+
+    &
+      a[href]:not(
+        .not-prose *,
+        [data-card],
+        [data-card] *,
+        h2 *,
+        h3 *,
+        h4 *,
+        h5 *,
+        h6 *
+      ) {
+      color: var(--docs-fg-link);
+    }
+
+    & > :is(p, ul, ol, blockquote, [data-docs-callout]) a {
+      font-weight: var(--font-weight-medium);
+      text-decoration-thickness: from-font;
+      text-underline-position: from-font;
+    }
+
+    & code:not(:where(pre *, .not-prose *)) {
+      border: 0;
+      color: var(--docs-fg-code);
+      background-color: var(--docs-bg-code);
+    }
+
+    &
+      > :is(p, ul, ol, blockquote, [data-docs-callout])
+      code:not(pre code) {
+      overflow-wrap: anywhere;
+    }
+
+    & > :is(blockquote, [data-docs-callout]) {
+      border: 1px solid
+        color-mix(
+          in srgb,
+          var(--docs-callout-border) 32%,
+          var(--background)
+        );
+      border-radius: 0.75rem;
+      padding: 1rem clamp(1rem, 3vw, 1.25rem);
+      background-color: var(--docs-callout-bg);
+      color: var(--docs-fg);
+      font-style: normal;
+      font-weight: var(--font-weight-normal);
+      quotes: none;
+
+      & p {
+        font-style: normal;
+        quotes: none;
+      }
+
+      & > :first-child {
+        margin-block-start: 0;
+      }
+
+      & > :last-child {
+        margin-block-end: 0;
+      }
+
+      & p::before,
+      & p::after {
+        content: none;
+      }
+    }
+
+    & > blockquote > p,
+    & > [data-docs-callout] .prose-no-margin > p {
+      text-wrap: pretty;
+    }
+
+    & > blockquote > p:is(:first-child, p + p) > strong:first-child,
+    & > [data-docs-callout] > div > p:first-child {
+      color: var(--foreground);
+      font-family: var(--font-roboto-semibold), var(--docs-font-sans);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--docs-leading-compact);
+    }
+
+    & > blockquote {
+      & > p {
+        margin-block: 0;
+      }
+
+      & > p:is(:first-child, p + p) > strong:first-child {
+        display: block;
+        margin-block-end: 0.25rem;
+      }
+
+      & > p + p {
+        margin-block-start: 0.875rem;
+        border-block-start: 1px solid var(--border);
+        padding-block-start: 0.875rem;
+      }
+    }
+
+    & > [data-docs-callout] {
+      gap: 0.75rem;
+      box-shadow: none;
+
+      & > [role='none'] {
+        display: none;
+      }
+
+      & .prose-no-margin {
+        color: inherit;
+      }
+
+      &[data-docs-callout='info'] > svg {
+        color: var(--docs-fg-link);
+        fill: none;
+      }
+
+      &:is(
+          [data-docs-callout='warn'],
+          [data-docs-callout='warning']
+        ) {
+        border-color: color-mix(
+          in srgb,
+          var(--warning) 27%,
+          var(--background)
+        );
+        background-color: var(--docs-warning-bg);
+
+        & > svg {
+          color: var(--warning-700);
+          fill: none;
+        }
+      }
+
+      & > svg {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0.1875rem 0 0;
+      }
+
+      & > div:last-child {
+        gap: 0.25rem;
+      }
+    }
+  }
+
+  /* Group headings with their text, without reaching into live examples. */
+  #nd-page > article > .prose.docs-reading {
+    & > :is(p, ul, ol) {
+      line-height: 1.8;
+      margin-block: 1rem 1.25rem;
+    }
+
+    & > h2 {
+      margin-block-end: 1.25rem;
+    }
+
+    & > h2:not(:first-child) {
+      margin-block-start: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    & > :is(h3, h4) {
+      margin-block-end: 0.75rem;
+    }
+
+    & > :not(h2) + h3 {
+      margin-block-start: 2.25rem;
+    }
+
+    & > :is(h3, h4) + :is(p, ul, ol) {
+      margin-block-start: 0.75rem;
+    }
+
+    & > p:has(+ :is(.docs-command, figure)) {
+      margin-block-end: 1rem;
+    }
+  }
+
+  /* Keep the two setup links together, ahead of the prerequisites. */
+  #nd-page > article.docs-installation > .prose {
+    & > ul:first-child {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      padding: 0;
+      list-style: none;
+
+      @media (pointer: coarse) {
+        gap: 0.25rem 1rem;
+
+        & > li > a {
+          display: inline-flex;
+          align-items: center;
+          min-block-size: 2.75rem;
+        }
+      }
+
+      & > li {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    & > ul:first-child + h2 {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.25rem;
+    }
+  }
+}
+
+@layer utilities {
+  /* Stack the example labels only when both columns no longer fit. */
+  @media (width < 640px) {
+    .docs-form-states {
+      container: form-states / inline-size;
+    }
+
+    @container form-states (width < 25rem) {
+      .docs-form-states > .grid {
+        width: min(100%, 18rem);
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+
+        &:has([data-slot='search-bar']) {
+          max-width: 17.5rem;
+        }
+
+        /* Select renders labels and triggers as siblings without row wrappers. */
+        &:has(> [data-slot='select-field-label']) {
+          max-width: 12.5rem;
+          row-gap: 0.375rem;
+
+          & > [data-slot='select-field-label']:not(:first-child) {
+            margin-block-start: 0.625rem;
+          }
+        }
+
+        & > .contents {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.375rem;
+        }
+
+        & > .contents > span:first-child {
+          padding-block: 0;
+        }
+      }
+    }
+  }
+}

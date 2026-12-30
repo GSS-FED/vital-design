@@ -1,5 +1,5 @@
 /*
- * Vital Design's primitives render the same on the server: creating them and
+ * Vittal Design's primitives render the same on the server: creating them and
  * their parts' attributes, state and presence read no browser globals,
  * clock or randomness (@ui-sdk/core/testing's checkServer). Runs in Node,
  * where checkServer can hide `window` and `document`.

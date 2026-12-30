@@ -5,6 +5,13 @@
 - **`@fed/vital-design`**（根目錄）- 使用 TypeScript 和 Tailwind CSS 建構的 React 元件庫
 - **`@fed/vital-docs`**（`apps/docs/`）- 使用 Fumadocs 建構的元件文件站
 
+## 品牌命名
+
+- 正式品牌為 **Vittal Design**。雙 `t` 是刻意的品牌拼法，校對、翻譯或自動修正時都不得改成 `Vital Design`。
+- 中英文文件、介面、範例文字與產品描述一律使用 `Vittal Design`。設計系統全名為 `Vittal Design System`，中文寫作 `Vittal Design 設計系統`，縮寫為 `VD`。
+- 保留既有技術識別名稱與網址，包括 repo、套件、registry namespace、CLI、Skills、preset、import 路徑、程式碼識別字與章節錨點。例如 `@fed/vital-design`、`@vital-design/button`、`vital-design-app`、`use-vital-design`、`vitalThemeCssVars` 和 `https://vittal.design/r` 均維持原樣。
+- 擴充既有套件或工具時沿用原有命名空間。全新且獨立的專案或 repo 如需品牌前綴，使用 `vittal-design-*`。
+
 ## Commands
 
 ```bash
@@ -96,7 +103,7 @@ pnpm changelog:build       # 重組 changelog 頁（docs dev/build 會自動跑�
 - `src-v2/lib/` - 工具函數與共用型別（`utils.ts`：`cn()`、`CvaProps`）
 - `src-v2/styles/` - 全域 CSS（`globals.css`）
 - 路徑別名：`@/` → `src-v2/`
-- `skills/` - 對外發佈給 consumer 專案 agent 的 skill（`use-vital-design` 開新專案、安裝與組合，`upgrade-vital-design` 把已安裝的 VD 升到 registry 目前版本，`migrate-to-vital-design` 把既有 app 分層改成 VD）；前兩個以 registry item `vital-design-skills` 發佈（`vital-design-base`、`vital-design-app` preset 會一起裝到 `.agents/skills/`），`migrate-to-vital-design` 是獨立的 registry item，preset 不裝，與 `.agents/skills/` 的 repo 內部維護 skill 分開；版型與文案規則不寫在這裡，由 vittal-design-rules 的 skill 負責
+- `skills/` - 對外發佈給 consumer 專案 agent 的 skill（`use-vital-design` 開新專案、安裝與組合，`upgrade-vital-design` 把已安裝的 VD 升到 registry 目前版本，`migrate-to-vital-design` 把既有 app 分層改成 VD，含實驗性純 HTML 路線 `references/plain-html.md` 與可單獨閱讀的設計稿比對 `references/design-reference.md`）；前兩個以 registry item `vital-design-skills` 發佈（`vital-design-base`、`vital-design-app` preset 會一起裝到 `.agents/skills/`），`migrate-to-vital-design` 是獨立的 registry item，preset 不裝，與 `.agents/skills/` 的 repo 內部維護 skill 分開；版型與文案規則不寫在這裡，由 vittal-design-rules 的 skill 負責
 - `registry/vd-doctor.mjs` - vd-doctor 原始檔（registry item `vd-doctor`，preset 裝成使用端的 `scripts/vd-doctor.mjs`）。純 JS、不能有依賴，檢查寫成 pack（`name`、`applies`、`checks`），`--pack` 可載入外部的 pack。`registry:smoke` 對 preset 新專案跑它，要 0 error、0 warning；改檢查項目時同步更新文件 `getting-started/vd-doctor`
 - `tokens/` - Design token 定義（Style Dictionary v5，三層結構）
   - `tokens/primitive/` - raw values（colors, typography, radius）

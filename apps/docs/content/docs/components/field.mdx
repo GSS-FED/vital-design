@@ -73,7 +73,9 @@ one or more validation messages.
 
 Use `FieldSet` + `FieldLegend` for grouped form sections, with
 `FieldGroup` to control vertical spacing between fields and
-`FieldSeparator` for inline section breaks.
+`FieldSeparator` for inline section breaks. Controls inside the group still
+need their own names: the checkbox example uses `FieldLabel htmlFor` rather
+than nearby, unbound text.
 
 <ComponentPreview name="FieldGroupedExample">
   <FieldGroupedExample />

@@ -8,14 +8,8 @@ description: Vittal Design 使用的字型家族、字級、字重與文字樣�
 Vittal Design 透過 `--font-sans` 提供一組無襯線字型，並註冊成 Tailwind 的 `font-sans` token。
 
 ```css
---font-sans:
-  'Roboto Variable',
-  'Noto Sans TC Variable',
-  Roboto,
-  'Noto Sans TC',
-  'PingFang TC',
-  'Microsoft JhengHei',
-  sans-serif;
+--font-sans: 'Roboto Variable', 'Noto Sans TC Variable', Roboto,
+  'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 ```
 
 這組字型的順序是：
@@ -37,50 +31,44 @@ Next.js 的 `next/font` 產生的字型名稱對不上這組堆疊，做法見 [
 <p class="font-sans">Vittal Design 元件庫</p>
 ```
 
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="font-sans text-base text-grayscale-opacity-900">
-    Vittal Design 元件庫 — Roboto, 你好, 1234567890
-  </p>
+<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="font-sans text-base text-foreground">
+        Vittal Design 元件庫 — Roboto, 你好, 1234567890
+  </div>
 </div>
 
 ## 字級
 
 theme 把 Figma 的字級做成 Tailwind 的 font-size token。每個 utility 同時設定字級和對應的行高；字重另外用 `font-*` 指定，照下表。
 
-| Utility | Figma 樣式 | 大小 / 行高（px） | 字重 | 用途 |
-| --- | --- | --- | --- | --- |
-| `text-h1` | H1 | 24 / 32 | `font-bold` | 頁面標題 |
-| `text-h2` | H2 | 20 / 32 | `font-medium` | 區塊標題 |
-| `text-h3` | H3 | 16 / 24 | `font-medium` 或 `font-normal` | 卡片標題、小節標題 |
-| `text-body` | Body | 14 / 20 | `font-medium` 或 `font-normal` | 內文、表格、表單值 |
-| `text-caption-1` | Caption 1 | 13 / 20 | `font-normal` | 次要說明 |
-| `text-caption-2` | Caption 2 | 12 / 16 | `font-normal` | 標籤、metadata、badge |
+| Utility          | Figma 樣式 | 大小 / 行高（px） | 字重                           | 用途                  |
+| ---------------- | ---------- | ----------------- | ------------------------------ | --------------------- |
+| `text-h1`        | H1         | 24 / 32           | `font-bold`                    | 頁面標題              |
+| `text-h2`        | H2         | 20 / 32           | `font-medium`                  | 區塊標題              |
+| `text-h3`        | H3         | 16 / 24           | `font-medium` 或 `font-normal` | 卡片標題、小節標題    |
+| `text-body`      | Body       | 14 / 20           | `font-medium` 或 `font-normal` | 內文、表格、表單值    |
+| `text-caption-1` | Caption 1  | 13 / 20           | `font-normal`                  | 次要說明              |
+| `text-caption-2` | Caption 2  | 12 / 16           | `font-normal`                  | 標籤、metadata、badge |
 
-<div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="text-h1 font-bold text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h1</span>
-    客戶列表
-  </p>
-  <p className="text-h2 font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h2</span>
-    基本資料
-  </p>
-  <p className="text-h3 font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-h3</span>
-    聯絡人
-  </p>
-  <p className="text-body font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-body</span>
-    最近 30 天的訂單。
-  </p>
-  <p className="text-caption-1 font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-1</span>
-    5 分鐘前更新
-  </p>
-  <p className="text-caption-2 font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">text-caption-2</span>
-    編號 20261130
-  </p>
+<div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="text-h1 font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h1</span> 客戶列表
+  </div>
+  <div className="text-h2 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h2</span> 基本資料
+  </div>
+  <div className="text-h3 font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-h3</span> 聯絡人
+  </div>
+  <div className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-body</span> 最近 30 天的訂單。
+  </div>
+  <div className="text-caption-1 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-caption-1</span> 5 分鐘前更新
+  </div>
+  <div className="text-caption-2 font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">text-caption-2</span> 編號 20261130
+  </div>
 </div>
 
 ```html
@@ -96,19 +84,16 @@ theme 把 Figma 的字級做成 Tailwind 的 font-size token。每個 utility �
 
 介面文字用 Regular 和 Medium。Bold 只用在頁面標題（`text-h1`）。設計稿沒有 SemiBold。
 
-<div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="text-body font-normal text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-normal</span>
-    Regular — 內文、說明文字
-  </p>
-  <p className="text-body font-medium text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-medium</span>
-    Medium — 區塊標題、強調文字
-  </p>
-  <p className="text-body font-bold text-grayscale-opacity-900">
-    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-opacity-500">font-bold</span>
-    Bold — 只用在頁面標題
-  </p>
+<div className="not-prose my-4 grid gap-3 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="text-body font-normal text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-normal</span> Regular — 內文、說明文字
+  </div>
+  <div className="text-body font-medium text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-medium</span> Medium — 區塊標題、強調文字
+  </div>
+  <div className="text-body font-bold text-foreground">
+    <span className="mr-3 inline-block w-28 font-mono text-xs font-normal text-grayscale-700">font-bold</span> Bold — 只用在頁面標題
+  </div>
 </div>
 
 ```html
@@ -121,45 +106,47 @@ theme 把 Figma 的字級做成 Tailwind 的 font-size token。每個 utility �
 
 Vittal Design 的灰階用漸進透明度，同一組文字 token 在淺色與帶色背景上都讀得一致。依用途使用語意 `--text-*` token；需要精確控制對比時，直接選灰階。
 
-| 用途           | 語意                             | 灰階                         |
-| -------------- | -------------------------------- | ---------------------------- |
-| 主要內容       | `text-(--foreground)`            | `text-grayscale-opacity-900` |
-| 內文           | —                                | `text-grayscale-opacity-800` |
-| 次要文字       | `text-(--muted-foreground)`      | `text-grayscale-opacity-700` |
-| 淡文字         | `text-(--text-tertiary)`         | `text-grayscale-opacity-600` |
-| 佔位文字       | `text-(--text-disabled)`         | `text-grayscale-opacity-400` |
-| 強調背景上的字 | `text-(--primary-foreground)`    | —                            |
+| 用途           | 語意                          | 灰階                         |
+| -------------- | ----------------------------- | ---------------------------- |
+| 主要內容       | `text-(--foreground)`         | `text-grayscale-opacity-900` |
+| 內文           | —                             | `text-grayscale-opacity-800` |
+| 次要文字       | `text-(--muted-foreground)`   | `text-grayscale-opacity-700` |
+| 淡文字         | `text-(--text-tertiary)`      | `text-grayscale-opacity-600` |
+| 佔位文字       | `text-(--text-disabled)`      | `text-grayscale-opacity-400` |
+| 強調背景上的字 | `text-(--primary-foreground)` | —                            |
 
-<div className="not-prose my-4 grid gap-2 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="text-base text-grayscale-opacity-900">主要內容 — grayscale-opacity-900</p>
-  <p className="text-base text-grayscale-opacity-800">內文 — grayscale-opacity-800</p>
-  <p className="text-base text-grayscale-opacity-700">次要文字 — grayscale-opacity-700</p>
-  <p className="text-base text-grayscale-opacity-600">淡文字 — grayscale-opacity-600</p>
-  <p className="text-base text-grayscale-opacity-400">佔位文字 — grayscale-opacity-400</p>
+<div className="not-prose my-4 grid gap-2 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="text-base text-grayscale-opacity-900">
+    主要內容 — grayscale-opacity-900
+  </div>
+  <div className="text-base text-grayscale-opacity-800">
+    內文 — grayscale-opacity-800
+  </div>
+  <div className="text-base text-grayscale-opacity-700">
+    次要文字 — grayscale-opacity-700
+  </div>
+  <div className="text-base text-grayscale-opacity-600">
+    淡文字 — grayscale-opacity-600
+  </div>
+  <div className="text-base text-grayscale-opacity-400">
+    佔位文字 — grayscale-opacity-400
+  </div>
 </div>
 
 ## 行內元素
 
 ### 程式碼
 
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="text-base text-grayscale-opacity-800">
-    在 CSS 裡使用{' '}
-    <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-grayscale-opacity-900">
-      var(--primary-500)
-    </code>
-    ，或在標記裡使用對應的 Tailwind utility。
-  </p>
+<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="text-base text-grayscale-800">
+    在 CSS 裡使用 <code className="rounded-sm bg-grayscale-opacity-150 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">var(--primary-500)</code>，或在標記裡使用對應的 Tailwind utility。
+  </div>
 </div>
 
 ### 連結
 
-<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-white p-6">
-  <p className="text-base text-grayscale-opacity-800">
-    開始新專案前，先看{' '}
-    <a className="text-primary-500 underline underline-offset-4 hover:text-primary-600">
-      Tailwind 設定說明
-    </a>
-    。
-  </p>
+<div className="not-prose my-4 rounded-md border border-grayscale-opacity-200 bg-background p-6">
+  <div className="text-base text-grayscale-800">
+    開始新專案前，先看 <a href="/zh-tw/docs/getting-started/tailwind-setup" className="text-primary-500 underline underline-offset-4 hover:text-primary-600">Tailwind 設定說明</a>。
+  </div>
 </div>

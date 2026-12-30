@@ -13,7 +13,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="PopoverExample">
+<ComponentPreview name="PopoverExample" compact>
   <PopoverExample />
 </ComponentPreview>
 
@@ -27,7 +27,7 @@ The design spacing is not the default yet, so pass it on `PopoverContent`: `side
 
 `PopoverContent` accepts `side` (`top` | `right` | `bottom` | `left`), `align` (`start` | `center` | `end`), and `sideOffset` props for positioning. Defaults are `align='start'`, `sideOffset=4`.
 
-<ComponentPreview name="PopoverSidePlacementExample">
+<ComponentPreview name="PopoverSidePlacementExample" compact>
   <PopoverSidePlacementExample />
 </ComponentPreview>
 
@@ -41,7 +41,7 @@ The design spacing is not the default yet, so pass it on `PopoverContent`: `side
 
 The popup takes any content. Combine `PopoverTitle` and `PopoverDescription` with your own markup for profile cards and similar summaries.
 
-<ComponentPreview name="PopoverRichContentExample">
+<ComponentPreview name="PopoverRichContentExample" compact>
   <PopoverRichContentExample />
 </ComponentPreview>
 
@@ -49,7 +49,7 @@ The popup takes any content. Combine `PopoverTitle` and `PopoverDescription` wit
 
 One `Popover` root can serve several triggers. Give each `PopoverTrigger` a `payload`, and render the content from the `payload` the root passes to its function child. The popup moves to whichever trigger opened it.
 
-<ComponentPreview name="PopoverMultipleTriggersExample">
+<ComponentPreview name="PopoverMultipleTriggersExample" compact>
   <PopoverMultipleTriggersExample />
 </ComponentPreview>
 

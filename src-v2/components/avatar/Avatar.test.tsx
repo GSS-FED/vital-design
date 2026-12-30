@@ -246,7 +246,7 @@ describe('Avatar', () => {
     );
   });
 
-  it('renders AvatarGroup and count with Vital avatar sizing hooks', () => {
+  it('renders AvatarGroup and count with Vittal Design avatar sizing hooks', () => {
     const { container } = render(
       <AvatarGroup data-testid="avatar-group">
         <Avatar name="Arthur Lu" size="xl" />

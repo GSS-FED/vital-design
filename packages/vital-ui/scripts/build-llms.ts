@@ -1,4 +1,4 @@
-// Generates dist/llms.txt, the Vital Design guide an agent reads before
+// Generates dist/llms.txt, the Vittal Design guide an agent reads before
 // generating UI. Sources: support.yaml (the data-slot / data-* contract and
 // the tokens) and rules.lock.yaml (the vittal-design-rules commit the contract
 // follows; the rules are linked there, not copied).
@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { ruleLinkPath } from './rules-index.ts';
 
 type Attribute = {
   on: string;
@@ -28,7 +29,7 @@ type Component = {
   rules: string[];
   /** Behavior the styles already apply; the consumer doesn't add it. */
   styled?: string[];
-  /** Example code for binding a Vital Design primitive. */
+  /** Example code for binding a Vittal Design primitive. */
   binding?: string;
   /** Design questions still open for this component. */
   pending?: string[];
@@ -167,7 +168,13 @@ const RULE_GROUPS: [string, (path: string) => boolean][] = [
   ['Tokens and copy', (path) => !path.includes('/')],
 ];
 
-const ungrouped = rulesIndex.files.filter(
+// GitLab needs the actual blob path, while headings and labels use short names.
+const rules = rulesIndex.files.map(({ path, about }) => ({
+  path: ruleLinkPath(path) ?? path,
+  blob: path,
+  about,
+}));
+const ungrouped = rules.filter(
   ({ path }) => !RULE_GROUPS.some(([, matches]) => matches(path)),
 );
 if (ungrouped.length) {
@@ -182,11 +189,11 @@ const entries = (record: Record<string, string>) =>
   Object.entries(record).filter(([key]) => !key.startsWith('$'));
 const output = `# Vital UI (@fed/vital-ui)
 
-> Vital UI is Vital Design as a contract from data-slot and data-* attributes to styles. Render a component with any @ui-sdk binding (React, Svelte, Vue, Solid or Web Components), load the Vital Design CSS, and set the data-* attributes listed here; it then looks like Vital Design.
+> Vital UI is Vittal Design as a contract from data-slot and data-* attributes to styles. Render a component with any @ui-sdk binding (React, Svelte, Vue, Solid or Web Components), load the Vittal Design CSS, and set the data-* attributes listed here; it then looks like Vittal Design.
 
 A step-by-step guide with full examples is in ${code('docs/integration-guide.md')} of this package.
 
-Components listed below must follow their contract. Anything else may be built freely, but style it only with the Vital Design tokens under "Foundation tokens". Never hard-code colors, radii, shadows or font families.
+Components listed below must follow their contract. Anything else may be built freely, but style it only with the Vittal Design tokens under "Foundation tokens". Never hard-code colors, radii, shadows or font families.
 
 ## Setup
 
@@ -246,11 +253,11 @@ The rules are written for the React registry. Read them for this contract like t
 ${RULE_GROUPS.map(
   ([heading, prefix]) =>
     `### ${heading}\n\n` +
-    rulesIndex.files
+    rules
       .filter(({ path }) => prefix(path))
       .map(
-        ({ path, about }) =>
-          `- [${path}](${rulesIndex.repo}/-/blob/${rulesIndex.commit}/${path})${about ? `: ${about}` : ''}`,
+        ({ path, blob, about }) =>
+          `- [${path}](${rulesIndex.repo}/-/blob/${rulesIndex.commit}/${blob})${about ? `: ${about}` : ''}`,
       )
       .join('\n'),
 ).join('\n\n')}

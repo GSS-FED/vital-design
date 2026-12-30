@@ -153,6 +153,7 @@ import { MagnifyingGlassIcon } from './icons/MagnifyingGlassIcon';
 import { Button } from '@/components/ui/Button';
 import { MagnifyingGlassIcon } from '@/components/icons/MagnifyingGlassIcon';
 
+// [!code highlight:2]
 <Button>
   <MagnifyingGlassIcon data-icon="inline-start" />
   Search
@@ -172,6 +173,7 @@ import { Button } from '@fed/vital-design';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 
+// [!code highlight:2]
 <Button disabled>
   <Spinner data-icon="inline-start" />
   Saving
@@ -219,6 +221,7 @@ caller needs the DOM change event.
 <TextInput value={name} onChange={(event) => setName(event.target.value)} />
 
 // v1
+// [!code highlight:1]
 <Input value={name} onValueChange={setName} />
 ```
 
@@ -261,6 +264,7 @@ import { Switch } from '@fed/vital-design';
 // v1
 import { Switch } from '@/components/ui/Switch';
 
+// [!code highlight:1]
 <Switch checked={enabled} onCheckedChange={setEnabled} />;
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: RadioGroup
-description: 只能選一個的 radio 按鈕群組。
+description: 一組互斥的選項，使用者一次只能選擇一項。
 ---
 
 import { RadioGroupCompoundItemsExample } from '@/components/radio-group/examples/RadioGroupCompoundItemsExample';
@@ -39,7 +39,10 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 在 `RadioGroupItem` 加上 `disabled` 停用項目，並在它的 `Field` 加上 `data-disabled`，標籤才會一起變淡。用 `aria-invalid` 標示無效的項目。長標籤會換行，並與 radio 按鈕對齊。
 
-<ComponentPreview name="RadioGroupStatesExample">
+<ComponentPreview
+  name="RadioGroupStatesExample"
+  className="docs-form-states"
+>
   <RadioGroupStatesExample />
 </ComponentPreview>
 
@@ -47,16 +50,16 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ### RadioGroup
 
-| Prop            | Type             | Default | 說明               |
-| --------------- | ---------------- | ------- | ------------------ |
-| `value`         | `string`         | —       | 目前選取的值       |
-| `defaultValue`  | `string`         | —       | 非受控用法的初始值 |
-| `onValueChange` | Base UI callback | —       | 選取變更時呼叫     |
-| `className`     | `string`         | —       | 額外的 CSS class   |
+| Prop            | 型別             | 預設值 | 說明               |
+| --------------- | ---------------- | ------ | ------------------ |
+| `value`         | `string`         | —      | 目前選取的值       |
+| `defaultValue`  | `string`         | —      | 非受控用法的初始值 |
+| `onValueChange` | Base UI callback | —      | 選取變更時呼叫     |
+| `className`     | `string`         | —      | 額外的 CSS class   |
 
 ### RadioGroupItem
 
-| Prop       | Type      | Default | 說明              |
+| Prop       | 型別      | 預設值  | 說明              |
 | ---------- | --------- | ------- | ----------------- |
 | `value`    | `string`  | —       | **必填。** 選項值 |
 | `disabled` | `boolean` | `false` | 停用這一個項目    |

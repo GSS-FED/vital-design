@@ -1,6 +1,6 @@
 ---
 title: Table
-description: 語意化的 <table> primitive，用 VD token 做靜態表格與自訂組合。
+description: 使用原生 HTML 表格與 Vittal Design 樣式建立靜態表格，或自行組合欄位與資料列。
 ---
 
 import { TableBasicExample } from '@/components/table/examples/TableBasicExample';
@@ -24,8 +24,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 何時使用 [#when-to-use]
 
-- **靜態或簡單表格**：唯讀版面、摘要表、列數不多。
-- **自訂表格組合**：需要完全控制欄位怎麼渲染時，用這組標記 primitive。
+- **靜態表格**：適合唯讀資料、摘要或列數較少的表格。
+- **自訂表格**：若需要自行決定每一欄的呈現方式，可組合 Table 的各個子元件。
+- **互動式表格**：若需要排序、調整欄寬、釘選欄位或編輯儲存格，請使用 [Data Table](/zh-tw/docs/blocks/data-table)。
 
 ## 部分 [#parts]
 

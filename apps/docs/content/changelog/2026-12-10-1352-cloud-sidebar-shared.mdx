@@ -1,0 +1,7 @@
+---
+title: Cloud sidebars share one frame; menu buttons get appearance="cloud"
+---
+
+`SidebarMenuButton` and `SidebarMenuSubButton` take `appearance="cloud"`, the cloud sidebar menu look that each cloud block used to copy as a long `className`. Both write `data-appearance`.
+
+`sidebar-cloud-01` to `-06` now also install `src/blocks/sidebar-cloud/cloud-sidebar.tsx`, which holds the parts they share: the frosted frame, the header and footer shells, the collapse tab, and the menu item with the edge rail. Each `app-sidebar.tsx` keeps only its brand, nav, and sample data. The rendered sidebars are unchanged. Install `sidebar` and the cloud block again to get both; an older `app-sidebar.tsx` keeps working as it is.

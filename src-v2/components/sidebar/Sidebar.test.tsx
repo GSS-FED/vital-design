@@ -1,15 +1,25 @@
 import { Button } from '@/components/button/Button';
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/collapsible/Collapsible';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/dropdown-menu/DropdownMenu';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import {
+  fireEvent,
   queryByAttribute,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -321,6 +331,44 @@ describe('Sidebar', () => {
     expect(
       screen.getByRole('button', { name: 'Quick links' }),
     ).not.toHaveClass('bg-grayscale-600');
+  });
+
+  it('renders the cloud appearance on menu and sub-menu buttons', () => {
+    render(
+      <SidebarProvider>
+        <SidebarMenuButton appearance="cloud" isActive>
+          Cloud
+        </SidebarMenuButton>
+        <SidebarMenuButton>Plain</SidebarMenuButton>
+        <SidebarMenuSubButton appearance="cloud">
+          Cloud sub
+        </SidebarMenuSubButton>
+        <SidebarMenuSubButton>Plain sub</SidebarMenuSubButton>
+      </SidebarProvider>,
+    );
+
+    for (const name of ['Cloud', 'Cloud sub']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('data-appearance', 'cloud');
+      expect(button).toHaveClass(
+        'text-grayscale-700',
+        'hover:bg-grayscale-opacity-200',
+        'data-[active=true]:bg-transparent',
+        'data-[active=true]:text-primary-500',
+      );
+      // The cloud look replaces the default fills instead of stacking.
+      expect(button).not.toHaveClass(
+        'hover:bg-grayscale-200',
+        'data-[active=true]:bg-grayscale-200',
+      );
+    }
+
+    for (const name of ['Plain', 'Plain sub']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('data-appearance', 'default');
+      expect(button).toHaveClass('hover:bg-grayscale-200');
+      expect(button).not.toHaveClass('text-grayscale-700');
+    }
   });
 
   it('renders SidebarMenuButton outside a provider', () => {
@@ -647,6 +695,7 @@ describe('Sidebar', () => {
     const trigger = screen.getByRole('button', { name: 'Account' });
     expect(trigger).toHaveAttribute('data-sidebar', 'menu-button');
     expect(trigger).toHaveAttribute('data-size', 'lg');
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
 
     await user.click(trigger);
     expect(
@@ -654,7 +703,123 @@ describe('Sidebar', () => {
     ).toBeInTheDocument();
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(trigger).toHaveAttribute('data-popup-open');
-    expect(trigger).toHaveClass('data-popup-open:bg-grayscale-200');
+    expect(trigger).toHaveClass(
+      'aria-[haspopup=menu]:aria-expanded:bg-grayscale-200',
+    );
+    expect(trigger).not.toHaveClass(
+      'data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('keeps the dropdown closed when only its sidebar button tooltip opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<SidebarMenuButton tooltip="Account details" />}
+          >
+            Account
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>Profile</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarProvider>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Account' });
+    await user.hover(trigger);
+
+    await waitFor(() => {
+      expect(
+        querySlot(document.body, 'tooltip-content'),
+      ).toHaveTextContent('Account details');
+    });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    expect(trigger).toHaveAttribute('data-popup-open');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(trigger).toHaveClass('hover:bg-grayscale-200');
+    expect(trigger).not.toHaveClass(
+      'aria-[haspopup=menu]:data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('does not apply the menu popup-open style when only its tooltip opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <SidebarMenuButton tooltip="Inbox">Inbox</SidebarMenuButton>
+      </SidebarProvider>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Inbox' });
+    await user.hover(trigger);
+
+    await waitFor(() => {
+      expect(
+        querySlot(document.body, 'tooltip-content'),
+      ).toHaveTextContent('Inbox');
+    });
+    expect(trigger).toHaveAttribute('data-popup-open');
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+    expect(trigger).not.toHaveClass(
+      'data-popup-open:bg-grayscale-200',
+    );
+  });
+
+  it('keeps collapsible triggers separate from popup-open state', async () => {
+    const user = userEvent.setup();
+    render(
+      <Collapsible>
+        <CollapsibleTrigger>Projects</CollapsibleTrigger>
+        <CollapsibleContent>Current projects</CollapsibleContent>
+      </Collapsible>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Projects' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).not.toHaveAttribute('aria-controls');
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+    expect(trigger).not.toHaveAttribute('data-popup-open');
+
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(trigger).toHaveAttribute('data-panel-open');
+    expect(trigger).not.toHaveAttribute('data-popup-open');
+  });
+
+  it('exposes menu popup attributes on submenu triggers', async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Top level</DropdownMenuItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const submenuTrigger = await screen.findByRole('menuitem', {
+      name: 'More',
+    });
+    expect(submenuTrigger).toHaveAttribute('aria-haspopup', 'menu');
+    expect(submenuTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.hover(submenuTrigger);
+    expect(
+      await screen.findByRole('menuitem', { name: 'Profile' }),
+    ).toBeInTheDocument();
+    expect(submenuTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(submenuTrigger).toHaveAttribute('data-popup-open');
   });
 
   it('forwards skin className/style to the mobile sheet panel', async () => {

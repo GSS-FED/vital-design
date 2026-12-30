@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     svelte(),
     tailwindcss(),
-    // Vital Design icons as React components (test/icon-integrations.test.tsx),
+    // Vittal Design icons as React components (test/icon-integrations.test.tsx),
     // the way a Vite project would load them from @fed/vital-ui/icons.json.
     // The loader names the collection after the package; `vd` keeps the
     // prefix the Tailwind plugin uses: import BellIcon from '~icons/vd/bell'.

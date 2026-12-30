@@ -1,3 +1,4 @@
+import { Field as BaseField } from '@base-ui/react/field';
 import {
   fireEvent,
   queryByAttribute,
@@ -123,6 +124,58 @@ describe('Select', () => {
     expect(screen.getByText('Select a fruit')).toBeInTheDocument();
   });
 
+  describe('accessible names', () => {
+    it('uses SelectFieldLabel text', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectFieldLabel>Fruit</SelectFieldLabel>
+          <SelectTrigger />
+        </Select>,
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Fruit',
+      );
+    });
+
+    it('uses an outer Base UI Field label', () => {
+      render(
+        <BaseField.Root>
+          <BaseField.Label>Favourite fruit</BaseField.Label>
+          <Select items={fruitItems}>
+            <SelectTrigger />
+          </Select>
+        </BaseField.Root>,
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Favourite fruit',
+      );
+    });
+
+    it('uses an explicit aria-label', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectTrigger aria-label="Custom fruit" />
+        </Select>,
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName(
+        'Custom fruit',
+      );
+    });
+
+    it('does not add a fallback name', () => {
+      render(
+        <Select items={fruitItems}>
+          <SelectTrigger placeholder="Select a fruit" />
+        </Select>,
+      );
+
+      expect(screen.getByRole('combobox')).not.toHaveAccessibleName();
+    });
+  });
+
   it('opens menu on Trigger click', () => {
     renderSelect();
     fireEvent.click(getSelectTrigger());
@@ -194,6 +247,8 @@ describe('Select', () => {
     const trigger = screen.getByRole('combobox', { name: 'Fruit' });
 
     expect(label).toHaveAttribute('data-slot', 'select-field-label');
+    expect(trigger).not.toHaveAttribute('aria-label');
+    expect(trigger).toHaveAttribute('aria-labelledby');
     fireEvent.click(label);
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute('aria-expanded', 'false');

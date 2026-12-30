@@ -151,6 +151,20 @@ export type TimePickerProps = Omit<
   minuteStep?: number;
   secondStep?: number;
   disabled?: boolean;
+  /** Accessible names for the hour, minute, and second spinbuttons. */
+  labels?: Partial<TimePickerLabels>;
+};
+
+export type TimePickerLabels = {
+  hours: string;
+  minutes: string;
+  seconds: string;
+};
+
+const defaultLabels: TimePickerLabels = {
+  hours: 'Hours',
+  minutes: 'Minutes',
+  seconds: 'Seconds',
 };
 
 const TimePicker = function TimePicker({
@@ -161,6 +175,7 @@ const TimePicker = function TimePicker({
   minuteStep = 1,
   secondStep = 1,
   disabled,
+  labels,
   className,
   ref,
   ...props
@@ -198,14 +213,14 @@ const TimePicker = function TimePicker({
       {...props}
     >
       <TimeColumn
-        label="Hours"
+        label={labels?.hours ?? defaultLabels.hours}
         values={hours}
         selected={currentHours}
         disabled={disabled}
         onSelect={(h) => emit(h, currentMinutes, currentSeconds)}
       />
       <TimeColumn
-        label="Minutes"
+        label={labels?.minutes ?? defaultLabels.minutes}
         values={minutes}
         selected={currentMinutes}
         disabled={disabled}
@@ -213,7 +228,7 @@ const TimePicker = function TimePicker({
       />
       {showSeconds ? (
         <TimeColumn
-          label="Seconds"
+          label={labels?.seconds ?? defaultLabels.seconds}
           values={seconds}
           selected={currentSeconds}
           disabled={disabled}

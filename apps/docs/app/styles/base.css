@@ -1,0 +1,89 @@
+@layer base {
+  :root {
+    --fd-page-width: 1400px !important;
+
+    /* Docs use a larger reading scale than the shared UI controls. */
+    --docs-text-title: clamp(2.125rem, 3.5vw, 2.75rem);
+    --docs-text-section: clamp(var(--text-h1), 2vw, 1.75rem);
+    --docs-text-description: 1.0625rem;
+    --docs-text-body: 0.9375rem;
+    --docs-text-micro: 11px;
+
+    --docs-leading-title: 1.12;
+    --docs-leading-heading: 1.3;
+    --docs-leading-body: 1.7;
+    --docs-leading-compact: 1.6;
+    --docs-leading-code: 1.5rem;
+    --docs-tracking-section: -0.02em;
+  }
+
+  /* Fumadocs already maps its colors to Vittal Design via shadcn.css.
+     Keep only docs-specific choices here, scoped to the current theme. */
+  :root,
+  .dark {
+    /* Only Fumadocs inherits this mapping. VD previews keep their own theme. */
+    --color-fd-muted-foreground: var(--grayscale-700);
+    --docs-fg: var(--grayscale-800);
+    --docs-fg-list: var(--docs-fg);
+    --docs-fg-link: var(--primary-600);
+    --docs-fg-code: var(--docs-fg);
+    --docs-bg-code: var(--grayscale-opacity-150);
+    --docs-bg-subtle: var(--grayscale-100);
+    --docs-sidebar-hover: var(--grayscale-opacity-150);
+
+    --docs-callout-border: color-mix(
+      in srgb,
+      var(--primary) 55%,
+      var(--background)
+    );
+    --docs-callout-bg: color-mix(
+      in srgb,
+      var(--interactive-subtle) 55%,
+      var(--background)
+    );
+    --docs-warning-bg: color-mix(
+      in srgb,
+      var(--warning-100) 35%,
+      var(--background)
+    );
+  }
+
+  .dark {
+    --docs-fg-link: var(--primary-700);
+    --docs-bg-code: var(--grayscale-300);
+    --docs-sidebar-hover: var(--grayscale-200);
+  }
+
+  body {
+    --docs-font-sans: var(--font-roboto), 'Noto Sans TC',
+      'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background-color: var(--docs-bg-subtle);
+    font-family: var(--docs-font-sans);
+  }
+
+  body:has(#nd-docs-layout #nd-page) {
+    background-color: var(--background);
+  }
+
+  /* Fumadocs sets the article insets with Tailwind utilities. */
+  #nd-docs-layout #nd-page > article {
+    border: 1px solid transparent;
+    padding: 2.5rem 2.25rem !important;
+    margin: 1.5rem 3rem 2rem 1.5rem !important;
+  }
+
+  @media (max-width: 1023px) {
+    #nd-docs-layout #nd-page > article {
+      padding: 1.5rem 1.25rem !important;
+      margin: 1rem !important;
+    }
+  }
+
+  @media (max-width: 639px) {
+    #nd-docs-layout #nd-page > article {
+      padding: 1.5rem 1rem !important;
+      margin: 0 !important;
+      border-inline: 0;
+    }
+  }
+}

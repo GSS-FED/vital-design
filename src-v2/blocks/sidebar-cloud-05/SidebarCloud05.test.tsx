@@ -105,6 +105,18 @@ describe('CloudSidebar 05', () => {
     ).toBeInTheDocument();
   });
 
+  it.each(['Search', 'Notifications'])(
+    'uses Cloud navigation hover colors for the %s header action',
+    (name) => {
+      renderCloud();
+
+      expect(screen.getByRole('button', { name })).toHaveClass(
+        'hover:not-disabled:not-data-[disabled]:before:bg-grayscale-opacity-200',
+        'hover:not-disabled:not-data-[disabled]:text-grayscale-700',
+      );
+    },
+  );
+
   it('uses the brand mark when collapsed', () => {
     renderCloud({
       defaultOpen: false,

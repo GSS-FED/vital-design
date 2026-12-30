@@ -1,11 +1,14 @@
+import { Pre } from 'fumadocs-ui/components/codeblock';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { ComponentProps } from 'react';
 import { CodeBlockCommand } from './CodeBlockCommand';
+import { DocsCodeBlock } from './DocsCodeBlock';
 
 const FumadocsPre = defaultMdxComponents.pre;
 
 type PreProps = ComponentProps<'pre'> & {
   'data-raw'?: string;
+  'data-language'?: string;
   'data-npm'?: string;
   'data-pnpm'?: string;
   'data-yarn'?: string;
@@ -13,7 +16,8 @@ type PreProps = ComponentProps<'pre'> & {
 };
 
 export function MdxPre({
-  'data-raw': _raw,
+  'data-language': language,
+  'data-raw': raw,
   'data-npm': dataNpm,
   'data-pnpm': dataPnpm,
   'data-yarn': dataYarn,
@@ -28,6 +32,14 @@ export function MdxPre({
         __yarn__={dataYarn}
         __bun__={dataBun}
       />
+    );
+  }
+
+  if (raw) {
+    return (
+      <DocsCodeBlock {...rest} language={language} source={raw}>
+        <Pre>{rest.children}</Pre>
+      </DocsCodeBlock>
     );
   }
 

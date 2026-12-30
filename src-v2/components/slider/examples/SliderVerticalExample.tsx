@@ -16,7 +16,7 @@ export function SliderVerticalExample() {
           <SliderTrack>
             <SliderIndicator />
           </SliderTrack>
-          <SliderThumb />
+          <SliderThumb aria-label="Volume" />
         </SliderControl>
       </Slider>
     </div>

@@ -2,7 +2,7 @@
   "name": "@fed/vital-ui",
   "private": true,
   "version": "0.0.1",
-  "description": "Experimental Vital UI: tokens and [data-slot] styles for any @ui-sdk framework binding, plus Vital Design-only primitives",
+  "description": "Experimental Vital UI: tokens and [data-slot] styles for any @ui-sdk framework binding, plus Vittal Design-only primitives",
   "type": "module",
   "sideEffects": [
     "**/*.css",

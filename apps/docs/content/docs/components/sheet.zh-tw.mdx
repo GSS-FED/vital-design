@@ -12,7 +12,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## 預覽 [#preview]
 
-<ComponentPreview name="SheetExample">
+<ComponentPreview name="SheetExample" compact>
   <SheetExample />
 </ComponentPreview>
 
@@ -26,7 +26,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `SheetContent` 的 `side` prop 決定 sheet 從哪一邊滑入。
 
-<ComponentPreview name="SheetSidesExample">
+<ComponentPreview name="SheetSidesExample" compact>
   <SheetSidesExample />
 </ComponentPreview>
 
@@ -34,7 +34,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 在 `Sheet` root 上傳 `modal={false}`，拿掉背景遮罩並讓頁面保持可互動。適合篩選、檢視面板，或任何要和主要內容並存的面板。
 
-<ComponentPreview name="SheetNonModalDockedPanelExample">
+<ComponentPreview name="SheetNonModalDockedPanelExample" compact>
   <SheetNonModalDockedPanelExample />
 </ComponentPreview>
 
@@ -44,7 +44,7 @@ overlay 的渲染會自動跟著 `modal`：sheet 非模態時不會渲染背景�
 
 使用者要先完成或取消、才回到頁面的短任務（例如編輯表單），維持預設的模態 sheet。背景遮罩會讓頁面變暗，焦點留在 sheet 裡。
 
-<ComponentPreview name="SheetModalFormExample">
+<ComponentPreview name="SheetModalFormExample" compact>
   <SheetModalFormExample />
 </ComponentPreview>
 
@@ -52,7 +52,7 @@ overlay 的渲染會自動跟著 `modal`：sheet 非模態時不會渲染背景�
 
 流程需要用 footer 的動作明確結束時，在 `SheetContent` 上傳 `showCloseButton={false}`，拿掉角落的關閉按鈕。
 
-<ComponentPreview name="SheetHiddenCloseButtonExample">
+<ComponentPreview name="SheetHiddenCloseButtonExample" compact>
   <SheetHiddenCloseButtonExample />
 </ComponentPreview>
 
@@ -80,7 +80,7 @@ overlay 的渲染會自動跟著 `modal`：sheet 非模態時不會渲染背景�
 
 ### SheetContent
 
-| Prop               | Type                                     | Default   | 說明                             |
+| Prop               | 型別                                     | 預設值    | 說明                             |
 | ------------------ | ---------------------------------------- | --------- | -------------------------------- |
 | `side`             | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | sheet 滑入的邊緣                 |
 | `showCloseButton`  | `boolean`                                | `true`    | 渲染角落的關閉按鈕               |

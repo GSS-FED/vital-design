@@ -40,7 +40,7 @@ function Section({
       <h2 className="mt-1 mb-2 text-3xl leading-tight font-bold">
         {title}
       </h2>
-      <p className="mb-8 max-w-3xl text-base text-grayscale-opacity-700">
+      <p className="mb-8 max-w-3xl text-base text-grayscale-700">
         {lead}
       </p>
       {children}
@@ -60,10 +60,8 @@ function TraceCard({
 }) {
   return (
     <div className="min-w-0 rounded-2xl border border-grayscale-opacity-200 bg-background p-4">
-      <p className="mb-2 text-xs text-grayscale-opacity-500">
-        {title}
-      </p>
-      <pre className="m-0 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-grayscale-opacity-800">
+      <p className="mb-2 text-xs text-grayscale-700">{title}</p>
+      <pre className="m-0 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-grayscale-800">
         {code
           .trimEnd()
           .split('\n')
@@ -136,10 +134,10 @@ export function Showcase() {
             任何 runtime，都驗證得到
           </span>
         </h1>
-        <p className="mx-auto mb-7 max-w-2xl text-lg text-grayscale-opacity-700">
-          Vital Design 是從 Figma 與設計規則整理出的 contract：
+        <p className="mx-auto mb-7 max-w-2xl text-lg text-grayscale-700">
+          Vittal Design 是從 Figma 與設計規則整理出的 contract：
           <code>data-slot</code> + <code>data-*</code> →
-          樣式。任何東西只要輸出這些屬性，看起來就是 Vital
+          樣式。任何東西只要輸出這些屬性，看起來就是 Vittal
           Design；這一頁會在你的瀏覽器裡現場驗證。
         </p>
         <div className="flex justify-center gap-2">
@@ -217,7 +215,7 @@ export function Showcase() {
           ].map(([value, label]) => (
             <div key={label}>
               <b className="block text-3xl leading-tight">{value}</b>
-              <span className="text-sm text-grayscale-opacity-700">
+              <span className="text-sm text-grayscale-700">
                 {label}
               </span>
             </div>
@@ -232,7 +230,7 @@ export function Showcase() {
           lead={`Contract 只是 CSS，行為可以來自任何會輸出這些屬性的東西。三個真實場景放進全部 ${contractStats.components} 個元件，每個場景都在四種 runtime 裡現場執行；純 HTML 沒有 JavaScript，看得到但不能操作。`}
         >
           <RuntimeStage />
-          <div className="mt-3 grid grid-cols-2 gap-3 text-center text-sm text-grayscale-opacity-600 sm:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 text-center text-sm text-grayscale-700 sm:grid-cols-4">
             {[
               'Radix + VD CSS',
               '自己寫的元件',
@@ -264,7 +262,7 @@ export function Showcase() {
                   <b className="text-[15px] font-medium">
                     Agent 只讀 llms.txt
                   </b>
-                  <span className="text-xs text-grayscale-opacity-500">
+                  <span className="text-xs text-grayscale-700">
                     第 {agentRound.round} 輪
                   </span>
                 </div>
@@ -280,7 +278,7 @@ export function Showcase() {
                     </span>
                   )}
                 </p>
-                <ol className="mt-3 mb-0 list-decimal pl-5 text-xs text-grayscale-opacity-700">
+                <ol className="mt-3 mb-0 list-decimal pl-5 text-xs text-grayscale-700">
                   {agentRound.history.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
@@ -310,7 +308,7 @@ export function Showcase() {
               <h3 className="mt-1 mb-1.5 text-lg font-semibold">
                 {title}
               </h3>
-              <p className="mb-3 text-sm text-grayscale-opacity-700">
+              <p className="mb-3 text-sm text-grayscale-700">
                 {body}
               </p>
               {concept ? (
@@ -318,7 +316,7 @@ export function Showcase() {
                   <pre className="m-0 rounded-lg bg-[#0d1117] p-2.5 font-mono text-[10.5px] leading-normal whitespace-pre-wrap text-[#c9d1d9]">
                     {concept}
                   </pre>
-                  <p className="mt-1 mb-0 text-[11px] text-grayscale-opacity-500">
+                  <p className="mt-1 mb-0 text-[11px] text-grayscale-700">
                     概念畫面，尚未實作
                   </p>
                 </>
@@ -333,8 +331,8 @@ export function Showcase() {
           href="/zh-tw/docs/experimental/design-system"
           className="rounded-2xl border border-grayscale-opacity-200 p-4 hover:bg-grayscale-opacity-100"
         >
-          <b className="mb-1 block">Vital Design 設計系統（CSS）→</b>
-          <span className="text-sm text-grayscale-opacity-700">
+          <b className="mb-1 block">Vittal Design 設計系統（CSS）→</b>
+          <span className="text-sm text-grayscale-700">
             Tokens、data-slot contract、support.yaml、設計規則 與
             llms.txt。不綁任何 runtime。
           </span>
@@ -343,8 +341,8 @@ export function Showcase() {
           href="/zh-tw/docs/experimental/ui-sdk"
           className="rounded-2xl border border-grayscale-opacity-200 p-4 hover:bg-grayscale-opacity-100"
         >
-          <b className="mb-1 block">Vital Design + ui-sdk →</b>
-          <span className="text-sm text-grayscale-opacity-700">
+          <b className="mb-1 block">Vittal Design + ui-sdk →</b>
+          <span className="text-sm text-grayscale-700">
             其中一種 runtime：React、Svelte、Web Components 的
             binding，以及 SplitButton primitive。
           </span>

@@ -3,30 +3,47 @@ title: Installation
 description: Install Vittal Design in your React project.
 ---
 
+- [Start a new project](#start-a-new-project)
+- [Add to an existing project](#add-to-an-existing-project)
+
 ## Prerequisites
 
-- Node.js 18+
+- New Vite projects require Node.js `^20.19.0 || >=22.12.0`. For existing projects, check the Node.js requirements of your build tools and the shadcn CLI.
 - React 19
 - Tailwind CSS 4
 
 ## Start a new project
 
-One command creates a Vite + React project with Vittal Design set up: the theme, `cn`, icons, the Roboto and Noto Sans TC variable fonts, and the [design lint](/docs/getting-started/design-lint) (`vital-design.lint.json` and `.oxlintrc.json`, so `npx oxlint` works right away), plus the `use-vital-design` and `upgrade-vital-design` agent skills in `.agents/skills/` and [`vd-doctor`](/docs/getting-started/vd-doctor), which checks the setup. It also declares the `@vital-design` registry in `components.json`.
+Run this command to create a Vite + React project with Vittal Design configured.
 
 ```bash
 npx shadcn@latest init --template vite --name my-app \
   --preset https://vittal.design/r/vital-design-base.json
 ```
 
-To start with a sample app that follows the vd-rules layouts, see [React Starter](/docs/getting-started/starter-react).
+The preset adds the theme, `cn`, icons, and the Roboto and Noto Sans TC variable fonts. It also declares the `@vital-design` registry in `components.json`.
 
-The template also adds shadcn's own `src/components/ui/button.tsx` and a demo `App.tsx` that uses it. Delete that file and install `@vital-design/button` instead: it differs from Vittal Design's `Button.tsx` only in case, which `tsc` rejects and which overwrites it on macOS.
+For tooling, it includes the [design lint](/docs/getting-started/design-lint) config (`vital-design.lint.json` and `.oxlintrc.json`) so you can run `npx oxlint` right away. It also installs `use-vital-design` and `upgrade-vital-design` in `.agents/skills/`, plus [`vd-doctor`](/docs/getting-started/vd-doctor) to check your setup.
+
+The following commands apply only to new projects created with `vital-design-base`. If you used `vital-design-app`, follow the [React Starter](/docs/getting-started/starter-react) instructions instead.
+
+The shadcn template creates `src/components/ui/button.tsx` and imports it in the sample `App.tsx`. Delete the template button, install `@vital-design/button`, and update the sample import to match Vittal Design's `Button.tsx` casing. Run these commands after the initializer finishes:
+
+```bash
+cd my-app &&
+  rm src/components/ui/button.tsx &&
+  npx shadcn@latest add @vital-design/button &&
+  sed -i.bak 's|@/components/ui/button|@/components/ui/Button|' src/App.tsx &&
+  rm src/App.tsx.bak
+```
+
+The two Button filenames differ only in case, which can cause TypeScript errors or overwrite a file on case-insensitive file systems.
 
 Add `npx oxlint` to your `lint` script and CI; see [Design Lint](/docs/getting-started/design-lint).
 
 ## Add to an existing project
 
-Before installing components, your project needs a `components.json` configuration file. Run the initializer once:
+If your project has no `components.json`, run this command once from the project root.
 
 ```bash
 npx shadcn@latest init
@@ -36,7 +53,7 @@ When prompted, configure the paths to match your project structure (CSS file, co
 
 Then declare the Vittal Design registry in `components.json` so the CLI can resolve `@vital-design/` dependencies:
 
-```json
+```json title="components.json"
 {
   "registries": {
     "@vital-design": "https://vittal.design/r/{name}.json"

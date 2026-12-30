@@ -10,7 +10,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 ## Preview
 
-<ComponentPreview name="CheckboxExample">
+<ComponentPreview name="CheckboxExample" compact>
   <CheckboxExample />
 </ComponentPreview>
 
@@ -22,7 +22,10 @@ Put the `Checkbox` and its `FieldLabel` in a horizontal `Field`, and pair the la
 
 Mark an invalid checkbox with `aria-invalid`. Put `data-disabled` on the `Field` so the label dims with a disabled checkbox.
 
-<ComponentPreview name="CheckboxStatesExample">
+<ComponentPreview
+  name="CheckboxStatesExample"
+  className="docs-form-states"
+>
   <CheckboxStatesExample />
 </ComponentPreview>
 

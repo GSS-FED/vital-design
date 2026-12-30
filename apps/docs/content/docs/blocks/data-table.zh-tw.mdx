@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: 通用資料表格，含分群、每個群組的新增列、搜尋、排序、欄寬調整與欄位排序、列選取，以及行內與 popover 儲存格編輯。
+description: 支援分群、搜尋、排序和多列選取的資料表格。可在群組內新增資料、調整欄寬與欄位順序，並直接在儲存格或浮動面板中編輯。
 ---
 
 import { DataTableExample } from '@/blocks/data-table/examples/DataTableExample';
@@ -19,7 +19,9 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
   <DataTableExample />
 </ComponentPreview>
 
-這個區塊附上覆核任務的範例。點儲存格即可編輯：任務與備註在格子裡直接改，狀態、協作者、期限與標籤會打開 popover。滑過表頭可排序，拖曳表頭邊緣可調整欄寬。勾選列會出現選取工具列。用 **分群** 分組，用 **顯示欄位** 隱藏或調整欄位順序。
+在覆核任務範例中，點選儲存格即可編輯。任務和備註可以直接在儲存格中修改。點選狀態、協作者、期限或標籤時，則會開啟浮動面板。
+
+點選欄位標題可排序，拖曳標題邊緣可調整欄寬。勾選資料列後會出現選取工具列。使用「分群」將資料分組，或用「顯示欄位」隱藏欄位及調整順序。
 
 ### 一層分群 [#one-level-of-grouping]
 
@@ -76,6 +78,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
          <DataTableColumnHeader column={column} title="姓名" />
        ),
        meta: { label: '姓名', searchable: true },
+       // [!code highlight:1]
        enableHiding: false,
        cell: ({ row }) => row.original.name,
      },
@@ -107,6 +110,21 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 - `Avatar`、`Button`、`Calendar`、`Card`、`Checkbox`、`DropdownMenu`、`Editable`、`Popover`、`SearchBar`、`Select`、`Switch`、`Table`、`Tag`、`Toolbar`
 - `CaretDownSolidIcon`、`CaretUpSolidIcon`、`CheckSolidIcon`、`AngleDownIcon`、`XmarkIcon`、`EllipsisIcon`、`PlusIcon`
 - 表格狀態用 [`@tanstack/react-table`](https://tanstack.com/table/v8)
+
+## 屬性 [#props]
+
+`DataTable` 的每筆資料都需要唯一的字串 `id`。`data`、`columns` 和 `rowLabel` 為必填屬性。
+
+| Prop             | 型別                                | 預設值   | 說明                                     |
+| ---------------- | ----------------------------------- | -------- | ---------------------------------------- |
+| `data`           | `readonly TData[]`                  | —        | 初始資料。表格只在初始化時複製一次。     |
+| `columns`        | `ColumnDef<TData>[]`                | —        | 資料欄位。勾選欄和操作欄由表格自動加入。 |
+| `rowLabel`       | `(row: TData) => string`            | —        | 提供每列勾選框的無障礙名稱。             |
+| `groupingConfig` | `GroupingConfig`                    | `{}`     | 設定分群選單的欄位、名稱與順序。         |
+| `grouping`       | `readonly string[]`                 | `[]`     | 初始分群欄位，由外層排到內層。           |
+| `itemName`       | `string`                            | `'項目'` | 操作標籤中使用的資料名稱，例如「任務」。 |
+| `createRow`      | `(values: Partial<TData>) => TData` | —        | 依分群值建立新列。省略時隱藏新增功能。   |
+| `className`      | `string`                            | —        | 套用到外層卡片的 CSS class。             |
 
 ## 檔案 [#files]
 
