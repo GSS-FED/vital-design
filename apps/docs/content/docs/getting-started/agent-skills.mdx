@@ -44,6 +44,12 @@ Layer 4: Product Design Rules Skill (vittal-design-rules repo → .agents/skills
 
 > `vital-design-base` intentionally does not bundle `vittal-design-rules`: the component library is general-purpose, and each product decides which design guidelines it adopts and which rules belong in `vittal-design-rules.json` exceptions.
 
+## Existing screens without React
+
+For a visual review, [compare the screen with a design reference](https://git.gss.com.tw/FED/vital-design/-/blob/main/skills/migrate-to-vital-design/references/design-reference.md). This works even if the project only uses `vittal-design-rules`.
+
+To adopt VD styles in plain HTML, Razor, or another non-React host, follow the [HTML migration guide](https://git.gss.com.tw/FED/vital-design/-/blob/main/skills/migrate-to-vital-design/references/plain-html.md). The [experimental CSS route](/docs/experimental/design-system) needs no bundler, registry, or `vd-doctor`. Do not load it alongside registry components: they share `data-slot` names.
+
 ## Unified Agent Skill Folder Layout
 
 Every skill across both repositories follows the same three-part layout (`SKILL.md` entrypoint, `references/` documentation, `scripts/` executable checks):
@@ -59,7 +65,9 @@ Every skill across both repositories follows the same three-part layout (`SKILL.
 ├── migrate-to-vital-design/        # installed on demand
 │   ├── SKILL.md
 │   └── references/
-│       └── from-bootstrap.md
+│       ├── design-reference.md
+│       ├── from-bootstrap.md
+│       └── plain-html.md
 └── vittal-design-rules/            # installed from vittal-design-rules
     ├── SKILL.md
     ├── references/                 # designer-maintained specs (core, content, tokens, components, patterns)

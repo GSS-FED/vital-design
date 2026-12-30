@@ -453,11 +453,12 @@ export const base = [
     type: 'registry:file',
     title: 'Migrate to Vittal Design (skill)',
     description:
-      'Agent skill that moves an existing app onto Vittal Design in small L1 / L2 / L3 steps: from Bootstrap, another UI library, the legacy @fed/vital-design package, or its own components. Installs into .agents/skills/.',
+      'Agent skill for migrating existing screens to Vittal Design in stages using the React registry or experimental CSS for plain HTML and other non-React hosts. Installs into .agents/skills/.',
     files: [
       'SKILL.md',
       'references/design-reference.md',
       'references/from-bootstrap.md',
+      'references/plain-html.md',
     ].map((file) => ({
       path: `skills/migrate-to-vital-design/${file}`,
       target: `~/.agents/skills/migrate-to-vital-design/${file}`,
