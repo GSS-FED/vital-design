@@ -55,7 +55,7 @@ node scripts/vd-doctor.mjs
 | `fonts`              | 沒有載入 Roboto 或 Noto Sans TC                                                                        |
 | `design-lint`        | 沒有 extend `vital-design.lint.json` 的 `.oxlintrc.json`，或 CI 沒跑 lint                              |
 | `cn-text-sizes`      | `cn` 不認得 `text-h1` … `text-caption-2`                                                               |
-| `renamed-icons`      | 還是舊名稱的 icon 檔，例如 `CloseIcon`                                                                 |
+| `renamed-icons`      | 使用舊名稱的 icon 檔。若掃描時找不到直接引用，刪除前請手動確認。                                       |
 | `template-button`    | Vite 範本的 `button.tsx` 和 VD 的 `Button.tsx` 並存                                                    |
 | `legacy-workarounds` | 新版元件已經不需要的繞法，例如在 `DialogHeader` 裡放 `DialogClose`，或在 CSS 裡調 Toast 的 `z-index`   |
 | `vd-files-drift`     | 已安裝的 VD 檔案和 registry 不同：版本較舊，或在專案裡改過                                             |

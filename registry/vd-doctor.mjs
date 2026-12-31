@@ -435,6 +435,50 @@ const RENAMED_ICONS = {
   DisabledIcon: 'BanIcon',
   SearchIcon: 'MagnifyingGlassIcon',
 };
+
+// Read literal module paths without treating imports in comments or strings
+// as code. Computed paths and files outside sourceFiles need manual review.
+function* modulePaths(source) {
+  const tokens =
+    source.match(
+      /\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|(['"`])(?:\\[\s\S]|(?!\1)[^\\])*\1|[\w$]+|\S/g,
+    ) ?? [];
+  const code = tokens.filter(
+    (t) => !t.startsWith('//') && !t.startsWith('/*'),
+  );
+  for (const [i, token] of code.entries()) {
+    if (!/^['"`]/.test(token) || token.includes('${')) continue;
+    const prev = code[i - 1];
+    if (
+      prev === 'from' ||
+      prev === 'import' ||
+      (prev === '(' &&
+        ['import', 'require'].includes(code[i - 2]) &&
+        [')', ','].includes(code[i + 1]))
+    ) {
+      yield token.slice(1, -1);
+    }
+  }
+}
+
+function iconReferences(ctx, dir) {
+  const counts = new Map();
+  for (const file of ctx.sourceFiles) {
+    if (!/\.[cm]?[jt]sx?$/.test(file)) continue;
+    for (const specifier of modulePaths(ctx.read(file))) {
+      const target = specifier.startsWith('.')
+        ? path.posix.join(path.posix.dirname(file), specifier)
+        : aliasPath(specifier);
+      if (path.posix.dirname(target) !== dir) continue;
+      const name = path.posix
+        .basename(target)
+        .replace(/\.[cm]?[jt]sx?$/, '');
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
 // AngleDownSolidIcon -> icon-angle-down-solid
 const iconItem = (name) =>
   `icon-${name
@@ -605,26 +649,22 @@ const react = {
       run: (ctx) => {
         const dir = `${aliasPath(ctx.componentsJson.aliases?.components ?? '@/components')}/icons`;
         if (!ctx.exists(dir)) return [];
-        const code = ctx.sourceFiles
-          .filter(
-            (f) => /\.[jt]sx?$/.test(f) && !f.startsWith(`${dir}/`),
-          )
-          .map((f) => ctx.read(f))
-          .join('\n');
-        return readdirSync(abs(dir))
+        const names = readdirSync(abs(dir))
           .map((f) => f.replace(/\.tsx$/, ''))
-          .filter((name) => RENAMED_ICONS[name])
-          .map((name) => {
-            const uses = code.split(`/icons/${name}'`).length - 1;
-            return {
-              severity: 'warn',
-              file: `${dir}/${name}.tsx`,
-              message: `${name} was renamed to ${RENAMED_ICONS[name]}${uses ? ` (imported ${uses} time${uses > 1 ? 's' : ''})` : ''}`,
-              fix: uses
-                ? `${install(iconItem(RENAMED_ICONS[name]))}, update the imports, then delete ${name}.tsx`
-                : `Delete ${name}.tsx; nothing imports it`,
-            };
-          });
+          .filter((name) => RENAMED_ICONS[name]);
+        if (!names.length) return [];
+        const references = iconReferences(ctx, dir);
+        return names.map((name) => {
+          const uses = references.get(name);
+          return {
+            severity: 'warn',
+            file: `${dir}/${name}.tsx`,
+            message: `${name} was renamed to ${RENAMED_ICONS[name]}${uses ? ` (imported ${uses} time${uses > 1 ? 's' : ''})` : ' (no direct imports found in scanned files)'}`,
+            fix: uses
+              ? `${install(iconItem(RENAMED_ICONS[name]))}, update the imports, then delete ${name}.tsx`
+              : `Check for references manually before deleting ${name}.tsx`,
+          };
+        });
       },
     },
     {
