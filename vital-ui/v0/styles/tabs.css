@@ -1,0 +1,249 @@
+/* Vital UI v0 (experimental): tabs. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Defaults when data attributes are omitted:
+   *   data-variant="underline"
+   *   data-orientation="horizontal"
+   */
+  [data-slot='tabs'] {
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--grayscale-opacity-700);
+
+    &[data-variant='pill'] {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    &[data-orientation='vertical'] {
+      display: flex;
+      align-items: flex-start;
+    }
+  }
+
+  [data-slot='tabs-list'] {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: stretch;
+    height: 27px;
+    gap: 24px;
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      width: 148px;
+      height: auto;
+      gap: 0;
+    }
+
+    &[data-bordered] {
+      height: 47px;
+      padding: 12px 0 0 12px;
+      gap: 16px;
+      border-bottom: 1px solid var(--grayscale-opacity-200);
+
+      &[data-orientation='vertical'] {
+        height: auto;
+        padding: 12px 0 0;
+        gap: 16px;
+        border-bottom: 0;
+        border-right: 1px solid var(--grayscale-opacity-200);
+      }
+    }
+  }
+
+  [data-slot='tabs'][data-variant='pill'] [data-slot='tabs-list'] {
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-slot='tabs-tab'] {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 4px;
+    border: 0;
+    background-color: transparent;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--grayscale-opacity-600);
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+    transition:
+      color 100ms,
+      background-color 100ms;
+
+    &:hover:not(:disabled):not([data-disabled]) {
+      color: var(--primary-500);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &:is([data-selected], [data-active], [aria-selected='true']) {
+      color: var(--primary-500);
+    }
+
+    /* Per-tab underline bar (hidden automatically when a shared tabs-indicator is present) */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-top-left-radius: 1.5px;
+      border-top-right-radius: 1.5px;
+      background-color: var(--primary-500);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 100ms ease-out;
+    }
+
+    &:is([data-selected], [data-active], [aria-selected='true'])::after {
+      transform: scaleX(1);
+      transition-duration: 200ms;
+    }
+
+    &[data-orientation='vertical'] {
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      line-height: 24px;
+      color: var(--grayscale-opacity-700);
+      text-align: left;
+
+      &:is([data-selected], [data-active], [aria-selected='true']) {
+        color: var(--primary-500);
+      }
+
+      &::after {
+        left: auto;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 3px;
+        height: auto;
+        border-radius: 1.5px 0 0 1.5px;
+        transform: scaleY(0);
+      }
+
+      &:is([data-selected], [data-active], [aria-selected='true'])::after {
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  [data-slot='tabs-list']:has([data-slot='tabs-indicator'])
+    [data-slot='tabs-tab']::after {
+    display: none;
+  }
+
+  [data-slot='tabs-list'][data-bordered]
+    [data-slot='tabs-tab'] {
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--grayscale-opacity-700);
+
+    &:is([data-selected], [data-active], [aria-selected='true']) {
+      color: var(--primary-500);
+    }
+  }
+
+  /* Variant: pill */
+  [data-slot='tabs'][data-variant='pill']
+    [data-slot='tabs-tab'] {
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+
+    &::after {
+      display: none;
+    }
+
+    &:hover:not(:disabled):not([data-disabled]):not([data-selected]):not(
+        [data-active]
+      ):not([aria-selected='true']) {
+      background-color: var(--grayscale-opacity-200);
+      color: var(--grayscale-opacity-800);
+    }
+
+    &:is([data-selected], [data-active], [aria-selected='true']) {
+      background-color: var(--primary-50);
+      color: var(--primary-500);
+    }
+  }
+
+  /* Shared sliding indicator driven by @ui-sdk/core's --active-tab-* CSS vars */
+  [data-slot='tabs-indicator'] {
+    position: absolute;
+    left: var(--active-tab-left, 0);
+    bottom: 0;
+    width: var(--active-tab-width, 0);
+    height: 3px;
+    border-top-left-radius: 1.5px;
+    border-top-right-radius: 1.5px;
+    background-color: var(--primary-500);
+    pointer-events: none;
+    transition:
+      left 200ms ease-out,
+      width 200ms ease-out,
+      top 200ms ease-out,
+      height 200ms ease-out;
+
+    &[data-orientation='vertical'] {
+      left: auto;
+      right: 0;
+      top: var(--active-tab-top, 0);
+      bottom: auto;
+      width: 3px;
+      height: var(--active-tab-height, 0);
+      border-radius: 1.5px 0 0 1.5px;
+    }
+  }
+
+  [data-slot='tabs-panel'] {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--grayscale-opacity-700);
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &[data-orientation='vertical'] {
+      flex: 1;
+      margin-top: 0;
+      margin-left: 16px;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+/* Vital UI v0 (experimental): tooltip. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* @ui-sdk/web's root only groups the parts (React and Svelte render no
+     element for it): keep it out of the layout. */
+  :where(ui-tooltip) {
+    display: contents;
+  }
+
+  [data-slot='tooltip-content'] {
+    box-sizing: border-box;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 400px;
+    margin: 0;
+    padding: 6px 12px;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--grayscale-700);
+    color: var(--background);
+    box-shadow: var(--shadow-emphasis);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    outline: none;
+
+    &[hidden]:not([hidden='until-found']) {
+      display: none;
+    }
+  }
+
+  [data-slot='tooltip-shortcut'] {
+    margin-left: 6px;
+    opacity: 0.75;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  /* Figma: solid 12x6 triangle, tip radius 2, no stroke, same fill as the body,
+     inside the body's Depth3 shadow. Same construction as popover-arrow. */
+  [data-slot='tooltip-arrow'] {
+    pointer-events: none;
+    display: block;
+    width: 12px;
+    height: 6px;
+    filter: drop-shadow(0 6px 10px rgba(35, 35, 50, 0.2));
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 6px;
+      background-color: var(--grayscale-700);
+      clip-path: path('M0 6 L4.5 1.2 Q6 -0.4 7.5 1.2 L12 6 Z');
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  [data-slot='tooltip-content'][data-side='top'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='top'] {
+    bottom: -6px;
+    clip-path: inset(0 -24px -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(180deg);
+    }
+  }
+
+  [data-slot='tooltip-content'][data-side='bottom'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='bottom'] {
+    top: -6px;
+    clip-path: inset(-24px -24px 0 -24px);
+  }
+
+  [data-slot='tooltip-content'][data-side='left'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='left'] {
+    right: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: inset(-24px -24px -24px 0);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  [data-slot='tooltip-content'][data-side='right'] [data-slot='tooltip-arrow'],
+  [data-slot='tooltip-arrow'][data-side='right'] {
+    left: -6px;
+    width: 6px;
+    height: 12px;
+    clip-path: inset(-24px 0 -24px -24px);
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+  }
+}

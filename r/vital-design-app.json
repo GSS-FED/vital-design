@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "vital-design-app",
+  "title": "Vittal Design App",
+  "description": "vital-design-base plus starter-react: a new project with the sample app. Use as a preset: shadcn init -t vite -p https://vittal.design/r/vital-design-app.json",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@vital-design/vital-theme",
+    "@vital-design/utils",
+    "@vital-design/vital-icons",
+    "@vital-design/vital-design-lint",
+    "@vital-design/font-roboto",
+    "@vital-design/font-noto-sans-tc",
+    "@vital-design/vital-design-skills",
+    "@vital-design/vd-doctor",
+    "@vital-design/starter-react"
+  ],
+  "files": [
+    {
+      "path": "registry/oxlintrc.json",
+      "content": "{\n  \"jsPlugins\": [\"@shadcn/lint\"],\n  \"extends\": [\"./vital-design.lint.json\"]\n}\n",
+      "type": "registry:file",
+      "target": "~/.oxlintrc.json"
+    }
+  ],
+  "css": {
+    "@import \"tw-animate-css\"": {}
+  },
+  "type": "registry:base",
+  "config": {
+    "style": "base-nova",
+    "registries": {
+      "@vital-design": "https://vittal.design/r/{name}.json"
+    }
+  }
+}

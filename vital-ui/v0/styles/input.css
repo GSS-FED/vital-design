@@ -1,0 +1,81 @@
+/* Vital UI v0 (experimental): input. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  [data-slot='input'] {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 6px 12px;
+    border: 1px solid var(--grayscale-opacity-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--background);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--grayscale-opacity-800);
+    outline: none;
+    box-shadow: none;
+    transition:
+      border-color 200ms,
+      background-color 200ms;
+
+    &::placeholder {
+      color: var(--grayscale-opacity-400);
+    }
+
+    &::file-selector-button {
+      margin-right: 8px;
+      border: 0;
+      padding: 0;
+      background-color: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--grayscale-opacity-800);
+    }
+
+    &[data-appearance='ghost'] {
+      border-color: transparent;
+      background-color: transparent;
+
+      &:hover:not(:disabled):not([data-disabled]):not(:focus):not(
+          :focus-visible
+        ):not([aria-invalid='true']):not([data-invalid]) {
+        border-color: var(--grayscale-opacity-300);
+      }
+    }
+
+    &:hover:not([data-appearance='ghost']):not(:disabled):not(
+        [data-disabled]
+      ):not(:focus):not(:focus-visible):not([aria-invalid='true']):not(
+        [data-invalid]
+      ) {
+      border-color: var(--grayscale-opacity-500);
+    }
+
+    &:is(:focus, :focus-visible) {
+      border-color: var(--primary-500);
+      box-shadow: none;
+    }
+
+    &:is([aria-invalid='true'], [data-invalid]),
+    &:is([aria-invalid='true'], [data-invalid]):is(
+        :hover,
+        :focus,
+        :focus-visible
+      ) {
+      border-color: var(--destructive-500);
+      box-shadow: none;
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+      border-color: var(--grayscale-opacity-300);
+      background-color: var(--grayscale-opacity-200);
+      color: var(--grayscale-opacity-500);
+    }
+  }
+}

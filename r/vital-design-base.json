@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "vital-design-base",
+  "title": "Vittal Design Base",
+  "description": "One-command setup for Vittal Design: installs theme, utils, icons, fonts, the design lint policy, agent skills, and vd-doctor. Use as a preset: shadcn init -p https://vittal.design/r/vital-design-base.json",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@vital-design/vital-theme",
+    "@vital-design/utils",
+    "@vital-design/vital-icons",
+    "@vital-design/vital-design-lint",
+    "@vital-design/font-roboto",
+    "@vital-design/font-noto-sans-tc",
+    "@vital-design/vital-design-skills",
+    "@vital-design/vd-doctor"
+  ],
+  "files": [
+    {
+      "path": "registry/oxlintrc.json",
+      "content": "{\n  \"jsPlugins\": [\"@shadcn/lint\"],\n  \"extends\": [\"./vital-design.lint.json\"]\n}\n",
+      "type": "registry:file",
+      "target": "~/.oxlintrc.json"
+    }
+  ],
+  "css": {
+    "@import \"tw-animate-css\"": {}
+  },
+  "type": "registry:base",
+  "config": {
+    "style": "base-nova",
+    "registries": {
+      "@vital-design": "https://vittal.design/r/{name}.json"
+    }
+  }
+}

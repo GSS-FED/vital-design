@@ -1,0 +1,80 @@
+/* Vital UI v0 (experimental): slider. Generated; do not edit. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+  /* Figma Slider: a 4px G/200 track (radius 2) filled with Primary/500, and
+     a 16px thumb: a Primary/500 ring around a 6px white center, no shadow.
+     Hover adds a 4px halo at 20%, pressing at 30%. Disabled turns the fill
+     and the ring G/400. Horizontal only in Figma. */
+  [data-slot='slider'] {
+    --vd-slider-color: var(--primary-500);
+    width: 100%;
+    font-family: var(--font-sans);
+
+    &[data-disabled] {
+      --vd-slider-color: var(--grayscale-opacity-400);
+    }
+  }
+
+  [data-slot='slider-control'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 16px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  [data-slot='slider-track'] {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--grayscale-opacity-200);
+  }
+
+  [data-slot='slider-indicator'] {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(
+        var(--vd-slider-color),
+        var(--vd-slider-color)
+      ),
+      #ffffff;
+  }
+
+  [data-slot='slider-thumb'] {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 5px solid var(--vd-slider-color);
+    border-radius: var(--radius-full);
+    background-color: #ffffff;
+    cursor: grab;
+    translate: -50% 0;
+    transition: box-shadow 100ms ease-in;
+
+    &:hover:not([data-disabled]) {
+      box-shadow: 0 0 0 4px rgb(from var(--primary-500) r g b / 0.2);
+    }
+
+    &:is([data-dragging], :active):not([data-disabled]) {
+      box-shadow: 0 0 0 4px rgb(from var(--primary-500) r g b / 0.3);
+      cursor: grabbing;
+    }
+
+    &:has(:focus-visible) {
+      box-shadow: var(--shadow-focus-ring-primary);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  [data-slot='slider-value'] {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--grayscale-opacity-800);
+  }
+}
