@@ -38,7 +38,7 @@ function TimeColumn({
   itemClassName,
   formatItem,
 }: TimeColumnProps) {
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const initialMount = useRef(true);
 
   useLayoutEffect(() => {
@@ -61,11 +61,40 @@ function TimeColumn({
   }, [selected]);
 
   return (
-    <ul
+    <div
       ref={listRef}
       data-slot="time-picker-column"
-      role="listbox"
+      role="spinbutton"
+      tabIndex={disabled ? -1 : 0}
       aria-label={label}
+      aria-valuemin={values[0]}
+      aria-valuemax={values[values.length - 1]}
+      aria-valuenow={selected}
+      aria-valuetext={padTime(selected)}
+      onKeyDown={(event) => {
+        if (disabled) return;
+        let next: number | undefined;
+        switch (event.key) {
+          case 'ArrowUp':
+            next = [...values]
+              .reverse()
+              .find((value) => value < selected);
+            break;
+          case 'ArrowDown':
+            next = values.find((value) => value > selected);
+            break;
+          case 'Home':
+            next = values[0];
+            break;
+          case 'End':
+            next = values[values.length - 1];
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        if (next !== undefined && next !== selected) onSelect(next);
+      }}
       aria-disabled={disabled || undefined}
       className={cn(
         'box-border h-full w-14 snap-y snap-proximity overflow-y-auto text-sm leading-5',
@@ -77,10 +106,9 @@ function TimeColumn({
       {values.map((value) => {
         const isSelected = value === selected;
         return (
-          <li
+          <div
             key={value}
-            role="option"
-            aria-selected={isSelected}
+            aria-hidden="true"
             data-value={value}
             data-slot="time-picker-item"
             data-selected={isSelected || undefined}
@@ -97,10 +125,10 @@ function TimeColumn({
             }}
           >
             {formatItem ? formatItem(value) : padTime(value)}
-          </li>
+          </div>
         );
       })}
-    </ul>
+    </div>
   );
 }
 
@@ -123,7 +151,7 @@ export type TimePickerProps = Omit<
   minuteStep?: number;
   secondStep?: number;
   disabled?: boolean;
-  /** Accessible names for the hour, minute, and second listboxes. */
+  /** Accessible names for the hour, minute, and second spinbuttons. */
   labels?: Partial<TimePickerLabels>;
 };
 

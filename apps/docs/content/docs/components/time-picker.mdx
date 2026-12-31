@@ -20,7 +20,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `TimePicker` accepts a `Date` and emits a `Date`. Only the hours, minutes, and seconds portion is mutated — the date portion of `value` is preserved.
 
-The three listboxes default to the English accessible names “Hours”, “Minutes”, and “Seconds”. Localise them with `labels`.
+The three spinbuttons default to the English accessible names “Hours”, “Minutes”, and “Seconds”. Localise them with `labels`.
 
 ## Hours and Minutes Only
 
@@ -86,5 +86,5 @@ const [value, setValue] = useState<Date>();
 | `minuteStep`    | `number`                                                       | `1`                  | Step between minute values.                                                                                 |
 | `secondStep`    | `number`                                                       | `1`                  | Step between second values.                                                                                 |
 | `disabled`      | `boolean`                                                      | `false`              | Disables all interaction.                                                                                   |
-| `labels`        | `Partial<{ hours: string; minutes: string; seconds: string }>` | English column names | Accessible names for each listbox.                                                                          |
+| `labels`        | `Partial<{ hours: string; minutes: string; seconds: string }>` | English column names | Accessible names for each spinbutton.                                                                          |
 | `className`     | `string`                                                       | —                    | Additional classes on root. Use to override height (e.g. `h-60`).                                           |

@@ -11,7 +11,7 @@ describe('TimePicker open', () => {
     await render(<TimePickerInsideTimePickerExample />);
     await screen.getByPlaceholder('Pick a time').click();
     await vi.waitFor(() =>
-      screen.getByRole('listbox').first().element(),
+      screen.getByRole('spinbutton', { name: 'Hours' }).element(),
     );
     await expect(await renderedRegion()).toMatchScreenshot(
       'time-picker-open',

@@ -5,6 +5,7 @@ import {
   screen,
   within,
 } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { TimePicker } from './TimePicker';
 
@@ -24,13 +25,13 @@ describe('TimePicker', () => {
     );
     expect(columns).toHaveLength(3);
     expect(
-      screen.getByRole('listbox', { name: 'Hours' }),
+      screen.getByRole('spinbutton', { name: 'Hours' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('listbox', { name: 'Minutes' }),
+      screen.getByRole('spinbutton', { name: 'Minutes' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('listbox', { name: 'Seconds' }),
+      screen.getByRole('spinbutton', { name: 'Seconds' }),
     ).toBeInTheDocument();
   });
 
@@ -43,13 +44,13 @@ describe('TimePicker', () => {
     );
 
     expect(
-      screen.getByRole('listbox', { name: '小時' }),
+      screen.getByRole('spinbutton', { name: '小時' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('listbox', { name: '分鐘' }),
+      screen.getByRole('spinbutton', { name: '分鐘' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('listbox', { name: '秒' }),
+      screen.getByRole('spinbutton', { name: '秒' }),
     ).toBeInTheDocument();
   });
 
@@ -103,6 +104,40 @@ describe('TimePicker', () => {
     expect(arg?.getDate()).toBe(15);
   });
 
+  it('tabs through the columns and selects times with the keyboard', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <TimePicker value={at(9, 30)} onValueChange={onValueChange} />,
+    );
+
+    await user.tab();
+    expect(
+      screen.getByRole('spinbutton', {
+        name: 'Hours',
+        value: { now: 9, min: 0, max: 23, text: '09' },
+      }),
+    ).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(onValueChange).toHaveBeenLastCalledWith(at(10, 30));
+
+    await user.tab();
+    expect(
+      screen.getByRole('spinbutton', { name: 'Minutes' }),
+    ).toHaveFocus();
+    await user.keyboard('{ArrowUp}');
+    expect(onValueChange).toHaveBeenLastCalledWith(at(9, 29));
+
+    await user.tab();
+    expect(
+      screen.getByRole('spinbutton', { name: 'Seconds' }),
+    ).toHaveFocus();
+    await user.keyboard('{ArrowUp}');
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+    await user.keyboard('{End}');
+    expect(onValueChange).toHaveBeenLastCalledWith(at(9, 30, 59));
+  });
+
   it('does not emit when disabled', () => {
     const onValueChange = vi.fn();
     render(
@@ -117,29 +152,38 @@ describe('TimePicker', () => {
     if (!hourFive) throw new Error('hour 05 not found');
     fireEvent.click(hourFive);
 
+    const hours = screen.getByRole('spinbutton', { name: 'Hours' });
+    expect(hours.tabIndex).toBe(-1);
+    fireEvent.keyDown(hours, { key: 'ArrowDown' });
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it('respects hourStep / minuteStep / secondStep', () => {
-    const { baseElement } = render(
+    const onValueChange = vi.fn();
+    render(
       <TimePicker
-        value={at(0, 0)}
+        value={at(6, 15)}
+        onValueChange={onValueChange}
         hourStep={6}
         minuteStep={15}
         secondStep={30}
       />,
     );
-    const columns = queryAllByAttribute(
-      'data-slot',
-      baseElement,
-      'time-picker-column',
-    );
-    expect(columns).toHaveLength(3);
-    const [hourCol, minuteCol, secondCol] = columns;
-    if (!hourCol || !minuteCol || !secondCol)
-      throw new Error('columns missing');
-    expect(within(hourCol).getAllByRole('option')).toHaveLength(4);
-    expect(within(minuteCol).getAllByRole('option')).toHaveLength(4);
-    expect(within(secondCol).getAllByRole('option')).toHaveLength(2);
+    const hours = screen.getByRole('spinbutton', { name: 'Hours' });
+    const minutes = screen.getByRole('spinbutton', {
+      name: 'Minutes',
+    });
+    const seconds = screen.getByRole('spinbutton', {
+      name: 'Seconds',
+    });
+    expect(within(hours).queryByText('05')).not.toBeInTheDocument();
+    fireEvent.keyDown(hours, { key: 'Home' });
+    expect(onValueChange).toHaveBeenLastCalledWith(at(0, 15));
+    fireEvent.keyDown(hours, { key: 'ArrowUp' });
+    expect(onValueChange).toHaveBeenLastCalledWith(at(0, 15));
+    fireEvent.keyDown(minutes, { key: 'ArrowDown' });
+    expect(onValueChange).toHaveBeenLastCalledWith(at(6, 30));
+    fireEvent.keyDown(seconds, { key: 'End' });
+    expect(onValueChange).toHaveBeenLastCalledWith(at(6, 15, 30));
   });
 });

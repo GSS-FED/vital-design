@@ -20,7 +20,7 @@ import { ComponentPreview } from '~/components/preview/ComponentPreview';
 
 `TimePicker` 接受 `Date`，也送出 `Date`。只會改時、分、秒；`value` 的日期部分會保留。
 
-三個 listbox 預設使用英文無障礙名稱「Hours」、「Minutes」與「Seconds」。請用 `labels` 在地化。
+三個 spinbutton 預設使用英文無障礙名稱「Hours」、「Minutes」與「Seconds」。請用 `labels` 在地化。
 
 ## 只顯示時與分 [#hours-and-minutes-only]
 
@@ -86,5 +86,5 @@ const [value, setValue] = useState<Date>();
 | `minuteStep`    | `number`                                                       | `1`          | 分鐘值的間隔。                                                       |
 | `secondStep`    | `number`                                                       | `1`          | 秒值的間隔。                                                         |
 | `disabled`      | `boolean`                                                      | `false`      | 停用所有互動。                                                       |
-| `labels`        | `Partial<{ hours: string; minutes: string; seconds: string }>` | 英文欄位名稱 | 每個 listbox 的無障礙名稱。                                          |
+| `labels`        | `Partial<{ hours: string; minutes: string; seconds: string }>` | 英文欄位名稱 | 每個 spinbutton 的無障礙名稱。                                          |
 | `className`     | `string`                                                       | —            | root 上的額外 class。用來覆寫高度（例如 `h-60`）。                   |
