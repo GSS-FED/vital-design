@@ -1,0 +1,5 @@
+---
+title: vd-doctor 修正已安裝檔案的漏報
+---
+
+將 `||` 改成 `|`、將 `f(a, b)` 改成 `f(a)(b)`，或對調標籤文字的詞序時，`vd-files-drift` 現在都會列出該檔案。升級前可用 `node scripts/vd-doctor.mjs --verbose` 檢視清單。

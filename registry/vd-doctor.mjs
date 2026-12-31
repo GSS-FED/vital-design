@@ -21,6 +21,7 @@ import {
   existsSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   statSync,
 } from 'node:fs';
 import path from 'node:path';
@@ -71,40 +72,11 @@ function walk(dir, out = []) {
   return out;
 }
 
-const componentsJson = readJson('components.json');
-const pkg = readJson('package.json');
 // '@/' is src/ in Vite projects and in Next.js with src/; Next.js without
 // src/ maps it to the project root.
 const aliasBase = existsSync(abs('src')) ? 'src/' : '';
 // '@/components/ui' -> 'src/components/ui' (or 'components/ui')
 const aliasPath = (alias) => alias?.replace(/^@\//, aliasBase);
-const sourceFiles = aliasBase
-  ? [...walk(abs('src')), ...walk(abs('app'))]
-  : ['app', 'components', 'lib', 'hooks', 'blocks'].flatMap((d) =>
-      walk(abs(d)),
-    );
-const cssFiles = [
-  ...new Set([
-    ...sourceFiles.filter((f) => f.endsWith('.css')),
-    ...(componentsJson?.tailwind?.css
-      ? [componentsJson.tailwind.css]
-      : []),
-  ]),
-];
-const css = cssFiles.map((f) => readIf(f) ?? '').join('\n');
-
-// CI and agent files usually sit at the repository root, which may be above
-// the frontend folder (for example web/ next to a .NET server/).
-let repoRoot = root;
-while (!existsSync(path.join(repoRoot, '.git'))) {
-  const up = path.dirname(repoRoot);
-  if (up === repoRoot) {
-    repoRoot = root;
-    break;
-  }
-  repoRoot = up;
-}
-
 // At most 8 downloads at a time, each tried twice: a project with a hundred
 // items would otherwise open a hundred connections at once, and some servers
 // drop them. A failed download resolves to null and the caller reports it.
@@ -133,34 +105,67 @@ async function download(url) {
     waiting.shift()?.();
   }
 }
-const ctx = {
-  root,
-  repoRoot,
-  offline: args.includes('--offline'),
-  args: { url: valuesOf('--url')[0] },
-  pkg,
-  deps: { ...pkg?.dependencies, ...pkg?.devDependencies },
-  componentsJson,
-  stack: componentsJson ? 'react' : 'other',
-  // The project uses VD when it pulls from the registry or carries the
-  // theme (projects that copied the tokens by hand).
-  usesVd:
-    !!componentsJson?.registries?.['@vital-design'] ||
-    css.includes('--grayscale-opacity-800'),
-  sourceFiles,
-  css,
-  exists: (p) => existsSync(abs(p)),
-  read: (p) => readFileSync(abs(p), 'utf8'),
-  readIf,
-  aliasPath,
-  // Fetches from the official registry, not the project's: a mirror is
-  // what registry-url reports.
-  fetchItem: (name) => {
-    if (!fetched.has(name))
-      fetched.set(name, download(OFFICIAL.replace('{name}', name)));
-    return fetched.get(name);
-  },
-};
+
+// Importing normalize for tests must not scan the caller's project.
+function readProject() {
+  const componentsJson = readJson('components.json');
+  const pkg = readJson('package.json');
+  const sourceFiles = aliasBase
+    ? [...walk(abs('src')), ...walk(abs('app'))]
+    : ['app', 'components', 'lib', 'hooks', 'blocks'].flatMap((d) =>
+        walk(abs(d)),
+      );
+  const cssFiles = [
+    ...new Set([
+      ...sourceFiles.filter((f) => f.endsWith('.css')),
+      ...(componentsJson?.tailwind?.css
+        ? [componentsJson.tailwind.css]
+        : []),
+    ]),
+  ];
+  const css = cssFiles.map((f) => readIf(f) ?? '').join('\n');
+
+  // CI and agent files usually sit at the repository root, which may be above
+  // the frontend folder (for example web/ next to a .NET server/).
+  let repoRoot = root;
+  while (!existsSync(path.join(repoRoot, '.git'))) {
+    const up = path.dirname(repoRoot);
+    if (up === repoRoot) {
+      repoRoot = root;
+      break;
+    }
+    repoRoot = up;
+  }
+
+  return {
+    root,
+    repoRoot,
+    offline: args.includes('--offline'),
+    args: { url: valuesOf('--url')[0] },
+    pkg,
+    deps: { ...pkg?.dependencies, ...pkg?.devDependencies },
+    componentsJson,
+    stack: componentsJson ? 'react' : 'other',
+    // The project uses VD when it pulls from the registry or carries the
+    // theme (projects that copied the tokens by hand).
+    usesVd:
+      !!componentsJson?.registries?.['@vital-design'] ||
+      css.includes('--grayscale-opacity-800'),
+    sourceFiles,
+    css,
+    exists: (p) => existsSync(abs(p)),
+    read: (p) => readFileSync(abs(p), 'utf8'),
+    readIf,
+    aliasPath,
+    // Fetches from the official registry, not the project's: a mirror is
+    // what registry-url reports.
+    fetchItem: (name) => {
+      if (!fetched.has(name))
+        fetched.set(name, download(OFFICIAL.replace('{name}', name)));
+      return fetched.get(name);
+    },
+  };
+}
 
 // ---------- helpers for checks ----------
 const lineAt = (text, index) =>
@@ -372,34 +377,168 @@ const common = {
 
 // ---------- react: projects that install from the registry ----------
 
-// shadcn changes files on install: it rewrites @/ imports (@/icons/X ->
-// @/components/icons/X, @/components/select/Select -> @/components/ui/Select)
-// and drops the comment block at the top, so comments are left out. Projects also reformat the files
-// with their own Prettier config: quotes, semicolons, trailing commas, line
-// breaks, and the order of Tailwind classes inside strings. Compare the
-// tokens in order, with the words inside each string sorted, so none of that
-// counts as a difference but a changed word, class, or prop order does.
-const normalize = (s) =>
-  s
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/(^|\s)\/\/.*$/gm, '$1')
-    .replace(/(['"])@\/[^'"]*\/([^/'"]+)\1/g, '$1@/$2$1')
-    .replace(
-      /(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g,
-      (_, q, body) =>
-        `'${body
-          .replace(/["']/g, "'")
-          .split(/\s+/)
-          .filter(Boolean)
-          .sort()
-          .join(' ')}'`,
+// Keep delimiters and operators. Match whole strings before looking for
+// comments, so e.g. "A // B" remains text.
+const TOKEN =
+  /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|[\w$]+|\+\+|--|=>|\|\||&&|\S/g;
+
+function isClassList(tokens, scope, next) {
+  const prev = tokens.at(-1);
+  return (
+    (prev === '=' && tokens.at(-2) === 'className') ||
+    (prev === ':' &&
+      tokens.at(-2) === 'className' &&
+      [',', '}'].includes(next)) ||
+    (prev === '{' &&
+      tokens.at(-2) === '=' &&
+      tokens.at(-3) === 'className' &&
+      next === '}') ||
+    (['cn', 'clsx', 'cva'].includes(scope?.callee) &&
+      ['(', ','].includes(prev) &&
+      [')', ','].includes(next))
+  );
+}
+
+// Recognize a single JSX element with simple names and no nested tags.
+// Skip balanced expression containers, but reject siblings and operators.
+function singleElement(parts, start, end) {
+  const name = parts[start + 1];
+  if (parts[start] !== '<' || !/^[a-zA-Z_$][\w$]*$/.test(name))
+    return false;
+  let body = false;
+  let depth = 0;
+  for (let i = start + 2; i < end; i++) {
+    const t = parts[i];
+    if (t === '{') depth++;
+    if (t === '}') {
+      if (!depth) return false;
+      depth--;
+      continue;
+    }
+    if (depth) continue;
+    if (t === '<')
+      return (
+        body &&
+        i + 4 === end &&
+        parts[i + 1] === '/' &&
+        parts[i + 2] === name &&
+        parts[i + 3] === '>'
+      );
+    if (t === '>') {
+      if (body) return false;
+      if (parts[i - 1] === '/') return i + 1 === end;
+      body = true;
+    } else if (!body && !/^(?:[\w$]+|[-=/]|['"].*)$/.test(t))
+      return false;
+  }
+  return false;
+}
+
+// Prettier wraps long return values and conditional branches. Only
+// unwrap a complete expression, never the arguments of a call.
+function optionalParens(scope, first, parts, end) {
+  const { open } = scope;
+  const after = parts[end + 1];
+  const before = scope.callee;
+  if (scope.comma) return false;
+  const fallback = before === '?' && parts[open - 2] === '?';
+  if (
+    after === '}' &&
+    (fallback || before === '&&') &&
+    singleElement(parts, open + 1, end)
+  )
+    return true;
+  if (
+    [';', 'const', 'return', undefined].includes(after) &&
+    before === '=' &&
+    parts[open - 3] === 'const' &&
+    singleElement(parts, open + 1, end)
+  )
+    return true;
+  if (
+    [';', 'return', undefined].includes(after) &&
+    before === ':' &&
+    open + 2 === end &&
+    /^[a-zA-Z_$][\w$]*$/.test(first)
+  )
+    return true;
+  return (
+    (before === 'return' &&
+      [undefined, ';', '}', 'return'].includes(after)) ||
+    (before === '?' && after === ':') ||
+    (before === ':' && ['}', ',', ')'].includes(after)) ||
+    (before === '=>' &&
+      first !== '{' &&
+      [undefined, ';', ',', ')', '}', 'export'].includes(after))
+  );
+}
+
+export function normalize(source, imports = new Map()) {
+  const parts = (source.match(TOKEN) ?? []).filter(
+    (t) => !t.startsWith('//') && !t.startsWith('/*'),
+  );
+  const tokens = [];
+  const scopes = [];
+  for (const [i, token] of parts.entries()) {
+    const prev = tokens.at(-1);
+    const next = parts[i + 1];
+    if (token === ';') continue;
+    // Optional trailing commas (including type parameters), not array holes.
+    if (
+      token === ',' &&
+      [')', ']', '}', '>'].includes(next) &&
+      ![',', '['].includes(prev)
     )
-    .replace(/\s+\./g, '.')
-    // < and > change meaning (a < b, a > b), so they stay as tokens.
-    .replace(/[<>]/g, ' $& ')
-    .split(/[\s;,(){}[\]|]+/)
-    .filter(Boolean)
-    .join(' ');
+      continue;
+    // TypeScript permits a leading | on multiline union types.
+    if (token === '|' && ['=', ':', ',', '<', '('].includes(prev))
+      continue;
+
+    if (token === ',' && scopes.length) scopes.at(-1).comma = true;
+    if (['(', '[', '{'].includes(token)) {
+      scopes.push({
+        start: tokens.length,
+        open: i,
+        callee: token === '(' ? prev : null,
+      });
+    } else if ([')', ']', '}'].includes(token)) {
+      const scope = scopes.pop();
+      if (
+        token === ')' &&
+        scope &&
+        (optionalParens(scope, tokens[scope.start + 1], parts, i) ||
+          // Prettier's arrowParens: 'avoid' omits (x) in x => ...
+          (next === '=>' &&
+            tokens.length === scope.start + 2 &&
+            /^[\w$]+$/.test(prev)))
+      ) {
+        tokens.splice(scope.start, 1);
+        continue;
+      }
+    } else if (/^['"`]/.test(token)) {
+      if (token.startsWith('`') && token.includes('${')) {
+        // Only reformat expressions, never reorder the surrounding text.
+        tokens.push(
+          token.replace(
+            /\$\{([^{}]*)\}/g,
+            (_, expr) => '${' + normalize(expr) + '}',
+          ),
+        );
+        continue;
+      }
+      let value = token.slice(1, -1).replace(/\\(['"])/g, '$1');
+      if (prev === 'from' || prev === 'import') {
+        value = imports.get(value) ?? value;
+      } else if (isClassList(tokens, scopes.at(-1), next)) {
+        value = value.trim().split(/\s+/).sort().join(' ');
+      }
+      tokens.push(JSON.stringify(value));
+      continue;
+    }
+    tokens.push(token);
+  }
+  return tokens.join(' ');
+}
 
 // Where shadcn writes a registry file, for the item types doctor compares.
 function installedPath(file, aliases) {
@@ -748,6 +887,25 @@ const react = {
             },
           ];
         const aliases = ctx.componentsJson.aliases;
+        // Rewrite only registry module specifiers with a known install
+        // destination. An unrelated import can have the same basename.
+        const imports = new Map();
+        const known = new Set();
+        for (const item of index.items) {
+          for (const file of item.files ?? []) {
+            const dest = installedPath(file, aliases);
+            if (!dest) continue;
+            known.add(dest);
+            if (!file.path.startsWith('src-v2/')) continue;
+            imports.set(
+              file.path
+                .replace(/^src-v2\//, '@/')
+                .replace(/\.tsx?$/, ''),
+              '@/' +
+                dest.slice(aliasBase.length).replace(/\.tsx?$/, ''),
+            );
+          }
+        }
         // Only items with at least one file in the project.
         const installed = index.items.filter((item) =>
           (item.files ?? []).some((f) => {
@@ -765,7 +923,10 @@ const react = {
               const p = installedPath(f, aliases);
               if (!p || !ctx.exists(p) || f.type === 'registry:file')
                 continue;
-              if (normalize(ctx.read(p)) === normalize(f.content))
+              if (
+                normalize(ctx.read(p)) ===
+                normalize(f.content, imports)
+              )
                 continue;
               findings.push({
                 severity: 'warn',
@@ -782,11 +943,6 @@ const react = {
         // smallest one, so reinstalling it does not pull in the others.
         const seen = new Set();
         const ui = aliasPath(aliases?.ui ?? '@/components/ui');
-        const known = new Set(
-          index.items.flatMap((item) =>
-            (item.files ?? []).map((f) => installedPath(f, aliases)),
-          ),
-        );
         // Files in VD's folders that no registry item ships: removed or
         // renamed items (renamed icons have their own check), or the app's own.
         const unknown = [
@@ -838,119 +994,130 @@ const react = {
 };
 
 // ---------- run ----------
-const results = [];
-const [nodeMajor, nodeMinor] = process.versions.node
-  .split('.')
-  .map(Number);
-const supportedNode =
-  !process.versions.node.includes('-') &&
-  ((nodeMajor === 20 && nodeMinor >= 19) ||
-    (nodeMajor === 22 && nodeMinor >= 12) ||
-    nodeMajor >= 23);
-if (!supportedNode) {
-  const range = '^20.19.0 || >=22.12.0';
-  // Only enforce a known requirement of a direct dependency. Catalogs,
-  // aliases and mixed ranges may resolve to an older toolchain.
-  const requiresRange = (name, majors) => {
-    const spec = ctx.deps[name];
-    if (!spec) return false;
-    const engine = readJson(`node_modules/${name}/package.json`)
-      ?.engines?.node;
-    if (engine) return engine === range;
-    const match = /^[~^]?(\d+)(?:\.(?:\d+|x)){0,2}$/.exec(spec);
-    return !!match && majors.includes(Number(match[1]));
-  };
-  const required =
-    requiresRange('vite', [7, 8]) ||
-    requiresRange('@vitejs/plugin-react', [5, 6]);
-  results.push({
-    id: 'common/node-version',
-    severity: required ? 'error' : 'warn',
-    message: `Node ${process.versions.node} is outside the ${required ? 'Vite toolchain' : 'Vite preset'} range (${range})`,
-    fix: required
-      ? `Upgrade Node to ${range}`
-      : 'Check the Node requirements of your project and CLI before using the Vite preset',
-  });
-}
+if (
+  process.argv[1] &&
+  existsSync(process.argv[1]) &&
+  pathToFileURL(realpathSync(process.argv[1])).href ===
+    import.meta.url
+)
+  void main();
 
-// Check packs from outside VD (for example the design rules' own pack) use
-// the same shape as the built-in ones.
-const external = await Promise.all(
-  valuesOf('--pack').map(
-    async (p) =>
-      (await import(pathToFileURL(path.resolve(root, p)).href))
-        .default,
-  ),
-);
-if (!ctx.usesVd)
-  results.push({
-    id: 'common/uses-vd',
-    severity: 'info',
-    message:
-      'This project does not use Vittal Design yet, so the VD-specific checks were skipped',
-    fix: 'Start with the migrate-to-vital-design skill',
-  });
-for (const pack of [common, react, ...external]) {
-  if (pack.api !== 1 || !pack.applies(ctx)) continue;
-  for (const check of pack.checks) {
-    for (const f of await check.run(ctx))
-      results.push({ id: `${pack.name}/${check.id}`, ...f });
+async function main() {
+  const ctx = readProject();
+  const results = [];
+  const [nodeMajor, nodeMinor] = process.versions.node
+    .split('.')
+    .map(Number);
+  const supportedNode =
+    !process.versions.node.includes('-') &&
+    ((nodeMajor === 20 && nodeMinor >= 19) ||
+      (nodeMajor === 22 && nodeMinor >= 12) ||
+      nodeMajor >= 23);
+  if (!supportedNode) {
+    const range = '^20.19.0 || >=22.12.0';
+    // Only enforce a known requirement of a direct dependency. Catalogs,
+    // aliases and mixed ranges may resolve to an older toolchain.
+    const requiresRange = (name, majors) => {
+      const spec = ctx.deps[name];
+      if (!spec) return false;
+      const engine = readJson(`node_modules/${name}/package.json`)
+        ?.engines?.node;
+      if (engine) return engine === range;
+      const match = /^[~^]?(\d+)(?:\.(?:\d+|x)){0,2}$/.exec(spec);
+      return !!match && majors.includes(Number(match[1]));
+    };
+    const required =
+      requiresRange('vite', [7, 8]) ||
+      requiresRange('@vitejs/plugin-react', [5, 6]);
+    results.push({
+      id: 'common/node-version',
+      severity: required ? 'error' : 'warn',
+      message: `Node ${process.versions.node} is outside the ${required ? 'Vite toolchain' : 'Vite preset'} range (${range})`,
+      fix: required
+        ? `Upgrade Node to ${range}`
+        : 'Check the Node requirements of your project and CLI before using the Vite preset',
+    });
   }
-}
 
-if (args.includes('--json')) {
-  console.log(JSON.stringify(results, null, 2));
-} else {
-  const mark = { error: '✗', warn: '!', info: '·' };
-  // A project behind the registry differs in dozens of files, which would
-  // bury everything else: without --verbose, print them as one line and
-  // leave out the app's own files in VD's folders (only upgrades need them).
-  const verbose = args.includes('--verbose');
-  const drift = results.filter(
-    (r) => r.id === 'react/vd-files-drift' && r.item,
+  // Check packs from outside VD (for example the design rules' own pack) use
+  // the same shape as the built-in ones.
+  const external = await Promise.all(
+    valuesOf('--pack').map(
+      async (p) =>
+        (await import(pathToFileURL(path.resolve(root, p)).href))
+          .default,
+    ),
   );
-  const shown = verbose
-    ? results
-    : [
-        ...results.filter(
-          (r) =>
-            r.id !== 'react/vd-files-drift' ||
-            !r.file ||
-            (drift.length === 1 && r.item),
-        ),
-        ...(drift.length > 1
-          ? [
-              {
-                id: 'react/vd-files-drift',
-                severity: 'warn',
-                message: `${drift.length} installed VD files differ from the registry: older versions, or edited in the project`,
-                fix: 'List them: node scripts/vd-doctor.mjs --verbose. Then follow upgrade-vital-design',
-              },
-            ]
-          : []),
-      ];
-  for (const r of shown) {
-    if (r.via === 'coverage') continue;
-    const where = r.file
-      ? `${r.file}${r.line ? `:${r.line}` : ''}`
-      : '';
-    const via = r.via ? ` [${r.via}]` : '';
+  if (!ctx.usesVd)
+    results.push({
+      id: 'common/uses-vd',
+      severity: 'info',
+      message:
+        'This project does not use Vittal Design yet, so the VD-specific checks were skipped',
+      fix: 'Start with the migrate-to-vital-design skill',
+    });
+  for (const pack of [common, react, ...external]) {
+    if (pack.api !== 1 || !pack.applies(ctx)) continue;
+    for (const check of pack.checks) {
+      for (const f of await check.run(ctx))
+        results.push({ id: `${pack.name}/${check.id}`, ...f });
+    }
+  }
+
+  if (args.includes('--json')) {
+    console.log(JSON.stringify(results, null, 2));
+  } else {
+    const mark = { error: '✗', warn: '!', info: '·' };
+    // A project behind the registry differs in dozens of files, which would
+    // bury everything else: without --verbose, print them as one line and
+    // leave out the app's own files in VD's folders (only upgrades need them).
+    const verbose = args.includes('--verbose');
+    const drift = results.filter(
+      (r) => r.id === 'react/vd-files-drift' && r.item,
+    );
+    const shown = verbose
+      ? results
+      : [
+          ...results.filter(
+            (r) =>
+              r.id !== 'react/vd-files-drift' ||
+              !r.file ||
+              (drift.length === 1 && r.item),
+          ),
+          ...(drift.length > 1
+            ? [
+                {
+                  id: 'react/vd-files-drift',
+                  severity: 'warn',
+                  message: `${drift.length} installed VD files differ from the registry: older versions, or edited in the project`,
+                  fix: 'List them: node scripts/vd-doctor.mjs --verbose. Then follow upgrade-vital-design',
+                },
+              ]
+            : []),
+        ];
+    for (const r of shown) {
+      if (r.via === 'coverage') continue;
+      const where = r.file
+        ? `${r.file}${r.line ? `:${r.line}` : ''}`
+        : '';
+      const via = r.via ? ` [${r.via}]` : '';
+      console.log(
+        `${mark[r.severity]} ${r.id}${via}  ${where}\n  ${r.message}\n  → ${r.fix ?? ''}\n`,
+      );
+    }
+    const coverage = results.filter((r) => r.via === 'coverage');
+    if (coverage.length)
+      console.log(
+        coverage.map((r) => `· ${r.message}`).join('\n') + '\n',
+      );
+    const count = (s) => shown.filter((r) => r.severity === s).length;
     console.log(
-      `${mark[r.severity]} ${r.id}${via}  ${where}\n  ${r.message}\n  → ${r.fix ?? ''}\n`,
+      shown.some((r) => r.severity !== 'info')
+        ? `${count('error')} error(s), ${count('warn')} warning(s)`
+        : '✓ No problems found',
     );
   }
-  const coverage = results.filter((r) => r.via === 'coverage');
-  if (coverage.length)
-    console.log(
-      coverage.map((r) => `· ${r.message}`).join('\n') + '\n',
-    );
-  const count = (s) => shown.filter((r) => r.severity === s).length;
-  console.log(
-    shown.some((r) => r.severity !== 'info')
-      ? `${count('error')} error(s), ${count('warn')} warning(s)`
-      : '✓ No problems found',
-  );
+  process.exitCode = results.some((r) => r.severity === 'error')
+    ? 1
+    : 0;
 }
-process.exitCode = results.some((r) => r.severity === 'error')
-  ? 1
-  : 0;
